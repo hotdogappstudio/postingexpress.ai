@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["hnd1"],
+  "crons": [
+    { "path": "/api/cron/billing-renew", "schedule": "5 * * * *" },
+    { "path": "/api/cron/trial-remind", "schedule": "25 * * * *" },
+    { "path": "/api/cron/switch-remind", "schedule": "10 1,5,9 * * *" },
+    { "path": "/api/cron/plan-mail", "schedule": "* * * * *" },
+    { "path": "/api/cron/autopilot-run", "schedule": "20 * * * *" },
+    { "path": "/api/cron/reports-send", "schedule": "*/15 * * * *" },
+    { "path": "/api/cron/billing-ledger", "schedule": "35 * * * *" },
+    { "path": "/api/cron/usage-daily", "schedule": "15 0 * * *" },
+    { "path": "/api/cron/signup-remind", "schedule": "50 * * * *" },
+    { "path": "/api/cron/scan-lead-remind", "schedule": "55 * * * *" },
+    { "path": "/api/cron/scan-queue", "schedule": "* * * * *" },
+    { "path": "/api/cron/broadcast-send", "schedule": "* * * * *" },
+    { "path": "/api/cron/blogs-keep-alive", "schedule": "40 18 * * *" },
+    { "path": "/api/cron/social-publish", "schedule": "*/5 * * * *" },
+    { "path": "/api/cron/content-read", "schedule": "12 * * * *" },
+    { "path": "/api/cron/ai-pr-verify", "schedule": "0 3 * * 1" }
+  ]
+}

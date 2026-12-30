@@ -1,0 +1,33 @@
+{
+  "title": "robots.txt and sitemap.xml coherence on SMB sites",
+  "description": "Pilot (n=300): 1% declared a sitemap that did not return HTTP 200.",
+  "topic": "technical",
+  "keyword": "robots.txt sitemap coherence",
+  "brief": "Sitemap declaration vs reachability on SMB sites.",
+  "takeaways": [
+    "91.3% declare a sitemap in robots.txt.",
+    "90.3% have a first sitemap URL that returns 200.",
+    "1% declare a sitemap that failed our fetch.",
+    "Fix broken sitemap URLs before worrying about exotic AI tokens."
+  ],
+  "faq": [
+    {
+      "q": "Do you validate every URL inside the sitemap?",
+      "a": "No. This pilot only checks that the declared sitemap URL responds with HTTP 200."
+    },
+    {
+      "q": "Is a missing Sitemap line fatal?",
+      "a": "No. Crawlers can still discover pages. A working declared sitemap is still good hygiene."
+    }
+  ],
+  "related": [
+    "ai-crawlers-robots-txt",
+    "google-search-console-setup",
+    "what-is-seo"
+  ],
+  "cta": {
+    "text": "See what your robots.txt declares for crawlers and sitemaps.",
+    "button": "Open the free robots.txt checker",
+    "to": "/tools/robots-checker"
+  }
+}

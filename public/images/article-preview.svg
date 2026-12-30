@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#eee9ff"/>
+      <stop offset="1" stop-color="#fff2d7"/>
+    </linearGradient>
+    <clipPath id="photo"><rect x="116" y="40" width="84" height="51" rx="5"/></clipPath>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h320v180H0z"/>
+  <circle cx="160" cy="90" r="81" fill="#dcd2ff"/>
+  <g transform="rotate(-9 157 90)">
+    <rect x="99" y="28" width="112" height="132" rx="9" fill="#a99be2"/>
+    <rect x="102" y="25" width="112" height="132" rx="9" fill="#fff"/>
+    <g clip-path="url(#photo)">
+      <path fill="#c2b3ff" d="M116 40h84v51h-84z"/>
+      <circle cx="178" cy="56" r="10" fill="#ffe48d"/>
+      <path fill="#8261e4" d="M116 68q22-22 51 7t33 8v13h-84z"/>
+      <path fill="#493191" d="M116 88q23-1 47-15t37-5v23h-84z"/>
+    </g>
+    <path stroke="#493191" stroke-width="6" stroke-linecap="round" d="M119 104h50"/>
+    <path stroke="#d5ccef" stroke-width="4" stroke-linecap="round" d="M118 117h78m-78 10h66m-66 10h41"/>
+  </g>
+  <g transform="rotate(34 215 93)">
+    <rect x="208" y="38" width="14" height="15" rx="4" fill="#ff8b73"/>
+    <path fill="#ffbc36" d="M208 51h14v78l-7 16-7-16z"/>
+    <path fill="#ffdf83" d="M208 51h6v78h-6z"/>
+    <path fill="#ffe5be" d="M208 129h14l-7 16z"/>
+    <path fill="#392c67" d="M208 49h14v6h-14zm4 89h6l-3 7z"/>
+  </g>
+  <path fill="#7852e6" d="M67 47q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14m188 61q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/>
+  <circle cx="75" cy="113" r="5" fill="#ffb83b"/>
+</svg>

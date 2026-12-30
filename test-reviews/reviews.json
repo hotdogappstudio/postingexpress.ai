@@ -1,0 +1,352 @@
+[
+  {
+    "n": 1, "country": "Japan", "region": "asia", "lang": "ja", "rating": 5,
+    "name": "佐藤 美咲", "role": "オーナー, ランジェリー専門店 Fleur · 東京",
+    "avatar": "01-japan-sato-misaki.jpg", "look": "long black 2",
+    "text": "下着専門の小さなネットショップを運営しています。SEOは難しそうでずっと後回しにしていましたが、サイトのURLを入れるだけで、直すべき点がやさしい言葉のリストで出てきて驚きました。毎週届く記事も日本語が自然で、少し手直しするだけで公開できます。3か月ほどで検索からのお客様が目に見えて増えました。",
+    "translation": "I run a small online shop that sells only lingerie. SEO looked difficult, so I kept putting it off, but I was surprised: I just typed in my website address and got a list of what to fix, in plain words. The weekly articles read naturally in Japanese and I can publish them after a little editing. After about three months, clearly more customers were coming from search."
+  },
+  {
+    "n": 2, "country": "Japan", "region": "asia", "lang": "ja", "rating": 5,
+    "name": "田中 健太", "role": "店長, 抹茶カフェ 茶々 · 京都",
+    "avatar": "02-japan-tanaka-kenta.jpg", "look": "short black 2",
+    "text": "ChatGPTに「京都 抹茶カフェ おすすめ」と聞いても、うちの店は一度も出てきませんでした。AIでの見え方のレポートで、どのAIに名前が出て、どこで競合に負けているかが一目でわかります。言われた通りにサイトを直していったら、最近はGeminiの回答に店名が出るようになりました。",
+    "translation": "When I asked ChatGPT for a recommended matcha cafe in Kyoto, our shop never came up. The AI visibility report shows at a glance which AI assistants mention us and where competitors beat us. I fixed the site as suggested, and recently our name has started to appear in Gemini's answers."
+  },
+  {
+    "n": 3, "country": "Japan", "region": "asia", "lang": "ja", "rating": 4,
+    "name": "鈴木 陽子", "role": "代表, 手作り革小物 ひなた工房 · 大阪",
+    "avatar": "03-japan-suzuki-yoko.jpg", "look": "bob darkbrown 2 glasses",
+    "text": "専門用語がなく、やることリストがわかりやすいのが気に入っています。記事は時々言い回しが固いことがあるので、公開前に自分で読んで直しています。それでも自分で一から書くよりずっと早いです。",
+    "translation": "I like that there is no jargon and the to-do list is easy to understand. The wording of the articles is sometimes a little stiff, so I read and fix them before publishing. It is still much faster than writing from scratch myself."
+  },
+  {
+    "n": 4, "country": "Japan", "region": "asia", "lang": "ja", "rating": 5,
+    "name": "山本 大輔", "role": "店主, 麺屋 だいすけ · 福岡",
+    "avatar": "04-japan-yamamoto-daisuke.jpg", "look": "short black 3",
+    "text": "朝に届くレポートを読むのが日課になりました。忙しい店主にはちょうどいいサービスです。Googleの口コミへの返信の下書きも助かっています。",
+    "translation": "Reading the report that arrives in the morning has become part of my day. It is just right for a busy shop owner. The drafts for replying to Google reviews help too."
+  },
+  {
+    "n": 5, "country": "Japan", "region": "asia", "lang": "en", "rating": 5,
+    "name": "Yuki Nakamura", "role": "Founder, Wabi Ceramics · Kanazawa",
+    "avatar": "05-japan-yuki-nakamura.jpg", "look": "bun black 2",
+    "text": "We sell handmade ceramics to customers overseas, so I needed articles in English and in Japanese. Both read naturally, not like a translation. Setup took about ten minutes on Shopify.",
+    "translation": ""
+  },
+  {
+    "n": 6, "country": "South Korea", "region": "asia", "lang": "ko", "rating": 5,
+    "name": "김지은", "role": "대표, 민감성 스킨케어 브랜드 순한결 · 서울",
+    "avatar": "06-korea-kim-jieun.jpg", "look": "long darkbrown 1",
+    "text": "작은 스킨케어 브랜드를 운영하고 있어요. 대행사 견적은 한 달에 200만 원이 넘어서 엄두가 안 났는데, 여기는 훨씬 저렴하고 제가 직접 결과를 볼 수 있어서 좋습니다. 매주 올라오는 글도 한국어가 어색하지 않아요.",
+    "translation": "I run a small skincare brand. Agency quotes were over 2 million won a month, which I could not consider. This costs far less and I can see the results myself. The articles that come every week read naturally in Korean too."
+  },
+  {
+    "n": 7, "country": "South Korea", "region": "asia", "lang": "ko", "rating": 4,
+    "name": "박민수", "role": "사장, 로스터리 카페 파도 · 부산",
+    "avatar": "07-korea-park-minsu.jpg", "look": "short black 2 glasses",
+    "text": "스캔 리포트가 쉬운 말로 되어 있어서 이해하기 편합니다. 다만 방문자가 늘기까지 6주 정도 걸렸어요. 꾸준히 써야 효과가 보이는 서비스입니다.",
+    "translation": "The scan report is written in simple words, so it is easy to understand. It did take about six weeks before visitors went up, though. You need to keep using it to see the effect."
+  },
+  {
+    "n": 8, "country": "South Korea", "region": "asia", "lang": "ko", "rating": 5,
+    "name": "이서연", "role": "운영자, 핸드메이드 주얼리 쇼핑몰 · 대구",
+    "avatar": "08-korea-lee-seoyeon.jpg", "look": "bob black 1",
+    "text": "ChatGPT와 Perplexity에서 우리 브랜드가 어떻게 언급되는지 한눈에 볼 수 있다는 점이 가장 마음에 듭니다. 경쟁사가 어디에서 먼저 추천되는지도 알려줘서 무엇을 고쳐야 할지 분명해졌어요.",
+    "translation": "What I like most is seeing at a glance how our brand is mentioned on ChatGPT and Perplexity. It also shows where competitors are recommended first, so it became clear what to fix."
+  },
+  {
+    "n": 9, "country": "South Korea", "region": "asia", "lang": "en", "rating": 4,
+    "name": "Daniel Choi", "role": "Marketing Lead, Hanok Stay Bukchon · Seoul",
+    "avatar": "09-korea-daniel-choi.jpg", "look": "short black 2",
+    "text": "Good value for a small team. The to-do list is clear and my colleague can log in with her own account. I'd like more control over article topics, but the AI visibility report alone is worth it.",
+    "translation": ""
+  },
+  {
+    "n": 10, "country": "Taiwan", "region": "asia", "lang": "zh-TW", "rating": 5,
+    "name": "陳怡君", "role": "老闆娘, 手工皂工作室 · 台北",
+    "avatar": "10-taiwan-chen-yijun.jpg", "look": "long black 2",
+    "text": "我是自己一個人經營手工皂網店，完全不懂 SEO。輸入網址之後，系統直接列出要改的地方，而且是用很白話的方式說明，照著做就可以。每週自動寫好的文章也是道地的繁體中文，不是那種機器翻譯的感覺。",
+    "translation": "I run a handmade soap shop online on my own and know nothing about SEO. After I typed in my website address, it listed what to change, explained in everyday words, and I just followed it. The articles written every week are in proper Traditional Chinese and do not feel machine translated."
+  },
+  {
+    "n": 11, "country": "Taiwan", "region": "asia", "lang": "zh-TW", "rating": 5,
+    "name": "林志明", "role": "負責人, 茶葉行 · 台中",
+    "avatar": "11-taiwan-lin-zhiming.jpg", "look": "short gray 2 glasses",
+    "text": "以前請行銷公司，每個月花兩萬多台幣，報告卻看不懂。現在每天早上收到一封信，告訴我昨晚做了什麼，清楚多了。",
+    "translation": "I used to pay a marketing company more than NT$20,000 a month for reports I could not understand. Now I get an email every morning telling me what was done overnight. Much clearer."
+  },
+  {
+    "n": 12, "country": "Taiwan", "region": "asia", "lang": "zh-TW", "rating": 4,
+    "name": "黃雅婷", "role": "店長, 寵物用品店 毛孩日常 · 高雄",
+    "avatar": "12-taiwan-huang-yating.jpg", "look": "bun darkbrown 2",
+    "text": "介面簡單好上手，連接 SHOPLINE 只花了幾分鐘。文章品質不錯，但偶爾會需要自己調整語氣。希望之後能有更多文章風格可以選。",
+    "translation": "The interface is simple and easy to pick up, and connecting SHOPLINE took only a few minutes. The articles are good, but now and then I need to adjust the tone myself. I hope there will be more article styles to choose from."
+  },
+  {
+    "n": 13, "country": "Taiwan", "region": "asia", "lang": "en", "rating": 5,
+    "name": "Kevin Wu", "role": "Co-founder, Formosa Bike Tours · Taipei",
+    "avatar": "13-taiwan-kevin-wu.jpg", "look": "short black 2",
+    "text": "Most of our customers are travellers who ask ChatGPT where to book. Before, we were never mentioned. Two months in, we show up for a few of the questions that matter to us.",
+    "translation": ""
+  },
+  {
+    "n": 14, "country": "Hong Kong", "region": "asia", "lang": "zh-HK", "rating": 5,
+    "name": "張嘉欣", "role": "店主, 烘焙工作室 · 香港旺角",
+    "avatar": "14-hongkong-cheung-ka-yan.jpg", "look": "bob black 2",
+    "text": "我開咗間細細哋嘅烘焙工作室，平時忙到冇時間搞網站。用咗 SEOExpress.ai 之後，啲文章每個星期自動寫好，仲係用返廣東話口吻，客人睇落好親切。而家喺 Google 搵「旺角 生日蛋糕」已經見到我哋。",
+    "translation": "I opened a small baking studio and am usually too busy to look after the website. Since using SEOExpress.ai, the articles are written automatically every week, in a Cantonese voice that feels friendly to customers. We now show up on Google for 'Mong Kok birthday cake'."
+  },
+  {
+    "n": 15, "country": "Hong Kong", "region": "asia", "lang": "zh-HK", "rating": 4,
+    "name": "李偉傑", "role": "創辦人, 髮型屋 · 香港中環",
+    "avatar": "15-hongkong-lee-wai-kit.jpg", "look": "short black 2",
+    "text": "報告夠簡單易明，唔使識技術都跟到。反向連結嗰部分比我預期慢少少，不過整體嚟講值回票價。",
+    "translation": "The report is simple and easy to follow, even without technical knowledge. The backlinks part was a little slower than I expected, but overall it is worth the money."
+  },
+  {
+    "n": 16, "country": "Hong Kong", "region": "asia", "lang": "en", "rating": 5,
+    "name": "Michelle Lam", "role": "Director, Harbour Dental Care · Hong Kong",
+    "avatar": "16-hongkong-michelle-lam.jpg", "look": "long black 2 glasses",
+    "text": "Our clinic has patients who search in English and in Chinese. The scan showed what was missing on both versions of the site, and the fixes were explained step by step. Our front desk now replies to Google reviews using the drafts.",
+    "translation": ""
+  },
+  {
+    "n": 17, "country": "China", "region": "asia", "lang": "zh-CN", "rating": 5,
+    "name": "王磊", "role": "创始人, 跨境电商家居品牌 · 深圳",
+    "avatar": "17-china-wang-lei.jpg", "look": "short black 2",
+    "text": "我们做跨境电商，主要客户在东南亚。这个工具能用当地语言写文章，泰语和越南语的同事看过都说很自然。DeepSeek 和 ChatGPT 上的品牌可见度也能一起查，省了不少时间。",
+    "translation": "We sell across borders, mostly to customers in Southeast Asia. This tool writes articles in the local languages, and my Thai and Vietnamese colleagues say they read naturally. We can also check how visible the brand is on DeepSeek and ChatGPT in one place, which saves a lot of time."
+  },
+  {
+    "n": 18, "country": "China", "region": "asia", "lang": "zh-CN", "rating": 4,
+    "name": "刘芳", "role": "店主, 茶具网店 · 杭州",
+    "avatar": "18-china-liu-fang.jpg", "look": "long black 1",
+    "text": "操作很简单，输入网址一分钟左右就出报告。待办清单一条一条写得很明白。价格比请代运营便宜很多，就是见效需要耐心，头一个月变化不大。",
+    "translation": "Very simple to use: type in the website address and the report is ready in about a minute. The to-do list is clear, item by item. It costs much less than hiring an agency, but results take patience. Not much changed in the first month."
+  },
+  {
+    "n": 19, "country": "Thailand", "region": "asia", "lang": "th", "rating": 5,
+    "name": "ณัฐธิดา ศรีสุข", "role": "เจ้าของร้านกาแฟ · เชียงใหม่",
+    "avatar": "19-thailand-natthida-srisuk.jpg", "look": "long darkbrown 3",
+    "text": "เปิดร้านกาแฟเล็ก ๆ ที่เชียงใหม่ ไม่มีความรู้เรื่อง SEO เลยค่ะ แค่ใส่ลิงก์เว็บไซต์ ระบบก็บอกว่าต้องแก้อะไรบ้างด้วยภาษาที่เข้าใจง่าย บทความที่เขียนให้ทุกสัปดาห์ก็เป็นภาษาไทยที่อ่านลื่น ไม่เหมือนแปลมา ตอนนี้ลูกค้าหาร้านเจอจาก Google มากขึ้นจริง ๆ ค่ะ",
+    "translation": "I run a small coffee shop in Chiang Mai and knew nothing about SEO. I just put in my website link and it told me what to fix in words that are easy to understand. The weekly articles are in Thai that reads smoothly, not like a translation. More customers really do find the shop on Google now."
+  },
+  {
+    "n": 20, "country": "Thailand", "region": "asia", "lang": "th", "rating": 4,
+    "name": "ธนากร วงศ์สวัสดิ์", "role": "ผู้จัดการ, ร้านเครื่องหนังออนไลน์ · กรุงเทพฯ",
+    "avatar": "20-thailand-thanakorn-wongsawat.jpg", "look": "short black 3",
+    "text": "ใช้งานง่าย รายงานอ่านเข้าใจ ไม่มีศัพท์เทคนิคเยอะ แต่ผลลัพธ์ต้องใช้เวลาประมาณสองเดือนถึงจะเห็นชัด ใครใจร้อนอาจต้องอดทนหน่อยครับ",
+    "translation": "Easy to use, and the report is understandable without much technical vocabulary. But it took about two months to see clear results. If you are impatient, you will need to hold on a little."
+  },
+  {
+    "n": 21, "country": "Thailand", "region": "asia", "lang": "th", "rating": 5,
+    "name": "พิมพ์ชนก แก้วมณี", "role": "เจ้าของ, คลินิกความงาม · ภูเก็ต",
+    "avatar": "21-thailand-pimchanok-kaewmanee.jpg", "look": "bun black 3",
+    "text": "ชอบที่ดูได้ว่า ChatGPT กับ Gemini แนะนำคลินิกเราหรือเปล่า เมื่อก่อนไม่เคยรู้เลยว่าลูกค้าต่างชาติถาม AI ก่อนจองค่ะ ราคาก็ถูกกว่าจ้างเอเจนซี่มาก",
+    "translation": "I like being able to see whether ChatGPT and Gemini recommend our clinic. I never knew before that foreign customers ask AI before they book. The price is also much lower than hiring an agency."
+  },
+  {
+    "n": 22, "country": "Vietnam", "region": "asia", "lang": "vi", "rating": 5,
+    "name": "Nguyễn Thị Lan", "role": "Chủ shop, Mỹ phẩm thiên nhiên · TP. Hồ Chí Minh",
+    "avatar": "22-vietnam-nguyen-thi-lan.jpg", "look": "long black 3",
+    "text": "Mình bán mỹ phẩm thiên nhiên online và không rành kỹ thuật. Chỉ cần nhập địa chỉ website là có báo cáo sau khoảng một phút, kèm danh sách việc cần làm viết rất dễ hiểu. Bài viết hằng tuần bằng tiếng Việt đọc tự nhiên, mình chỉ sửa vài chỗ rồi đăng.",
+    "translation": "I sell natural cosmetics online and am not technical. I only had to type in my website address and the report came after about a minute, with a to-do list written in a very easy way. The weekly articles read naturally in Vietnamese. I fix a few spots and publish."
+  },
+  {
+    "n": 23, "country": "Vietnam", "region": "asia", "lang": "vi", "rating": 5,
+    "name": "Trần Minh Quân", "role": "Quản lý, Homestay Biển Xanh · Đà Nẵng",
+    "avatar": "23-vietnam-tran-minh-quan.jpg", "look": "short black 3",
+    "text": "Trước đây khách hỏi ChatGPT về homestay ở Đà Nẵng thì không bao giờ thấy tên bên mình. Sau khi làm theo các gợi ý, giờ đã được nhắc đến ở một vài câu hỏi. Báo cáo buổi sáng gửi qua email rất tiện.",
+    "translation": "Before, when guests asked ChatGPT about homestays in Da Nang, our name never appeared. After following the suggestions, we are now mentioned for a few questions. The morning report by email is very handy."
+  },
+  {
+    "n": 24, "country": "Vietnam", "region": "asia", "lang": "vi", "rating": 4,
+    "name": "Phạm Thu Hà", "role": "Chủ tiệm, Cà phê rang xay · Hà Nội",
+    "avatar": "24-vietnam-pham-thu-ha.jpg", "look": "bob black 2 glasses",
+    "text": "Giá hợp lý so với thuê agency. Bài viết khá ổn nhưng đôi khi hơi dài, mình phải cắt bớt. Mong có thêm tuỳ chọn độ dài bài viết.",
+    "translation": "The price is reasonable compared with hiring an agency. The articles are quite good but sometimes a little long, so I have to trim them. I would like an option for the length of the articles."
+  },
+  {
+    "n": 25, "country": "Indonesia", "region": "asia", "lang": "id", "rating": 5,
+    "name": "Dewi Anggraini", "role": "Pemilik, Toko Batik Online · Yogyakarta",
+    "avatar": "25-indonesia-dewi-anggraini.jpg", "look": "long black 3",
+    "text": "Saya punya toko batik online dan sama sekali tidak paham SEO. Cukup masukkan alamat website, lalu muncul daftar yang harus diperbaiki dengan bahasa yang mudah dimengerti. Artikel mingguannya juga pakai bahasa Indonesia yang enak dibaca. Pengunjung dari Google mulai naik setelah bulan kedua.",
+    "translation": "I have an online batik shop and do not understand SEO at all. I just entered my website address and got a list of what to fix in language that is easy to understand. The weekly articles are in Indonesian that is pleasant to read. Visitors from Google started to rise after the second month."
+  },
+  {
+    "n": 26, "country": "Indonesia", "region": "asia", "lang": "id", "rating": 5,
+    "name": "Budi Santoso", "role": "Pemilik, Kedai Kopi Pagi · Bandung",
+    "avatar": "26-indonesia-budi-santoso.jpg", "look": "short black 4",
+    "text": "Laporan paginya singkat dan jelas. Saya jadi tahu apa yang dikerjakan semalam tanpa harus buka dashboard. Cocok untuk pemilik usaha yang sibuk.",
+    "translation": "The morning report is short and clear. I know what was done overnight without having to open the dashboard. A good fit for a busy business owner."
+  },
+  {
+    "n": 27, "country": "Indonesia", "region": "asia", "lang": "id", "rating": 4,
+    "name": "Rina Wijaya", "role": "Manajer Pemasaran, Villa Sawah · Bali",
+    "avatar": "27-indonesia-rina-wijaya.jpg", "look": "bob darkbrown 3",
+    "text": "Fitur cek rekomendasi AI sangat membantu, kami jadi tahu ChatGPT menyebut pesaing kami lebih sering. Tautan balik (backlink) datangnya agak lambat, tapi sejauh ini semuanya dari situs yang relevan.",
+    "translation": "The AI recommendation check helps a lot: we learned that ChatGPT mentions our competitors more often. Backlinks arrive rather slowly, but so far all of them are from relevant websites."
+  },
+  {
+    "n": 28, "country": "Malaysia", "region": "asia", "lang": "ms", "rating": 5,
+    "name": "Nurul Aisyah Rahman", "role": "Pemilik, Butik Tudung · Kuala Lumpur",
+    "avatar": "28-malaysia-nurul-aisyah-rahman.jpg", "look": "hijab teal 3",
+    "text": "Saya jual tudung secara online dan tak pandai bab teknikal. Senarai tugasan yang diberi sangat mudah difahami, banyak yang boleh dibaiki dengan satu klik sahaja. Artikel mingguan dalam Bahasa Melayu pun sedap dibaca. Memang berbaloi.",
+    "translation": "I sell headscarves online and am not good with technical things. The to-do list is very easy to understand, and many items can be fixed with one click. The weekly articles in Malay are pleasant to read too. Really worth it."
+  },
+  {
+    "n": 29, "country": "Malaysia", "region": "asia", "lang": "en", "rating": 4,
+    "name": "Jason Tan", "role": "Owner, Penang Street Eats Catering · Penang",
+    "avatar": "29-malaysia-jason-tan.jpg", "look": "short black 2 glasses",
+    "text": "Solid tool for the price. I connected our WordPress site with the plugin and the first report was ready in about a minute. It took a while before traffic moved, so don't expect overnight results.",
+    "translation": ""
+  },
+  {
+    "n": 30, "country": "Singapore", "region": "asia", "lang": "en", "rating": 5,
+    "name": "Priya Nair", "role": "Founder, The Little Plant Shop · Singapore",
+    "avatar": "30-singapore-priya-nair.jpg", "look": "long black 4",
+    "text": "I used to pay an agency S$1,800 a month and could never tell what they did. Now I get a short morning email that tells me exactly what was done. I cancelled the agency after the second month.",
+    "translation": ""
+  },
+  {
+    "n": 31, "country": "Singapore", "region": "asia", "lang": "en", "rating": 3,
+    "name": "Marcus Lim", "role": "Owner, Tiong Bahru Bike Works · Singapore",
+    "avatar": "31-singapore-marcus-lim.jpg", "look": "short black 2",
+    "text": "Useful scan, and the to-do list is easy to follow. The articles are decent but a bit generic for a niche like bike repair, so I rewrite parts of them. Three stars for now. I'll update this after a few more months.",
+    "translation": ""
+  },
+  {
+    "n": 32, "country": "Philippines", "region": "asia", "lang": "en", "rating": 5,
+    "name": "Maria Santos", "role": "Owner, Isla Swimwear · Cebu",
+    "avatar": "32-philippines-maria-santos.jpg", "look": "long darkbrown 3",
+    "text": "Super easy to use! I'm not techy at all and I finished setup on my Shopify store during my lunch break. The weekly articles save me so much time.",
+    "translation": ""
+  },
+  {
+    "n": 33, "country": "Philippines", "region": "asia", "lang": "en", "rating": 4,
+    "name": "Paolo Reyes", "role": "Co-owner, Kape't Tinapay Bakery · Quezon City",
+    "avatar": "33-philippines-paolo-reyes.jpg", "look": "short black 3",
+    "text": "We're a small bakery, so budget matters. This costs less than what we used to spend boosting posts. The Google review reply drafts are a nice extra. Sometimes the articles sound too formal for our brand, so we edit them a bit.",
+    "translation": ""
+  },
+  {
+    "n": 34, "country": "India", "region": "asia", "lang": "hi", "rating": 5,
+    "name": "राहुल शर्मा", "role": "मालिक, हस्तशिल्प स्टोर · जयपुर",
+    "avatar": "34-india-rahul-sharma.jpg", "look": "short black 4",
+    "text": "मेरा जयपुर में हस्तशिल्प का छोटा ऑनलाइन स्टोर है। पहले समझ नहीं आता था कि वेबसाइट में क्या सुधारना है। अब एक आसान सूची मिलती है और कई चीज़ें एक क्लिक में ठीक हो जाती हैं। एजेंसी के मुकाबले खर्च भी बहुत कम है।",
+    "translation": "I have a small online handicrafts store in Jaipur. Before, I could not work out what to improve on the website. Now I get a simple list, and many things are fixed in one click. It also costs far less than an agency."
+  },
+  {
+    "n": 35, "country": "India", "region": "asia", "lang": "en", "rating": 5,
+    "name": "Ananya Iyer", "role": "Founder, Saffron Thread Boutique · Bengaluru",
+    "avatar": "35-india-ananya-iyer.jpg", "look": "long black 4",
+    "text": "What sold me was the AI visibility report. More customers tell me they found us after asking ChatGPT or Gemini, and I had no way to check that before. Clear, honest reporting.",
+    "translation": ""
+  },
+  {
+    "n": 36, "country": "United States", "region": "other", "lang": "en", "rating": 5,
+    "name": "Emily Carter", "role": "Owner, Juniper & Oak Candle Co. · Portland, OR",
+    "avatar": "36-usa-emily-carter.jpg", "look": "long blonde 1",
+    "text": "I make candles, I don't do marketing. This is the first SEO tool where I understood every word of the report. The one-click fixes took care of most of my list in an afternoon.",
+    "translation": ""
+  },
+  {
+    "n": 37, "country": "United States", "region": "other", "lang": "en", "rating": 4,
+    "name": "Marcus Johnson", "role": "Owner, Johnson Family Plumbing · Atlanta, GA",
+    "avatar": "37-usa-marcus-johnson.jpg", "look": "short black 5",
+    "text": "Straightforward and fairly priced. Calls from our website have picked up since we started. I knocked a star off because I wanted more articles per week on the plan I'm on.",
+    "translation": ""
+  },
+  {
+    "n": 38, "country": "United States", "region": "other", "lang": "en", "rating": 5,
+    "name": "Sofia Ramirez", "role": "Founder, Luna Pilates Studio · Austin, TX",
+    "avatar": "38-usa-sofia-ramirez.jpg", "look": "long darkbrown 3",
+    "text": "People ask ChatGPT for 'pilates near me' now, which I hadn't even thought about. The report showed two competitors being recommended instead of us, and what to change. Three weeks later we got our first mention.",
+    "translation": ""
+  },
+  {
+    "n": 39, "country": "United States", "region": "other", "lang": "en", "rating": 4,
+    "name": "David Kim", "role": "E-commerce Manager, Trailhead Outdoor Gear · Denver, CO",
+    "avatar": "39-usa-david-kim.jpg", "look": "short black 2 glasses",
+    "text": "We tested it against a content-only tool. The writing is comparable, but the fixes list and the AI tracking are what the other one didn't have. Team seats work well.",
+    "translation": ""
+  },
+  {
+    "n": 40, "country": "Canada", "region": "other", "lang": "fr", "rating": 5,
+    "name": "Chloé Tremblay", "role": "Propriétaire, Boulangerie du Plateau · Montréal",
+    "avatar": "40-canada-chloe-tremblay.jpg", "look": "bob brown 1",
+    "text": "Je gère une petite boulangerie et je n'ai ni le temps ni le budget pour une agence. Les articles sont rédigés chaque semaine en français, dans un ton naturel, et je reçois un courriel le matin qui résume ce qui a été fait. Simple et efficace.",
+    "translation": "I run a small bakery and have neither the time nor the budget for an agency. The articles are written every week in French, in a natural tone, and I get an email in the morning that sums up what was done. Simple and effective."
+  },
+  {
+    "n": 41, "country": "Canada", "region": "other", "lang": "en", "rating": 5,
+    "name": "Liam MacDonald", "role": "Owner, North Shore Kayak Rentals · Vancouver, BC",
+    "avatar": "41-canada-liam-macdonald.jpg", "look": "short red 1",
+    "text": "Seasonal business, so I needed something I could set up once and leave running. Autopilot does that. Bookings from search were up this summer compared with last.",
+    "translation": ""
+  },
+  {
+    "n": 42, "country": "United Kingdom", "region": "other", "lang": "en", "rating": 4,
+    "name": "Oliver Bennett", "role": "Owner, Bennett's Bookshop · Bath",
+    "avatar": "42-uk-oliver-bennett.jpg", "look": "short brown 1 glasses",
+    "text": "Does what it says. The plain-English to-do list is brilliant and I've ticked most of it off. Backlinks have been slow to arrive, though the ones we got are from proper, relevant sites.",
+    "translation": ""
+  },
+  {
+    "n": 43, "country": "United Kingdom", "region": "other", "lang": "en", "rating": 5,
+    "name": "Aisha Khan", "role": "Director, Khan & Co. Accountants · Manchester",
+    "avatar": "43-uk-aisha-khan.jpg", "look": "long black 4",
+    "text": "As an accountant I liked that the pricing is clear and there's no contract. The scan picked up missing opening hours and address details that we'd overlooked for years.",
+    "translation": ""
+  },
+  {
+    "n": 44, "country": "Germany", "region": "other", "lang": "de", "rating": 5,
+    "name": "Lukas Schneider", "role": "Inhaber, Fahrradwerkstatt Radhaus · München",
+    "avatar": "44-germany-lukas-schneider.jpg", "look": "short blonde 1",
+    "text": "Ich betreibe eine kleine Fahrradwerkstatt und hatte von SEO keine Ahnung. Der Bericht erklärt alles in einfachen Worten, und viele Punkte ließen sich mit einem Klick beheben. Die wöchentlichen Artikel sind auf Deutsch gut lesbar. Klare Empfehlung.",
+    "translation": "I run a small bicycle workshop and had no idea about SEO. The report explains everything in simple words, and many items could be fixed with one click. The weekly articles read well in German. A clear recommendation."
+  },
+  {
+    "n": 45, "country": "Germany", "region": "other", "lang": "en", "rating": 4,
+    "name": "Anna Müller", "role": "Founder, Studio Blatt Stationery · Berlin",
+    "avatar": "45-germany-anna-mueller.jpg", "look": "bun blonde 1",
+    "text": "We sell in German and English, and both sets of articles are fine with light editing. It took around two months before we saw a real difference in visitors. Good support when I had a question about the WordPress plugin.",
+    "translation": ""
+  },
+  {
+    "n": 46, "country": "France", "region": "other", "lang": "fr", "rating": 5,
+    "name": "Camille Dubois", "role": "Gérante, Savonnerie Lavande · Lyon",
+    "avatar": "46-france-camille-dubois.jpg", "look": "bob brown 1",
+    "text": "Très facile à prendre en main. J'ai connecté ma boutique Shopify en un clic et le premier rapport était prêt en une minute environ. J'apprécie surtout de voir si ChatGPT et Gemini recommandent ma boutique.",
+    "translation": "Very easy to pick up. I connected my Shopify shop in one click and the first report was ready in about a minute. Above all I like seeing whether ChatGPT and Gemini recommend my shop."
+  },
+  {
+    "n": 47, "country": "Australia", "region": "other", "lang": "en", "rating": 5,
+    "name": "Jack Thompson", "role": "Owner, Bondi Surf School · Sydney",
+    "avatar": "47-australia-jack-thompson.jpg", "look": "short blonde 2",
+    "text": "Mate, I just want to teach surfing, not write blog posts. This writes them for me and they actually sound alright. Easy five stars.",
+    "translation": ""
+  },
+  {
+    "n": 48, "country": "Australia", "region": "other", "lang": "en", "rating": 3,
+    "name": "Grace Nguyen", "role": "Owner, Little Fern Florist · Melbourne",
+    "avatar": "48-australia-grace-nguyen.jpg", "look": "long black 2",
+    "text": "It's a good product and the report is clear, but I expected results sooner than I got them. Visitors only started going up in the third month. Keeping my subscription for now.",
+    "translation": ""
+  },
+  {
+    "n": 49, "country": "Brazil", "region": "other", "lang": "pt", "rating": 5,
+    "name": "Rafael Oliveira", "role": "Proprietário, Café Grão Mineiro · Belo Horizonte",
+    "avatar": "49-brazil-rafael-oliveira.jpg", "look": "short darkbrown 3",
+    "text": "Tenho uma cafeteria e uma lojinha online de grãos. A ferramenta mostra o que precisa ser corrigido no site com palavras simples e escreve artigos toda semana em português. Custa bem menos do que a agência que eu pagava antes.",
+    "translation": "I have a coffee shop and a small online store for beans. The tool shows what needs fixing on the website in simple words and writes articles every week in Portuguese. It costs much less than the agency I used to pay."
+  },
+  {
+    "n": 50, "country": "Spain", "region": "other", "lang": "es", "rating": 4,
+    "name": "Lucía Fernández", "role": "Propietaria, Cerámica La Tinaja · Valencia",
+    "avatar": "50-spain-lucia-fernandez.jpg", "look": "long brown 2",
+    "text": "La herramienta es muy fácil de usar y el informe se entiende sin saber nada de SEO. Los artículos en español están bien escritos, aunque a veces repiten ideas. En general estoy contenta con el resultado.",
+    "translation": "The tool is very easy to use and the report makes sense without knowing anything about SEO. The articles in Spanish are well written, although they sometimes repeat ideas. Overall I am happy with the result."
+  }
+]

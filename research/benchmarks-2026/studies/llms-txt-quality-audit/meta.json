@@ -1,0 +1,33 @@
+{
+  "title": "llms.txt quality audit: present is not the same as useful",
+  "description": "Pilot classifying 200 live llms.txt files: 64.5% Shopify-agent style, 32.5% brand maps.",
+  "topic": "technical",
+  "keyword": "llms.txt quality audit",
+  "brief": "Quality classes for live llms.txt files.",
+  "takeaways": [
+    "64.5% of sampled files looked like Shopify agent instructions.",
+    "32.5% looked like brand-style maps.",
+    "25% of the wider live pool lacked llms.txt.",
+    "Presence is not proof providers use the file."
+  ],
+  "faq": [
+    {
+      "q": "Is a Shopify agent llms.txt “bad”?",
+      "a": "It is still a real file. It may help shopping agents more than a hand-written brand map. Improve the summary and links if you want brand control."
+    },
+    {
+      "q": "Do all AI systems read llms.txt?",
+      "a": "Not all providers have confirmed use. Treat it as optional clarity, not a ranking guarantee."
+    }
+  ],
+  "related": [
+    "llms-txt-explained",
+    "ai-crawlers-robots-txt",
+    "schema-markup-guide"
+  ],
+  "cta": {
+    "text": "Build a clearer llms.txt for your important pages.",
+    "button": "Open the free llms.txt generator",
+    "to": "/tools/llms-txt-generator"
+  }
+}

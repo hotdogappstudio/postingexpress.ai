@@ -1,0 +1,33 @@
+{
+  "title": "FAQ and HowTo schema adoption on WordPress and Shopify blogs",
+  "description": "Pilot: FAQPage on discovered blogs — WordPress 1.9% (n=52), Shopify 0.7% (n=150).",
+  "topic": "content",
+  "keyword": "FAQ HowTo schema blogs",
+  "brief": "FAQ/HowTo/Article schema on home and blog URLs.",
+  "takeaways": [
+    "WordPress FAQ on blog URL: 1.9% (n=52).",
+    "Shopify FAQ on blog URL: 0.7% (n=150).",
+    "Homepage FAQ/HowTo remains uncommon.",
+    "Only mark up FAQs and how-tos that exist on the page."
+  ],
+  "faq": [
+    {
+      "q": "What if a site has no blog?",
+      "a": "We still count it in n. Blog Found will be lower; blog schema rates are among the full platform sample."
+    },
+    {
+      "q": "Does FAQ schema guarantee AI Overviews?",
+      "a": "No. It can help machines understand Q&A content; citations depend on many other factors."
+    }
+  ],
+  "related": [
+    "schema-markup-guide",
+    "query-fan-out-ai-overviews",
+    "how-ai-assistants-choose-who-to-recommend"
+  ],
+  "cta": {
+    "text": "Add FAQ or HowTo JSON-LD where it fits your pages.",
+    "button": "Open the free schema generator",
+    "to": "/tools/schema-generator"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Shopify vs WordPress vs Wix: which platforms look AI-search ready?",
+  "description": "Pilot of 153 sites comparing Shopify, WordPress and Wix on OAI-SearchBot, GPTBot, llms.txt and homepage schema.",
+  "topic": "ecommerce",
+  "keyword": "Shopify WordPress Wix AI readiness",
+  "brief": "Multi-platform HTTP pilot for AI crawler access, llms.txt and schema.",
+  "takeaways": [
+    "Pilot sample: 153 readable sites across Shopify, WordPress and Wix.",
+    "Shopify sample (n=100): 0% blocked OAI-SearchBot; 11% had no homepage schema.",
+    "Platform defaults (especially Shopify llms.txt agent files) can change “present” rates without proving quality.",
+    "Technical access is not the same as being recommended in AI answers."
+  ],
+  "faq": [
+    {
+      "q": "Did you score the same number of sites per platform?",
+      "a": "We targeted 100 Shopify and 50 each for WordPress and Wix from confirmed detections in the crawl pool. Actual n per platform is listed in the results table."
+    },
+    {
+      "q": "Is a missing llms.txt proof a site is invisible?",
+      "a": "No. Major providers have not all confirmed they use llms.txt. Treat it as a cheap signal, not as ranking proof."
+    }
+  ],
+  "related": [
+    "ai-crawlers-robots-txt",
+    "llms-txt-explained",
+    "schema-markup-guide",
+    "shopify-guide",
+    "wordpress-guide",
+    "wix-guide"
+  ],
+  "cta": {
+    "text": "Check whether AI crawlers can read your site.",
+    "button": "Open the free robots.txt checker",
+    "to": "/tools/robots-checker"
+  }
+}

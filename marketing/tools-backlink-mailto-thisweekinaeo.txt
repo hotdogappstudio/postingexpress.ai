@@ -1,0 +1,13 @@
+To: hello@thisweekinaeo.com
+Subject: Free AI crawler robots.txt checker + llms.txt generator (no signup)
+
+Hi — tip for Tools & Platforms if useful:
+
+1) Free AI crawler robots.txt checker — GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others; also checks llms.txt presence.
+https://www.seoexpress.ai/tools/robots-checker
+
+2) Free in-browser llms.txt generator — no account, nothing sent to us.
+https://www.seoexpress.ai/tools/llms-txt-generator
+
+Happy for either to be listed. Thanks!
+SEOExpress.ai · hello@seoexpress.ai

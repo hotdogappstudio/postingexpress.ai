@@ -1,0 +1,48 @@
+---
+description: Anything just released to customers is labelled "Beta", never "New". It becomes "New" only after the owner says it has been tested and is fine.
+alwaysApply: true
+---
+
+# Just released = "Beta", not "New"
+
+Set by the owner on 25 December 2026. It covers everything a customer can newly see or use:
+
+- a new function or feature
+- a new tab in the left menu of the dashboard
+- a new social network customers can connect
+- a new platform customers can connect (blog, shop, and so on)
+
+## The order of the labels
+
+| Stage | Label | Who moves it on |
+|---|---|---|
+| Built, not open to customers yet | "Coming soon" | the agent, when the owner asks to release it |
+| Just released | **"Beta"** | the agent, in the same change that releases it |
+| Tested, everything is fine | **"New"** | **only when the owner says so** |
+
+- Releasing something without a label, or with "New", is wrong: it gets "Beta".
+- Never change "Beta" to "New" because tests pass, time has passed, or it looks fine. The owner tests it on the
+  live website and says when. If unsure, ask.
+- When the owner asks for something to be switched on, add the "Beta" label without being asked, and say so in the
+  answer.
+- The owner has not said when "New" comes off. Leave it until they do.
+
+## The one exception: prices and plans never carry a label
+
+Set by the owner on 29 December 2026: "cannot be testing or un-sure for pricing". Nothing about what a customer pays
+says "Beta" (or "New"), however new it is: the price cards and their buttons and switch, the Pricing page, the compare
+chart, the plan survey ("Help me choose my plan"), the plan step of the sign-up box, Plan & billing, and the page that
+switches a customer to the new plans. `test:module-pages`, `test:plan-survey` and `test:plan-switch` hold this.
+A new function that is not about the price (a new tab, a new platform, a new setting) still gets "Beta".
+
+## Where the labels are (as of 25 December 2026)
+
+- Blog platforms: `BLOG_PLATFORM_BETA` in `shared/utils/blogPlatforms.ts` (Cafe24 is in it). Shown on
+  `app/pages/integrations.vue` and `app/pages/app/apps.vue`.
+- Left menu tabs: `app/utils/dashboard.ts` only has `soon` ("Coming soon"). Social networks:
+  `SOCIAL_NETWORK_LIVE` in `shared/utils/socialNetworks.ts` only has on and off. Neither has a "Beta" label yet:
+  add one, built like `BLOG_PLATFORM_BETA`, in the change that first releases a tab or a network.
+- No "New" label is shown anywhere yet. Build it when the owner first moves something from "Beta" to "New".
+- "Beta" and "New" are both translated already in `i18n/phrases/<language>.json`. Write them `tx('Beta')` and
+  `tx('New')` (see `website-languages.mdc`).
+- The admin and staff area has no such labels.

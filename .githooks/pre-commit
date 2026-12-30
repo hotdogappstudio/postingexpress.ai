@@ -1,0 +1,21 @@
+#!/bin/sh
+# 1) Block changes to the finished Google / Facebook / LINE login unless ALLOW_LOGIN_CHANGES=1 is set.
+LOCKED='^(server/utils/(social|google)-login\.ts|server/api/auth/(oauth|google|\[provider\])/|app/utils/auth\.ts)'
+TOUCHED=$(git diff --cached --name-only | grep -E "$LOCKED")
+if [ -n "$TOUCHED" ] && [ "$ALLOW_LOGIN_CHANGES" != "1" ]; then
+  echo ""
+  echo "COMMIT BLOCKED: these files are part of the finished Google / Facebook / LINE login:"
+  echo "$TOUCHED" | sed 's/^/  - /'
+  echo "Changing them means re-configuring Google, Facebook, LINE and Vercel again."
+  echo "If you really mean to change the login, commit again with ALLOW_LOGIN_CHANGES=1"
+  echo "(PowerShell:  \$env:ALLOW_LOGIN_CHANGES = '1'; git commit ...)"
+  echo ""
+  exit 1
+fi
+
+# 2) Encrypt .env -> .env.enc and include it in every commit.
+cd "$(git rev-parse --show-toplevel)/Project 1_GEO Express.ai" 2>/dev/null || cd "$(git rev-parse --show-toplevel)"
+[ -f scripts/env-crypt.mjs ] || exit 0
+node scripts/env-crypt.mjs encrypt --quiet
+[ -f .env.enc ] && git add .env.enc
+exit 0

@@ -1,0 +1,6 @@
+#!/bin/sh
+# After git pull / merge: decrypt .env.enc -> .env
+cd "$(git rev-parse --show-toplevel)/Project 1_GEO Express.ai" 2>/dev/null || cd "$(git rev-parse --show-toplevel)"
+[ -f scripts/env-crypt.mjs ] || exit 0
+node scripts/env-crypt.mjs decrypt
+exit 0

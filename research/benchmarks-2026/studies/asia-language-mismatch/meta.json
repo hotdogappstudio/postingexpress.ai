@@ -1,0 +1,33 @@
+{
+  "title": "Language signals vs Asia market tags on Shopify stores",
+  "description": "Pilot of 269 Asia-tagged stores for html lang, English-only lang, hreflang and mismatch vs market expectations.",
+  "topic": "content",
+  "keyword": "Asia multilingual SEO html lang",
+  "brief": "html lang / hreflang vs Asia market tags.",
+  "takeaways": [
+    "269 stores across five Asia-tagged markets.",
+    "Mismatch means empty or unexpected html lang for the market tag — not a moral judgment.",
+    "hreflang adoption varies widely by market sample.",
+    "Fix language signals alongside crawler access."
+  ],
+  "faq": [
+    {
+      "q": "Is English-only wrong for a Hong Kong–tagged store?",
+      "a": "Not if you sell internationally in English. It is still useful to set lang correctly and add locale variants when you have them."
+    },
+    {
+      "q": "Do you detect the visible page language with AI?",
+      "a": "No. This pilot only reads html lang and hreflang attributes."
+    }
+  ],
+  "related": [
+    "asian-language-seo",
+    "seo-vs-geo",
+    "what-is-seo"
+  ],
+  "cta": {
+    "text": "Start with a free check of how search and AI see your site.",
+    "button": "Check my website free",
+    "to": "/free-check"
+  }
+}

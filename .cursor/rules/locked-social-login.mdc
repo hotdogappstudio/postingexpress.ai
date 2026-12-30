@@ -1,0 +1,33 @@
+---
+description: Google, Facebook and LINE login is finished and locked (Naver is added; LinkedIn is built but hidden). Do not change it unless the user explicitly asks.
+alwaysApply: true
+---
+
+# Locked: third-party login (Google, Facebook, LINE)
+
+These three logins work on localhost and on https://www.seoexpress.ai. Changing them forces the owner to
+re-configure Google Cloud, Facebook, LINE and Vercel again. **Do not edit, rename, move, refactor or "clean up"
+these files**, even for unrelated tasks, unless the user clearly says they want the login changed:
+
+- `server/utils/social-login.ts` (Facebook, LINE, Naver and LinkedIn OAuth; LinkedIn is built but its button is hidden)
+- `server/utils/google-login.ts`
+- `server/api/auth/oauth/*` (start routes)
+- `server/api/auth/google/callback.get.ts` and `server/api/auth/[provider]/callback.get.ts` (callback routes)
+- `app/utils/auth.ts` (provider list and messages)
+
+The callback addresses are registered with each provider, so they must never change:
+`https://www.seoexpress.ai/api/auth/<google|facebook|line|naver|linkedin>/callback`
+
+## Also
+- Do not rename or remove the `*LoginClient*` settings in `nuxt.config.ts` or the `NUXT_*_LOGIN_CLIENT_*` variables.
+- In `app/pages/login.vue` and `app/pages/scan.vue`, keep the social buttons and their `startSocialLogin` calls working.
+- Discord was removed on purpose (the account was banned). Do not add it back.
+- Naver is live once its keys are in `.env` and Vercel. LinkedIn is built but its button is hidden on purpose (skipped for now): to enable it, add its keys and one row to `app/utils/auth.ts`.
+
+## Never run these without checking `.env` afterwards
+`git checkout`, `git pull` and `git merge` run a hook that decrypts the older `.env.enc` over `.env`.
+That already wiped the Facebook and LINE keys once. Back up `.env` first.
+
+## If the user does ask for a login change
+Commits touching the locked files are blocked by `.githooks/pre-commit`. After the user confirms, commit with
+`ALLOW_LOGIN_CHANGES=1` set (PowerShell: `$env:ALLOW_LOGIN_CHANGES = '1'`).

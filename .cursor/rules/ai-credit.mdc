@@ -1,0 +1,45 @@
+---
+description: HARD RULE on AI cost. Work on the website (build, debug, plan, configure, test, translate) is paid by the Grok Build plan. OpenRouter credit is ONLY for jobs a customer or staff member starts from a dashboard. An agent must never spend OpenRouter credit.
+alwaysApply: true
+---
+
+# HARD RULE: an agent never spends OpenRouter credit
+
+**The test is one question: where was the job asked for?** If the owner asked for it in Grok Build (this editor)
+and it is done from here, it is paid by the Grok Build plan, whatever the job is. If a person pressed a button in the
+website's customer, admin or staff dashboard, it is paid by OpenRouter.
+
+The owner measures what customers cost in AI by reading the OpenRouter account. Every cent an agent spends there
+makes that number wrong. There are two purses and they are never mixed:
+
+| Who starts the work | Examples | Paid from |
+|---|---|---|
+| **An agent in this editor** | building, debugging, planning, configuring, testing, checking, translating the website's text | **Grok Build plan only.** The agent and its helpers do the thinking and writing themselves. |
+| **A person pressing a button in the customer dashboard or the admin / staff dashboard** | scans, AI articles, AI helper buttons, Inbox message translation, Editor guides, staff page edits translated on Publish | **OpenRouter only** (`NUXT_OPENROUTER_API_KEY`), recorded in the website's usage tables. |
+
+## What this means for an agent. No exceptions, no "small trial"
+
+1. **Never call OpenRouter**, or any paid AI service with a key from `.env`, from a script, a test, a terminal
+   command or a helper agent.
+2. **Never run these**, because they spend OpenRouter credit:
+   - `npm run i18n:translate` (only `-- --dry` is allowed: it counts and costs nothing)
+   - `npm run check:inbox-translate`
+   - `node scripts/test-openrouter.mjs`
+3. **Never start a paid job on the website to test it**: no scan, no AI article, no AI button, no Publish that
+   translates. Not on localhost either: local and live share one key and one database. Test with unit tests,
+   stand-ins, or by reading the code.
+4. **Translating the website's text is building work.** The agent writes the translations itself into
+   `i18n/phrases/<language>.json` and `i18n/glossary/<language>.json`, following the wording rules in
+   `shared/utils/uiTranslate.ts`, then runs `npm run test:i18n` (free), which checks every translation.
+5. **Need AI help while building?** Use helper agents (Grok Build plan). Never a model through OpenRouter.
+
+## The only way around it
+
+The owner says, in that conversation and in plain words, that OpenRouter credit may be used for a named task. Then say
+the expected cost before starting and the real cost after. Without that sentence from the owner, the answer is no.
+
+## Also
+
+- New website code that calls AI for a customer or staff job must record its cost like the existing features
+  (`server/utils/usage.ts`), so it shows on the admin Costs page.
+- If OpenRouter credit was spent against this rule, tell the owner at once: how much, when, and for what.

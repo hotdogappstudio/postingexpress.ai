@@ -1,0 +1,80 @@
+{
+  "slug": "ai-bot-block-templates",
+  "title": "Default-block templates: how AI bot blocks cluster",
+  "generatedAt": "2026-12-16T18:56:29.131Z",
+  "poolLive": 544,
+  "blockersInPool": 44,
+  "sampleSize": 44,
+  "metrics": {
+    "looksTemplate": {
+      "count": 33,
+      "pct": 75
+    },
+    "coBlockGptAndGoogleExtended": {
+      "count": 12,
+      "pct": 27.3
+    },
+    "multiTrainingBlocks": {
+      "count": 25,
+      "pct": 56.8
+    },
+    "namedAiRules4plus": {
+      "count": 33,
+      "pct": 75
+    },
+    "blocksOaiSearchBot": {
+      "count": 9,
+      "pct": 20.5
+    },
+    "blocksGptOnlyKeepsSearch": {
+      "count": 16,
+      "pct": 36.4
+    }
+  },
+  "sampleDomains": [
+    "theverge.com",
+    "wired.com",
+    "bbc.com",
+    "arstechnica.com",
+    "techcrunch.com",
+    "edition.cnn.com",
+    "bloomberg.com",
+    "npr.org",
+    "washingtonpost.com",
+    "vox.com",
+    "mashable.com",
+    "gizmodo.com",
+    "cnet.com",
+    "zdnet.com",
+    "rappler.com",
+    "taipeitimes.com",
+    "vnexpress.net",
+    "asahi.com",
+    "nikkei.com",
+    "udn.com",
+    "ltn.com.tw",
+    "joongang.co.kr",
+    "liquidweb.com",
+    "liquidweb.com",
+    "liquidweb.com",
+    "charlotteobserver.com",
+    "patagonia.com",
+    "weee.com",
+    "notion.com",
+    "figma.com",
+    "activecampaign.com",
+    "loom.com",
+    "calendly.com",
+    "amplitude.com",
+    "momcozy.com",
+    "elegoo.com",
+    "gamesir.com",
+    "esrtech.com",
+    "rihoas.com",
+    "fbrq.com",
+    "litime.com",
+    "myfrido.com",
+    "dotandkey.com",
+    "ugaoo.com"
+  ]
+}

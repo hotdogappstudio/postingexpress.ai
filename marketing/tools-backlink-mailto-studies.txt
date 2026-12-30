@@ -1,0 +1,19 @@
+To: hello@thisweekinaeo.com
+From: hello@seoexpress.ai
+Subject: Free citeable GEO data: GPTBot vs OAI-SearchBot (n=500) + research hub
+
+Hi — we published a public research hub of HTTP-only AI-readiness pilots (sample sizes, methods, limits):
+
+Hub: https://www.seoexpress.ai/research
+
+Stand-outs:
+- GPTBot vs OAI-SearchBot (n=500): https://www.seoexpress.ai/learn/gptbot-vs-oai-searchbot
+- llms.txt quality audit (n=200): https://www.seoexpress.ai/learn/llms-txt-quality-audit
+- Asia AI crawler readiness: https://www.seoexpress.ai/learn/asia-ai-crawler-readiness
+
+Methodology: https://www.seoexpress.ai/learn/how-we-benchmark
+
+Happy for you to cite any study URL. Pair with our free robots checker if useful: https://www.seoexpress.ai/tools/robots-checker
+
+hello@seoexpress.ai
+SEOExpress.ai

@@ -1,0 +1,33 @@
+{
+  "title": "Who blocks AI crawlers more: publishers or SMB shops?",
+  "description": "Pilot: 62.9% of publishers vs 13% of SMB shops blocked at least one AI crawler we track.",
+  "topic": "technical",
+  "keyword": "AI crawler blocks publishers vs SMB",
+  "brief": "Publisher vs SMB AI bot block rates.",
+  "takeaways": [
+    "Publishers any-AI block rate: 62.9% (n=35).",
+    "SMB any-AI block rate: 13% (n=100).",
+    "Training and search crawlers should be decided separately.",
+    "Copying a publisher robots.txt onto a shop can be the wrong default."
+  ],
+  "faq": [
+    {
+      "q": "Are publisher blocks “wrong”?",
+      "a": "Not necessarily. Newsrooms often have licensing and training concerns. SMB shops usually optimize for discovery instead."
+    },
+    {
+      "q": "Did you include Googlebot?",
+      "a": "We report Google-Extended separately. The any-AI rollup focuses on AI-oriented tokens beyond classic Googlebot/Bingbot."
+    }
+  ],
+  "related": [
+    "ai-crawlers-robots-txt",
+    "which-sources-ai-cites",
+    "measure-ai-visibility"
+  ],
+  "cta": {
+    "text": "Check your allow and block rules for AI crawlers.",
+    "button": "Open the free robots.txt checker",
+    "to": "/tools/robots-checker"
+  }
+}

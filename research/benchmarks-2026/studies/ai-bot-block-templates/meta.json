@@ -1,0 +1,33 @@
+{
+  "title": "Do AI bot blocks look like copy-paste security templates?",
+  "description": "Among 44 AI-blocking sites, 75% matched template-like robots.txt patterns.",
+  "topic": "technical",
+  "keyword": "AI bot block robots.txt templates",
+  "brief": "Template-like clustering in AI bot robots.txt blocks.",
+  "takeaways": [
+    "75% of AI blockers looked template-like (n=44).",
+    "27.3% co-blocked GPTBot and Google-Extended.",
+    "20.5% of blockers also blocked OAI-SearchBot.",
+    "Re-audit robots.txt after CDN or security presets."
+  ],
+  "faq": [
+    {
+      "q": "Are you accusing Cloudflare or a plugin?",
+      "a": "No. We report clustering patterns in public robots.txt files. Operators should verify their own presets."
+    },
+    {
+      "q": "What counts as template-like?",
+      "a": "Naming many AI user-agents, co-blocking GPTBot with Google-Extended, or bundling multiple training bots — heuristic rules documented in the research summary."
+    }
+  ],
+  "related": [
+    "ai-crawlers-robots-txt",
+    "llms-txt-explained",
+    "measure-ai-visibility"
+  ],
+  "cta": {
+    "text": "See whether a template is blocking ChatGPT search or only training.",
+    "button": "Open the free robots.txt checker",
+    "to": "/tools/robots-checker"
+  }
+}

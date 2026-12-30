@@ -1,0 +1,42 @@
+{
+  "ai-bot-block-templates": [
+    "87c3bfb815f934e2",
+    "ed1cca40a597ea60"
+  ],
+  "asia-ai-crawler-readiness": [
+    "2e16e9079208a3f6",
+    "4c74367502ce97cd"
+  ],
+  "asia-language-mismatch": [
+    "b7362be1150c32a7",
+    "7473426184d54fc0"
+  ],
+  "faq-howto-schema-adoption": [
+    "a3ea22a096c6070c",
+    "2f9640902a5f2344"
+  ],
+  "gptbot-vs-oai-searchbot": [
+    "d837fdb30de67550",
+    "33e31839d1716c7e"
+  ],
+  "llms-txt-quality-audit": [
+    "5a0295610fc9a229",
+    "c81b1d9d12bf080c"
+  ],
+  "multi-platform-ai-readiness": [
+    "8a9e94d3bd17cc75",
+    "82c155edbaf6da7d"
+  ],
+  "publishers-vs-smb-ai-bots": [
+    "fb9a4b659d8279ef",
+    "c18f1c97a4c6600e"
+  ],
+  "schema-readiness-by-vertical": [
+    "9835b1fe3f10c5bf",
+    "28374d7d680fcea6"
+  ],
+  "sitemap-robots-coherence": [
+    "bfd92fd0fe5d54ae",
+    "eef32bd3de1f2128"
+  ]
+}

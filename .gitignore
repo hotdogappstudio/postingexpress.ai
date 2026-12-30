@@ -1,0 +1,23 @@
+node_modules
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+.env
+.env.*
+!.env.example
+!.env.enc
+.env.key
+*.log
+.DS_Store
+.vercel
+
+# Pictures and design files kept on this computer only: never served, never committed
+.local-assets/
+
+# Copied/downloaded Noto TTFs for scan PDFs (scripts/fetch-pdf-fonts.mjs). Large; rebuilt on install from @reogrid packages + fetch.
+server/assets/fonts/*
+!server/assets/fonts/.gitkeep
+!server/assets/fonts/README.md

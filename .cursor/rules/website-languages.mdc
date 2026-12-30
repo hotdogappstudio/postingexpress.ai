@@ -1,0 +1,69 @@
+---
+description: The website is shown in several languages. Every piece of English a visitor or customer reads must go through tx(), st() or phrase() so it can be translated. The admin area stays English.
+alwaysApply: true
+---
+
+# Website languages: how to write text a customer reads
+
+The public website and the customer dashboard (`/app`) are translated. The admin and staff area is **not**: leave
+`app/pages/admin*`, `app/components/admin`, `app/layouts/admin.vue`, `server/api/admin` and `server/services/admin`
+in plain English, without the helpers below.
+
+The English stays in the code. Each other language has one file, `i18n/phrases/<language>.json` (English sentence →
+translation). The agent writes the translations into that file itself (never with `npm run i18n:translate`: it spends
+OpenRouter credit, see `ai-credit.mdc`). The English is found by reading the code for these three helpers (explained
+in `shared/utils/phrases.ts`):
+
+| Where | Write |
+|---|---|
+| Page or component (template or script) | `tx('Add a website')` |
+| Server code that answers a customer | `st(event, 'Website not found.')` |
+| A list outside a template (`<script setup>` constants, `app/utils`, `shared/`) | keep the English, mark it `phrase('Monthly')`, and show it with `tx(item.label)` |
+
+```vue
+<h2>{{ tx('Your websites') }}</h2>
+<input :placeholder="tx('Your website address')" :aria-label="tx('Website')">
+<p>{{ tx('{used} of {limit} articles used', { used, limit }) }}</p>
+<p>{{ count === 1 ? tx('{count} website', { count }) : tx('{count} websites', { count }) }}</p>
+<PageText tag="p" :text="tx('Cancel **any time** on the [billing page](/app/billing).')" />
+<TextParts tag="p" :text="tx('By signing up you agree to the {terms}.')">
+  <template #terms><NuxtLinkLocale to="/terms" class="underline">{{ tx('Terms of Service') }}</NuxtLinkLocale></template>
+</TextParts>
+```
+
+## Rules
+
+- **The whole sentence between the brackets, as one literal.** Never `tx('Hello ' + name)` or `` tx(`Hello ${name}`) ``:
+  write `tx('Hello {name}', { name })`. Never split a sentence around a link or a bold word: use `PageText`
+  (`**bold**`, `[link](/page)`) or `TextParts` (anything else in the middle).
+- No HTML and no HTML codes (`&amp;`, `&nbsp;`, `&rarr;`) inside the text: write the sign itself.
+- Text with a `"` in it cannot sit in a template attribute: put it in `<script setup>` (`const hint = computed(() => tx('…'))`).
+- In `shared/` files import the marker by hand (`import { phrase } from './phrases'`): the tests load those files alone.
+- **Not translated:** customer reviews, anything a customer typed, brand names on their own, each language's own
+  name (日本語), code samples, addresses, emails.
+- Links to public pages (the ones in `shared/utils/sitePages.ts`, and Learn guides) use `<NuxtLinkLocale>` so
+  `/pricing` becomes `/jp/pricing`. Links to `/login`, `/scan`, `/app/...` stay `<NuxtLink>`.
+- Dates and numbers: `toLocaleDateString(uiTag(), …)`, `n.toLocaleString(uiTag())` (see `app/utils/format.ts`), not `'en'`.
+- Text staff can edit (Website → Pages) and page titles for search engines go through `usePageText` / `useSeoPage`,
+  not through `tx()`.
+- The languages and which are switched on: `shared/utils/uiLanguages.ts`. How a visitor's language is chosen:
+  `app/composables/useUiLanguage.ts`.
+
+## Learn guides
+
+The guides on the Learn hub are translated too. The English guide is `content/learn/<guide>.md`; its translations are
+the files with the same name in `content/learn/<language>/` (how it works: `shared/utils/learnGuides.ts`).
+
+- **After changing an English guide, or adding one, redo its translations**, or `npm run test:i18n` fails: a
+  translation remembers which English it was made from. The tool is `scripts/learn-translations.mjs`: `out` cuts the
+  guides into numbered pieces, the agent (or helper agents) writes the translations of the pieces, `check` lists what
+  breaks a rule, `in` writes the files. Never edit the layout of a translated file by hand, and never use OpenRouter.
+- A guide is translated into every language that is switched on, or into none.
+- A guide staff publish from the admin area (Editor articles) stays English in every language until its translations
+  are added the same way (marked `editor: true`). If staff change it afterwards, every language shows the new English
+  until the translations are redone.
+
+## Checks
+
+- `npm run test:i18n` fails on text the translator cannot read, and on a switched-on language with a missing sentence.
+- `node scripts/i18n-snapshot.mjs compare <folder>` shows whether the English pages still say exactly what they did.

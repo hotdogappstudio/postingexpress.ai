@@ -1,0 +1,34 @@
+{
+  "title": "AI crawler readiness across Asia Shopify markets",
+  "description": "Pilot of 267 Hong Kong, Singapore, Malaysia, Philippines and India–tagged stores for AI crawlers, llms.txt and schema.",
+  "topic": "ecommerce",
+  "keyword": "Asia Shopify AI crawler readiness",
+  "brief": "Five-market Asia Shopify HTTP pilot.",
+  "takeaways": [
+    "Compared 5 Asia-tagged markets (267 stores total).",
+    "OAI-SearchBot and GPTBot are reported separately — training opt-out is not the same as search access.",
+    "Directory country tags are the sampling frame, not proof a brand sells only locally.",
+    "Technical readiness still needs a separate AI-mention measurement."
+  ],
+  "faq": [
+    {
+      "q": "Why these five markets?",
+      "a": "They are the Asia-focused StoreDetector country reports we could sample reliably for this crawl window."
+    },
+    {
+      "q": "Is this a census?",
+      "a": "No. It is a readable pilot sample with stated n per market."
+    }
+  ],
+  "related": [
+    "asian-language-seo",
+    "ai-crawlers-robots-txt",
+    "shopify-guide",
+    "measure-ai-visibility"
+  ],
+  "cta": {
+    "text": "See which AI crawlers your robots.txt allows.",
+    "button": "Open the free robots.txt checker",
+    "to": "/tools/robots-checker"
+  }
+}

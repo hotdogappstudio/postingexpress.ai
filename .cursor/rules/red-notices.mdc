@@ -1,0 +1,48 @@
+---
+description: A notice that tells a customer something did not work is shown in red
+alwaysApply: true
+---
+
+# Something went wrong = red
+
+Set by the owner on 28 December 2026: "Any reply or notice that may affect the user experience, which we want the
+user to notice, highlight in red." It covers the public website and the customer dashboard (`/app`). The admin and
+staff area is not covered.
+
+## What is red
+
+A sentence that tells the customer something **did not work** or **cannot be shown**, and that they may have to act on:
+
+- a scan, an article, a post or a payment that failed ("The last scan could not finish. Run it again.")
+- something that could not be loaded, read, saved or sent ("We could not load your latest report")
+- a connection that is there but broken (Google connected, yet its numbers cannot be read)
+- the answer of the server when a button did not do its job
+
+## What is not red
+
+- Waiting and loading ("Scan in progress…", "Loading…"): grey.
+- Something not set up yet, with a button to set it up ("Visitor numbers aren't connected yet"): grey or black.
+- A heads-up that is not a failure (a credit will be spent, "You chose not to connect Google, so nothing changed"):
+  amber, as today.
+- Good news: green.
+
+## How to write it
+
+```vue
+<!-- a line of text -->
+<p role="alert" class="text-sm font-semibold text-rose-600">{{ tx('We could not load your articles. Please refresh the page.') }}</p>
+
+<!-- a box -->
+<p role="alert" class="rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{{ error }}</p>
+
+<!-- one element, two states: only the failure is red -->
+<p class="text-sm" :class="failed ? 'font-semibold text-rose-600' : 'text-muted-foreground'">{{ note }}</p>
+
+<!-- the line under a card title, and the title of an empty box -->
+<DashCard :title="…" :subtitle="note.text" :alert="failed">
+<DashNeedsData alert :title="tx('We could not load your latest report')">
+```
+
+- Never grey (`text-muted-foreground`) or plain black for a failure, and never red for anything else: red that is
+  used for ordinary text stops being noticed.
+- A new failure message gets red in the change that adds it, without being asked.

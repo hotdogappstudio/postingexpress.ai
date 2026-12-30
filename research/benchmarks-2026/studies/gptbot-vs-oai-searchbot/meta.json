@@ -1,0 +1,33 @@
+{
+  "title": "GPTBot vs OAI-SearchBot: how often sites confuse training and search",
+  "description": "Pilot (n=500): 3% blocked GPTBot while allowing OAI-SearchBot.",
+  "topic": "technical",
+  "keyword": "GPTBot OAI-SearchBot robots.txt",
+  "brief": "Training vs search crawler split in robots.txt.",
+  "takeaways": [
+    "3% blocked GPTBot while allowing OAI-SearchBot (n=500).",
+    "1.8% blocked OAI-SearchBot.",
+    "GPTBot opt-out is not the same as hiding from ChatGPT search.",
+    "Template “block AI” lists often ignore the split."
+  ],
+  "faq": [
+    {
+      "q": "Does blocking GPTBot hide me from ChatGPT search?",
+      "a": "Not by itself. OpenAI documents OAI-SearchBot for ChatGPT search and GPTBot for training."
+    },
+    {
+      "q": "What about ChatGPT-User?",
+      "a": "That token is used when a person asks ChatGPT to open a page. We report it separately in the table."
+    }
+  ],
+  "related": [
+    "ai-crawlers-robots-txt",
+    "llms-txt-explained",
+    "measure-ai-visibility"
+  ],
+  "cta": {
+    "text": "See GPTBot and OAI-SearchBot verdicts for your domain.",
+    "button": "Open the free robots.txt checker",
+    "to": "/tools/robots-checker"
+  }
+}

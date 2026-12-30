@@ -1,0 +1,33 @@
+{
+  "title": "Homepage schema readiness by vertical",
+  "description": "Pilot of 138 beauty, fashion, electronics, food and B2B sites for Organization, Product and FAQ schema.",
+  "topic": "technical",
+  "keyword": "schema markup by industry",
+  "brief": "Homepage schema gaps by vertical.",
+  "takeaways": [
+    "Five verticals, 138 readable sites.",
+    "No-schema rates differ by vertical — see the results table.",
+    "Homepage FAQPage remains uncommon in many samples.",
+    "Verify JSON-LD in the live HTML, not only in an app screen."
+  ],
+  "faq": [
+    {
+      "q": "Did you crawl every product page?",
+      "a": "No. This pilot is homepage-level schema only."
+    },
+    {
+      "q": "Is missing Product schema on the homepage a failure?",
+      "a": "Not always. Many brands put Product markup on product URLs. Organization on the homepage is the clearer baseline miss."
+    }
+  ],
+  "related": [
+    "schema-markup-guide",
+    "eeat-explained",
+    "how-ai-assistants-choose-who-to-recommend"
+  ],
+  "cta": {
+    "text": "Generate JSON-LD for your business type.",
+    "button": "Open the free schema generator",
+    "to": "/tools/schema-generator"
+  }
+}
