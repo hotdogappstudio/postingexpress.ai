@@ -10,7 +10,7 @@ const modules = useModuleSales()
 
 // The day this page was last changed, written the way the reader's language writes dates ("December 1, 2026" in English).
 // The policy for the separate plans is dated the day those plans were released (MODULE_TERMS_DAY in shared/utils/modules.ts).
-const updated = computed(() => new Date(modules.value ? `${MODULE_TERMS_DAY}T00:00:00Z` : '2026-12-01T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
+const updated = computed(() => new Date(!SEO_FEATURES_LIVE ? '2026-12-31T00:00:00Z' : modules.value ? `${MODULE_TERMS_DAY}T00:00:00Z` : '2026-12-01T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
 
 const sectionsBefore: ArticleSection[] = [
   {
@@ -123,7 +123,27 @@ const sectionsModules: ArticleSection[] = [
   },
   sectionsBefore.find(section => section.id === 'questions')!
 ]
-const sections = computed(() => (modules.value ? sectionsModules : sectionsBefore))
+const sectionsSeo = computed(() => (modules.value ? sectionsModules : sectionsBefore))
+
+// PostingExpress itself (31 December 2026). No plan and no free trial is on sale yet, so this is only the general part.
+const sectionsPosting: ArticleSection[] = [
+  { ...sectionsBefore.find(s => s.id === 'subscription')!, title: phrase('Cancelling your subscription') },
+  {
+    id: 'how-to-cancel',
+    title: phrase('How to cancel'),
+    bullets: [
+      phrase('Log in, open Plan & billing and choose "Cancel plan"'),
+      phrase('Or email support@postingexpress.ai from the email on your account, and we will cancel it for you within 1 business day')
+    ]
+  },
+  {
+    id: 'your-content',
+    title: phrase('What happens to your content'),
+    paragraphs: [phrase('Posts you already published stay on your social media accounts. Your brands, campaigns and pictures are kept for 90 days in case you come back, then deleted as described in our Privacy Policy.')]
+  },
+  sectionsBefore.find(s => s.id === 'questions')!
+]
+const sections = computed(() => SEO_FEATURES_LIVE ? sectionsSeo.value : sectionsPosting)
 </script>
 
 <template>

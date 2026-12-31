@@ -361,7 +361,7 @@ function openBell() {
               v-if="closed(h)"
               class="flex cursor-not-allowed items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold text-muted-foreground/70"
               aria-disabled="true"
-              :title="tx('Coming soon in phase 2')"
+              :title="tx('Coming soon')"
             >
               <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-muted/70"><AppIcon :name="h.icon" class="h-3.5 w-3.5" /></span>
               {{ tx(h.label) }}
@@ -371,7 +371,7 @@ function openBell() {
               v-else-if="locked"
               class="flex cursor-not-allowed items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold text-muted-foreground/70"
               aria-disabled="true"
-              :title="tx('Start your 7-day free trial to open your dashboard.')"
+              :title="SEO_FEATURES_LIVE ? tx('Start your 7-day free trial to open your dashboard.') : tx('Your dashboard opens when your plan starts.')"
             >
               <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-muted/70"><AppIcon :name="h.icon" class="h-3.5 w-3.5" /></span>
               {{ tx(h.label) }}
@@ -413,10 +413,10 @@ function openBell() {
             <span class="rounded-full bg-zinc-200 px-2 py-0.5 text-[10px] text-zinc-700">{{ tx('No plan') }}</span>
             <span v-if="account.access === 'expired'" class="text-rose-600">{{ tx('Expired') }}</span>
           </p>
-          <p class="mt-2 text-xs text-muted-foreground">{{ account.access === 'expired' ? tx('Renew your plan to open your dashboard again.') : tx('Start your 7-day free trial to open your dashboard.') }}</p>
+          <p class="mt-2 text-xs text-muted-foreground">{{ !SEO_FEATURES_LIVE ? tx('Your dashboard opens when your plan starts.') : account.access === 'expired' ? tx('Renew your plan to open your dashboard again.') : tx('Start your 7-day free trial to open your dashboard.') }}</p>
           <NuxtLink v-if="can('billing.view')" to="/app/billing" class="mt-3 inline-flex min-h-8 flex-col justify-center rounded-2xl bg-primary px-3.5 py-1.5 text-white">
-            <span class="text-xs font-bold">{{ account.access === 'expired' ? tx('Renew my plan') : tx('Start 7-day free trial') }}</span>
-            <TrialCancelLine v-if="account.access !== 'expired'" class="mt-0.5" />
+            <span class="text-xs font-bold">{{ !SEO_FEATURES_LIVE ? tx('Plan & billing') : account.access === 'expired' ? tx('Renew my plan') : tx('Start 7-day free trial') }}</span>
+            <TrialCancelLine v-if="SEO_FEATURES_LIVE && account.access !== 'expired'" class="mt-0.5" />
           </NuxtLink>
         </div>
         <div v-else-if="account?.status === 'trialing'" class="rounded-2xl bg-gradient-to-br from-primary to-violet-500 p-4 text-white">

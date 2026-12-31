@@ -25,7 +25,6 @@ await build({
       "export { PLANS, SCAN_QUOTAS, AI_SCAN_LIMITS, AI_ASSISTANTS, KEYWORD_LIMITS, ACTION_LIMITS, PLAN_EXTRAS, TRIAL_QUOTA, planFeatures, planIncludes } from './shared/utils/plans.ts'",
       "export { TRIAL_ARTICLES, TRIAL_IMAGE_LIMIT, TRIAL_IDEA_REQUESTS } from './shared/utils/schemas.ts'",
       "export { homeText } from './shared/pages/home.ts'",
-      "export { faqText } from './shared/pages/faq.ts'",
       "export { pageTextItems, resolvePageText } from './shared/utils/pageText.ts'",
       "export { sitePage, fillPageText } from './shared/utils/sitePages.ts'"
     ].join('\n'),
@@ -325,66 +324,11 @@ test('home page: it is about social posts, and names no plan, price or module', 
   assert.match(page, /statNetworksText'\) \}\}\s*<span[^>]*>\{\{ tx\('Coming soon'\) \}\}/, 'posting to the networks is not open yet, and says so')
 })
 
-test('FAQ page: the module list has the old questions in their order, the answers modules change, and the questions only modules raise', () => {
-  const faq = items(m.faqText)
-  const old = faq.faqs.original
-  const now = faq.faqsModules.original
-  const oldQuestions = old.map(r => r.q)
-  const answer = (list, q) => list.find(r => r.q === q).a
-  assert.deepEqual(now.filter(r => oldQuestions.includes(r.q)).map(r => r.q), oldQuestions, 'the old questions, in the same order')
-  const changed = oldQuestions.filter(q => answer(now, q) !== answer(old, q))
-  assert.deepEqual(changed, ['Can my staff help manage it?', 'Which website platforms do you support?', 'How does the 7-day free trial work?', 'What happens when the trial ends?', 'Can I cancel anytime?'])
-  // The questions only modules raise come right after the ones about the trial (asked by the owner, 29 December 2026).
-  const extra = ['Can I take only SEO & GEO Scan, or only AI Content?', 'Do I need SEO & GEO Scan to use AI Content?', 'What if I need more scans or articles?', 'Can I move to a smaller size?', 'What happens to my reports if I stop SEO & GEO Scan?', 'I signed up before SEO & GEO Scan and AI Content were sold separately. What changes for me?']
-  const at = now.findIndex(r => r.q === 'What happens when the trial ends?')
-  assert.deepEqual(now.slice(at + 1, at + 1 + extra.length).map(r => r.q), extra)
-  assert.equal(now.length, old.length + extra.length)
-  assert.equal(new Set(now.map(r => r.q)).size, now.length, 'no question twice')
-  // The two that are also on the Pricing page say the same there, word for word.
-  const pricing = read('app/pages/pricing.vue')
-  for (const q of ['Can I take only SEO & GEO Scan, or only AI Content?', 'What if I need more scans or articles?']) {
-    assert.ok(pricing.includes(`tx('${q}')`) && pricing.includes(`tx('${answer(now, q)}'`), `the Pricing page has "${q}" with the same answer`)
-  }
-  // No size name and no number of seats is typed in: the page fills them in from the plan settings.
-  assert.ok(answer(now, 'Can I take only SEO & GEO Scan, or only AI Content?').includes('{sizes}'))
-  const staff = answer(now, 'Can my staff help manage it?')
-  assert.ok(staff.includes('{seats}') && !/\d/.test(staff) && !/Explore|Growth|Accelerate/.test(staff))
-  for (const value of ['sizes', 'seats']) assert.ok(m.faqText.values[value], `the page explains {${value}}`)
-  // A smaller size is set by our team, for the renewal; one plan can be stopped alone; the reports stay.
-  assert.match(answer(now, 'Can I move to a smaller size?'), /support@postingexpress\.ai.*next renewal.*nothing is refunded/)
-  assert.match(answer(now, 'Can I cancel anytime?'), /stop one plan and keep the other: it runs until your next renewal/)
-  assert.match(answer(now, 'What happens to my reports if I stop SEO & GEO Scan?'), /every report made so far stays in your dashboard/)
-  assert.match(answer(now, 'Which website platforms do you support?'), /Cafe24/)
-  // A customer of the plans sold before the modules: staying changes nothing, a switch refunds the unused part only,
-  // and no last day is typed in (it is 30 days after each customer's own notice).
-  const before = answer(now, 'I signed up before SEO & GEO Scan and AI Content were sold separately. What changes for me?')
-  // No price is promised for ever (the owner, 29 December 2026): only the 30 days' notice the Terms give.
-  const NOTICE = 'If its price ever changes, we tell you at least 30 days before.'
-  assert.match(before, /Your plan stays as it is\. If its price ever changes, we tell you at least 30 days before\..*refund the unused part of your last payment.*cannot be undone/)
-  assert.ok(!before.includes('at the same price'))
-  assert.ok(!/\d{4}|\b\d+ days/.test(before.replace(NOTICE, '')), 'no date and no number of days of the offer typed in')
-  assert.equal(m.BLOG_PLATFORM_LIVE.cafe24, true, 'the answer names Cafe24 because it is live')
-  const trial = now.find(r => r.q === 'How does the 7-day free trial work?').a
-  for (const value of ['trialFull', 'trialLite', 'trialArticles']) {
-    assert.ok(trial.includes(`{${value}}`), `the trial answer takes {${value}} from the settings`)
-    assert.ok(m.faqText.values[value], `the page explains {${value}}`)
-  }
-  assert.ok(!/\b\d+ (full scan|quick refresh|AI articles)/.test(trial), 'no number of the trial is typed in')
-  const page = read('app/pages/faq.vue')
-  assert.match(page, /modules\.value \? rows<'q' \| 'a'>\('faqsModules'\) : rows<'q' \| 'a'>\('faqs'\)/)
-  assert.match(page, /trialFull: MODULE_TRIAL\.full,\s*trialLite: MODULE_TRIAL\.lite,\s*trialArticles: MODULE_TRIAL\.articles/)
-  assert.match(page, /sizes: computed\(\(\) => listInWords\(Object\.values\(PLANS\)\.map\(p => p\.name\), tx\)\)/)
-  assert.match(page, /seats: computed\(\(\) => Object\.values\(PLANS\)\.map\(p => tx\('\{checks\} on \{plan\}'[^]*?p\.seatLimit/)
-})
-
 test('the module lines do not speak of the old plans, of extra credits, or with exclamation marks', () => {
-  const faq = items(m.faqText)
   const lines = [
     ...m.MODULE_IDS.flatMap(module => SIZES.flatMap(size => texts(module, size))),
     ...['monthly', 'yearly'].flatMap(cycle => m.moduleComparison(cycle).flatMap(g => [g.title, g.note ?? '', ...g.rows.map(r => r.label)])),
-    m.moduleTrialLine('scan'), m.moduleTrialLine('content'),
-    // Every answer the module list has and the old list has not, and the questions it adds.
-    ...faq.faqsModules.original.filter(r => !faq.faqs.original.some(o => o.q === r.q && o.a === r.a)).flatMap(r => [r.q, r.a])
+    m.moduleTrialLine('scan'), m.moduleTrialLine('content')
   ]
   for (const line of lines) {
     assert.ok(!/!/.test(line), `no exclamation mark: "${line}"`)
@@ -394,17 +338,12 @@ test('the module lines do not speak of the old plans, of extra credits, or with 
   }
 })
 
-test('the Pricing page\'s title and description take their price from what is on sale', () => {
+test('the Pricing page names no price, no plan and no free trial while the prices are not decided', () => {
   const page = m.sitePage('/pricing')
-  assert.match(page.title, /from US\{fromPrice\}\/mo/)
-  assert.match(page.description, /From US\{fromPrice\}\/mo billed yearly\./)
-  assert.ok(page.values?.fromPrice, 'the page explains {fromPrice}')
-  assert.equal(m.fillPageText(page.title, { fromPrice: `$${m.lowestModulePrice()}` }), 'SEO Software Pricing from US$7/mo — PostingExpress.ai')
-  assert.equal(m.fillPageText(page.description, { fromPrice: `$${m.lowestModulePrice()}` }), 'Compare PostingExpress.ai plans for small businesses. From US$7/mo billed yearly. Start a 7-day free trial with US$0 due today.')
-  const low = Math.min(...Object.values(m.PLANS).map(p => p.yearly))
-  assert.equal(m.fillPageText(page.title, { fromPrice: `$${low}` }), 'SEO Software Pricing from US$39/mo — PostingExpress.ai', 'before the modules it uses the lowest yearly plan')
-  assert.equal(m.fillPageText(page.description, { fromPrice: `$${low}` }), 'Compare PostingExpress.ai plans for small businesses. From US$39/mo billed yearly. Start a 7-day free trial with US$0 due today.', 'before the modules it uses the lowest yearly plan')
-  assert.match(read('app/pages/pricing.vue'), /const fromPrice = modules\.value \? lowestModulePrice\(\) : Math\.min\(\.\.\.Object\.values\(PLANS\)\.map\(p => p\.yearly\)\)\s*useSeoPage\(\{\s*path: '\/pricing',\s*values: \{ fromPrice: `\$\$\{fromPrice\}` \}/)
+  assert.ok(!page.values && !/\$|\{|trial/i.test(page.title + page.description))
+  const file = read('app/pages/pricing.vue')
+  assert.match(file, /<SeoPricing v-if="SEO_FEATURES_LIVE" \/>/)
+  assert.doesNotMatch(file.slice(file.indexOf('const included')), /\$\d|trial|PLANS|ModulePicker|PricingCards/)
 })
 
 // ---------- The pages ----------
@@ -421,7 +360,7 @@ test('the price cards: the module picker behind the switch, without "Beta", the 
   // Prices and plans never say "Beta" (the owner, 29 December 2026: "cannot be testing or un-sure for pricing"):
   // not the price cards, the plan survey and its buttons, the sign-up box, Plan & billing or the switch page. It is
   // the one exception to "just released = Beta" (.cursor/rules/beta-before-new.mdc).
-  for (const file of ['app/components/ModulePriceCards.vue', 'app/components/PricingCards.vue', 'app/components/ModulePicker.vue', 'app/components/ModuleCompare.vue', 'app/components/PlanCompare.vue', 'app/components/PlanSurvey.vue', 'app/components/PlanSurveyButton.vue', 'app/pages/pricing.vue', 'app/pages/scan.vue', 'app/pages/app/billing.vue', 'app/pages/app/switch.vue']) {
+  for (const file of ['app/components/ModulePriceCards.vue', 'app/components/PricingCards.vue', 'app/components/ModulePicker.vue', 'app/components/ModuleCompare.vue', 'app/components/PlanCompare.vue', 'app/components/PlanSurvey.vue', 'app/components/PlanSurveyButton.vue', 'app/components/SeoPricing.vue', 'app/pages/scan.vue', 'app/pages/app/billing.vue', 'app/pages/app/switch.vue']) {
     assert.ok(!/tx\('Beta'\)|tx\('New'\)/.test(read(file)), `${file}: no "Beta" and no "New" on prices and plans`)
   }
   assert.ok(!/tx\('New'\)/.test(picker), 'never "New" before the owner says so')
@@ -482,7 +421,7 @@ test('no price is typed into a module page: they are read from MODULES', () => {
 })
 
 test('the other public pages change only behind the switch', () => {
-  for (const file of ['app/pages/pricing.vue', 'app/pages/how-it-works.vue', 'app/pages/free-check.vue', 'app/pages/results.vue', 'app/pages/faq.vue', 'app/components/PageCta.vue', 'app/components/NextPages.vue', 'app/components/home/StepPicture.vue', 'app/pages/learn/[slug].vue']) {
+  for (const file of ['app/components/SeoPricing.vue', 'app/pages/free-check.vue', 'app/pages/results.vue', 'app/components/home/StepPicture.vue', 'app/pages/learn/[slug].vue']) {
     assert.match(read(file), /const modules = useModuleSales\(\)/, `${file} asks the switch`)
   }
   const llms = read('server/routes/llms.txt.get.ts')
@@ -490,12 +429,9 @@ test('the other public pages change only behind the switch', () => {
   assert.match(llms, /MODULES_ON_SALE\.map\(m => /, 'and names only the modules on sale')
   // The sentences of the plans sold before the modules are still there, word for word, for the live website.
   const still = {
-    'app/pages/pricing.vue': ['Yes! Every plan starts with a 7-day free trial.', 'Compare the plans', 'Everything each plan includes, side by side. A tick means it is part of the plan.'],
-    'app/pages/how-it-works.vue': ['Choose by your plan', 'How many you can include in each full scan depends on your plan.'],
+    'app/components/SeoPricing.vue': ['Yes! Every plan starts with a 7-day free trial.', 'Compare the plans', 'Everything each plan includes, side by side. A tick means it is part of the plan.'],
     'app/pages/free-check.vue': ['What you\\\'ll get in your free trial'],
     'app/pages/results.vue': ['The blurred parts unlock when you subscribe.', 'The full report opens with your first payment.', '{plans} plans'],
-    'app/components/PageCta.vue': ['a health check, article plan and AI visibility score'],
-    'app/components/NextPages.vue': ['Three plans. Every one starts with a 7-day free trial.'],
     'app/components/home/StepPicture.vue': ['Your {plan} plan includes {quota} articles a month.']
   }
   for (const [file, sentences] of Object.entries(still)) for (const s of sentences) assert.ok(read(file).includes(s), `${file} still says "${s}"`)
@@ -506,7 +442,7 @@ test('the Terms and the Cancellation Policy: the text of the separate plans only
   const policy = read('app/pages/cancellation-policy.vue').replace(/\r\n/g, '\n')
   for (const [name, page] of [['terms', terms], ['cancellation policy', policy]]) {
     assert.match(page, /const modules = useModuleSales\(\)/, `${name} asks the switch`)
-    assert.match(page, /const sections = computed\(\(\) => \(modules\.value \? sectionsModules : sectionsBefore\)\)/, name)
+    assert.match(page, /const sectionsSeo = computed\(\(\) => \(modules\.value \? sectionsModules : sectionsBefore\)\)/, name)
     // "Last updated" is the day of the release for the new text, and the old day for the old text.
     assert.match(page, /modules\.value \? `\$\{MODULE_TERMS_DAY\}T00:00:00Z` : '2026-12-01T00:00:00Z'/, name)
     // The old text is in front of the new, untouched.

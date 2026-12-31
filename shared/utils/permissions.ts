@@ -79,7 +79,7 @@ export const UNUSED_PERMISSIONS: readonly Permission[] = [
   // Powers over the switched-off SEO parts (see seoFeatures.ts). What a member already has saved is kept.
   ...(SEO_FEATURES_LIVE
     ? []
-    : ['sites.add', 'sites.remove', 'sites.scan', 'fixes.mark', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'local.reply', 'autopilot.toggle'] as const)
+    : ['sites.add', 'sites.remove', 'sites.scan', 'fixes.mark', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'local.reply', 'autopilot.toggle', 'billing.credits'] as const)
 ]
 export const permissionInUse = (p: Permission): boolean => !UNUSED_PERMISSIONS.includes(p)
 
@@ -113,7 +113,7 @@ export const ROLES: Record<RoleId, { label: string; blurb: string; permissions: 
     ]
   },
   editor: {
-    label: phrase('Editor'), blurb: phrase('Creates content and replies to reviews.'),
+    label: phrase('Editor'), blurb: SEO_FEATURES_LIVE ? phrase('Creates content and replies to reviews.') : phrase('Writes and plans posts. Someone else approves them.'),
     permissions: ['sites.scan', 'fixes.mark', 'content.publish', 'social.post', 'local.reply', 'reports.export']
   },
   viewer: { label: phrase('Viewer'), blurb: phrase('Can look but not change anything.'), permissions: [] },

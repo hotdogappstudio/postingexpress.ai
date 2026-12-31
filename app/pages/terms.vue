@@ -10,7 +10,7 @@ const modules = useModuleSales()
 
 // The day this page was last changed, written the way the reader's language writes dates ("December 1, 2026" in English).
 // The terms for the separate plans are dated the day those plans were released (MODULE_TERMS_DAY in shared/utils/modules.ts).
-const updated = computed(() => new Date(modules.value ? `${MODULE_TERMS_DAY}T00:00:00Z` : '2026-12-01T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
+const updated = computed(() => new Date(!SEO_FEATURES_LIVE ? '2026-12-31T00:00:00Z' : modules.value ? `${MODULE_TERMS_DAY}T00:00:00Z` : '2026-12-01T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
 
 const sectionsBefore: ArticleSection[] = [
   {
@@ -142,7 +142,39 @@ const sectionsModules: ArticleSection[] = sectionsBefore.flatMap((section) => {
   if (section.id === 'law') return [changes, section]
   return [section]
 })
-const sections = computed(() => (modules.value ? sectionsModules : sectionsBefore))
+const sectionsSeo = computed(() => (modules.value ? sectionsModules : sectionsBefore))
+
+// PostingExpress itself (31 December 2026): the general sections from before, with the ones about the service, the
+// content and the results written for social media posts. No plan is on sale yet, so none is described. When the plans
+// are decided, the billing section is written for them. To be read by the owner, and by a lawyer before opening.
+const POSTING: Record<string, Partial<ArticleSection>> = {
+  service: { paragraphs: [phrase('PostingExpress.ai helps you write, approve and plan social media posts for your brands, in the markets you choose, with the help of AI. What you can use may change as we improve the product.')] },
+  account: { bullets: [
+    phrase('You must be at least 18 years old and provide accurate information'),
+    phrase('Keep your login details secure — you are responsible for activity on your account'),
+    phrase('Only add brands, photos and websites you own or are authorised to use')
+  ] },
+  // No free trial is decided yet, so the terms promise none.
+  billing: { title: phrase('Subscriptions & billing'), bullets: [
+    phrase('Paid plans are billed in advance, monthly or yearly, and renew automatically'),
+    phrase('You can cancel anytime; your plan stays active until the end of the current billing period'),
+    phrase('Fees are non-refundable except where required by law or stated otherwise in writing'),
+    phrase('We will give at least 30 days\' notice before changing the price of your plan')
+  ] },
+  content: { paragraphs: [
+    phrase('You own the words and pictures PostingExpress.ai makes for your brands, including after you cancel. You also keep all rights to what you give us.'),
+    phrase('You give us a limited licence to use your brand information, photos and website pages only as needed to provide the service. AI can make mistakes. You are responsible for checking each post before it goes out, and for what you publish.')
+  ] },
+  'acceptable-use': { bullets: [
+    phrase('Promote illegal products or services, or publish misleading, hateful or harmful content'),
+    phrase('Infringe anyone\'s intellectual property or privacy'),
+    phrase('Publish spam, fake reviews or anything the social network does not allow'),
+    phrase('Reverse-engineer, overload or disrupt the service')
+  ] },
+  results: { title: phrase('No guaranteed results'), paragraphs: [phrase('Social networks decide who sees a post. We cannot guarantee a number of views, followers, clicks or sales.')] }
+}
+const sectionsPosting: ArticleSection[] = sectionsBefore.flatMap(s => s.id === 'law' ? [changes, s] : [{ ...s, ...POSTING[s.id] }])
+const sections = computed(() => SEO_FEATURES_LIVE ? sectionsSeo.value : sectionsPosting)
 </script>
 
 <template>

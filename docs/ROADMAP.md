@@ -40,11 +40,13 @@ Go through `docs/SEO_LEFTOVERS.md` with the owner. Only what the owner chooses i
 | Address | What it is |
 |---|---|
 | `/` | Home (new layout done) |
-| `/how-it-works`, `/languages`, `/integrations`, `/faq`, `/about` | Kept, to be rewritten for social posts |
-| `/pricing` | New plans, once the owner decides the prices |
+| `/how-it-works`, `/languages`, `/faq`, `/about` | Rewritten for social posts (31 December 2026) |
+| `/integrations` | Closed until the first network can be connected |
+| `/pricing` | Says that the prices are not set yet, and what is included. New plans once the owner decides the prices |
 | `/customer-stories`, `/learn` | Decide later (see SEO_LEFTOVERS.md) |
-| `/start` | New sign-up: brand name, website (optional), market, first photo |
-| `/free-check`, `/scan` | SEO, open only until `/start` works, because signing up goes through them |
+| `/start` | "Get started". For now a visitor leaves their email (it arrives in the admin Inbox, Sales). Later the new sign-up: brand name, website (optional), market, first photo |
+| `/free-check` | Closed (31 December 2026) |
+| `/scan` | SEO. Nothing links to it. Open by its address until the new sign-up works, because it holds the only sign-up with a plan |
 
 ### Customer dashboard
 | Group | Pages |
@@ -54,7 +56,7 @@ Go through `docs/SEO_LEFTOVERS.md` with the owner. Only what the owner chooses i
 | Create | `/app/ideas`, `/app/campaigns`, `/app/campaigns/new`, `/app/campaigns/[id]` |
 | Publish | `/app/calendar`, `/app/inbox` (stage 3) |
 | Grow | `/app/analytics` (stage 2), `/app/ads` (stage 3) |
-| Manage | `/app/channels`, `/app/autopilot`, `/app/settings`, `/app/billing` |
+| Manage | `/app/channels` and `/app/autopilot` (in the menu as "Coming soon"), `/app/settings`, `/app/billing` |
 
 ### Admin
 Same layout. Added later: Publishing (failed posts, broken connections), AI cost per brand and campaign on the Costs page, language quality results.

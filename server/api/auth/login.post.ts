@@ -22,6 +22,11 @@ export default defineEventHandler(async (event) => {
   if (error?.code === 'email_not_confirmed') {
     throw createError({ statusCode: 403, message: 'Please confirm your email first. Check your inbox for the link.', data: { code: EMAIL_NOT_CONFIRMED } })
   }
+  // The login service itself did not answer (busy, blocked or down): that says nothing about the password.
+  if (error && (!error.status || error.status === 429 || error.status >= 500)) {
+    logSecurity(event, 'customer_login_fail', { email, detail: { reason: 'service_unavailable' } })
+    throw createError({ statusCode: 503, message: st(event, 'We could not log you in right now. Please try again in a few minutes.') })
+  }
   if (error || !data.user) {
     logSecurity(event, 'customer_login_fail', { email })
     throw createError({ statusCode: 401, message: "That email and password don't match. Please try again." })

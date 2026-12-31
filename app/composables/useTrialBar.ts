@@ -2,6 +2,7 @@
  * The "Start your 7-day free trial" bar fixed to the bottom of the screen (TrialBar.vue), for a visitor who checked
  * a website on the free check (/scan) and then went on to read other pages.
  *
+ * It belongs to the SEO check, so it is not shown while that is switched off (shared/utils/seoFeatures.ts).
  * It is shown on every public page to someone who:
  *   - checked a website in the last 7 days (the free check remembers it in a cookie, see shared/utils/scanHost.ts), and
  *   - has no account yet, or has one that never started a trial.
@@ -42,7 +43,7 @@ export function useTrialBar() {
    * True where the layout of the public pages shows the bar. The free check and /results show their own (see those
    * pages). The customer dashboard and the admin area have their own layouts, without it.
    */
-  const show = computed(() => !!site.value && noTrialYet.value && !isSignupPath(route.path) && !/^\/(app|admin|admin-login)(\/|$)/.test(route.path))
+  const show = computed(() => SEO_FEATURES_LIVE && !!site.value && noTrialYet.value && !isSignupPath(route.path) && !/^\/(app|admin|admin-login)(\/|$)/.test(route.path))
   /** Back to the visitor's own check, with the sign-up box open. */
   const link = computed(() => ({ path: '/scan', query: { site: site.value, [START_TRIAL_PARAM]: '1' } }))
 

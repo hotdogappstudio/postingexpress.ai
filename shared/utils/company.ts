@@ -11,7 +11,7 @@
 export const COMPANY = {
   /** Always with ".ai", the same everywhere, so search engines read one name. SEOExpress.ai is its sister website, not a second name. */
   name: 'PostingExpress.ai',
-  description: 'PostingExpress.ai helps small businesses get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.',
+  description: 'PostingExpress.ai turns one idea into social media posts for each country and social network in Asia. The business owner approves every post.',
   /** The year and place on the About page. */
   founded: '2024',
   foundedIn: 'Hong Kong',

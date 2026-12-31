@@ -225,7 +225,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
           <summary class="cursor-pointer font-bold text-primary">{{ tx('What I can do ({count})', { count: myPermissions.length }) }}</summary>
           <ul class="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
             <li v-for="p in myPermissions" :key="p.id">{{ tx(p.label) }}</li>
-            <li v-if="!myPermissions.length">{{ tx('You can view the dashboard and reports. Ask the account owner if you need more.') }}</li>
+            <li v-if="!myPermissions.length">{{ SEO_FEATURES_LIVE ? tx('You can view the dashboard and reports. Ask the account owner if you need more.') : tx('You can look at everything. Ask the account owner if you need more.') }}</li>
           </ul>
         </details>
       </DashCard>
@@ -371,7 +371,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
             <span class="text-xs text-muted-foreground">{{ fmtWhen(a.createdAt) }}</span>
           </li>
         </ul>
-        <p v-else class="text-sm text-muted-foreground">{{ tx('Nothing yet. Changes to your team, plan, websites and connections will show up here.') }}</p>
+        <p v-else class="text-sm text-muted-foreground">{{ SEO_FEATURES_LIVE ? tx('Nothing yet. Changes to your team, plan, websites and connections will show up here.') : tx('Nothing yet. Changes to your team, plan and brands will show up here.') }}</p>
       </DashCard>
     </div>
   </div>

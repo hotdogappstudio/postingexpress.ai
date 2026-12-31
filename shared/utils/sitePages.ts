@@ -35,18 +35,16 @@ export const SITE_PAGES: readonly SitePage[] = [
   },
   {
     path: '/how-it-works', name: 'How it works', priority: 0.8,
-    summary: 'How PostingExpress.ai scans a site, writes content, builds mentions and fixes issues.',
-    title: 'How Automated SEO & AI Checks Work — PostingExpress.ai',
-    description: 'See how PostingExpress.ai checks your website, creates SEO articles and recommends fixes for Google and AI visibility in three steps.'
+    summary: 'The five steps: your brand, your markets, one idea, your OK, and the day you post. Also what works today and what is coming.',
+    title: 'How It Works: One Idea, Posts for Asia — PostingExpress.ai',
+    description: 'Tell PostingExpress.ai about your brand, choose your markets and give it one idea. You get posts for each network, approve them and plan the day.'
   },
   {
     path: '/pricing', name: 'Pricing', priority: 0.8,
-    summary: 'Plans and pricing, including the 7-day free trial.',
-    // The price is filled in by the page (app/pages/pricing.vue), so it follows what is on sale: the smallest plan
-    // sold before the modules ("$39"), and the cheapest module once SEO & GEO Scan and AI Content are sold.
-    title: 'SEO Software Pricing from US{fromPrice}/mo — PostingExpress.ai',
-    description: 'Compare PostingExpress.ai plans for small businesses. From US{fromPrice}/mo billed yearly. Start a 7-day free trial with US$0 due today.',
-    values: { fromPrice: 'the lowest price per month when billed yearly, taken from the price settings, such as $39' }
+    // While the prices are not set the page says so (app/pages/pricing.vue), and no price is named here.
+    summary: 'What PostingExpress.ai includes. The prices are not set yet.',
+    title: 'Pricing — PostingExpress.ai',
+    description: 'See what PostingExpress.ai includes for small businesses in Asia. Prices will be shown here before anyone is asked to pay.'
   },
   {
     path: '/results', name: 'Results', priority: 0.6,
@@ -56,15 +54,15 @@ export const SITE_PAGES: readonly SitePage[] = [
   },
   {
     path: '/languages', name: 'Languages', priority: 0.6,
-    summary: 'Languages available for articles, with writing samples.',
-    title: 'Multilingual SEO Article Writing — PostingExpress.ai',
-    description: 'Explore SEO article samples in English, Traditional Chinese, Simplified Chinese, Japanese, Korean and other supported languages.'
+    summary: 'The ten languages posts can be written in, with the same sample post in each.',
+    title: 'Social Media Posts in 10 Asian Languages — PostingExpress.ai',
+    description: 'Read the same sample post in English, Chinese, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Filipino, written for local readers.'
   },
   {
     path: '/faq', name: 'FAQ', priority: 0.6,
-    summary: 'Answers to common questions about PostingExpress.ai: setup, supported platforms, AI assistants, articles, the free trial and cancelling.',
-    title: 'PostingExpress.ai FAQ: Setup, Pricing & Free Trial',
-    description: 'Find answers about website setup, Shopify, Wix, WordPress, AI visibility checks, the 7-day free trial and cancellation.'
+    summary: 'Answers to common questions about PostingExpress.ai: getting started, writing posts, approving and posting, languages and your account.',
+    title: 'FAQ: Writing, Approving & Posting — PostingExpress.ai',
+    description: 'Find short answers about writing posts with AI, approving them, posting to your networks, languages, pictures, your team and prices.'
   },
   {
     path: '/integrations', name: 'Integrations', priority: 0.6,
@@ -74,9 +72,9 @@ export const SITE_PAGES: readonly SitePage[] = [
   },
   {
     path: '/customer-stories', name: 'Customer reviews', priority: 0.5,
-    summary: 'What customers say about PostingExpress.ai: reviews written by customers themselves, plus citeable research results.',
-    title: 'Customer Reviews & Case Studies — PostingExpress.ai',
-    description: 'Read PostingExpress.ai customer reviews from across Asia and explore research-backed examples with named sources.'
+    summary: 'What customers say about PostingExpress.ai, in reviews they wrote themselves.',
+    title: 'Customer Reviews — PostingExpress.ai',
+    description: 'Reviews of PostingExpress.ai written by the customers themselves. Only real reviews are shown, in the words of the person who wrote them.'
   },
   {
     path: '/research', name: 'Research & Insights', priority: 0.85,
@@ -121,6 +119,12 @@ export const SITE_PAGES: readonly SitePage[] = [
     description: 'Google Search Central, OpenAI, Anthropic, Perplexity, schema.org, Pew and related primary references used in PostingExpress.ai Learn guides.'
   },
   {
+    path: '/start', name: 'Get started', priority: 0.8,
+    summary: 'Leave your email to hear when you can start with PostingExpress.ai.',
+    title: 'Get Started with PostingExpress.ai',
+    description: 'PostingExpress.ai is almost ready. Leave your email and hear when you can start making social media posts for every market in Asia.'
+  },
+  {
     path: '/free-check', name: 'Free website check', priority: 0.7,
     summary: 'Paste a website link to get a free SEO and AI visibility check.',
     title: 'Free SEO & AI Visibility Check — PostingExpress.ai',
@@ -129,8 +133,8 @@ export const SITE_PAGES: readonly SitePage[] = [
   {
     path: '/about', name: 'About', priority: 0.4,
     summary: 'About the PostingExpress.ai team, founded in Hong Kong in 2024.',
-    title: 'About PostingExpress.ai — Hong Kong SEO Software',
-    description: 'Meet PostingExpress.ai, founded in Hong Kong in 2024 to help small businesses across Asia improve their Google and AI search visibility.'
+    title: 'About Us: Social Media Help for Asia — PostingExpress.ai',
+    description: 'Meet PostingExpress.ai, founded in Hong Kong in 2024 to help small businesses speak to customers across Asia on social media.'
   },
   {
     path: '/contact', name: 'Contact', priority: 0.4,
@@ -142,7 +146,7 @@ export const SITE_PAGES: readonly SitePage[] = [
     path: '/careers', name: 'Careers', priority: 0.3,
     summary: 'Job opportunities at PostingExpress.ai.',
     title: 'Job Opportunities — PostingExpress.ai',
-    description: 'Open roles at PostingExpress.ai in Hong Kong: engineering, customer success and growth. Help Asian small businesses get found on Google and AI.'
+    description: 'Open roles at PostingExpress.ai in Hong Kong: engineering, customer success and growth. Help small businesses speak to all of Asia.'
   },
   {
     path: '/learn', name: 'Learn about SEO & GEO', priority: 0.9,
@@ -197,7 +201,7 @@ export const SITE_PAGES: readonly SitePage[] = [
     path: '/privacy', name: 'Privacy', priority: 0.2,
     summary: 'Privacy policy.',
     title: 'Privacy Policy — PostingExpress.ai',
-    description: 'How PostingExpress.ai collects, uses and protects your personal data and website information.'
+    description: 'How PostingExpress.ai collects, uses and protects your personal data, your brand information and your posts.'
   },
   {
     path: '/terms', name: 'Terms', priority: 0.2,
@@ -209,7 +213,7 @@ export const SITE_PAGES: readonly SitePage[] = [
     path: '/cancellation-policy', name: 'Cancellation policy', priority: 0.2,
     summary: 'How to cancel.',
     title: 'Cancellation Policy — PostingExpress.ai',
-    description: 'How to cancel your PostingExpress.ai free trial or subscription, when you are charged, and what happens to your content after you cancel.'
+    description: 'How to cancel your PostingExpress.ai subscription, what happens to payments, and what happens to your posts and pictures after you cancel.'
   },
   {
     path: '/data-deletion', name: 'Data deletion', priority: 0.2,

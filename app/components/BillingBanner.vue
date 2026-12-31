@@ -19,7 +19,7 @@ const countdown = computed(() => {
 
 // When the countdown runs out the server has locked the account; reload so the page reflects it.
 watch(msLeft, (ms, prev) => {
-  if (show.value && ms <= 0 && prev > 0) auth.refresh().then(() => { navigateTo('/free-check?expired=1') })
+  if (show.value && ms <= 0 && prev > 0) auth.refresh().then(() => { navigateTo('/start?expired') })
 })
 
 const open = ref(false)

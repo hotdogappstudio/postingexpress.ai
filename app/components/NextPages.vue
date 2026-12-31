@@ -5,24 +5,21 @@
  * which is folded away on a phone.
  *
  * The list is in the order the pages are offered. The page being read is left out, so there are always four others:
- * on "How it works" the cards are Results, Customer reviews, Pricing and Integrations.
+ * on "How it works" the cards are Languages, FAQ, Customer reviews and Pricing.
  */
 const pages = [
-  { to: '/how-it-works', icon: 'bolt', name: phrase('How it works'), about: phrase('Three simple steps, from your first check to articles on autopilot.') },
-  { to: '/results', icon: 'report', name: phrase('Results'), about: phrase('The dashboard and a sample report, before you start.') },
+  { to: '/how-it-works', icon: 'bolt', name: phrase('How it works'), about: phrase('Five steps, from your brand to a finished post.') },
+  { to: '/languages', icon: 'globe', name: phrase('Languages'), about: phrase('The same post in the ten languages we write in.') },
+  { to: '/faq', icon: 'help', name: phrase('FAQ'), about: phrase('Short answers to what people ask us.') },
   { to: '/customer-stories', icon: 'star', name: phrase('Customer reviews'), about: phrase('Reviews written by our customers themselves.') },
-  { to: '/pricing', icon: 'tag', name: phrase('Pricing'), about: phrase('Three plans. Every one starts with a 7-day free trial.') },
-  { to: '/integrations', icon: 'link', name: phrase('Integrations'), about: phrase('Publish articles to your Shopify, Wix or WordPress blog.') },
-  { to: '/languages', icon: 'globe', name: phrase('Languages'), about: phrase('Sample articles in the languages we write in.') }
+  { to: '/pricing', icon: 'tag', name: phrase('Pricing'), about: phrase('What is included, and when prices come.') },
+  { to: '/about', icon: 'users', name: phrase('About us'), about: phrase('Who we are and what we believe.') }
 ]
 
 const route = useRoute()
 // "/jp/pricing" and "/pricing/" are the Pricing page too.
 const current = computed(() => cleanPagePath(pathWithoutLanguage(route.path)))
-// Once the product is sold in modules (SEO & GEO Scan, AI Content), the Pricing card says so instead of "Three plans".
-const modules = useModuleSales()
-const MODULE_ABOUT: Record<string, string> = { '/pricing': phrase('Pick SEO & GEO Scan, AI Content or both. Start with a 7-day free trial.') }
-const shown = computed(() => pages.filter(p => p.to !== current.value && !seoPageClosed(p.to)).slice(0, 4).map(p => (modules.value && MODULE_ABOUT[p.to] ? { ...p, about: MODULE_ABOUT[p.to]! } : p)))
+const shown = computed(() => pages.filter(p => p.to !== current.value && !seoPageClosed(p.to)).slice(0, 4))
 </script>
 
 <template>

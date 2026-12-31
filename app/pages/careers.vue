@@ -16,7 +16,7 @@ const roles = [
   { title: phrase('Customer Service Representative — Southeast Asia'), team: phrase('Customer'), location: phrase('Singapore / Malaysia / Indonesia / Thailand'), type: phrase('Full-time') },
   { title: phrase('Customer Service Representative — Japan'), team: phrase('Customer'), location: phrase('Japan'), type: phrase('Full-time') },
   { title: phrase('Customer Service Representative — South Korea'), team: phrase('Customer'), location: phrase('South Korea'), type: phrase('Full-time') },
-  { title: phrase('Partnerships Manager (Shopify & SHOPLINE)'), team: phrase('Growth'), location: phrase('Hong Kong'), type: phrase('Full-time') }
+  { title: phrase('Partnerships Manager'), team: phrase('Growth'), location: phrase('Hong Kong'), type: phrase('Full-time') }
 ]
 </script>
 
@@ -25,7 +25,7 @@ const roles = [
     <section class="dots border-b border-border/70 px-4 py-16 sm:py-20">
       <div class="mx-auto max-w-3xl text-center">
         <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('Careers') }}</span>
-        <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('Help small businesses {mark}')"><template #mark><span class="squiggle">{{ tx('get found') }}</span></template></TextParts>
+        <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('Help small businesses {mark}')"><template #mark><span class="squiggle">{{ tx('speak to all of Asia') }}</span></template></TextParts>
         <p class="mt-4 text-base text-muted-foreground sm:text-lg">{{ tx('We are a small, remote-friendly team building the marketing autopilot Asia deserves. Come build it with us.') }}</p>
       </div>
     </section>

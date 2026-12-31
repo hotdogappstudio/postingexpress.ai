@@ -6,7 +6,7 @@ useSeoPage({ path: '/contact', jsonLd: seo => [companyPageLd(site, 'ContactPage'
 
 const channels = [
   { icon: 'chat', title: phrase('Sales & demos'), body: phrase('Questions about plans or a walkthrough for your team.'), email: 'hello@postingexpress.ai' },
-  { icon: 'shield', title: phrase('Customer support'), body: phrase('Help with your account, billing or connected websites.'), email: 'support@postingexpress.ai' },
+  { icon: 'shield', title: phrase('Customer support'), body: phrase('Help with your account, your brands or your posts.'), email: 'support@postingexpress.ai' },
   { icon: 'link', title: phrase('Partnerships & press'), body: phrase('Agencies, platforms, media and integration partners.'), email: 'partners@postingexpress.ai' }
 ]
 

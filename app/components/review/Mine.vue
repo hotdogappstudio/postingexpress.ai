@@ -12,7 +12,8 @@ const { account } = useAuth()
 const { data, status, refresh } = useMyReview()
 const review = computed(() => data.value.review)
 /** The account has not had its thank-you credit yet. */
-const gift = computed(() => data.value.reward === 'open')
+// The thank-you is a scan credit, so there is none while the SEO parts are switched off (see giveReviewReward).
+const gift = computed(() => SEO_FEATURES_LIVE && data.value.reward === 'open')
 /** Extra credits can only be spent on a paid plan (see canUseCredits), so a trial is told when it can use this one. */
 const creditWaits = computed(() => !!account.value && !canUseCredits(account.value.status, account.value.access))
 /**
@@ -82,7 +83,7 @@ async function remove() {
         </div>
       </div>
       <p v-if="review && !notice" class="mb-5 rounded-xl px-4 py-3 text-sm font-semibold" :class="review.status === 'published' ? 'bg-emerald-50 text-emerald-800' : 'bg-secondary text-foreground'">
-        <template v-if="review.status === 'published'">{{ tx('Your review is on our website. Thank you!') }} <NuxtLinkLocale :to="`/customer-stories#review-${review.id}`" class="underline underline-offset-2">{{ tx('See it') }}</NuxtLinkLocale><template v-if="!gift">{{ ' ' + tx('Your account\'s extra full scan credit has been added.') }}</template></template>
+        <template v-if="review.status === 'published'">{{ tx('Your review is on our website. Thank you!') }} <NuxtLinkLocale :to="`/customer-stories#review-${review.id}`" class="underline underline-offset-2">{{ tx('See it') }}</NuxtLinkLocale><template v-if="SEO_FEATURES_LIVE && !gift">{{ ' ' + tx('Your account\'s extra full scan credit has been added.') }}</template></template>
         <template v-else-if="review.status === 'pending'">{{ gift ? tx('Your review is with our team. It shows on our website once they have approved it, and your extra full scan credit is added then. You can still change it below.') : tx('Your review is with our team. It shows on our website once they have approved it. You can still change it below.') }}</template>
         <template v-else>{{ tx('Your review is not shown on our website at the moment. You can change it below and send it again.') }}</template>
         <template v-if="review.source === 'staff'">{{ ' ' + tx('Our team typed it in from the message you sent us: change anything that is not right.') }}</template>

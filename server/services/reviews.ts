@@ -164,6 +164,8 @@ export async function reviewOf(event: H3Event, userId: string): Promise<ReviewRo
  * Never fails the approval it is part of: 'failed' is told to staff, who can add the credit by hand.
  */
 export async function giveReviewReward(event: H3Event, accountId: string): Promise<'given' | 'already' | 'failed'> {
+  // A scan credit is of no use here while the SEO parts are switched off, and the customer is promised none.
+  if (!SEO_FEATURES_LIVE) return 'already'
   try {
     const { data, error } = await useAdminSupabase(event).rpc('grant_reward_credit', { p_user: accountId, p_kind: REVIEW_REWARD.kind, p_ref: REVIEW_REWARD.ref })
     if (error) throw new Error(error.message)

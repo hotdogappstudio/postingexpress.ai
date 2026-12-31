@@ -32,6 +32,8 @@ const nextLine = computed(() => {
   const a = account.value
   if (!a) return ''
   if (a.access === 'grace') return tx('Your last payment failed. Update your card before {date} to keep your account.', { date: fmtDate(a.graceEndsAt) })
+  if (!SEO_FEATURES_LIVE && a.access === 'expired') return tx('Your plan has ended.')
+  if (!SEO_FEATURES_LIVE && a.access === 'free') return tx('You do not have a plan yet.')
   if (a.access === 'expired') return tx('Your plan has ended. Choose a plan below to unlock your dashboard and full scans again.')
   if (a.access === 'free') return tx('You do not have a plan yet. Start your 7-day free trial to run your analysis and unlock your dashboard.')
   // With a promo code on the plan, the next payment is the reduced one (the server only sends the code while it still counts).
@@ -94,6 +96,7 @@ const trialAvailable = computed(() => !events.value.some(e => e.type === 'trial_
 /** Why the rest of the dashboard is locked, for an account without a trial or paid plan. */
 const lockedLine = computed(() => {
   if (!account.value || hasPlan.value) return ''
+  if (!SEO_FEATURES_LIVE) return tx('**Your dashboard is locked.** It opens when your plan starts.')
   if (!can('billing.plan')) return tx('**Your dashboard is locked.** Ask the account owner to start a plan to open it.')
   if (account.value.access === 'expired' || !trialAvailable.value) return tx('**Your dashboard is locked.** Choose a plan below to open it again.')
   return tx('**Your dashboard opens once your 7-day free trial has started.** Choose a plan below and enter your card. Nothing is charged until the trial ends, and you can cancel before then.')
@@ -445,7 +448,7 @@ const startPlan = () => stripeOn.value
             <span class="text-xl font-extrabold">{{ hasPlan ? heldName : tx('No plan') }}</span>
             <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" :class="statusTone">{{ tx(statusLabel) }}</span>
           </p>
-          <p v-if="hasPlan" class="mt-1 text-sm text-muted-foreground">{{ account.billingCycle === 'yearly' ? tx('{price} every year', { price: money(fullPrice) }) : tx('{price} every month', { price: money(fullPrice) }) }} · {{ account.siteLimit > 1 ? tx('{count} websites', { count: account.siteLimit }) : tx('{count} website', { count: account.siteLimit }) }} · {{ account.seatLimit > 1 ? tx('{count} seats', { count: account.seatLimit }) : tx('{count} seat', { count: account.seatLimit }) }}</p>
+          <p v-if="hasPlan" class="mt-1 text-sm text-muted-foreground">{{ account.billingCycle === 'yearly' ? tx('{price} every year', { price: money(fullPrice) }) : tx('{price} every month', { price: money(fullPrice) }) }}<template v-if="SEO_FEATURES_LIVE"> · {{ account.siteLimit > 1 ? tx('{count} websites', { count: account.siteLimit }) : tx('{count} website', { count: account.siteLimit }) }}</template> · {{ account.seatLimit > 1 ? tx('{count} seats', { count: account.seatLimit }) : tx('{count} seat', { count: account.seatLimit }) }}</p>
           <p v-if="hasPlan && account.discount" class="mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-emerald-700">
             <AppIcon name="tag" class="mt-0.5 h-4 w-4 shrink-0" />
             <span v-if="account.discount.duration === 'repeating' && account.discount.endsAt">{{ tx('Promo code {code}: {offer} (payments before {date})', { code: account.discount.code, offer: discountLabel(account.discount, tx), date: fmtDate(account.discount.endsAt) }) }}</span>
@@ -493,7 +496,7 @@ const startPlan = () => stripeOn.value
       </div>
 
       <!-- Change plan (a running plan only). A smaller plan waits for the renewal; see switchQuestion for when each change is charged. -->
-      <div v-if="account.access === 'full' && can('billing.plan') && !inModules" class="mt-5 border-t border-border pt-5">
+      <div v-if="SEO_FEATURES_LIVE && account.access === 'full' && can('billing.plan') && !inModules" class="mt-5 border-t border-border pt-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <p class="text-sm font-extrabold">{{ tx('Change plan') }}</p>
           <div class="inline-flex rounded-full bg-muted p-1 text-xs font-bold">
@@ -526,7 +529,7 @@ const startPlan = () => stripeOn.value
       </div>
       <!-- An account sold in modules: add a module or move one up a size (starts at once), remove one (at the renewal),
            or move between monthly and yearly. A smaller size is set by our team, so the picker does not offer it. -->
-      <div v-else-if="inModules && account.access === 'full' && can('billing.plan')" id="change-plans" class="mt-5 scroll-mt-24 border-t border-border pt-5">
+      <div v-else-if="SEO_FEATURES_LIVE && inModules && account.access === 'full' && can('billing.plan')" id="change-plans" class="mt-5 scroll-mt-24 border-t border-border pt-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <p class="flex items-center gap-2 text-sm font-extrabold">{{ tx('Change my plans') }}</p>
           <div class="inline-flex rounded-full bg-muted p-1 text-xs font-bold">
@@ -543,11 +546,11 @@ const startPlan = () => stripeOn.value
         <p v-else-if="cycleChanges" class="mt-2 text-xs text-muted-foreground">{{ tx('A new billing period starts today: the new price is charged to your card now, minus the unused days of your current period.') }} {{ tx('What you remove ends today.') }}</p>
         <p v-else class="mt-2 text-xs text-muted-foreground">{{ tx('What you add, or move up a size, starts at once and is charged for the days left in your current period. What you remove stays until your renewal day, and nothing is refunded.') }}</p>
       </div>
-      <p v-else-if="hasPlan && account.access === 'full'" class="mt-4 text-xs text-muted-foreground">{{ tx('Ask the account owner if the plan needs to change.') }}</p>
+      <p v-else-if="SEO_FEATURES_LIVE && hasPlan && account.access === 'full'" class="mt-4 text-xs text-muted-foreground">{{ tx('Ask the account owner if the plan needs to change.') }}</p>
     </DashCard>
 
     <!-- An account sold in separate plans, with more than one website: the websites each plan works on (see setCover). -->
-    <DashCard v-if="showCover" id="plan-websites" class="mt-6" :title="tx('Websites of each plan')" :subtitle="tx('Each plan works on as many websites as its own size. Tick the websites each plan works on.')">
+    <DashCard v-if="SEO_FEATURES_LIVE && showCover" id="plan-websites" class="mt-6" :title="tx('Websites of each plan')" :subtitle="tx('Each plan works on as many websites as its own size. Tick the websites each plan works on.')">
       <p v-if="coverNote" :role="coverNote.ok ? 'status' : 'alert'" class="mb-4 rounded-xl px-3.5 py-2.5 text-sm" :class="coverNote.ok ? 'bg-emerald-50 font-medium text-emerald-800' : 'bg-rose-50 font-semibold text-rose-700'">{{ coverNote.text }}</p>
       <div class="grid gap-4 sm:grid-cols-2">
         <div v-for="p in coverPlans" :key="p" class="rounded-2xl bg-muted/50 p-4" :data-cover-plan="p">
@@ -578,7 +581,7 @@ const startPlan = () => stripeOn.value
       </p>
     </DashCard>
 
-    <DashCard v-if="hasPlan && usage?.allowed" class="mt-6" :title="tx('Scans')" :subtitle="usage.prescan ? tx('Your free trial includes 1 full scan and 1 quick refresh.') : tx('How many analyses you can run in a rolling 30 days.')">
+    <DashCard v-if="SEO_FEATURES_LIVE && hasPlan && usage?.allowed" class="mt-6" :title="tx('Scans')" :subtitle="usage.prescan ? tx('Your free trial includes 1 full scan and 1 quick refresh.') : tx('How many analyses you can run in a rolling 30 days.')">
       <ul class="grid gap-3 sm:grid-cols-2">
         <!-- How many questions a full scan asks follows the plan (see AI_SCAN_LIMITS), so the number is the plan's own. -->
         <li v-if="usage.main" class="rounded-2xl bg-muted/50 p-4">
@@ -593,7 +596,7 @@ const startPlan = () => stripeOn.value
       <p v-if="resetText" class="mt-3 text-xs text-muted-foreground">{{ tx('The next slot frees up on {date}.', { date: resetText }) }}</p>
     </DashCard>
 
-    <DashCard v-if="hasPlan && articleUsage?.paid" class="mt-6" :title="tx('AI articles')" :subtitle="tx('Your AI content balance for the coming 30 days.')">
+    <DashCard v-if="SEO_FEATURES_LIVE && hasPlan && articleUsage?.paid" class="mt-6" :title="tx('AI articles')" :subtitle="tx('Your AI content balance for the coming 30 days.')">
       <ul class="grid gap-3 sm:grid-cols-3">
         <li class="rounded-2xl bg-muted/50 p-4">
           <p class="text-xs font-semibold text-muted-foreground">{{ tx('Plan articles left this month') }}</p>
@@ -616,7 +619,7 @@ const startPlan = () => stripeOn.value
       <p v-if="!unlimitedArticles" class="mt-1 text-xs text-muted-foreground">{{ tx('Your plan\'s {quota} articles start again on {date}. Extra credits are used after them and never expire. An article is written once; after that you change the text yourself in the editor.', { quota: articleUsage.quota, date: renewsText }) }}</p>
     </DashCard>
 
-    <DashCard v-if="hasPlan && buttonUses.length" class="mt-6" :title="tx('AI helpers')" :subtitle="allowances.usage.value?.trial ? tx('How often you can use each AI button during your free trial.') : tx('How often you can use each AI button this month. One count for your whole account: every website, page and team member shares it.')">
+    <DashCard v-if="SEO_FEATURES_LIVE && hasPlan && buttonUses.length" class="mt-6" :title="tx('AI helpers')" :subtitle="allowances.usage.value?.trial ? tx('How often you can use each AI button during your free trial.') : tx('How often you can use each AI button this month. One count for your whole account: every website, page and team member shares it.')">
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="a in buttonUses" :key="a.action" class="rounded-2xl bg-muted/50 p-4">
           <p class="text-xs font-semibold text-muted-foreground">{{ tx(a.label) }}</p>
@@ -634,7 +637,7 @@ const startPlan = () => stripeOn.value
     <DashCreditDialog v-if="creditKind" :open="!!creditKind" :kind="creditKind" @close="creditKind = null" @bought="boughtCredits" />
     <!-- Extra credits are not sold with the modules: an account sold in modules only sees this card while it still
          holds credits from before, which stay usable until they are spent. -->
-    <DashCard v-if="hasPlan && usage?.allowed && !usage.prescan && (!inModules || CREDIT_KINDS.some(k => usage!.credits[k] > 0))" class="mt-6" :title="tx('Extra credits')" :subtitle="inModules ? tx('The credits you hold stay usable until they are spent. New credits are not sold with your plan: move up a size to get more every month.') : tx('Run out before the month ends? Buy a one-off pack. It does not change your plan, and unused credits carry over.')">
+    <DashCard v-if="SEO_FEATURES_LIVE && hasPlan && usage?.allowed && !usage.prescan && (!inModules || CREDIT_KINDS.some(k => usage!.credits[k] > 0))" class="mt-6" :title="tx('Extra credits')" :subtitle="inModules ? tx('The credits you hold stay usable until they are spent. New credits are not sold with your plan: move up a size to get more every month.') : tx('Run out before the month ends? Buy a one-off pack. It does not change your plan, and unused credits carry over.')">
       <ul class="grid gap-3 sm:grid-cols-2">
         <li v-for="k in CREDIT_KINDS" :key="k" class="rounded-2xl bg-muted/50 p-4">
           <p class="text-xs font-semibold text-muted-foreground">{{ tx('Extra {items}', { items: tx(CREDITS[k].plural) }) }}</p>
@@ -652,7 +655,13 @@ const startPlan = () => stripeOn.value
       </p>
     </DashCard>
 
-    <DashCard v-if="!hasPlan && can('billing.plan') && can('billing.payment')" class="mt-6" :title="tx('Choose a plan')" :subtitle="tx('New here? Your first plan starts with a 7-day free trial.')">
+    <!-- The prices of PostingExpress are not decided yet, so there is no plan to pick (see app/pages/pricing.vue). -->
+    <DashCard v-if="!SEO_FEATURES_LIVE && !hasPlan" class="mt-6" :title="tx('Our prices are not set yet')">
+      <p class="text-sm text-muted-foreground">{{ tx('You will see the plans here before anyone is asked to pay. Nothing is charged until you choose one.') }}</p>
+      <NuxtLinkLocale to="/contact" class="mt-3 inline-flex text-sm font-bold text-primary hover:underline">{{ tx('Contact us') }}</NuxtLinkLocale>
+    </DashCard>
+
+    <DashCard v-if="SEO_FEATURES_LIVE && !hasPlan && can('billing.plan') && can('billing.payment')" class="mt-6" :title="tx('Choose a plan')" :subtitle="tx('New here? Your first plan starts with a 7-day free trial.')">
       <div class="inline-flex rounded-full bg-muted p-1 text-xs font-bold">
         <button v-for="c in (['monthly', 'yearly'] as const)" :key="c" type="button" class="rounded-full px-3.5 py-1.5 capitalize transition" :class="cycle === c ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground'" @click="cycle = c">{{ cycleWord(c) }}</button>
       </div>

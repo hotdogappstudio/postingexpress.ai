@@ -637,7 +637,7 @@ watch([boxOpen, step], ([open, now]) => {
 
 onMounted(() => {
   if (!host) {
-    navigateTo('/free-check', { replace: true })
+    navigateTo(SEO_FEATURES_LIVE ? '/free-check' : '/start', { replace: true })
     return
   }
   // The pick made on the price cards of the home page or /pricing is the one this box opens with.
@@ -789,7 +789,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <p v-if="!checking" class="hidden text-center lg:block">
-          <NuxtLinkLocale to="/free-check" class="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{{ tx('Check another website') }}</NuxtLinkLocale>
+          <NuxtLinkLocale :to="SEO_FEATURES_LIVE ? '/free-check' : '/start'" class="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{{ tx('Check another website') }}</NuxtLinkLocale>
         </p>
         </div>
 
@@ -841,7 +841,7 @@ onBeforeUnmount(() => {
         <!-- After the last box of the result: the two pages that explain the product, for a visitor who is not sure yet. -->
         <QuickExplore v-if="!checking" />
         <p v-if="!checking" class="text-center lg:hidden">
-          <NuxtLinkLocale to="/free-check" class="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{{ tx('Check another website') }}</NuxtLinkLocale>
+          <NuxtLinkLocale :to="SEO_FEATURES_LIVE ? '/free-check' : '/start'" class="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{{ tx('Check another website') }}</NuxtLinkLocale>
         </p>
         </div>
       </div>

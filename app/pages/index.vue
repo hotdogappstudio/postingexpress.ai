@@ -75,7 +75,7 @@ const colour = 'bg-gradient-to-r from-violet-700 via-primary to-fuchsia-500 bg-c
       </h1>
       <p class="rise rise-2 mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg"><PageText :text="t('heroIntro')" /></p>
       <div class="rise rise-3 mt-8 flex flex-wrap items-center justify-center gap-3">
-        <NuxtLinkLocale to="/free-check" class="inline-flex h-12 items-center rounded-full bg-primary px-8 font-bold text-white shadow-pop transition hover:-translate-y-0.5 sm:px-10">{{ t('heroButton') }}</NuxtLinkLocale>
+        <NuxtLinkLocale to="/start" class="inline-flex h-12 items-center rounded-full bg-primary px-8 font-bold text-white shadow-pop transition hover:-translate-y-0.5 sm:px-10">{{ t('heroButton') }}</NuxtLinkLocale>
         <a href="#how" class="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-white px-6 font-bold transition hover:bg-secondary">{{ t('heroHow') }}<AppIcon name="arrow" class="h-4 w-4" /></a>
       </div>
       <p class="mt-5 flex items-center justify-center gap-1.5 text-sm text-muted-foreground"><AppIcon name="shield" class="h-4 w-4 shrink-0 text-emerald-600" />{{ t('heroNote') }}</p>
@@ -201,7 +201,7 @@ const colour = 'bg-gradient-to-r from-violet-700 via-primary to-fuchsia-500 bg-c
         <div class="absolute inset-0 -z-10 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-zinc-950/60"></div>
         <h2 class="mx-auto max-w-3xl text-balance text-3xl font-extrabold tracking-tight sm:text-5xl">{{ t('ctaTitle') }}</h2>
         <p class="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg"><PageText :text="t('ctaText')" bold="" /></p>
-        <NuxtLinkLocale to="/free-check" class="mt-8 inline-flex h-12 items-center rounded-full bg-primary px-10 font-bold text-white shadow-pop transition hover:-translate-y-0.5">{{ t('ctaButton') }}</NuxtLinkLocale>
+        <NuxtLinkLocale to="/start" class="mt-8 inline-flex h-12 items-center rounded-full bg-primary px-10 font-bold text-white shadow-pop transition hover:-translate-y-0.5">{{ t('ctaButton') }}</NuxtLinkLocale>
       </div>
     </section>
   </main>

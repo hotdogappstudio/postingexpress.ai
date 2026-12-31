@@ -58,6 +58,8 @@ test('each tab names the modules decided for it', () => {
     ads: [],
     pr: [],
     reports: ['scan', 'content'],
+    channels: [],
+    autopilot: [],
     apps: [],
     settings: []
   })

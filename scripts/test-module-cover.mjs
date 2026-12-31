@@ -686,7 +686,7 @@ await test('the pages of a tab, the left menu, Home and the list of websites do 
 await test('Plan & billing: the websites of each plan, for whoever may change the plan, once there is more than one website', () => {
   const page = read('app/pages/app/billing.vue')
   assert.match(page, /const showCover = computed\(\(\) => inModules\.value && hasPlan\.value && can\('billing\.plan'\) && auth\.sites\.value\.length > 1 && coverPlans\.value\.length > 0\)/)
-  assert.match(page, /<DashCard v-if="showCover" id="plan-websites"/)
+  assert.match(page, /<DashCard v-if="SEO_FEATURES_LIVE && showCover" id="plan-websites"/)
   assert.match(page, /const coverPlans = computed\(\(\) => COVER_PLANS\.filter\(p => !!account\.value\?\.modules\[p\]\)\)/, 'one list for each plan the account holds')
   assert.match(page, /tx\('\{used\} of \{limit\} websites', coverRoom\(p\)\)/)
   assert.match(page, /<input :key="coverDrawn" type="checkbox"[^>]*:checked="!!s\.cover\?\.\[p\]" :disabled="!!busy \|\| coverFixed\(s, p\)"/)

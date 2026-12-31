@@ -20,7 +20,10 @@ export const SEO_PAGES = [
   // Not SEO, but it only turns articles into posts. Channels and campaigns take its place (docs/ROADMAP.md, steps 5 to 8).
   '/app/social',
   // Public website. /integrations comes back with the first social network, /learn with the first guide about posting.
-  '/results', '/research', '/tools', '/learn', '/integrations', '/changelog', '/dashboard'
+  '/results', '/research', '/tools', '/learn', '/integrations', '/changelog', '/dashboard',
+  // The SEO website check. "Get started" is /start now. /scan stays open by its address: it holds the only sign-up with a
+  // plan until the new one is built, and nothing on the website links to it.
+  '/free-check'
 ] as const
 
 /** Closed below the address only: /customer-stories (the reviews) stays, the SEO studies under it do not. */

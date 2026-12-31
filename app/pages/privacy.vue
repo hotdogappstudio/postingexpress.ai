@@ -5,9 +5,9 @@ import type { ArticleSection } from '~/utils/article'
 useSeoPage({ path: '/privacy' })
 
 // The day this page was last changed, written the way the reader's language writes dates ("December 1, 2026" in English).
-const updated = computed(() => new Date('2026-12-18T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
+const updated = computed(() => new Date(SEO_FEATURES_LIVE ? '2026-12-18T00:00:00Z' : '2026-12-31T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
 
-const sections: ArticleSection[] = [
+const sectionsSeo: ArticleSection[] = [
   {
     id: 'intro',
     title: phrase('Who we are'),
@@ -93,6 +93,37 @@ const sections: ArticleSection[] = [
     paragraphs: [phrase('We may update this policy from time to time. If changes are significant, we will notify you by email or in the app before they take effect.')]
   }
 ]
+
+// PostingExpress itself (31 December 2026): what the social media product collects and does. The Google part is about
+// connections that are switched off (shared/utils/seoFeatures.ts), so it is left out. When people can connect their
+// social media accounts, this page must say what is read and kept from them, before that opens.
+const POSTING: Record<string, Partial<ArticleSection>> = {
+  intro: { paragraphs: [
+    phrase('PostingExpress.ai ("we", "us") helps businesses write, approve and plan social media posts. This policy explains what personal data we collect, why we collect it, and the choices you have. It applies to postingexpress.ai and our web app.'),
+    phrase('If you have questions, contact our privacy team at support@postingexpress.ai.')
+  ] },
+  collect: { bullets: [
+    phrase('Account information: your name, email address, company name and password (stored hashed)'),
+    phrase('Login information from third-party services: if you log in with Facebook, LINE, Naver or Google, we receive your name and email address from that service to create and sign in to your account. We do not post on your behalf or read your friends or messages'),
+    phrase('Billing information: processed by our payment provider; we never store full card numbers'),
+    phrase('Brand information: what you tell us about your brands, the photos you upload, your campaigns and posts, and the public pages of a website you ask us to read'),
+    phrase('Usage data: pages you visit in our app, features you use, device and browser type, and IP address'),
+    phrase('Communications: messages you send to our support team')
+  ] },
+  use: { bullets: [
+    phrase('To provide the service: read the website you name, and write and plan posts and pictures for your brands'),
+    phrase('To send product updates and service notices'),
+    phrase('To process payments and prevent fraud'),
+    phrase('To improve our product'),
+    phrase('To comply with legal obligations')
+  ] },
+  sharing: { paragraphs: [
+    phrase('We share data only with service providers who help us run PostingExpress.ai, such as cloud hosting, payment processing, email delivery and AI model providers, under contracts that require them to protect it. We may also disclose data when required by law or as part of a merger or acquisition.'),
+    phrase('When you ask the AI to read, write or make a picture, the brand information and photos it needs are sent to an AI model provider.')
+  ] },
+  retention: { paragraphs: [phrase('We keep account data for as long as your account is active and for up to 90 days after closure, unless the law requires longer (for example, invoices). Data is encrypted in transit (HTTPS/TLS) and at rest, and access is limited to staff who need it.')] }
+}
+const sections = SEO_FEATURES_LIVE ? sectionsSeo : sectionsSeo.filter(s => s.id !== 'google').map(s => ({ ...s, ...POSTING[s.id] }))
 </script>
 
 <template>

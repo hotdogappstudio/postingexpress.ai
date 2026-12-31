@@ -131,7 +131,7 @@ const statusText = (s: TeamMember['status']) => s === 'active' ? tx('Active') : 
         <div class="mt-2 h-2 overflow-hidden rounded-full bg-white">
           <div class="h-full rounded-full" :class="seatsFull ? 'bg-amber-400' : 'bg-primary'" :style="{ width: `${Math.min(100, team.seatsUsed / team.seatLimit * 100)}%` }" />
         </div>
-        <p class="mt-1.5 text-xs text-muted-foreground">{{ tx('Explore 1 seat · Growth 3 seats · Accelerate 6 seats. Turned-off people do not use a seat.') }}</p>
+        <p class="mt-1.5 text-xs text-muted-foreground">{{ SEO_FEATURES_LIVE ? tx('Explore 1 seat · Growth 3 seats · Accelerate 6 seats. Turned-off people do not use a seat.') : tx('Turned-off people do not use a seat.') }}</p>
       </div>
       <div class="flex gap-2">
         <NuxtLink v-if="seatsFull" to="/app/billing" class="inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-bold hover:bg-white">{{ tx('Upgrade for more seats') }}</NuxtLink>
@@ -171,7 +171,7 @@ const statusText = (s: TeamMember['status']) => s === 'active' ? tx('Active') : 
           </select>
         </label>
       </div>
-      <p class="mb-2 mt-4 text-xs font-bold text-muted-foreground">{{ tx('What they can do (everyone can see the dashboard and reports)') }}</p>
+      <p class="mb-2 mt-4 text-xs font-bold text-muted-foreground">{{ SEO_FEATURES_LIVE ? tx('What they can do (everyone can see the dashboard and reports)') : tx('What they can do (everyone can look at everything)') }}</p>
       <SettingsPermissionPicker :model-value="invite.permissions" @update:model-value="setInvitePerms" />
       <div class="mt-4 flex gap-2">
         <button type="submit" :disabled="!!busy" class="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-white disabled:opacity-60">

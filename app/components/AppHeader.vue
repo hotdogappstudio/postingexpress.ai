@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
         </template>
         <template v-else>
           <NuxtLink to="/login" class="whitespace-nowrap px-3 text-sm font-semibold text-muted-foreground hover:text-foreground">{{ tx('Log in') }}</NuxtLink>
-          <NuxtLinkLocale to="/free-check" class="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-5 text-sm font-bold text-white shadow-pop transition hover:-translate-y-0.5">{{ tx('Try it free') }}</NuxtLinkLocale>
+          <NuxtLinkLocale to="/start" class="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-5 text-sm font-bold text-white shadow-pop transition hover:-translate-y-0.5">{{ tx('Get started') }}</NuxtLinkLocale>
         </template>
       </div>
 
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
       </template>
       <template v-else>
         <NuxtLink to="/login" class="mt-2 flex h-11 items-center justify-center rounded-full border border-border bg-white font-bold" @click="mobileOpen = false">{{ tx('Log in') }}</NuxtLink>
-        <NuxtLinkLocale to="/free-check" class="mt-2 flex h-11 items-center justify-center rounded-full bg-primary font-bold text-white" @click="mobileOpen = false">{{ tx('Try it free') }}</NuxtLinkLocale>
+        <NuxtLinkLocale to="/start" class="mt-2 flex h-11 items-center justify-center rounded-full bg-primary font-bold text-white" @click="mobileOpen = false">{{ tx('Get started') }}</NuxtLinkLocale>
       </template>
       <!-- Share the page being read, for phones: the same buttons as in the top bar. Last in the menu, so the buttons
            above stay where they were. -->

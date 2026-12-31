@@ -2,7 +2,7 @@
 definePageMeta({ middleware: 'guest' })
 useSeoMeta({
   title: tx('Log in — PostingExpress.ai'),
-  description: tx('Log in to your PostingExpress.ai account to see your Google rankings, AI mentions, articles and to-do list.')
+  description: tx('Log in to your PostingExpress.ai account to write, approve and plan your social media posts.')
 })
 
 const route = useRoute()
@@ -93,7 +93,7 @@ const resumeScanTo = computed(() => resumeScanHost.value
   : null)
 
 onMounted(() => {
-  resumeScanHost.value = readStoredScanHost()
+  if (SEO_FEATURES_LIVE) resumeScanHost.value = readStoredScanHost()
   // ?continue=google: they tapped Google inside an in-app browser and this page was opened again for them.
   if (route.query[CONTINUE_LOGIN_PARAM] === 'google') {
     const google = authProviders.find(p => p.id === 'google')
@@ -110,7 +110,7 @@ onMounted(() => {
       <div class="text-center">
         <span class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-primary"><AppIcon name="lock" class="h-6 w-6" /></span>
         <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ tx('Welcome back') }}</h1>
-        <p class="mt-2 text-muted-foreground">{{ tx('Log in to see how your website is growing.') }}</p>
+        <p class="mt-2 text-muted-foreground">{{ tx('Log in to write and plan your posts.') }}</p>
       </div>
 
       <div class="mt-8 rounded-3xl border border-border bg-white p-6 shadow-soft sm:p-8">
@@ -167,7 +167,7 @@ onMounted(() => {
         </form>
 
         <p class="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-          {{ tx('By continuing with Google, LINE, Facebook or Naver, you agree that PostingExpress.ai may receive your name and email address from that service to create and sign in to your account, and to send you account and report emails.') }}
+          {{ tx('By continuing with Google, LINE, Facebook or Naver, you agree that PostingExpress.ai may receive your name and email address from that service to create and sign in to your account, and to send you emails about your account.') }}
           <PageText :text="tx('See our [Privacy Policy](/privacy) and [Terms](/terms).')" link="underline" />
         </p>
       </div>
@@ -177,7 +177,7 @@ onMounted(() => {
       </p>
       <p class="mt-6 text-center text-sm text-muted-foreground" :class="resumeScanTo && 'mt-3'">
         {{ tx('New to PostingExpress.ai?') }}
-        <NuxtLinkLocale to="/free-check" class="font-bold text-primary hover:underline">{{ tx('Start your 7-day free trial') }}</NuxtLinkLocale>
+        <NuxtLinkLocale to="/start" class="font-bold text-primary hover:underline">{{ tx('Get started') }}</NuxtLinkLocale>
       </p>
     </div>
   </main>

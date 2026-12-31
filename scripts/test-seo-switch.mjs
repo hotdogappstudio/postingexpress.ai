@@ -26,10 +26,10 @@ const pages = files('app/pages').map(pageAddress)
 const closed = pages.filter(p => s.seoPageClosed(p, false)).sort()
 assert.deepEqual(closed, [
   '/app/ai-visibility', '/app/apps', '/app/content', '/app/content/x', '/app/local', '/app/pr', '/app/report/x', '/app/reports', '/app/seo', '/app/social', '/app/traffic',
-  '/changelog', '/customer-stories/x', '/dashboard', '/integrations', '/learn', '/learn/how-we-benchmark', '/learn/how-we-test', '/learn/primary-sources', '/learn/x',
+  '/changelog', '/customer-stories/x', '/dashboard', '/free-check', '/integrations', '/learn', '/learn/how-we-benchmark', '/learn/how-we-test', '/learn/primary-sources', '/learn/x',
   '/research', '/research/x', '/results', '/tools', '/tools/internal-link-tools', '/tools/llms-txt-generator', '/tools/robots-checker', '/tools/schema-generator'
 ])
-for (const open of ['/', '/app', '/app/brands', '/app/brands/x', '/app/campaigns', '/app/campaigns/x', '/app/approvals', '/app/calendar', '/app/billing', '/app/settings', '/app/review', '/pricing', '/login', '/scan', '/free-check', '/customer-stories', '/admin/articles', '/admin/editor/x']) {
+for (const open of ['/', '/app', '/app/brands', '/app/brands/x', '/app/campaigns', '/app/campaigns/x', '/app/approvals', '/app/calendar', '/app/billing', '/app/settings', '/app/review', '/pricing', '/login', '/scan', '/start', '/how-it-works', '/languages', '/faq', '/about', '/app/channels', '/app/autopilot', '/customer-stories', '/admin/articles', '/admin/editor/x']) {
   assert.ok(pages.includes(open), `${open} is a page`)
   assert.equal(s.seoPageClosed(open, false), false, `${open} stays open`)
 }
@@ -78,11 +78,23 @@ console.log('✓ their timed jobs are called and do nothing: no cost, no email')
 // ---------- The left menu ----------
 Object.assign(globalThis, { phrase: s.phrase, BUSINESS_PROFILE_LIVE: false, AI_PR_LIVE: false, socialTabReady: () => false, SEO_FEATURES_LIVE: s.SEO_FEATURES_LIVE, seoPageClosed: s.seoPageClosed })
 const dash = await load("export * from './app/utils/dashboard.ts'", 'dashboard')
-assert.deepEqual(dash.shownHubs.map(h => h.id), ['home', 'brands', 'campaigns', 'approvals', 'calendar', 'social', 'ads', 'settings'])
-assert.ok(dash.shownHubs.find(h => h.id === 'social').soon, 'Social is greyed out: its old page is closed')
+assert.deepEqual(dash.shownHubs.map(h => h.id), ['home', 'brands', 'campaigns', 'approvals', 'calendar', 'channels', 'autopilot', 'settings'])
+for (const id of ['channels', 'autopilot']) assert.ok(dash.shownHubs.find(h => h.id === id).soon, `${id} is greyed out: it is not built yet`)
 assert.ok(dash.dashHubs.length > dash.shownHubs.length, 'the closed tabs are kept in the code')
 for (const h of dash.shownHubs) assert.doesNotMatch(JSON.stringify([h.label, h.blurb, h.sections]), /SEO|scan|Google Search|website/i, h.id)
-console.log('✓ the left menu shows Home, Brands, Campaigns, Approvals, Calendar, Social (coming soon), Ads (coming soon) and Settings')
+console.log('✓ the left menu shows Home, Brands, Campaigns, Approvals, Calendar, Channels (coming soon), Autopilot (coming soon) and Settings')
+
+// ---------- The words a visitor or customer reads: nothing is left of the SEO product ----------
+// Only what is shown with the switch off: the closed branches keep their words for the day the owner decides.
+const OLD_WORDS = /\bSEO\b|\bGEO\b|\bscan(s|ned)?\b|\barticles?\b|\bbacklink|\brankings?\b|ChatGPT|Google (Search|Analytics)|AI visibility|free trial|Shopify/i
+for (const file of ['app/pages/how-it-works.vue', 'app/pages/languages.vue', 'app/pages/start.vue', 'app/pages/about.vue', 'app/pages/faq.vue', 'app/pages/pricing.vue', 'app/pages/contact.vue', 'app/pages/index.vue', 'app/components/PageCta.vue', 'app/components/NextPages.vue', 'shared/pages/home.ts', 'shared/pages/faq.ts', 'app/pages/app/channels.vue', 'app/pages/app/autopilot.vue', ...files('app/pages/app/brands'), ...files('app/pages/app/campaigns')]) {
+  for (const [, words] of read(file).matchAll(/(?:tx|phrase)\('((?:[^'\\]|\\.)*)'|(?:^|[ {(,])(?:q|a|title|body|text): '((?:[^'\\]|\\.)*)'/gm)) if (words) assert.doesNotMatch(words, OLD_WORDS, file)
+}
+const { SITE_PAGES } = await load("export * from './shared/utils/sitePages.ts'", 'pages')
+for (const p of SITE_PAGES.filter(p => !s.seoPageClosed(p.path, false))) assert.doesNotMatch([p.name, p.summary, p.title, p.description].join(' '), OLD_WORDS, p.path)
+assert.ok(!SITE_PAGES.some(p => !s.seoPageClosed(p.path, false) && /\{/.test(p.title + p.description)), 'no title waits for a price')
+for (const file of ['app/components/AppHeader.vue', 'app/components/PageCta.vue', 'app/pages/index.vue', 'app/pages/login.vue']) assert.ok(read(file).includes('to="/start"') || read(file).includes("'/start'"), `${file} leads to /start`)
+console.log('✓ the public pages, their search titles and the new dashboard pages no longer speak of SEO, scans, articles or a free trial')
 
 // ---------- What Google and AI assistants are told ----------
 for (const file of ['server/routes/sitemap.xml.get.ts', 'server/routes/llms-full.txt.get.ts']) assert.match(read(file), /SEO_FEATURES_LIVE|seoPageClosed/, file)

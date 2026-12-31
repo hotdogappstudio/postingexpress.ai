@@ -317,7 +317,7 @@ test('the visitor sees the suggestion whether or not it could be kept', () => {
   // page, but a large one in the middle of the Pricing page, twice: above the price cards and under the compare
   // chart, only where the new plans are sold. The home page has a large button that opens that chart.
   assert.ok(!/Help me choose my plan'\)|<PlanSurvey\b/.test(cards), 'no button in the price cards')
-  const pricing = read('app/pages/pricing.vue')
+  const pricing = read('app/components/SeoPricing.vue')
   assert.ok(/<PlanSurveyButton v-if="modules" :billing="billing"[^>]*\/>\s*<PricingCards v-model:billing="billing" \/>/.test(pricing), 'above the price cards')
   assert.ok(/<PlanCompare :billing="billing" class="mt-8" \/>[^]{0,400}<PlanSurveyButton v-if="modules" :billing="billing"/.test(pricing), 'under the compare chart')
   assert.equal((pricing.match(/<PlanSurveyButton\b/g) ?? []).length, 2)

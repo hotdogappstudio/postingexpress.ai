@@ -153,7 +153,7 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
     ]
   },
   {
-    label: phrase('Create & promote'),
+    label: SEO_FEATURES_LIVE ? phrase('Create & promote') : phrase('Create & post'),
     hubs: [
       // Open to every account, like Brands.
       { id: 'campaigns', label: phrase('Campaigns'), to: '/app/campaigns', icon: 'pen', tone: 'bg-rose-100 text-rose-700', beta: true, blurb: phrase('Posts for every market and network, from one idea'), sections: [] },
@@ -213,6 +213,10 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
   {
     label: phrase('Manage'),
     hubs: [
+      // Not built yet (docs/ROADMAP.md, step 8 and stage 2): shown greyed out, so people see where posting will be.
+      // Each has a page that only says so, for an account the owner tries new tabs on (see useEarlyTabs).
+      { id: 'channels', label: phrase('Channels'), to: '/app/channels', icon: 'link', tone: 'bg-indigo-100 text-indigo-700', soon: true, beta: true, blurb: phrase('Your social media accounts, ready to post to'), sections: [] },
+      { id: 'autopilot', label: phrase('Autopilot'), to: '/app/autopilot', icon: 'bolt', tone: 'bg-orange-100 text-orange-700', soon: true, beta: true, blurb: phrase('The tasks you let run by themselves'), sections: [] },
       {
         id: 'reports', label: phrase('Reports'), to: '/app/reports', icon: 'report', tone: 'bg-lime-100 text-lime-800',
         blurb: phrase('Share progress with your team or clients'),
@@ -249,10 +253,10 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
 export const dashHubs = dashGroups.flatMap(g => g.hubs)
 /**
  * What the left menu and "Jump to a tool" show: everything above without the switched-off SEO tabs (see
- * shared/utils/seoFeatures.ts). Social stays, greyed out as "Coming soon", because posting is what comes next.
+ * shared/utils/seoFeatures.ts). Ads is a much later step, so it is left out as well: Channels and Autopilot come first.
  */
 export const shownGroups = dashGroups
-  .map(g => ({ ...g, hubs: g.hubs.filter(h => h.id === 'social' || !seoPageClosed(h.to)) }))
+  .map(g => ({ ...g, hubs: g.hubs.filter(h => !seoPageClosed(h.to) && (SEO_FEATURES_LIVE || h.id !== 'ads')) }))
   .filter(g => g.hubs.length)
 export const shownHubs = shownGroups.flatMap(g => g.hubs)
 export const findHub = (id: string) => dashHubs.find(h => h.id === id)!

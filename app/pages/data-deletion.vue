@@ -5,7 +5,7 @@ import type { ArticleSection } from '~/utils/article'
 useSeoPage({ path: '/data-deletion' })
 
 // The day this page was last changed, written the way the reader's language writes dates ("December 7, 2026" in English).
-const updated = computed(() => new Date('2026-12-29T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
+const updated = computed(() => new Date(SEO_FEATURES_LIVE ? '2026-12-29T00:00:00Z' : '2026-12-31T00:00:00Z').toLocaleDateString(uiTag('en-US'), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
 
 const sections: ArticleSection[] = [
   {
@@ -25,8 +25,9 @@ const sections: ArticleSection[] = [
     title: phrase('What we delete'),
     bullets: [
       phrase('Your account, profile and login details, including the name and email we received from Facebook, LINE, Naver or Google'),
-      phrase('Your connected websites, scan reports, articles, rankings and reports'),
-      phrase('Connections to services such as Google Search Console, Google Analytics, Google Business Profile and your website platform')
+      ...(SEO_FEATURES_LIVE
+        ? [phrase('Your connected websites, scan reports, articles, rankings and reports'), phrase('Connections to services such as Google Search Console, Google Analytics, Google Business Profile and your website platform')]
+        : [phrase('Your brands, campaigns, posts and pictures, and what was read from your website')])
     ]
   },
   {
@@ -66,7 +67,6 @@ Please delete my PostingExpress.ai account and all personal data you hold about 
 Account email: [the email address on your account]
 Name on the account: [your name]
 How I log in: [Email and password / Google / Facebook / LINE / Naver]
-Website(s) connected: [for example yourshop.com]
 
 I understand that this cannot be undone, and that you may reply to confirm it is me before deleting anything.
 

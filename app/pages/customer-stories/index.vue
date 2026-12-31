@@ -114,8 +114,9 @@ onMounted(async () => {
       </div>
     </section>
 
-    <PageCta :title="tx('Write your own success story')" :body="tx('Join small businesses across Asia growing on Google and AI with PostingExpress.ai.')">
-      <template #above>
+    <PageCta :title="tx('Your next post starts with one idea')" :body="tx('Tell us what is new in your business, and get posts for every market you sell to. You approve each one.')">
+      <!-- The mascot says thank you only once there is a review to be thankful for. -->
+      <template v-if="summary.count" #above>
         <!-- Extended empty space with a large upper-body mascot speaking a 5-star thank-you bubble above the purple box. -->
         <div class="mx-auto mt-12 flex flex-col items-center px-2 sm:mt-20 print:hidden">
           <div class="relative mb-5 max-w-sm rounded-3xl border border-border bg-white px-7 py-5 text-center shadow-soft sm:mb-6 sm:max-w-lg sm:px-10 sm:py-6">

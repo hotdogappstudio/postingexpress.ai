@@ -38,8 +38,10 @@ One switch does this: `SEO_FEATURES_LIVE` in `shared/utils/seoFeatures.ts` (off)
 | Page | Group | Advice |
 |---|---|---|
 | Home, About, Contact, Careers, Languages, Login and password pages, Join, Terms, Privacy, Cancellation policy, Data deletion, Email pages, Payment | Keep | |
-| Pricing, How it works, FAQ | Keep, **words still to rewrite** | They still describe parts of the SEO product. Step 10 |
-| `/free-check`, `/scan` | Open **for now** | Signing up goes through them. Closed when `/start` works (step 4) |
+| Pricing, How it works, FAQ, Languages, About | Keep, rewritten for social posts on 31 December 2026 | The Pricing page of the SEO plans is kept as `app/components/SeoPricing.vue`: remove at the end. The old words of the others are in the git history |
+| Terms, Privacy, Cancellation, Data deletion | Keep, with a version for social posts | The SEO version is still in the same files, behind the switch |
+| `/free-check` | Closed on 31 December 2026 | "Get started" is `/start` now |
+| `/scan` | Open by its address only, nothing links to it | It holds the only sign-up with a plan. Closed when the new sign-up works |
 | `/customer-stories` | Decide later | The reviews stay. The SEO studies under it are separate |
 | `/newsletter` | Decide later | Keep: useful for any product |
 | `/learn` | Separate now, decide later | All guides are about SEO. The page itself is good: reopen it with the first guide about posting |

@@ -34,8 +34,8 @@ export const homeText: PageTextDef = {
         pageLine('langLabel', 'Small line above the moving row of languages', 'Speak to your customers in'),
         pageLine('statLanguages', 'First box: large words', '{languages} languages', { help: '{languages} is counted from the languages of the website.' }),
         pageLine('statLanguagesText', 'First box: line under them', 'From Japanese and Korean to Thai and Vietnamese'),
-        pageLine('statNetworks', 'Second box: large words', '2 networks first'),
-        pageLine('statNetworksText', 'Second box: line under them', 'Instagram and Facebook Pages')
+        pageLine('statNetworks', 'Second box: large words', '4 networks first'),
+        pageLine('statNetworksText', 'Second box: line under them', 'Instagram, Facebook Pages, Threads and X')
       ]
     },
     {
@@ -58,7 +58,7 @@ export const homeText: PageTextDef = {
           { title: 'Tell us about your brand', body: 'What you sell, who buys it and how you like to sound.' },
           { title: 'Give us one idea', body: 'A new product, an offer or an event. Add your own photos.' },
           { title: 'Check and approve', body: 'Read each post, change any word and approve the ones you like.' },
-          { title: 'Pick a date', body: 'Your posts wait on a calendar and go out when you choose.' }
+          { title: 'Pick a date', body: 'Put each post on your calendar, and post it when the day comes.' }
         ], { fixed: true, help: 'Each step has its own icon, so there are always four.' })
       ]
     },
@@ -78,7 +78,7 @@ export const homeText: PageTextDef = {
           { q: 'What do I get?', a: 'Posts written for each country and social network you choose, all in one dashboard where you can edit and approve them.' },
           { q: 'Will anything be posted without my OK?', a: 'No. Every post waits until you approve it.' },
           { q: 'Is it just translation?', a: 'No. Each post is written again for the people in that market, in the tone and words they use. The facts about your product stay the same.' },
-          { q: 'Which social networks can I use?', a: 'We are starting with Instagram and Facebook Pages, and more will follow. For any other network, you can copy your post and publish it yourself.' },
+          { q: 'Which social networks can I use?', a: 'It writes for Instagram, Facebook Pages, Threads and X. Today you copy each post and publish it yourself. Posting straight to your accounts is coming.' },
           { q: 'Could the AI get facts about my products wrong?', a: 'It is told to use only the facts you give it. AI can still make mistakes, so you check every post before it goes out.' },
           { q: 'Do I need design or tech skills?', a: 'No. If you can write a message, you can use PostingExpress.ai.' }
         ])

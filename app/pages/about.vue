@@ -15,17 +15,16 @@ useSeoPage({
 const people = EDITORIAL_TEAM
 
 const values = [
-  { icon: 'chat', title: phrase('Plain English first'), body: phrase('No jargon, no 50-page reports. If a shop owner cannot understand it in 30 seconds, we rewrite it.') },
-  { icon: 'globe', title: phrase('Local, not translated'), body: phrase('We use the words your customers use when they search online.') },
-  { icon: 'shield', title: phrase('Honest results'), body: phrase('No fake traffic, no spammy links, no tricks that get you penalised. Just steady, real growth.') },
-  { icon: 'wallet', title: phrase('Fair for small businesses'), body: phrase('Agency-level work at a price a café or a one-person online shop can afford.') }
+  { icon: 'chat', title: phrase('Plain English first'), body: phrase('No jargon. If a shop owner cannot understand it in 30 seconds, we rewrite it.') },
+  { icon: 'globe', title: phrase('Local, not translated'), body: phrase('Each market gets its own words, the ones people there really use.') },
+  { icon: 'shield', title: phrase('You have the last word'), body: phrase('The AI writes, you decide. Nothing goes out without your OK.') },
+  { icon: 'check', title: phrase('Only true things'), body: phrase('Posts are written from the facts you give us. No made-up reviews, numbers or promises.') }
 ]
 
 const stats = [
   { value: COMPANY.founded, label: phrase('Founded in Hong Kong') },
-  { value: languages.length.toLocaleString(uiTag()), label: phrase('Article language options') },
-  { value: '8', label: phrase('Cities with local support') },
-  { value: '24/7', label: phrase('Working on your growth') }
+  { value: languages.length.toLocaleString(uiTag()), label: phrase('Languages to post in') },
+  { value: POST_NETWORK_IDS.length.toLocaleString(uiTag()), label: phrase('Social networks to write for') }
 ]
 
 const supportCities = [
@@ -47,7 +46,7 @@ const supportCities = [
         <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('About PostingExpress.ai') }}</span>
         <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('Marketing help for the {mark}')"><template #mark><span class="squiggle">{{ tx('shops we love') }}</span></template></TextParts>
         <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {{ tx('We started PostingExpress.ai because the flower shops, coffee roasters and family brands around us were great at what they do — and invisible online.') }}
+          {{ tx('PostingExpress.ai helps small businesses speak to customers all over Asia, without a marketing team.') }}
         </p>
       </div>
     </section>
@@ -72,16 +71,16 @@ const supportCities = [
         <div class="flex flex-col rounded-3xl border border-border bg-white p-8 lg:col-span-3">
           <h2 class="text-2xl font-extrabold">{{ tx('Our story') }}</h2>
           <p class="mt-4 text-base leading-relaxed text-muted-foreground">
-            {{ tx('Our founders spent years running SEO for big brands. Meanwhile, friends with small businesses kept asking the same question: "Why does nobody find my website?" Agencies wanted thousands of dollars a month, and English-only tools did not understand their customers.') }}
+            {{ tx('A small shop can sell to Japan, Taiwan and Thailand at the same time. But each country reads another language, likes another tone and uses social media in its own way.') }}
           </p>
           <p class="mt-4 text-base leading-relaxed text-muted-foreground">
-            {{ tx('Then AI assistants arrived, and the problem got bigger: now customers ask ChatGPT for recommendations, and small shops were not part of the answer. So we built PostingExpress.ai — an autopilot that does the work of a whole marketing team, in the languages Asia actually speaks.') }}
+            {{ tx('Writing all those posts takes hours that a shop owner does not have. So we are building PostingExpress.ai: you give one idea, it writes a post for each market, and you decide what goes out.') }}
           </p>
         </div>
         <div class="flex flex-col rounded-3xl border border-border bg-primary p-8 text-white lg:col-span-2">
           <h2 class="text-2xl font-extrabold">{{ tx('Our mission') }}</h2>
           <p class="mt-4 text-base leading-relaxed text-white/90">
-            {{ tx('Help every small business in Asia get found on Google and recommended by AI — without needing time, money, or a marketing degree.') }}
+            {{ tx('Help every small business in Asia talk to its customers in their own language, with posts it is proud of.') }}
           </p>
           <div class="mt-auto grid grid-cols-2 gap-3 pt-6">
             <div v-for="s in stats" :key="s.label" class="rounded-2xl bg-white/10 p-3.5">
