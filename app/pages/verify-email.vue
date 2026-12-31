@@ -2,7 +2,7 @@
 // Where the link in the "confirm your email" message lands. The person chooses the password here, then the address
 // is confirmed and they are logged in. Opening the link alone does not finish the account: a mail checker that only
 // loads the page never submits this form, and a password typed by someone else at sign-up is replaced.
-useSeoMeta({ title: tx('Confirm your email — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Confirm your email — PostingExpress.ai'), robots: 'noindex' })
 
 const route = useRoute()
 const auth = useAuth()

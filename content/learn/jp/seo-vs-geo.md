@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "SEOとGEOの両方で、今の立ち位置を確かめましょう。リンクを貼り付けるだけで、SEOとAIでの露出度を無料でチェックできます。"
   button: "無料でSEOとGEOをチェック"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEOとGEOは、見つけてもらうための2つの方法です。**SEO**（検索エンジン最適化）は、GoogleやBingなどの検索結果であなたのページが上位に表示されるようにする取り組みです。**GEO**（生成エンジン最適化）は、ChatGPT、GoogleのGeminiやAI Overviews、Perplexity、Microsoft Copilot、ClaudeといったAIアシスタントが書く回答の中で、あなたのお店や会社が言及され、引用されるようにする取り組みです。
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "GEOだけの作業（引用しやすい答え、スキーマ、AIクローラーのアクセス、記録）"
     value: 20
-source: "SEOExpress.ai編集部の提案であり、実測データではありません。"
+source: "PostingExpress.ai編集部の提案であり、実測データではありません。"
 ---
 ::
 

@@ -1,13 +1,13 @@
 ---
 title: "SEO and GEO on any website: add articles by copy and paste"
-description: "Use SEOExpress.ai with a website on any platform: check it from its address, copy each article as HTML or Markdown, or embed it, and paste in the fixes."
+description: "Use PostingExpress.ai with a website on any platform: check it from its address, copy each article as HTML or Markdown, or embed it, and paste the fixes."
 level: beginner
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai checks any website from its address. Nothing is installed and nothing has to be connected."
+  - "PostingExpress.ai checks any website from its address. Nothing is installed and nothing has to be connected."
   - "Every article can be copied as HTML or Markdown, or downloaded as a file, and pasted into your site."
   - "Embed publishing shows your articles on a page of your site with one piece of code, and gives you an RSS feed."
   - "Each fix is written out for you, with the steps for where to paste it."
@@ -18,7 +18,7 @@ faq:
     a: "HTML, if your editor has an HTML or source view: headings, lists, tables and links arrive as they are. Markdown, if your site is written in Markdown."
   - q: "Do I have to paste every article by hand?"
     a: "No. With embed publishing you paste one piece of code once, and every article you switch on shows there."
-  - q: "How does SEOExpress.ai know an article is on my site?"
+  - q: "How does PostingExpress.ai know an article is on my site?"
     a: "You tell it: switch on \"I pasted it on my website\" on the article's page. The article is then marked as published in your list."
 related: ["shopline-guide", "cafe24-guide", "wordpress-guide", "shopify-guide"]
 cta:
@@ -26,7 +26,7 @@ cta:
   button: "Check my site free"
 ---
 
-SEOExpress.ai works with a website on any platform, including one we do not publish to directly. The check needs only your website's address. The articles and the fixes are written for you, and you put them into your site yourself. This guide shows how.
+PostingExpress.ai works with a website on any platform, including one we do not publish to directly. The check needs only your website's address. The articles and the fixes are written for you, and you put them into your site yourself. This guide shows how.
 
 ## What you get on any website
 
@@ -74,7 +74,7 @@ items:
   - title: "Set the cover picture"
     body: "The article's picture comes with it, at the top. If your posts have a cover picture, save the picture from the article's page and upload it there."
   - title: "Publish, then mark it"
-    body: "Publish the post. Back in SEOExpress.ai, switch on \"I pasted it on my website\" on the article's page, so it is marked as published in your list."
+    body: "Publish the post. Back in PostingExpress.ai, switch on \"I pasted it on my website\" on the article's page, so it is marked as published in your list."
 ---
 ::
 
@@ -106,7 +106,7 @@ A post of its own is the stronger choice for search engines, because each articl
 
 ## Step 4: Apply SEO fixes
 
-SEOExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list, copy each fix and paste it into your site.
+PostingExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list, copy each fix and paste it into your site.
 
 | Fix | Where it usually goes |
 |---|---|
@@ -128,7 +128,7 @@ title: "AI-ready checklist for any website"
 items:
   - "Show your address, opening hours, prices and services in plain text, not only in images."
   - "Add an FAQ to your homepage or service pages."
-  - "Paste in the structured data SEOExpress.ai writes for your site."
+  - "Paste in the structured data PostingExpress.ai writes for your site."
   - "Keep your name, address and phone number the same on your site and your Google Business Profile."
   - "Publish articles that each answer one real customer question."
   - "Check that AI crawlers are not blocked with the free AI crawler checker."

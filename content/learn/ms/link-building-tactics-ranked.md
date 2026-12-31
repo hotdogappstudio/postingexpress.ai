@@ -25,7 +25,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "eeat-explained", "which-
 cta:
   text: "Lihat laman mana yang sudah menyebut pesaing anda tetapi bukan anda, dengan semakan percuma untuk laman dan keterlihatan anda."
   button: "Semak laman web saya percuma"
-translatedFrom: "66e64d538d70a0fd"
+translatedFrom: "ab22396b2e971191"
 ---
 
 **Pautan balik** ialah pautan daripada laman web lain ke laman web anda. Selama bertahun-tahun, pautan menjadi antara cara paling kukuh bagi enjin carian menilai sama ada sesuatu halaman dipercayai. Pada zaman jawapan AI, idea asasnya menjadi lebih penting lagi: apabila laman bebas yang dipercayai menyebut anda, itulah bukti yang membuat enjin carian dan pembantu AI yakin.
@@ -33,7 +33,7 @@ translatedFrom: "66e64d538d70a0fd"
 Panduan ini menyusun taktik-taktik tersebut mengikut apa yang realistik bagi perniagaan kecil.
 
 ::callout{type="warning" title="Cara membaca penarafan ini"}
-Skor di bawah ialah **penilaian editorial SEOExpress.ai**, berdasarkan hasil yang lazim bagi perniagaan kecil dan garis panduan enjin carian. Skor ini bukan data yang diukur dan hasil anda akan berbeza mengikut industri dan pasaran. Kesan ialah sejauh mana hasil yang baik berkemungkinan membantu, selepas mengambil kira usaha dan risiko.
+Skor di bawah ialah **penilaian editorial PostingExpress.ai**, berdasarkan hasil yang lazim bagi perniagaan kecil dan garis panduan enjin carian. Skor ini bukan data yang diukur dan hasil anda akan berbeza mengikut industri dan pasaran. Kesan ialah sejauh mana hasil yang baik berkemungkinan membantu, selepas mengambil kira usaha dan risiko.
 ::
 
 ## Penarafan: 14 taktik

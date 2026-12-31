@@ -9,14 +9,14 @@
  * Everything here is plain data with nothing else in it, so it can be tested on its own (scripts/test-website.mjs).
  */
 export const COMPANY = {
-  /** Always with ".ai". "SEO Express" on its own is another company (an agency in Argentina), so it is never used as a second name. */
-  name: 'SEOExpress.ai',
-  description: 'SEOExpress.ai helps small businesses get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.',
+  /** Always with ".ai", the same everywhere, so search engines read one name. SEOExpress.ai is its sister website, not a second name. */
+  name: 'PostingExpress.ai',
+  description: 'PostingExpress.ai helps small businesses get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity.',
   /** The year and place on the About page. */
   founded: '2024',
   foundedIn: 'Hong Kong',
   /** A square picture in /public. Google asks for at least 112 × 112. */
-  logo: { path: '/SEOExpress.ai_logo.png', width: 1024, height: 1024 },
+  logo: { path: '/PostingExpress.ai_logo.png', width: 1024, height: 1024 },
   /**
    * The name as a picture, for the top left corner of an email (the owner, 30 December 2026: "all our EDM boardcast
    * shall have our logo"). `width` and `height` are the size it is shown at; the file in /public is three times that,
@@ -33,15 +33,15 @@ export const COMPANY = {
   },
   phone: '+852 3468 4886',
   /** The two addresses on the Contact page that a customer writes to. */
-  salesEmail: 'hello@seoexpress.ai',
-  supportEmail: 'support@seoexpress.ai',
+  salesEmail: 'hello@postingexpress.ai',
+  supportEmail: 'support@postingexpress.ai',
   /** The languages the team replies in, as the Contact page says. */
   replyLanguages: ['en', 'zh', 'ja', 'ko'],
   /**
    * The company's own pages on other websites, as full addresses: its LinkedIn company page, Facebook page, X,
    * YouTube, Crunchbase, Wikidata. Search engines are told these are the same company ("sameAs"), which is what ties
    * the website to what they know from elsewhere. Only pages the company runs itself, each of which names
-   * https://www.seoexpress.ai as its website. Empty until those pages exist: a made-up or wrong address is worse than none.
+   * https://www.postingexpress.ai as its website. Empty until those pages exist: a made-up or wrong address is worse than none.
    */
   profiles: [] as string[]
 }

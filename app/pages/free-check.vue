@@ -79,7 +79,7 @@ function startCheck() {
           <span class="flex items-center gap-1.5"><AppIcon name="check" class="h-4 w-4 text-emerald-600" />{{ tx('$0 today, cancel anytime') }}</span>
           <span class="flex items-center gap-1.5"><AppIcon name="check" class="h-4 w-4 text-emerald-600" />{{ tx('Works with Shopify, Wix & WordPress') }}</span>
         </div>
-        <PageText tag="p" class="mt-4 text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[View a sample report before starting](/results)')" />
+        <PageText v-if="SEO_FEATURES_LIVE" tag="p" class="mt-4 text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[View a sample report before starting](/results)')" />
         <PageText tag="p" class="mt-2 text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[See prices after the free trial](/pricing)')" />
       </div>
     </section>

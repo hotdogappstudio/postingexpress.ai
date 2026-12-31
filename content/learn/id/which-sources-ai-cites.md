@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "Mulailah dengan melihat secara gratis bagaimana asisten AI membicarakan usaha Anda saat ini."
   button: "Periksa visibilitas AI saya"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 Saat asisten AI menjawab pertanyaan tentang pasar Anda, sumber yang dikutipnya adalah hadiah yang langka: Anda bisa melihat langsung halaman mana yang dipercayainya. **Audit kutipan** mengumpulkan sumber-sumber itu untuk pertanyaan-pertanyaan utama Anda, sehingga Anda bisa melihat ke mana para asisten itu mencari dan di mana Anda belum hadir.
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "Forum dan lainnya"
     value: 8.5
-source: "Contoh ilustrasi yang dibuat oleh SEOExpress.ai untuk menunjukkan metodenya. Bukan data hasil pengukuran."
+source: "Contoh ilustrasi yang dibuat oleh PostingExpress.ai untuk menunjukkan metodenya. Bukan data hasil pengukuran."
 ---
 ::
 

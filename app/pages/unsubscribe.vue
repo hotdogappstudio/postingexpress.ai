@@ -1,11 +1,11 @@
 <script setup lang="ts">
 // Where the unsubscribe link of a broadcast email (a seasonal greeting, an announcement) ends up. The link itself
 // has already unsubscribed the person (server/api/email/unsubscribe.get.ts): this page says so and offers "Undo".
-useSeoPage({ title: 'Email preferences — SEOExpress.ai', description: 'Your SEOExpress.ai email preferences.', path: '/unsubscribe', noindex: true })
+useSeoPage({ title: 'Email preferences — PostingExpress.ai', description: 'Your PostingExpress.ai email preferences.', path: '/unsubscribe', noindex: true })
 
 const route = useRoute()
 const messages: Record<string, { title: string; body: string }> = {
-  done: { title: phrase('You have been unsubscribed'), body: phrase('You will not get greetings and news emails from SEOExpress.ai any more. Receipts, password links and answers to your questions still reach you.') },
+  done: { title: phrase('You have been unsubscribed'), body: phrase('You will not get greetings and news emails from PostingExpress.ai any more. Receipts, password links and answers to your questions still reach you.') },
   undone: { title: phrase('You are subscribed again'), body: phrase('Thanks for staying. You will get our greetings and news emails as before.') },
   invalid: { title: phrase('This link does not work'), body: phrase('It may be incomplete. Please use the unsubscribe link in one of our emails again.') },
   failed: { title: phrase('That did not work'), body: phrase('We could not unsubscribe you just now. Please use the link in the email again in a minute.') },

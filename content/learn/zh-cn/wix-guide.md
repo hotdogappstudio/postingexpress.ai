@@ -1,6 +1,6 @@
 ---
 title: "Wix SEO 和 GEO 指南：让你的博客和 SEO 进入自动驾驶"
-description: "如何提升 Wix 网站的 SEO 和 AI 可见度：把你的 Wix Blog 连接到 SEOExpress.ai，设置发布方式，并修正标题和描述。"
+description: "如何提升 Wix 网站的 SEO 和 AI 可见度：把你的 Wix Blog 连接到 PostingExpress.ai，设置发布方式，并修正标题和描述。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,12 +11,12 @@ takeaways:
   - "Wix 为每个网页都提供了 SEO 设置。大部分提升都来自把它们用起来：不重复的标题、描述、图片替代文本（alt 文本），以及一个真正的博客。"
   - "如果标题里默认的网站名称后缀在 Google 搜索结果中白占位置，就把它关掉。"
   - "添加你的商家信息和常见问题板块，让 AI 助手能读到关于你的事实。"
-  - "用 API 密钥连接之后，SEOExpress.ai 会把文章直接发布到你的 Wix Blog，而且不会改动你的设计。"
+  - "用 API 密钥连接之后，PostingExpress.ai 会把文章直接发布到你的 Wix Blog，而且不会改动你的设计。"
 faq:
   - q: "支持 Wix Studio 吗？"
     a: "支持，只要网站装有 Wix Blog 应用就行。无论你的网站是用哪个编辑器做的，文章都通过 Wix 自带的博客发布。"
   - q: "我的设计会变吗？"
-    a: "不会。SEOExpress.ai 只添加博客文章和文章的封面图。网站上的其他内容，只有在你自己粘贴修复内容时才会改变。"
+    a: "不会。PostingExpress.ai 只添加博客文章和文章的封面图。网站上的其他内容，只有在你自己粘贴修复内容时才会改变。"
   - q: "可以断开连接吗？"
     a: "可以，随时在控制台的“集成”页面断开，你还可以在 Wix 账号里删除这个 API 密钥。已发布的文章会保留在你的网站上。"
   - q: "连接之前需要准备什么？"
@@ -25,10 +25,10 @@ related: ["shopify-guide", "wordpress-guide", "schema-markup-guide", "eeat-expla
 cta:
   text: "免费检查你的 Wix 网站，看看该先修复什么。"
   button: "免费检查我的网站"
-translatedFrom: "486f86c833108c57"
+translatedFrom: "fc0de652e4357f57"
 ---
 
-Wix 为每个网页都内置了 SEO 工具。一个 Wix 网站能不能被人找到，差别通常就在于这些栏目有没有认真填好，以及网站有没有发布有用的内容。本指南既讲通用的优先事项，也讲如何连接 SEOExpress.ai。
+Wix 为每个网页都内置了 SEO 工具。一个 Wix 网站能不能被人找到，差别通常就在于这些栏目有没有认真填好，以及网站有没有发布有用的内容。本指南既讲通用的优先事项，也讲如何连接 PostingExpress.ai。
 
 ## Wix SEO 一览
 
@@ -49,7 +49,7 @@ Wix 为每个网页都内置了 SEO 工具。一个 Wix 网站能不能被人找
 
 ## 第 1 步：连接你的 Wix Blog
 
-[免费检查你的 Wix 网站](/free-check)只需要它的网址。连接则是为了让 SEOExpress.ai 能把文章发布到你的 Wix Blog。连接只需做一次：在控制台的“集成”页面，用你 Wix 账号里的 API 密钥完成。[集成介绍页面](/integrations)对比了你在各个平台上能得到什么。
+[免费检查你的 Wix 网站](/free-check)只需要它的网址。连接则是为了让 PostingExpress.ai 能把文章发布到你的 Wix Blog。连接只需做一次：在控制台的“集成”页面，用你 Wix 账号里的 API 密钥完成。[集成介绍页面](/integrations)对比了你在各个平台上能得到什么。
 
 ::process-steps
 ---
@@ -57,13 +57,13 @@ items:
   - title: "打开“API Keys Manager”"
     body: "在你的 Wix 账号里，打开“API Keys Manager”。只有账号所有者才能打开。"
   - title: "生成密钥"
-    body: "生成一个名为 SEOExpress 的密钥，并为它开通你网站博客和媒体的权限。"
+    body: "生成一个名为 PostingExpress 的密钥，并为它开通你网站博客和媒体的权限。"
   - title: "复制密钥"
     body: "马上复制密钥。Wix 只会显示这一次。"
   - title: "找到你的网站 ID"
     body: "打开你 Wix 网站的控制台。网站 ID 是网址中的那一长串代码，紧跟在 /dashboard/ 之后。"
-  - title: "把两项都粘贴到 SEOExpress.ai"
-    body: "在你的 SEOExpress.ai 控制台中打开“集成”，选择 Wix，粘贴 API 密钥和网站 ID。"
+  - title: "把两项都粘贴到 PostingExpress.ai"
+    body: "在你的 PostingExpress.ai 控制台中打开“集成”，选择 Wix，粘贴 API 密钥和网站 ID。"
 ---
 ::
 
@@ -80,7 +80,7 @@ items:
 
 ## 第 3 步：应用 SEO 修复
 
-SEOExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本。打开待办清单，把每项修复内容复制下来，粘贴到你的 Wix SEO 设置里。每一项都附有步骤，告诉你该粘贴到哪里。想看看这份清单是什么样子，请打开 [SEO 与 GEO 示例报告](/results)。
+PostingExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本。打开待办清单，把每项修复内容复制下来，粘贴到你的 Wix SEO 设置里。每一项都附有步骤，告诉你该粘贴到哪里。想看看这份清单是什么样子，请打开 [SEO 与 GEO 示例报告](/results)。
 
 ::callout{type="tip"}
 在 SEO 设置中关掉默认的“Wix Site”标题后缀。它在 Google 搜索结果中白白占用宝贵的字符。
@@ -103,7 +103,7 @@ title: "让 AI 读得懂的 Wix 清单"
 items:
   - "在 Wix 控制台中填写你的商家信息：地址、营业时间和联系方式。"
   - "在首页或服务页添加一个常见问题板块。"
-  - "把 SEOExpress.ai 为你的网站写好的 LocalBusiness 结构化数据粘贴进去。"
+  - "把 PostingExpress.ai 为你的网站写好的 LocalBusiness 结构化数据粘贴进去。"
   - "用纯文字展示营业时间、价格和服务，不要只放在图片里。"
   - "让你的名称、地址和电话号码在网站和 Google Business Profile 上保持一模一样。"
   - "用免费的 AI 爬虫检查工具，确认 AI 爬虫没有被屏蔽。"
@@ -192,7 +192,7 @@ Wix 的网页可以使用易读的地址。有几个习惯在任何语言中都�
 
 **支持 Wix Studio 吗**？支持，只要网站装有 Wix Blog 应用就行。无论你的网站是用哪个编辑器做的，文章都通过 Wix 自带的博客发布。
 
-**我的设计会变吗**？不会。SEOExpress.ai 只添加博客文章和文章的封面图。网站上的其他内容，只有在你自己粘贴修复内容时才会改变。
+**我的设计会变吗**？不会。PostingExpress.ai 只添加博客文章和文章的封面图。网站上的其他内容，只有在你自己粘贴修复内容时才会改变。
 
 **可以断开连接吗**？可以，随时在控制台的“集成”页面断开，你还可以在 Wix 账号里删除这个 API 密钥。已发布的文章会保留在你的网站上。
 

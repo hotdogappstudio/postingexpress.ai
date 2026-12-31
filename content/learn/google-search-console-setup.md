@@ -11,7 +11,7 @@ takeaways:
   - "Google Search Console is Google's free tool that shows which searches bring people to your website. Setting it up takes about 15 minutes."
   - "There are four steps: add your website, prove that you own it, submit your sitemap, and ask Google to index your most important pages."
   - "On Shopify and Wix the sitemap is at /sitemap.xml. On WordPress it is at /wp-sitemap.xml, or /sitemap_index.xml when an SEO plugin makes it."
-  - "Do this before you connect Search Console to SEOExpress.ai, and sign in with the same Google account, so we can read your real Google numbers."
+  - "Do this before you connect Search Console to PostingExpress.ai, and sign in with the same Google account, so we can read your real Google numbers."
 faq:
   - q: "Is Google Search Console free?"
     a: "Yes. It is free for any website, and you only need a Google account."
@@ -20,10 +20,10 @@ faq:
   - q: "How long until I see numbers?"
     a: "Google says data starts to appear a few days after you add a website. A new website with few visitors may show very little at first."
   - q: "Should I choose a Domain property or a URL prefix property?"
-    a: "Either works with SEOExpress.ai. A URL prefix property is the easier one to verify on Shopify, Wix and WordPress. A Domain property covers every version of your address, but you have to add a record at the company where you bought your domain."
+    a: "Either works with PostingExpress.ai. A URL prefix property is the easier one to verify on Shopify, Wix and WordPress. A Domain property covers every version of your address, but you have to add a record at the company where you bought your domain."
   - q: "Where is my sitemap?"
     a: "On Shopify and Wix, add /sitemap.xml to the end of your website address. On WordPress, try /wp-sitemap.xml, or /sitemap_index.xml if you use Yoast SEO or Rank Math."
-  - q: "What does SEOExpress.ai do with my Search Console?"
+  - q: "What does PostingExpress.ai do with my Search Console?"
     a: "It only reads your numbers: clicks, how often you were shown, and the searches and pages behind them. It never changes anything in your Search Console."
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
@@ -31,7 +31,7 @@ cta:
   button: "Check my site free"
 ---
 
-**Google Search Console** is Google's free tool for website owners. It shows which searches bring people to your website, how often your pages appear in Google, and whether Google has trouble reading any of them. This guide takes you from nothing to a working setup in four steps, and then shows how to connect it to SEOExpress.ai.
+**Google Search Console** is Google's free tool for website owners. It shows which searches bring people to your website, how often your pages appear in Google, and whether Google has trouble reading any of them. This guide takes you from nothing to a working setup in four steps, and then shows how to connect it to PostingExpress.ai.
 
 If your dashboard asked "have you already set up Google Search Console?", this is the page to follow. Come back and press Connect when you reach the last step.
 
@@ -75,7 +75,7 @@ items:
 | **How you verify** | Several ways, including a line of code in your website | Only a record at the company where you bought your domain |
 | **Best for** | Shopify, Wix and WordPress owners who want the quick way | Owners who can change their domain's settings |
 
-Both types work with SEOExpress.ai. If you are not sure, choose URL prefix and type the address exactly as your browser shows it when you open your home page.
+Both types work with PostingExpress.ai. If you are not sure, choose URL prefix and type the address exactly as your browser shows it when you open your home page.
 
 ## Step 2: Prove that the website is yours
 
@@ -173,17 +173,17 @@ items:
 
 Do the same again whenever you publish an important new page or change one a lot.
 
-## Step 5: Connect Search Console to SEOExpress.ai
+## Step 5: Connect Search Console to PostingExpress.ai
 
 Now the dashboard has something to read.
 
-1. In your SEOExpress.ai dashboard, press **Connect Search Console** in the setup steps, or **Connect** on the Integrations page.
+1. In your PostingExpress.ai dashboard, press **Connect Search Console** in the setup steps, or **Connect** on the Integrations page.
 2. Choose the same Google account you used in step 1.
 3. On Google's permission screen, keep the Search Console box ticked and press **Continue**.
 
 We only read your numbers. We never change anything in your Search Console. If you want to know what information we collect from you, [click here](/privacy).
 
-**Is the property in a different Google account?** Open Search Console with the account that owns it, go to **Settings**, then **Users and permissions**, press **Add user** and type the email address of the Google account you connect to SEOExpress.ai. The Restricted permission is enough, because we only read.
+**Is the property in a different Google account?** Open Search Console with the account that owns it, go to **Settings**, then **Users and permissions**, press **Add user** and type the email address of the Google account you connect to PostingExpress.ai. The Restricted permission is enough, because we only read.
 
 ## What to expect afterwards
 
@@ -192,7 +192,7 @@ We only read your numbers. We never change anything in your Search Console. If y
 | The same day | The property exists and is verified. Reports are still empty. |
 | After a few days | The first clicks and impressions appear in Search Console's Performance report. |
 | Every day after that | Search Console's numbers usually run about 2 days behind, so today's visits show up the day after tomorrow. |
-| In SEOExpress.ai | Your Home page and your Traffic & Rivals page show the last 28 days: clicks, impressions, top searches and top pages. |
+| In PostingExpress.ai | Your Home page and your Traffic & Rivals page show the last 28 days: clicks, impressions, top searches and top pages. |
 
 ## If something goes wrong
 
@@ -201,7 +201,7 @@ We only read your numbers. We never change anything in your Search Console. If y
 | Verification fails | The tag is not on the live home page yet, or the website is hidden behind a password | Publish the website, wait 15 minutes, press Verify again |
 | The sitemap says "Couldn't fetch" | The address is wrong, or the website blocks Google | Open the sitemap address in your browser. If it opens, wait a few days: Google tries again by itself |
 | The Sitemaps page will not let you submit | You are a user of the property, not an owner | Ask an owner to submit it, or to make you an owner |
-| SEOExpress.ai says your website is not in Search Console | You connected a different Google account from the one that owns the property | Connect again with the right account, or add your account under Users and permissions |
+| PostingExpress.ai says your website is not in Search Console | You connected a different Google account from the one that owns the property | Connect again with the right account, or add your account under Users and permissions |
 | Everything is set up but the numbers are zero | The website is new, or Google has not shown it in any search yet | Give it a few weeks, and keep publishing helpful pages |
 
 ## Your setup checklist
@@ -214,10 +214,10 @@ items:
   - "The verification tag or record is still in place."
   - "My sitemap is submitted and its status is Success."
   - "I asked Google to index my home page and my most important pages."
-  - "Search Console is connected to SEOExpress.ai with the same Google account."
+  - "Search Console is connected to PostingExpress.ai with the same Google account."
 ---
 ::
 
 ## Next steps
 
-Search Console shows visits that come from Google. To see every visit, including the ones AI assistants send you, [set up Google Analytics 4](/learn/google-analytics-4-setup) as well. To understand what the numbers mean, read [What is SEO?](/learn/what-is-seo). Not using SEOExpress.ai yet? A [free website check](/free-check) shows how Google and AI assistants see your site today.
+Search Console shows visits that come from Google. To see every visit, including the ones AI assistants send you, [set up Google Analytics 4](/learn/google-analytics-4-setup) as well. To understand what the numbers mean, read [What is SEO?](/learn/what-is-seo). Not using PostingExpress.ai yet? A [free website check](/free-check) shows how Google and AI assistants see your site today.

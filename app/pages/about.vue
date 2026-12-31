@@ -44,10 +44,10 @@ const supportCities = [
   <main>
     <section class="dots border-b border-border/70 px-4 py-16 sm:py-20">
       <div class="mx-auto max-w-3xl text-center">
-        <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('About SEOExpress.ai') }}</span>
+        <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('About PostingExpress.ai') }}</span>
         <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('Marketing help for the {mark}')"><template #mark><span class="squiggle">{{ tx('shops we love') }}</span></template></TextParts>
         <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {{ tx('We started SEOExpress.ai because the flower shops, coffee roasters and family brands around us were great at what they do — and invisible online.') }}
+          {{ tx('We started PostingExpress.ai because the flower shops, coffee roasters and family brands around us were great at what they do — and invisible online.') }}
         </p>
       </div>
     </section>
@@ -56,7 +56,7 @@ const supportCities = [
       <div class="mx-auto max-w-3xl text-center">
         <h2 class="text-xl font-extrabold sm:text-2xl">{{ tx('Registered office') }}</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {{ tx('SEOExpress.ai is based in Hong Kong. Our registered office address is:') }}
+          {{ tx('PostingExpress.ai is based in Hong Kong. Our registered office address is:') }}
         </p>
         <p class="mt-2 text-base font-semibold text-foreground">{{ companyAddressLine() }}</p>
         <p class="mt-4 text-sm text-muted-foreground">
@@ -75,7 +75,7 @@ const supportCities = [
             {{ tx('Our founders spent years running SEO for big brands. Meanwhile, friends with small businesses kept asking the same question: "Why does nobody find my website?" Agencies wanted thousands of dollars a month, and English-only tools did not understand their customers.') }}
           </p>
           <p class="mt-4 text-base leading-relaxed text-muted-foreground">
-            {{ tx('Then AI assistants arrived, and the problem got bigger: now customers ask ChatGPT for recommendations, and small shops were not part of the answer. So we built SEOExpress.ai — an autopilot that does the work of a whole marketing team, in the languages Asia actually speaks.') }}
+            {{ tx('Then AI assistants arrived, and the problem got bigger: now customers ask ChatGPT for recommendations, and small shops were not part of the answer. So we built PostingExpress.ai — an autopilot that does the work of a whole marketing team, in the languages Asia actually speaks.') }}
           </p>
         </div>
         <div class="flex flex-col rounded-3xl border border-border bg-primary p-8 text-white lg:col-span-2">
@@ -93,7 +93,8 @@ const supportCities = [
       </div>
     </section>
 
-    <section class="border-y border-border/70 bg-cream/40 px-4 py-14">
+    <!-- About the SEO guides: switched off with them (shared/utils/seoFeatures.ts). -->
+    <section v-if="SEO_FEATURES_LIVE" class="border-y border-border/70 bg-cream/40 px-4 py-14">
       <div class="mx-auto max-w-5xl">
         <h2 class="text-center text-3xl font-extrabold">{{ tx('Who stands behind the guides') }}</h2>
         <p class="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground sm:text-base">{{ tx('Learn guides and research pilots are edited by a named person on our team — not an anonymous blog account.') }}</p>

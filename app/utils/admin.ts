@@ -380,6 +380,16 @@ const CUSTOMER_ACTIVITY_LABELS: Record<string, string> = {
   'site.platform': 'Said which platform the website is built with',
   'site.autopilot': 'Changed Autopilot',
   'site.routine': 'Changed the scan routine',
+  'brand.add': 'Added a brand',
+  'brand.update': 'Changed a brand',
+  'brand.archive': 'Archived a brand',
+  'brand.restore': 'Restored a brand',
+  'brand.voice': 'Changed the voice of a brand',
+  'brand.fact_add': 'Added a product or fact to a brand',
+  'brand.fact_update': 'Changed a product or fact of a brand',
+  'brand.fact_remove': 'Removed a product or fact of a brand',
+  'brand.rule_add': 'Added a rule to a brand',
+  'brand.rule_remove': 'Removed a rule of a brand',
   'article.create': 'Added an article',
   'article.plan': 'Planned articles',
   'article.share': 'Changed the article schedule',
@@ -408,8 +418,8 @@ const CUSTOMER_ACTIVITY_LABELS: Record<string, string> = {
   'team.enable': 'Turned on a team member',
   'team.permissions': 'Changed team permissions',
   'team.plans': 'Chose the plans a team member uses',
-  'review.save': 'Sent a review of SEOExpress.ai',
-  'review.delete': 'Deleted their review of SEOExpress.ai'
+  'review.save': 'Sent a review of PostingExpress.ai',
+  'review.delete': 'Deleted their review of PostingExpress.ai'
 }
 
 export const customerActivityLabel = (action: string) => CUSTOMER_ACTIVITY_LABELS[action] ?? action
@@ -430,6 +440,7 @@ export function customerActivityDetail(action: string, detail: string): string {
 
   if (action === 'article.create') return domainAtEnd(text)
   if (action === 'article.publish') return '' // detail is only the title/topic
+  if (action.startsWith('brand.')) return '' // the detail names the customer's brand
   if (action === 'article.share') {
     const m = text.match(/^([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,})\s*:/i)
     return m?.[1] ?? ''

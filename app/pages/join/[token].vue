@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Where an invited team member lands from the link the account owner sent them.
 definePageMeta({ middleware: 'guest' })
-useSeoMeta({ title: tx('Join your team — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Join your team — PostingExpress.ai'), robots: 'noindex' })
 
 const route = useRoute()
 const auth = useAuth()

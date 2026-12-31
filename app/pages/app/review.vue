@@ -2,7 +2,7 @@
 // Write a review: the customer's own review of us, on a page of its own. The dashboard home links here (see
 // DashReviewInvite), and so does the public Reviews page. The same form is also in Settings.
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Write a review — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Write a review — PostingExpress.ai'), robots: 'noindex' })
 </script>
 
 <template>

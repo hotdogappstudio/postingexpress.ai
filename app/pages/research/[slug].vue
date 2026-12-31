@@ -26,7 +26,7 @@ useSeoPage({
   path,
   everyLanguage: true,
   type: 'article',
-  title: `${tx(insight.title)} — SEOExpress.ai`,
+  title: `${tx(insight.title)} — PostingExpress.ai`,
   description: tx(insight.blurb),
   jsonLd: [
     {

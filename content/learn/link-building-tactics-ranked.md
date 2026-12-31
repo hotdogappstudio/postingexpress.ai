@@ -32,7 +32,7 @@ A **backlink** is a link from another website to yours. For years, links have be
 This guide ranks the tactics by what is realistic for a small business.
 
 ::callout{type="warning" title="How to read the ranking"}
-The scores below are the **SEOExpress.ai editorial assessment**, based on typical results for small businesses and on search engine guidelines. They are not measured data and your results will vary by industry and market. Impact is how much a good result is likely to help, adjusted for effort and risk.
+The scores below are the **PostingExpress.ai editorial assessment**, based on typical results for small businesses and on search engine guidelines. They are not measured data and your results will vary by industry and market. Impact is how much a good result is likely to help, adjusted for effort and risk.
 ::
 
 ## Ranking: 14 tactics

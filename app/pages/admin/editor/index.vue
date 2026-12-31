@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Editor articles — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Editor articles — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { can } = useStaff()
 const { say } = useAdminNotice()

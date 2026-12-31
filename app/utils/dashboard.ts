@@ -87,7 +87,9 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
   {
     label: phrase('Overview'),
     hubs: [
-      { id: 'home', label: phrase('Home'), to: '/app', icon: 'home', tone: 'bg-violet-100 text-violet-700', blurb: phrase('Your website\'s scores and today\'s progress'), tour: 'home', modules: ['scan', 'content'], sections: [] }
+      { id: 'home', label: phrase('Home'), to: '/app', icon: 'home', tone: 'bg-violet-100 text-violet-700', blurb: SEO_FEATURES_LIVE ? phrase('Your website\'s scores and today\'s progress') : phrase('Your brands and what to do next'), tour: 'home', modules: SEO_FEATURES_LIVE ? ['scan', 'content'] : undefined, sections: [] },
+      // Open to every account, whatever modules it holds, and without a website (see `opensWithoutSite` in layouts/app.vue).
+      { id: 'brands', label: phrase('Brands'), to: '/app/brands', icon: 'tag', tone: 'bg-violet-100 text-violet-700', beta: true, blurb: phrase('The businesses and product lines you post for'), sections: [] }
     ]
   },
   {
@@ -172,7 +174,8 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
       {
         id: 'social', label: phrase('Social'), to: '/app/social', icon: 'users', tone: 'bg-indigo-100 text-indigo-700',
         // Not clickable, with a "Coming soon" bubble, until the tab is switched on (see SOCIAL_TAB_LIVE).
-        soon: !socialTabReady(),
+        // Also while its old page is closed with the SEO parts, on a developer's computer too.
+        soon: !socialTabReady() || seoPageClosed('/app/social'),
         // "Beta" from the moment it is switched on, in place of "Coming soon".
         beta: true,
         modules: ['social'],
@@ -225,11 +228,11 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
       },
       {
         id: 'settings', label: phrase('Settings'), to: '/app/settings', icon: 'settings', tone: 'bg-slate-200 text-slate-700',
-        blurb: phrase('Profile, team, seats and websites'),
+        blurb: SEO_FEATURES_LIVE ? phrase('Profile, team, seats and websites') : phrase('Profile, team and seats'),
         sections: [
           { id: 'profile', label: phrase('Profile') },
           { id: 'team', label: phrase('Team & seats') },
-          { id: 'websites', label: phrase('Websites') },
+          ...(SEO_FEATURES_LIVE ? [{ id: 'websites', label: phrase('Websites') }] : []),
           { id: 'preferences', label: phrase('Preferences') },
           { id: 'security', label: phrase('Security') },
           { id: 'activity', label: phrase('Activity') }
@@ -240,6 +243,14 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
 ]
 
 export const dashHubs = dashGroups.flatMap(g => g.hubs)
+/**
+ * What the left menu and "Jump to a tool" show: everything above without the switched-off SEO tabs (see
+ * shared/utils/seoFeatures.ts). Social stays, greyed out as "Coming soon", because posting is what comes next.
+ */
+export const shownGroups = dashGroups
+  .map(g => ({ ...g, hubs: g.hubs.filter(h => h.id === 'social' || !seoPageClosed(h.to)) }))
+  .filter(g => g.hubs.length)
+export const shownHubs = shownGroups.flatMap(g => g.hubs)
 export const findHub = (id: string) => dashHubs.find(h => h.id === id)!
 
 /**

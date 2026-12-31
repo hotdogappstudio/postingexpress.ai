@@ -25,7 +25,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "eeat-explained", "which-
 cta:
   text: "Lihat situs mana yang sudah menyebut pesaing Anda tetapi belum menyebut Anda, lewat pemeriksaan gratis atas situs dan visibilitas Anda."
   button: "Periksa situs saya gratis"
-translatedFrom: "66e64d538d70a0fd"
+translatedFrom: "ab22396b2e971191"
 ---
 
 **Backlink** adalah tautan dari situs web lain ke situs Anda. Selama bertahun-tahun, tautan menjadi salah satu cara terkuat bagi mesin pencari untuk menilai apakah sebuah halaman dipercaya. Di era jawaban AI, gagasan di baliknya justru makin penting: situs independen dan tepercaya yang menyebut Anda adalah bukti yang membuat mesin pencari maupun asisten yakin.
@@ -33,7 +33,7 @@ translatedFrom: "66e64d538d70a0fd"
 Panduan ini mengurutkan taktik-taktik tersebut berdasarkan apa yang realistis untuk usaha kecil.
 
 ::callout{type="warning" title="Cara membaca peringkat ini"}
-Skor di bawah ini adalah **penilaian redaksi SEOExpress.ai**, berdasarkan hasil yang umum pada usaha kecil dan pedoman mesin pencari. Skor ini bukan data hasil pengukuran, dan hasil Anda akan berbeda-beda tergantung industri dan pasar. Dampak adalah seberapa besar kemungkinan hasil yang baik akan membantu, setelah disesuaikan dengan upaya dan risiko.
+Skor di bawah ini adalah **penilaian redaksi PostingExpress.ai**, berdasarkan hasil yang umum pada usaha kecil dan pedoman mesin pencari. Skor ini bukan data hasil pengukuran, dan hasil Anda akan berbeda-beda tergantung industri dan pasar. Dampak adalah seberapa besar kemungkinan hasil yang baik akan membantu, setelah disesuaikan dengan upaya dan risiko.
 ::
 
 ## Peringkat: 14 taktik

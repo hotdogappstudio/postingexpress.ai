@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai memeriksa toko MakeShop dari alamatnya dan menunjukkan letak setiap perbaikan di admin MakeShop Anda."
+  - "PostingExpress.ai memeriksa toko MakeShop dari alamatnya dan menunjukkan letak setiap perbaikan di admin MakeShop Anda."
   - "Toko MakeShop tidak memiliki blog, jadi artikel ditempatkan di salah satu papan buletin toko Anda. Anda sendiri yang menempelkan setiap artikel yang sudah jadi."
   - "Judul dan deskripsi beranda, robots.txt, dan sitemap semuanya ada di satu layar: “Optimasi mesin pencari”."
   - "Centang “Papan buletin” saat Anda mengaktifkan sitemap. Jika tidak, artikel Anda tidak ikut masuk ke dalamnya."
 faq:
   - q: "Apakah panduan ini untuk MakeShop di Korea atau di Jepang?"
     a: "Korea: toko yang dibuat dengan makeshop.co.kr. MakeShop di Jepang (makeshop.jp) adalah sistem milik perusahaan lain, dengan panduannya sendiri."
-  - q: "Apakah SEOExpress.ai bisa menerbitkan artikel langsung ke toko MakeShop saya?"
+  - q: "Apakah PostingExpress.ai bisa menerbitkan artikel langsung ke toko MakeShop saya?"
     a: "Saat ini belum. Anda menyalin setiap artikel yang sudah jadi lalu menempelkannya ke salah satu papan buletin toko Anda. Pemeriksaan dan perbaikannya bisa dipakai sepenuhnya."
   - q: "Papan buletin mana yang sebaiknya saya pakai untuk artikel?"
     a: "Papan buletin yang bisa dibaca semua orang tanpa harus masuk ke akun, dan hanya Anda yang bisa menulis di sana, misalnya papan buletin berita atau majalah."
@@ -24,10 +24,10 @@ related: ["makeshop-japan-guide", "cafe24-guide", "any-website-guide", "asian-la
 cta:
   text: "Periksa toko MakeShop Anda secara gratis dan lihat apa yang perlu diperbaiki lebih dulu."
   button: "Periksa situs saya gratis"
-translatedFrom: "79c06daab4d1614e"
+translatedFrom: "1731de958ad75179"
 ---
 
-MakeShop adalah salah satu pembuat toko online yang sudah lama beroperasi di Korea. Panduan ini untuk toko yang dibuat dengan makeshop.co.kr. Isinya menunjukkan cara memakai SEOExpress.ai dengan toko Anda: pemeriksaan, artikel yang Anda tempelkan ke papan buletin, dan perbaikan, masing-masing dengan tempatnya di admin MakeShop Anda. Untuk toko di Jepang, baca [panduan MakeShop Japan](/learn/makeshop-japan-guide).
+MakeShop adalah salah satu pembuat toko online yang sudah lama beroperasi di Korea. Panduan ini untuk toko yang dibuat dengan makeshop.co.kr. Isinya menunjukkan cara memakai PostingExpress.ai dengan toko Anda: pemeriksaan, artikel yang Anda tempelkan ke papan buletin, dan perbaikan, masing-masing dengan tempatnya di admin MakeShop Anda. Untuk toko di Jepang, baca [panduan MakeShop Japan](/learn/makeshop-japan-guide).
 
 ## Yang sudah bisa dipakai di MakeShop Korea saat ini
 
@@ -78,11 +78,11 @@ items:
 Papan buletin yang tidak punya tautan untuk diklik tidak akan ditemukan oleh pengunjung maupun mesin pencari. Pastikan menu toko Anda menautkan ke papan buletin itu.
 ::
 
-Kembali ke SEOExpress.ai, nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu. Artikel itu lalu ditandai sebagai diterbitkan di daftar Anda.
+Kembali ke PostingExpress.ai, nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu. Artikel itu lalu ditandai sebagai diterbitkan di daftar Anda.
 
 ## Langkah 4: Terapkan perbaikan SEO
 
-SEOExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda, beserta baris robots.txt, llms.txt, dan data terstruktur. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke admin MakeShop Anda. Setiap perbaikan disertai langkah-langkah yang menunjukkan di mana harus menempelkannya.
+PostingExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda, beserta baris robots.txt, llms.txt, dan data terstruktur. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke admin MakeShop Anda. Setiap perbaikan disertai langkah-langkah yang menunjukkan di mana harus menempelkannya.
 
 Sebagian besar perbaikan ditempatkan di satu layar: “Pengaturan” (설정), lalu “Pengaturan dasar” (기본 설정), lalu “Optimasi mesin pencari” (검색엔진 최적화).
 
@@ -109,9 +109,9 @@ Asisten AI menjawab pertanyaan seperti “di mana beli peralatan membuat kue di 
 ---
 title: "Daftar periksa MakeShop yang siap untuk AI"
 items:
-  - "MakeShop membuatkan llms.txt umum untuk toko Anda. Jika admin Anda menampilkan pengaturan llms.txt, ganti dengan teks yang ditulis SEOExpress.ai dari halaman-halaman Anda sendiri."
+  - "MakeShop membuatkan llms.txt umum untuk toko Anda. Jika admin Anda menampilkan pengaturan llms.txt, ganti dengan teks yang ditulis PostingExpress.ai dari halaman-halaman Anda sendiri."
   - "Pastikan perayap AI tidak diblokir dengan pemeriksa bot AI gratis."
-  - "Tempelkan data terstruktur yang ditulis SEOExpress.ai untuk toko Anda. Data produk ditambahkan sendiri oleh MakeShop."
+  - "Tempelkan data terstruktur yang ditulis PostingExpress.ai untuk toko Anda. Data produk ditambahkan sendiri oleh MakeShop."
   - "Tampilkan harga serta aturan pengiriman dan pengembalian dalam teks biasa, bukan hanya di dalam gambar."
   - "Terbitkan artikel yang masing-masing menjawab satu pertanyaan nyata dari pelanggan."
 ---
@@ -119,7 +119,7 @@ items:
 
 ## Pertanyaan umum
 
-**Apakah SEOExpress.ai bisa menerbitkan artikel langsung ke toko MakeShop saya?** Saat ini belum. Anda menyalin setiap artikel yang sudah jadi lalu menempelkannya ke salah satu papan buletin toko Anda. Pemeriksaan dan perbaikannya bisa dipakai sepenuhnya.
+**Apakah PostingExpress.ai bisa menerbitkan artikel langsung ke toko MakeShop saya?** Saat ini belum. Anda menyalin setiap artikel yang sudah jadi lalu menempelkannya ke salah satu papan buletin toko Anda. Pemeriksaan dan perbaikannya bisa dipakai sepenuhnya.
 
 **Papan buletin mana yang sebaiknya saya pakai untuk artikel?** Papan buletin yang bisa dibaca semua orang tanpa harus masuk ke akun, dan hanya Anda yang bisa menulis di sana, misalnya papan buletin berita atau majalah.
 

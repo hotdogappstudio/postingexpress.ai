@@ -146,7 +146,7 @@ items:
     value: 20
   - label: "GEO-only (quotable answers, schema, AI crawler access, tracking)"
     value: 20
-source: "SEOExpress.ai editorial suggestion, not measured data."
+source: "PostingExpress.ai editorial suggestion, not measured data."
 ---
 ::
 

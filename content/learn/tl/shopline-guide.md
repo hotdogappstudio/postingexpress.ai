@@ -1,13 +1,13 @@
 ---
 title: "Gabay sa SEO at GEO ng SHOPLINE: magdagdag ng mga article at SEO fix"
-description: "Pagandahin ang SEO at AI visibility ng tindahan sa SHOPLINE gamit ang SEOExpress.ai: i-check ang tindahan mo, i-paste ang bawat tapos nang article sa blog mo, at i-apply ang mga fix."
+description: "Pagandahin ang SEO at AI visibility ng tindahan sa SHOPLINE gamit ang PostingExpress.ai: i-check ang tindahan mo, i-paste ang bawat tapos nang article sa blog mo, at i-apply ang mga fix."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "Address lang ng tindahan sa SHOPLINE ang kailangan ng SEOExpress.ai para ma-check ito. Walang kailangang i-install."
+  - "Address lang ng tindahan sa SHOPLINE ang kailangan ng PostingExpress.ai para ma-check ito. Walang kailangang i-install."
   - "Parating na ang direktang pag-publish sa SHOPLINE blog mo. Habang wala pa ito, ikaw muna ang magpe-paste ng bawat tapos nang article sa blog mo."
   - "May Source button ang blog editor ng SHOPLINE. Doon i-paste ang article bilang HTML, at mananatili sa dati ang mga heading, listahan at table nito."
   - "Punan ang SEO title, description at preview picture ng bawat post, at idagdag ang blog sa menu ng tindahan mo."
@@ -24,10 +24,10 @@ related: ["any-website-guide", "shopify-guide", "asian-language-seo", "schema-ma
 cta:
   text: "I-check nang libre ang tindahan mo sa SHOPLINE at alamin kung ano ang unang dapat ayusin."
   button: "I-check ang site ko nang libre"
-translatedFrom: "7c96e2b994ecc5b9"
+translatedFrom: "96caecbb8cb4382e"
 ---
 
-Maraming online na tindahan sa Hong Kong, Taiwan at Southeast Asia ang pinapatakbo ng SHOPLINE, at may built-in na blog ang bawat tindahan sa SHOPLINE. Ipinapakita ng gabay na ito kung paano gamitin ang SEOExpress.ai sa tindahan sa SHOPLINE ngayon: ang check, ang mga article, na ikaw muna ang magpe-paste sa blog mo sa ngayon, at ang mga fix.
+Maraming online na tindahan sa Hong Kong, Taiwan at Southeast Asia ang pinapatakbo ng SHOPLINE, at may built-in na blog ang bawat tindahan sa SHOPLINE. Ipinapakita ng gabay na ito kung paano gamitin ang PostingExpress.ai sa tindahan sa SHOPLINE ngayon: ang check, ang mga article, na ikaw muna ang magpe-paste sa blog mo sa ngayon, at ang mga fix.
 
 ## Ano ang gumagana sa SHOPLINE ngayon
 
@@ -85,7 +85,7 @@ items:
 Hanggang 80 character ang tinatanggap ng SHOPLINE para sa title ng post, 55 para sa SEO title nito at 230 para sa description nito. Paikliin ang sa iyo kung hindi ito kasya.
 ::
 
-Pagbalik mo sa SEOExpress.ai, i-on ang “Na-paste ko na ito sa website ko” sa page ng article. Mamarkahan na ang article bilang na-publish sa listahan mo.
+Pagbalik mo sa PostingExpress.ai, i-on ang “Na-paste ko na ito sa website ko” sa page ng article. Mamarkahan na ang article bilang na-publish sa listahan mo.
 
 ## Hakbang 4: Ilagay ang blog sa menu ng tindahan mo
 
@@ -107,7 +107,7 @@ items:
 
 ## Hakbang 5: I-apply ang mga SEO fix
 
-Chine-check ng SEOExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan, pati ang mga linya ng robots.txt, llms.txt at structured data. Buksan ang to-do list mo at kopyahin ang bawat fix. Sa SHOPLINE, may kasamang mga hakbang ang bawat isa na gumagana sa kahit anong website: buksan ang page, produkto o category sa SHOPLINE admin mo, hanapin ang SEO settings nito at doon i-paste ang fix.
+Chine-check ng PostingExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan, pati ang mga linya ng robots.txt, llms.txt at structured data. Buksan ang to-do list mo at kopyahin ang bawat fix. Sa SHOPLINE, may kasamang mga hakbang ang bawat isa na gumagana sa kahit anong website: buksan ang page, produkto o category sa SHOPLINE admin mo, hanapin ang SEO settings nito at doon i-paste ang fix.
 
 ::callout{type="tip"}
 Kung walang paraan sa tindahan mo para magdagdag ng file sa main folder nito, ilagay na lang ang llms.txt text sa isang page at mag-link dito mula sa footer mo.
@@ -124,7 +124,7 @@ items:
   - "Ipakita ang mga presyo at ang mga patakaran sa delivery at return bilang plain text, hindi lang sa mga larawan."
   - "Magdagdag ng FAQ sa mahahalaga mong page."
   - "Panatilihing pare-pareho kahit saan ang pangalan, address at phone number ng tindahan mo."
-  - "I-paste ang structured data na isinusulat ng SEOExpress.ai para sa tindahan mo."
+  - "I-paste ang structured data na isinusulat ng PostingExpress.ai para sa tindahan mo."
   - "Mag-publish ng mga article na bawat isa ay sumasagot sa isang totoong tanong ng customer."
   - "Tiyaking hindi naka-block ang mga AI crawler gamit ang libreng robots.txt checker para sa AI crawler."
 ---

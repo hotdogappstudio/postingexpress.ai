@@ -2,7 +2,7 @@
 // The staff login page. Only a staff account's email and its own staff password work here: there is no sign-up
 // (a super admin adds people in Staff & roles) and no Google or other social login. Customers use /login.
 definePageMeta({ layout: false })
-useSeoMeta({ title: 'Staff login — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Staff login — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { staff } = useStaff()
 
@@ -98,7 +98,7 @@ const submitButton = 'inline-flex h-11 w-full items-center justify-center gap-2 
         <span class="text-xs font-bold text-muted-foreground">Staff email</span>
         <div :class="box">
           <AppIcon name="mail" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          <input v-model="form.email" type="email" autocomplete="username" placeholder="you@seoexpress.ai" class="h-full w-full bg-transparent text-sm outline-none" />
+          <input v-model="form.email" type="email" autocomplete="username" placeholder="you@postingexpress.ai" class="h-full w-full bg-transparent text-sm outline-none" />
         </div>
       </label>
 
@@ -134,7 +134,7 @@ const submitButton = 'inline-flex h-11 w-full items-center justify-center gap-2 
     :title="view === 'setup' ? 'Set up two-step login' : 'Enter your code'"
     :text="view === 'setup'
       ? 'Every staff account logs in with a code from an authenticator app as well as the password. You set this up once.'
-      : 'Open your authenticator app and type the 6-digit code for SEOExpress.ai Admin.'"
+      : 'Open your authenticator app and type the 6-digit code for PostingExpress.ai Admin.'"
   >
     <form class="mt-6 space-y-4" novalidate @submit.prevent="sendCode">
       <div v-if="view === 'setup' && setup" class="space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -171,7 +171,7 @@ const submitButton = 'inline-flex h-11 w-full items-center justify-center gap-2 
         <span class="text-xs font-bold text-muted-foreground">Staff email</span>
         <div :class="box">
           <AppIcon name="mail" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          <input v-model="form.email" type="email" autocomplete="username" placeholder="you@seoexpress.ai" class="h-full w-full bg-transparent text-sm outline-none" />
+          <input v-model="form.email" type="email" autocomplete="username" placeholder="you@postingexpress.ai" class="h-full w-full bg-transparent text-sm outline-none" />
         </div>
       </label>
 

@@ -298,7 +298,7 @@ const fails = async (run, check) => {
   check(thrown)
 }
 const app = { clientId: 'APP_ID', clientSecret: 'APP_SECRET' }
-const back = 'https://www.seoexpress.ai/api/social/meta/callback'
+const back = 'https://www.postingexpress.ai/api/social/meta/callback'
 const post = { text: fb, link, imageUrl: 'https://cdn.shop.com/cover.jpg', title: 'The best coffee', description: 'A guide.', language: 'Traditional Chinese' }
 
 // ---------- The careful call ----------
@@ -420,7 +420,7 @@ assert.equal(calls.length, 5)
 console.log('✓ Facebook and Instagram: approve, choose a Page, post, and read a refusal right')
 
 // ---------- Threads ----------
-const thBack = 'https://www.seoexpress.ai/api/social/threads/callback'
+const thBack = 'https://www.postingexpress.ai/api/social/threads/callback'
 const thApprove = new URL(s.threadsApproveUrl(app, thBack, 'STATE'))
 assert.equal(`${thApprove.origin}${thApprove.pathname}`, 'https://threads.com/oauth/authorize')
 assert.equal(thApprove.searchParams.get('scope'), 'threads_basic,threads_content_publish')
@@ -501,7 +501,7 @@ await fails(() => s.publishThreads(thLogin, post, 0), err => assert.ok(err.lapse
 console.log('✓ Threads: approve, keep the key alive, post with the cover as the picture, and wait out "not found"')
 
 // ---------- LinkedIn ----------
-const liBack = 'https://www.seoexpress.ai/api/social/linkedin/callback'
+const liBack = 'https://www.postingexpress.ai/api/social/linkedin/callback'
 const liApprove = new URL(s.linkedinApproveUrl(app, liBack, 'STATE'))
 assert.equal(liApprove.searchParams.get('scope'), 'openid profile w_member_social')
 assert.equal(liApprove.searchParams.get('redirect_uri'), liBack)
@@ -550,7 +550,7 @@ await fails(() => s.linkedinFirstKeys(app, 'CODE', liBack), err => assert.ok(!(e
 console.log('✓ LinkedIn: approve, post with the article as a card, and read a refusal right')
 
 // ---------- X ----------
-const xBack = 'https://www.seoexpress.ai/api/social/x/callback'
+const xBack = 'https://www.postingexpress.ai/api/social/x/callback'
 const xApprove = s.xApproveUrl(app, xBack, 'STATE', 'CHALLENGE')
 assert.ok(xApprove.startsWith('https://x.com/i/oauth2/authorize?'))
 assert.ok(xApprove.includes('scope=tweet.read%20tweet.write%20users.read%20offline.access'), xApprove)
@@ -594,8 +594,8 @@ console.log('✓ X: approve with PKCE, renew the keys, post, and tell "no credit
 // ---------- Telegram ----------
 const TOKEN = '123456:SECRET-bot-key'
 const tgOk = result => json(200, { ok: true, result })
-fresh(() => json(200, {}), () => tgOk({ id: 777, username: 'SEOExpressBot' }))
-assert.deepEqual(await s.telegramBot(TOKEN), { id: 777, username: 'SEOExpressBot' })
+fresh(() => json(200, {}), () => tgOk({ id: 777, username: 'PostingExpressBot' }))
+assert.deepEqual(await s.telegramBot(TOKEN), { id: 777, username: 'PostingExpressBot' })
 // The bot's key is in the address, so these calls never pass the logger.
 assert.equal(calls.length, 0)
 assert.equal(direct[0].url, `https://api.telegram.org/bot${TOKEN}/getMe`)

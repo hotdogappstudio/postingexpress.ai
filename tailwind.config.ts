@@ -19,7 +19,8 @@ export default <Partial<Config>>{
         muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
         accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
         card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
-        cream: '#fffaf3'
+        // The faint tint of a field or a small box on the white page. Cream on SEOExpress, a cool grey here: the name stayed.
+        cream: '#f8f8fc'
       },
       borderRadius: {
         lg: 'var(--radius)',

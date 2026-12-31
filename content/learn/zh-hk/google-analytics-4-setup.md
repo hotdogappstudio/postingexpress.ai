@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4（GA4）是 Google 的免費工具，會計算你網站的每一次到訪，並顯示每次到訪從哪裏來。"
   - "一共 4 個步驟：建立資源、把你的網站加為網站資料串流、安裝 Google 標籤，以及查看 Realtime（即時）報告。"
   - "Analytics 只會由安裝標籤當天開始計算到訪，之前的數據一概無法顯示，所以越早設定越好。"
-  - "建立資料串流時，網址要輸入得完全正確：SEOExpress.ai 就是靠這個網址找出你的資源。"
+  - "建立資料串流時，網址要輸入得完全正確：PostingExpress.ai 就是靠這個網址找出你的資源。"
 faq:
   - q: "Google Analytics 4 是免費的嗎？"
     a: "是的。標準版是免費的，對中小企來說已經足夠。"
@@ -23,7 +23,7 @@ faq:
     a: "Google 表示，最長可能要 30 分鐘才開始收集數據。Realtime（即時）報告會在幾分鐘內顯示到訪，完整的報告則可能需要 24 至 48 小時。"
   - q: "可以看到安裝標籤之前的到訪嗎？"
     a: "不可以。Analytics 由安裝標籤當天才開始計算。"
-  - q: "SEOExpress.ai 會怎樣使用我的 Analytics？"
+  - q: "PostingExpress.ai 會怎樣使用我的 Analytics？"
     a: "只會讀取你的數字：到訪次數、訪客從哪裏來，以及有多少來自 ChatGPT 和 Perplexity 等 AI 助手。它絕不會更改你 Analytics 裏的任何東西。"
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
@@ -32,13 +32,13 @@ cta:
 translatedFrom: "e42e057f05485b31"
 ---
 
-**Google Analytics 4**（簡稱 GA4）是 Google 的免費工具，會計算你網站的到訪次數，並顯示每次到訪從哪裏來：Google、社交媒體、電郵，還是 ChatGPT 這類 AI 助手。本教學會帶你用 4 個步驟由零開始完成設定，然後說明如何把它連接到 SEOExpress.ai。
+**Google Analytics 4**（簡稱 GA4）是 Google 的免費工具，會計算你網站的到訪次數，並顯示每次到訪從哪裏來：Google、社交媒體、電郵，還是 ChatGPT 這類 AI 助手。本教學會帶你用 4 個步驟由零開始完成設定，然後說明如何把它連接到 PostingExpress.ai。
 
 如果控制台問你「您是否已為網站設定 Google Analytics 4？」，跟着這一頁做就可以了。做到最後一步時，再回到控制台按「連接」。
 
 ## Search Console 還是 Analytics：我需要哪一個？
 
-兩個都需要。它們回答的問題不同，而且只要登入 Google 一次，就可以把兩者都連接到 SEOExpress.ai。
+兩個都需要。它們回答的問題不同，而且只要登入 Google 一次，就可以把兩者都連接到 PostingExpress.ai。
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-請檢查資料串流裏的網址有沒有打錯字。SEOExpress.ai 會在你的 Analytics 資源當中，找出網站資料串流的網址與你網站相同的那一個。如果網址不同，我們就找不到。
+請檢查資料串流裏的網址有沒有打錯字。PostingExpress.ai 會在你的 Analytics 資源當中，找出網站資料串流的網址與你網站相同的那一個。如果網址不同，我們就找不到。
 ::
 
 日後想再找出 Measurement ID，可以開啟 **Admin**，再選 **Data streams**（資料串流），然後按你的串流。
@@ -161,15 +161,15 @@ Google 表示，安裝標籤之後，最長可能要 30 分鐘才開始收集數
 如果你的網站會顯示 Cookie 橫額，不接受的訪客通常不會被計算。這樣 Analytics 顯示的到訪次數，就會比實際少。這是正常的。
 ::
 
-## 第 5 步：把 Analytics 連接到 SEOExpress.ai
+## 第 5 步：把 Analytics 連接到 PostingExpress.ai
 
-1. 在 SEOExpress.ai 控制台的設定步驟中按 **連接 Analytics**，或者在「整合服務」頁面按 **連接**。
+1. 在 PostingExpress.ai 控制台的設定步驟中按 **連接 Analytics**，或者在「整合服務」頁面按 **連接**。
 2. 選擇你在第 1 步使用的同一個 Google 帳戶。
 3. 在 Google 的授權畫面上，保持剔選 Analytics 的方格，然後按 **Continue**（繼續）。
 
 這與 Search Console 使用同一個 Google 登入，所以只要保持剔選兩個方格，登入一次便可連接兩者。我們只會讀取你的數字，絕不會更改你 Analytics 裏的任何東西。
 
-**資源在另一個 Google 帳戶裏**？用擁有該資源的帳戶開啟 Analytics，前往 **Admin**，再選 **Property access management**（資源存取權管理），加入你用來連接 SEOExpress.ai 的 Google 帳戶電郵地址，並給它 **Viewer**（檢視者）角色。Viewer 已經足夠，因為我們只會讀取。
+**資源在另一個 Google 帳戶裏**？用擁有該資源的帳戶開啟 Analytics，前往 **Admin**，再選 **Property access management**（資源存取權管理），加入你用來連接 PostingExpress.ai 的 Google 帳戶電郵地址，並給它 **Viewer**（檢視者）角色。Viewer 已經足夠，因為我們只會讀取。
 
 ## 之後會看到甚麼
 
@@ -177,7 +177,7 @@ Google 表示，安裝標籤之後，最長可能要 30 分鐘才開始收集數
 |---|---|
 | 30 分鐘內 | Realtime（即時）報告裏出現你自己的到訪。 |
 | 24 至 48 小時後 | Analytics 的標準報告開始顯示第一整天的數據。 |
-| 在 SEOExpress.ai | 你的「流量及對手」頁面會顯示過去 28 日的數字：每一次到訪、訪客從哪裏來，以及有多少來自 AI 助手。 |
+| 在 PostingExpress.ai | 你的「流量及對手」頁面會顯示過去 28 日的數字：每一次到訪、訪客從哪裏來，以及有多少來自 AI 助手。 |
 | 永遠不會 | 安裝標籤之前的到訪。 |
 
 ## 如果出了問題
@@ -186,7 +186,7 @@ Google 表示，安裝標籤之後，最長可能要 30 分鐘才開始收集數
 |---|---|---|
 | Realtime 報告沒有顯示任何人 | 標籤還未加到已發佈的網站上，或者你拒絕了 Cookie 橫額 | 重新檢查第 3 步，自己到訪時接受 Cookie，再等 30 分鐘 |
 | 每次到訪都被計算兩次 | 標籤在兩個地方都加了 | 保留一個，移除另一個 |
-| SEOExpress.ai 找不到你網站的資源 | 資料串流的網址不同，或者資源在另一個 Google 帳戶裏 | 在「Admin」的「Data streams」更正網址，或者把你的帳戶加為 Viewer |
+| PostingExpress.ai 找不到你網站的資源 | 資料串流的網址不同，或者資源在另一個 Google 帳戶裏 | 在「Admin」的「Data streams」更正網址，或者把你的帳戶加為 Viewer |
 | 數字比你預期的低很多 | 拒絕 Cookie 的訪客不會被計算 | 不用處理：拿這個月與上個月比較，不要與其他工具的數字比較 |
 
 ## 你的設定清單
@@ -199,7 +199,7 @@ items:
   - "網站資料串流的網址與我的網站完全一致。"
   - "Google 標籤只安裝了一次，而且每個網頁都有。"
   - "我在 Realtime（即時）報告裏看到自己的到訪。"
-  - "Analytics 已用同一個 Google 帳戶連接到 SEOExpress.ai。"
+  - "Analytics 已用同一個 Google 帳戶連接到 PostingExpress.ai。"
 ---
 ::
 

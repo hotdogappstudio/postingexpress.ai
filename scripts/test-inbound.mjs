@@ -65,23 +65,23 @@ console.log('✓ the sender\'s address and name')
 
 // ---------- Which mailbox ----------
 const box = (...to) => m.inboundMailbox(to).id
-assert.equal(m.MAIL_DOMAIN, 'seoexpress.ai')
-assert.equal(box('billing@seoexpress.ai'), 'billing')
-assert.equal(box('Billing <BILLING@SEOExpress.ai>'), 'billing')
-assert.equal(box('someone@example.com', 'partners@seoexpress.ai'), 'partners', 'our address among others')
-assert.equal(box('careers+designer@seoexpress.ai'), 'careers')
-assert.equal(box('hello@seoexpress.ai', 'billing@seoexpress.ai'), 'hello', 'the first of ours wins')
-assert.equal(box('help@seoexpress.ai'), 'support', 'help@ is the sender of our support emails')
-assert.equal(box('noreply@seoexpress.ai'), 'support', 'an address that is not a mailbox still lands somewhere')
-assert.equal(box('suport@seoexpress.ai'), 'support')
-assert.equal(box('billing@seoexpress.ai.example.com'), 'support', 'another domain that starts like ours is not ours')
+assert.equal(m.MAIL_DOMAIN, 'postingexpress.ai')
+assert.equal(box('billing@postingexpress.ai'), 'billing')
+assert.equal(box('Billing <BILLING@PostingExpress.ai>'), 'billing')
+assert.equal(box('someone@example.com', 'partners@postingexpress.ai'), 'partners', 'our address among others')
+assert.equal(box('careers+designer@postingexpress.ai'), 'careers')
+assert.equal(box('hello@postingexpress.ai', 'billing@postingexpress.ai'), 'hello', 'the first of ours wins')
+assert.equal(box('help@postingexpress.ai'), 'support', 'help@ is the sender of our support emails')
+assert.equal(box('noreply@postingexpress.ai'), 'support', 'an address that is not a mailbox still lands somewhere')
+assert.equal(box('suport@postingexpress.ai'), 'support')
+assert.equal(box('billing@postingexpress.ai.example.com'), 'support', 'another domain that starts like ours is not ours')
 assert.equal(box(), 'support')
 assert.equal(box(null, ''), 'support')
 console.log('✓ an email goes to the mailbox it was written to, and to Support when unsure')
 
 // ---------- Machines ----------
 const mail = (over = {}) => ({
-  id: 'e1', from: 'sam@example.com', to: ['billing@seoexpress.ai'], subject: 'Invoice question', text: 'Can I get an invoice for March?',
+  id: 'e1', from: 'sam@example.com', to: ['billing@postingexpress.ai'], subject: 'Invoice question', text: 'Can I get an invoice for March?',
   headers: { from: 'Sam Lee <sam@example.com>' }, message_id: '<abc@mail.example.com>',
   authentication: { spf: 'pass', dkim: 'pass', dmarc: 'pass' }, attachments: [], ...over
 })
@@ -99,22 +99,22 @@ assert.equal(m.isAutomaticMail(mail({ headers: null })), false)
 console.log('✓ bounces, auto-replies and newsletters are recognised')
 
 // ---------- Ticket numbers ----------
-assert.equal(m.ticketNoIn('Re: Your question to SEOExpress.ai (ticket SX-1042)'), 1042)
-assert.equal(m.ticketNoIn('AW: re: sx-7 danke'), 7)
+assert.equal(m.ticketNoIn('Re: Your question to PostingExpress.ai (ticket PX-1042)'), 1042)
+assert.equal(m.ticketNoIn('AW: re: px-7 danke'), 7)
 assert.equal(m.ticketNoIn('Invoice question'), null)
-assert.equal(m.ticketNoIn('MSX-12 engine'), null)
-assert.equal(m.ticketNoIn('SX-12a'), null)
+assert.equal(m.ticketNoIn('MPX-12 engine'), null)
+assert.equal(m.ticketNoIn('PX-12a'), null)
 assert.equal(m.ticketNoIn(null), null)
-assert.equal(m.replySubject(null, 'SX-1042'), 'Re: Your question to SEOExpress.ai (ticket SX-1042)')
-assert.equal(m.replySubject('Agency plan', 'SX-1042'), 'Re: Agency plan (ticket SX-1042)')
-assert.equal(m.replySubject('RE: Re: AW: Agency plan', 'SX-1042'), 'Re: Agency plan (ticket SX-1042)')
-assert.equal(m.replySubject('Re: Agency plan (ticket SX-1042)', 'SX-1042'), 'Re: Agency plan (ticket SX-1042)', 'the number is not added twice')
-assert.equal(m.ticketNoIn(m.replySubject('x'.repeat(400), 'SX-1042')), 1042, 'a very long subject keeps its number')
-assert.equal(m.ticketNoIn(m.replySubject('', 'SX-9')), 9)
-assert.equal(m.forwardSubject(null, 'SX-1042'), 'Fwd: A question to SEOExpress.ai (ticket SX-1042)')
-assert.equal(m.forwardSubject('Agency plan', 'SX-1042'), 'Fwd: Agency plan (ticket SX-1042)')
-assert.equal(m.forwardSubject('Re: Fwd: Agency plan (ticket SX-1042)', 'SX-1042'), 'Fwd: Agency plan (ticket SX-1042)')
-assert.equal(m.ticketNoIn(m.forwardSubject('x'.repeat(400), 'SX-1042')), 1042)
+assert.equal(m.replySubject(null, 'PX-1042'), 'Re: Your question to PostingExpress.ai (ticket PX-1042)')
+assert.equal(m.replySubject('Agency plan', 'PX-1042'), 'Re: Agency plan (ticket PX-1042)')
+assert.equal(m.replySubject('RE: Re: AW: Agency plan', 'PX-1042'), 'Re: Agency plan (ticket PX-1042)')
+assert.equal(m.replySubject('Re: Agency plan (ticket PX-1042)', 'PX-1042'), 'Re: Agency plan (ticket PX-1042)', 'the number is not added twice')
+assert.equal(m.ticketNoIn(m.replySubject('x'.repeat(400), 'PX-1042')), 1042, 'a very long subject keeps its number')
+assert.equal(m.ticketNoIn(m.replySubject('', 'PX-9')), 9)
+assert.equal(m.forwardSubject(null, 'PX-1042'), 'Fwd: A question to PostingExpress.ai (ticket PX-1042)')
+assert.equal(m.forwardSubject('Agency plan', 'PX-1042'), 'Fwd: Agency plan (ticket PX-1042)')
+assert.equal(m.forwardSubject('Re: Fwd: Agency plan (ticket PX-1042)', 'PX-1042'), 'Fwd: Agency plan (ticket PX-1042)')
+assert.equal(m.ticketNoIn(m.forwardSubject('x'.repeat(400), 'PX-1042')), 1042)
 console.log('✓ the ticket number in a subject, and the subject of our reply and of a forward')
 
 // ---------- The text ----------
@@ -122,19 +122,19 @@ assert.equal(m.mailText(mail({ text: '  Hello\r\n\r\n\r\n\r\nthere  \r\n' })), '
 assert.equal(m.mailText(mail({ text: '', html: '<html><head><style>p{color:red}</style></head><body><p>Hi &amp; hello,</p><div>Tom&#39;s caf&eacute;<br>is &lt;open&gt;&nbsp;now</div><script>alert(1)</script></body></html>' })), 'Hi & hello,\nTom\'s caf&eacute;\nis <open> now')
 assert.equal(m.mailText(mail({ text: null, html: null })), '')
 
-const gmail = 'Yes, that works. Thank you!\n\nOn Mon, 8 Dec 2026 at 22:58, SEOExpress.ai Support <support@seoexpress.ai>\nwrote:\n\n> Hi Sam,\n> Could you try again?\n'
+const gmail = 'Yes, that works. Thank you!\n\nOn Mon, 8 Dec 2026 at 22:58, PostingExpress.ai Support <support@postingexpress.ai>\nwrote:\n\n> Hi Sam,\n> Could you try again?\n'
 assert.equal(m.stripQuoted(gmail), 'Yes, that works. Thank you!')
-assert.equal(m.stripQuoted('Great.\n\nOn 8 Dec 2026, at 22:58, SEOExpress.ai Support <support@seoexpress.ai> wrote:\n\n> Hi'), 'Great.')
-assert.equal(m.stripQuoted('Danke!\n\nAm 08.12.2026 um 22:58 schrieb SEOExpress.ai Support <support@seoexpress.ai>:\n> Hi'), 'Danke!')
-assert.equal(m.stripQuoted('ありがとう\n\n2026年12月8日(火) 22:58 SEOExpress.ai Support <support@seoexpress.ai>:\n> Hi'), 'ありがとう')
-assert.equal(m.stripQuoted('Still broken.\n\n-----Original Message-----\nFrom: SEOExpress.ai Support\nHi Sam'), 'Still broken.')
-assert.equal(m.stripQuoted('Still broken.\n\n________________________________\nFrom: SEOExpress.ai Support <support@seoexpress.ai>\nSent: Monday\nHi Sam'), 'Still broken.')
-assert.equal(m.stripQuoted('Still broken.\n\nFrom: SEOExpress.ai Support <support@seoexpress.ai>\nSent: Monday, December 8, 2026 10:58 PM\nTo: Sam\n\nHi Sam'), 'Still broken.')
+assert.equal(m.stripQuoted('Great.\n\nOn 8 Dec 2026, at 22:58, PostingExpress.ai Support <support@postingexpress.ai> wrote:\n\n> Hi'), 'Great.')
+assert.equal(m.stripQuoted('Danke!\n\nAm 08.12.2026 um 22:58 schrieb PostingExpress.ai Support <support@postingexpress.ai>:\n> Hi'), 'Danke!')
+assert.equal(m.stripQuoted('ありがとう\n\n2026年12月8日(火) 22:58 PostingExpress.ai Support <support@postingexpress.ai>:\n> Hi'), 'ありがとう')
+assert.equal(m.stripQuoted('Still broken.\n\n-----Original Message-----\nFrom: PostingExpress.ai Support\nHi Sam'), 'Still broken.')
+assert.equal(m.stripQuoted('Still broken.\n\n________________________________\nFrom: PostingExpress.ai Support <support@postingexpress.ai>\nSent: Monday\nHi Sam'), 'Still broken.')
+assert.equal(m.stripQuoted('Still broken.\n\nFrom: PostingExpress.ai Support <support@postingexpress.ai>\nSent: Monday, December 8, 2026 10:58 PM\nTo: Sam\n\nHi Sam'), 'Still broken.')
 assert.equal(m.stripQuoted('Thanks\n\n> Hi Sam,\n> Could you try again?\n>\n'), 'Thanks', 'quoted lines at the end go')
 assert.equal(m.stripQuoted('> you said this\nand I say that'), '> you said this\nand I say that', 'an answer written under a quote stays whole')
 assert.equal(m.stripQuoted('My email is sam@example.com and my site is example.com:\nplease check it.'), 'My email is sam@example.com and my site is example.com:\nplease check it.')
 assert.equal(m.stripQuoted('On Monday I wrote: please call me.\nStill waiting.'), 'On Monday I wrote: please call me.\nStill waiting.', 'the word "wrote" in the text is not a quote')
-const onlyQuote = 'On Mon, 8 Dec 2026 at 22:58, Support <support@seoexpress.ai> wrote:\n> Hi Sam'
+const onlyQuote = 'On Mon, 8 Dec 2026 at 22:58, Support <support@postingexpress.ai> wrote:\n> Hi Sam'
 assert.equal(m.stripQuoted(onlyQuote), onlyQuote, 'nothing above the quote: the whole email is kept')
 console.log('✓ the text of an email, without the copy of our earlier email')
 
@@ -144,17 +144,17 @@ assert.deepEqual(
   [kept.keep, kept.mailbox.id, kept.fromEmail, kept.fromName, kept.subject, kept.message, kept.answer, kept.ticketNo, kept.unverified, kept.messageId],
   [true, 'billing', 'sam@example.com', 'Sam Lee', 'Invoice question', 'Can I get an invoice for March?', 'Can I get an invoice for March?', null, false, '<abc@mail.example.com>']
 )
-const answered = m.readInbound(mail({ subject: 'Re: Your question to SEOExpress.ai (ticket SX-1042)', text: gmail }))
+const answered = m.readInbound(mail({ subject: 'Re: Your question to PostingExpress.ai (ticket PX-1042)', text: gmail }))
 assert.deepEqual([answered.ticketNo, answered.answer], [1042, 'Yes, that works. Thank you!'])
 assert.ok(answered.message.includes('Could you try again?'), 'a new question keeps the whole email')
-assert.equal(m.readInbound(mail({ to: ['someone@example.com'], cc: ['partners@seoexpress.ai'] })).mailbox.id, 'partners')
-assert.equal(m.readInbound(mail({ to: ['me@gmail.example'], received_for: ['careers@seoexpress.ai'] })).mailbox.id, 'careers')
+assert.equal(m.readInbound(mail({ to: ['someone@example.com'], cc: ['partners@postingexpress.ai'] })).mailbox.id, 'partners')
+assert.equal(m.readInbound(mail({ to: ['me@gmail.example'], received_for: ['careers@postingexpress.ai'] })).mailbox.id, 'careers')
 assert.equal(m.readInbound(mail({ from: '', headers: { From: 'Sam <SAM@example.com>' } })).fromEmail, 'sam@example.com')
 
 const why = over => { const r = m.readInbound(mail(over)); return r.keep ? 'kept' : r.why }
 assert.equal(why({ from: '', headers: {} }), 'no sender address')
-assert.equal(why({ from: 'support@seoexpress.ai' }), 'sent by ourselves')
-assert.equal(why({ from: 'Billing@SEOExpress.ai' }), 'sent by ourselves', 'our own notices are not questions')
+assert.equal(why({ from: 'support@postingexpress.ai' }), 'sent by ourselves')
+assert.equal(why({ from: 'Billing@PostingExpress.ai' }), 'sent by ourselves', 'our own notices are not questions')
 assert.equal(why({ headers: { 'auto-submitted': 'auto-replied' } }), 'kept', 'machine mail is still kept')
 assert.equal(why({ from: 'no-reply@mail.instagram.com', subject: '429980 is your Instagram code', text: 'Your code is 429980' }), 'kept')
 assert.equal(why({ subject: '', text: '', html: '' }), 'empty')

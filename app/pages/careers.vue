@@ -49,13 +49,13 @@ const roles = [
               <h3 class="font-extrabold">{{ tx(r.title) }}</h3>
               <p class="mt-1 text-xs font-semibold text-muted-foreground">{{ tx(r.team) }} · {{ tx(r.location) }} · {{ tx(r.type) }}</p>
             </div>
-            <a :href="`mailto:careers@seoexpress.ai?subject=${encodeURIComponent('Application: ' + r.title)}`" class="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-bold text-white shadow-pop transition hover:-translate-y-0.5">
+            <a :href="`mailto:careers@postingexpress.ai?subject=${encodeURIComponent('Application: ' + r.title)}`" class="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-bold text-white shadow-pop transition hover:-translate-y-0.5">
               {{ tx('Apply') }} <AppIcon name="arrow" class="h-4 w-4" />
             </a>
           </div>
         </div>
         <TextParts tag="p" class="mt-8 text-center text-sm text-muted-foreground" :text="tx('Don\'t see your role? Send your CV and a short note to {email}.')">
-          <template #email><a href="mailto:careers@seoexpress.ai" class="font-bold text-primary hover:underline">careers@seoexpress.ai</a></template>
+          <template #email><a href="mailto:careers@postingexpress.ai" class="font-bold text-primary hover:underline">careers@postingexpress.ai</a></template>
         </TextParts>
       </div>
     </section>

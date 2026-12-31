@@ -130,14 +130,14 @@ assert.equal(changePct(10, undefined), null)
 // Like Google's answer for a small website: few words with visits, and the words without any in an order that says
 // nothing about how often they were shown.
 const asGoogleGave = [
-  { key: 'seoexpress', clicks: 8, impressions: 50 },
+  { key: 'postingexpress', clicks: 8, impressions: 50 },
   { key: 'ai crawler diagnostic tool', clicks: 0, impressions: 1 },
   { key: 'ai seo agency pricing', clicks: 0, impressions: 19 },
   { key: 'check seo', clicks: 0, impressions: 1 },
   { key: 'seo', clicks: 0, impressions: 35 },
   { key: 'seo express', clicks: 1, impressions: 24 }
 ]
-assert.deepEqual(mostVisited(asGoogleGave, 4).map(r => r.key), ['seoexpress', 'seo express', 'seo', 'ai seo agency pricing'], 'visits first, then times shown')
+assert.deepEqual(mostVisited(asGoogleGave, 4).map(r => r.key), ['postingexpress', 'seo express', 'seo', 'ai seo agency pricing'], 'visits first, then times shown')
 assert.deepEqual(mostVisited(asGoogleGave, 10).slice(-2).map(r => r.key), ['ai crawler diagnostic tool', 'check seo'], 'rows that are equal keep the order Google gave them')
 assert.equal(mostVisited(asGoogleGave, 10).length, 6, 'never more rows than there are')
 assert.equal(asGoogleGave[1].key, 'ai crawler diagnostic tool', 'the list handed over is left as it was')

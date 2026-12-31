@@ -659,7 +659,7 @@ await test('the lock card shows the `site` and `seat` reasons, and works out whi
 await test('the pages of a tab, the left menu, Home and the list of websites do not promise what the lock card refuses', () => {
   // The page of a tab: locked for the three reasons, with the line it already had.
   assert.match(read('app/utils/dashboard.ts'), /return computed\(\(\) => hub\.soon && !earlyTabs\.value \? null : tabWhy\(hub\.modules\)\?\.module \?\? null\)/)
-  for (const [file, hub] of [['app/pages/app/seo.vue', 'seo'], ['app/pages/app/ai-visibility.vue', 'ai'], ['app/pages/app/content/index.vue', 'content'], ['app/pages/app/social.vue', 'social'], ['app/pages/app/index.vue', 'home']]) {
+  for (const [file, hub] of [['app/pages/app/seo.vue', 'seo'], ['app/pages/app/ai-visibility.vue', 'ai'], ['app/pages/app/content/index.vue', 'content'], ['app/pages/app/social.vue', 'social'], ['app/components/dash/SeoHome.vue', 'home']]) {
     assert.ok(read(file).includes(`<DashModuleLocked v-if="lock" :module="lock" hub="${hub}" />`), file)
   }
   const layout = read('app/layouts/app.vue')
@@ -671,7 +671,7 @@ await test('the pages of a tab, the left menu, Home and the list of websites do 
   assert.match(layout, /<span v-if="offAPlan\(s\)"[^>]*><AppIcon name="lock"/, 'the list of websites marks a website a plan does not work on')
   assert.match(layout, /const noScan = computed\(\(\) => planCover\.whyNot\('scan'\) !== null\)/)
   assert.match(layout, /const noContent = computed\(\(\) => planCover\.whyNot\('content'\) !== null\)/)
-  const home = read('app/pages/app/index.vue')
+  const home = read('app/components/dash/SeoHome.vue')
   assert.match(home, /const noScan = computed\(\(\) => planCover\.whyNot\('scan'\) !== null\)/)
   assert.match(home, /const noContent = computed\(\(\) => planCover\.whyNot\('content'\) !== null\)/)
   assert.match(home, /<DashModuleLocked v-for="m in shut" :key="m" class="mt-6" :module="m" :reason="planCover\.shut\(m\) \?\? undefined" small \/>/, 'Home says why a plan\'s parts are missing')

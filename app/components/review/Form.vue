@@ -352,7 +352,7 @@ const chip = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-bo
 
       <!-- Stars -->
       <div>
-        <p class="text-xs font-bold text-muted-foreground">{{ staff ? 'Stars' : tx('How would you rate SEOExpress.ai?') }}</p>
+        <p class="text-xs font-bold text-muted-foreground">{{ staff ? 'Stars' : tx('How would you rate PostingExpress.ai?') }}</p>
         <div class="mt-1.5 flex items-center gap-1" role="radiogroup" :aria-label="tx('Stars')" @mouseleave="hoverStars = 0">
           <button v-for="n in 5" :key="n" type="button" role="radio" :aria-checked="rating === n" :aria-label="n === 1 ? tx('{n} star', { n }) : tx('{n} stars', { n })" :disabled="wordsLocked" class="rounded-lg p-0.5 transition enabled:hover:scale-110" @mouseenter="hoverStars = n" @click="rating = n">
             <AppIcon name="star" filled class="h-8 w-8" :class="n <= (hoverStars || rating) ? 'text-amber-400' : 'text-zinc-200'" />
@@ -498,7 +498,7 @@ const chip = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-bo
       <label v-if="!staff || askEmail" class="flex cursor-pointer items-start gap-2.5 text-sm">
         <input v-model="consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
         <span v-if="staff">The customer agreed that we show this review, with their name and photo, on our website.</span>
-        <span v-else>{{ kind === 'text' ? tx('I agree that SEOExpress.ai shows this review on its website, with my name, job title and photo.') : kind === 'photos' ? tx('I agree that SEOExpress.ai shows this review on its website, with my name, job title and photo and these photos.') : tx('I agree that SEOExpress.ai shows this review on its website, with my name, job title and photo and this video.') }}</span>
+        <span v-else>{{ kind === 'text' ? tx('I agree that PostingExpress.ai shows this review on its website, with my name, job title and photo.') : kind === 'photos' ? tx('I agree that PostingExpress.ai shows this review on its website, with my name, job title and photo and these photos.') : tx('I agree that PostingExpress.ai shows this review on its website, with my name, job title and photo and this video.') }}</span>
       </label>
 
       <p v-if="!staff && review?.status === 'published'" class="rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">{{ tx('Your review is on our website now. If you change it, it comes off until our team has looked at the new version.') }}</p>

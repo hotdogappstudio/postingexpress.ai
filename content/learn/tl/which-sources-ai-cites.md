@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "Magsimula sa libreng pagtingin kung paano pinag-uusapan ng mga AI assistant ang negosyo mo ngayon."
   button: "I-check ang AI visibility ko"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 Kapag sumagot ang isang AI assistant sa tanong tungkol sa market mo, ang mga source na sina-cite nito ay isang bihirang regalo: direktang silip sa kung aling mga page ang pinagkatiwalaan nito. Kinokolekta ng **citation audit** ang mga source na iyon para sa mga pangunahin mong tanong, para makita mo kung saan tumitingin ang mga assistant at kung saan ka wala.
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "Mga forum at iba pa"
     value: 8.5
-source: "Halimbawang ginawa ng SEOExpress.ai para ipakita ang paraan. Hindi sinukat na data."
+source: "Halimbawang ginawa ng PostingExpress.ai para ipakita ang paraan. Hindi sinukat na data."
 ---
 ::
 

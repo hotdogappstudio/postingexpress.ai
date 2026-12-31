@@ -11,7 +11,7 @@ takeaways:
   - "Google Search Console 是 Google 的免费工具，能告诉你人们是通过哪些搜索来到你网站的。设置大约需要 15 分钟。"
   - "一共 4 步：添加你的网站、证明网站是你的、提交站点地图，再请 Google 收录你最重要的网页。"
   - "Shopify 和 Wix 的站点地图在 /sitemap.xml。WordPress 的在 /wp-sitemap.xml；如果是 SEO 插件生成的，则在 /sitemap_index.xml。"
-  - "先做完这些，再把 Search Console 连接到 SEOExpress.ai，并且用同一个 Google 账号登录，这样我们才能读到你在 Google 上的真实数据。"
+  - "先做完这些，再把 Search Console 连接到 PostingExpress.ai，并且用同一个 Google 账号登录，这样我们才能读到你在 Google 上的真实数据。"
 faq:
   - q: "Google Search Console 是免费的吗？"
     a: "是的。任何网站都可以免费使用，只需要一个 Google 账号。"
@@ -20,19 +20,19 @@ faq:
   - q: "要多久才能看到数据？"
     a: "Google 表示，添加网站几天后，数据就会开始出现。访客很少的新网站，一开始可能没什么数据。"
   - q: "我该选“网域”（Domain）资源，还是“网址前缀”（URL prefix）资源？"
-    a: "两种都能用于 SEOExpress.ai。在 Shopify、Wix 和 WordPress 上，“网址前缀”资源更容易验证。“网域”资源涵盖你网址的所有版本，但你得到购买域名的服务商那里添加一条记录。"
+    a: "两种都能用于 PostingExpress.ai。在 Shopify、Wix 和 WordPress 上，“网址前缀”资源更容易验证。“网域”资源涵盖你网址的所有版本，但你得到购买域名的服务商那里添加一条记录。"
   - q: "我的站点地图在哪里？"
     a: "Shopify 和 Wix：在你的网址末尾加上 /sitemap.xml。WordPress：先试试 /wp-sitemap.xml；如果你用 Yoast SEO 或 Rank Math，就试 /sitemap_index.xml。"
-  - q: "SEOExpress.ai 会用我的 Search Console 做什么？"
+  - q: "PostingExpress.ai 会用我的 Search Console 做什么？"
     a: "它只读取你的数据：点击次数、展示次数，以及带来这些数据的搜索词和网页。它绝不会改动你 Search Console 里的任何东西。"
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
   text: "不确定 Google 现在在你的网站上看到了什么？粘贴你的链接，免费检查一次。"
   button: "免费检查我的网站"
-translatedFrom: "2b8a56e948aa3b98"
+translatedFrom: "3d81ed17df11b69b"
 ---
 
-**Google Search Console** 是 Google 为网站所有者提供的免费工具。它能告诉你：人们通过哪些搜索来到你的网站，你的网页在 Google 上出现了多少次，以及 Google 读取哪些网页时遇到了困难。本指南带你用 4 个步骤从零完成设置，然后教你把它连接到 SEOExpress.ai。
+**Google Search Console** 是 Google 为网站所有者提供的免费工具。它能告诉你：人们通过哪些搜索来到你的网站，你的网页在 Google 上出现了多少次，以及 Google 读取哪些网页时遇到了困难。本指南带你用 4 个步骤从零完成设置，然后教你把它连接到 PostingExpress.ai。
 
 如果控制台问你“您的网站已经设置好 Google Search Console 了吗？”，照着这一页做就行。做到最后一步时，再回来点击“连接”。
 
@@ -76,7 +76,7 @@ items:
 | **验证方式** | 有好几种，包括在网站里加一行代码 | 只能到购买域名的服务商那里添加一条记录 |
 | **最适合** | 想用快捷方式的 Shopify、Wix 和 WordPress 网站所有者 | 能修改域名设置的网站所有者 |
 
-两种类型都能用于 SEOExpress.ai。如果拿不准，就选“网址前缀”，然后打开你的首页，把浏览器里显示的网址原样输入进去。
+两种类型都能用于 PostingExpress.ai。如果拿不准，就选“网址前缀”，然后打开你的首页，把浏览器里显示的网址原样输入进去。
 
 ## 第 2 步：证明网站是你的
 
@@ -174,17 +174,17 @@ items:
 
 每次发布重要的新网页，或者对某个网页做了大改动之后，都照这样再做一遍。
 
-## 第 5 步：把 Search Console 连接到 SEOExpress.ai
+## 第 5 步：把 Search Console 连接到 PostingExpress.ai
 
 现在，控制台有数据可读了。
 
-1. 在 SEOExpress.ai 控制台的设置步骤中点击**连接 Search Console**，或者在“集成”页面点击**连接**。
+1. 在 PostingExpress.ai 控制台的设置步骤中点击**连接 Search Console**，或者在“集成”页面点击**连接**。
 2. 选择你在第 1 步用的那个 Google 账号。
 3. 在 Google 的授权页面上，保持勾选 Search Console 选项，然后点击**继续**。
 
 我们只读取你的数据，绝不会改动你 Search Console 里的任何东西。如果想了解我们收集了你的哪些信息，请[点击这里](/privacy)。
 
-**资源在另一个 Google 账号名下**？用拥有该资源的账号打开 Search Console，前往**设置**（Settings），进入**用户和权限**（Users and permissions），点击**添加用户**（Add user），输入你用来连接 SEOExpress.ai 的那个 Google 账号的邮箱地址。权限选“受限”（Restricted）就够了，因为我们只读取数据。
+**资源在另一个 Google 账号名下**？用拥有该资源的账号打开 Search Console，前往**设置**（Settings），进入**用户和权限**（Users and permissions），点击**添加用户**（Add user），输入你用来连接 PostingExpress.ai 的那个 Google 账号的邮箱地址。权限选“受限”（Restricted）就够了，因为我们只读取数据。
 
 ## 之后会看到什么
 
@@ -193,7 +193,7 @@ items:
 | 当天 | 资源已经建好并通过验证。报告里还是空的。 |
 | 几天后 | Search Console 的“效果”（Performance）报告里出现第一批点击次数和展示次数。 |
 | 此后每天 | Search Console 的数据通常会晚 2 天左右，所以今天的访问要到后天才会显示。 |
-| 在 SEOExpress.ai 中 | 控制台的“首页”和“流量与竞争对手”页面会显示过去 28 天的数据：点击次数、展示次数、热门搜索词和热门页面。 |
+| 在 PostingExpress.ai 中 | 控制台的“首页”和“流量与竞争对手”页面会显示过去 28 天的数据：点击次数、展示次数、热门搜索词和热门页面。 |
 
 ## 如果遇到问题
 
@@ -202,7 +202,7 @@ items:
 | 验证失败 | 标记还没有出现在已上线的首页上，或者网站还藏在密码后面 | 发布网站，等 15 分钟，再点一次“验证” |
 | 站点地图显示“Couldn't fetch”（无法获取） | 地址不对，或者网站屏蔽了 Google | 在浏览器里打开站点地图的地址。如果能打开，就等几天：Google 会自己重试 |
 | “站点地图”页面不让你提交 | 你只是这个资源的用户，不是所有者 | 请所有者来提交，或者请对方把你设为所有者 |
-| SEOExpress.ai 提示你的网站不在 Search Console 中 | 你连接的 Google 账号，不是拥有该资源的那个账号 | 用正确的账号重新连接，或者在“用户和权限”中添加你的账号 |
+| PostingExpress.ai 提示你的网站不在 Search Console 中 | 你连接的 Google 账号，不是拥有该资源的那个账号 | 用正确的账号重新连接，或者在“用户和权限”中添加你的账号 |
 | 都设置好了，但数据是零 | 网站是新的，或者 Google 还没有在任何搜索中展示过它 | 耐心等几周，并继续发布有用的网页 |
 
 ## 你的设置清单
@@ -215,10 +215,10 @@ items:
   - "验证用的标记或记录仍在原处。"
   - "我的站点地图已提交，状态为“成功”。"
   - "我已请 Google 收录我的首页和最重要的网页。"
-  - "Search Console 已用同一个 Google 账号连接到 SEOExpress.ai。"
+  - "Search Console 已用同一个 Google 账号连接到 PostingExpress.ai。"
 ---
 ::
 
 ## 下一步
 
-Search Console 显示的是来自 Google 的访问。想看到所有访问，包括 AI 助手带来的访问，还要[设置 Google Analytics 4](/learn/google-analytics-4-setup)。想弄懂这些数字的含义，请阅读[什么是 SEO？](/learn/what-is-seo)。还没用 SEOExpress.ai？[免费网站检查](/free-check)会告诉你 Google 和 AI 助手现在是怎么看你的网站的。
+Search Console 显示的是来自 Google 的访问。想看到所有访问，包括 AI 助手带来的访问，还要[设置 Google Analytics 4](/learn/google-analytics-4-setup)。想弄懂这些数字的含义，请阅读[什么是 SEO？](/learn/what-is-seo)。还没用 PostingExpress.ai？[免费网站检查](/free-check)会告诉你 Google 和 AI 助手现在是怎么看你的网站的。

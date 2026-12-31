@@ -1,5 +1,5 @@
 /**
- * Public catalogue of SEOExpress.ai original research (Editor Learn guides)
+ * Public catalogue of PostingExpress.ai original research (Editor Learn guides)
  * and featured Research & Insights umbrella pages. Keep study slugs in sync
  * with published Editor articles.
  */

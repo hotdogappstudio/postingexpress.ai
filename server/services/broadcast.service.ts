@@ -16,7 +16,7 @@ import { jobSiteUrl } from './email.service'
 
 const HELLO = STAFF_INBOXES.find(i => i.id === 'hello')!.email
 /** A broadcast is sent in the company's name, and an answer to it lands in the Sales mailbox of the admin Inbox. */
-export const BROADCAST_FROM = `SEOExpress.ai <${HELLO}>`
+export const BROADCAST_FROM = `PostingExpress.ai <${HELLO}>`
 export const BROADCAST_REPLY_TO = HELLO
 
 // ---------- One email ----------
@@ -138,7 +138,7 @@ async function callResendPaced(key: string, path: '/emails' | '/emails/batch', b
 /** Why a run stopped early, as staff read it on the broadcast's page. */
 const HELD_UP: Record<'quota' | 'setup' | 'rate' | 'site' | 'key', string> = {
   quota: 'The mail service (Resend) has reached the number of emails our plan allows for today or this month. The rest goes out by itself as soon as there is room again. To send it sooner, raise the plan in Resend.',
-  setup: 'The mail service (Resend) refuses our key or the sending address hello@seoexpress.ai. Nothing is lost: the rest goes out as soon as that is fixed in Resend.',
+  setup: 'The mail service (Resend) refuses our key or the sending address hello@postingexpress.ai. Nothing is lost: the rest goes out as soon as that is fixed in Resend.',
   rate: 'The mail service (Resend) is asking us to slow down. The rest goes out in the next minutes.',
   site: 'Emails cannot be written: NUXT_SITE_URL is missing on the server, so their links would lead nowhere.',
   key: 'Emails cannot be sent: the Resend key is missing on the server.'

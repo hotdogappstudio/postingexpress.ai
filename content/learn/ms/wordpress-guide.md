@@ -1,6 +1,6 @@
 ---
 title: "Panduan SEO dan GEO untuk WordPress dan WooCommerce"
-description: "Tingkatkan SEO dan keterlihatan AI WordPress: sambungkan blog ke SEOExpress.ai tanpa pemalam, gunakan bersama Yoast atau Rank Math dan sediakan penerbitan."
+description: "Tingkatkan SEO dan keterlihatan AI WordPress: sambungkan blog ke PostingExpress.ai tanpa pemalam, gunakan bersama Yoast atau Rank Math dan sediakan penerbitan."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress memberi anda kawalan paling banyak, tetapi SEO bergantung pada tetapan, pemalam dan pengehosan yang anda pilih dan selenggara sendiri."
   - "Gunakan satu pemalam SEO (Yoast SEO, Rank Math atau All in One SEO), tema yang pantas dan pengehosan yang baik, dan pastikan semuanya sentiasa dikemas kini."
   - "Kedai WooCommerce memerlukan perihalan produk yang unik, schema produk, teks alt dan panduan membeli."
-  - "SEOExpress.ai tidak memerlukan pemalam: anda menyambungkan blog anda dengan kata laluan aplikasi WordPress, dan menampal tajuk serta perihalan yang kami tulis ke dalam pemalam SEO anda sendiri."
+  - "PostingExpress.ai tidak memerlukan pemalam: anda menyambungkan blog anda dengan kata laluan aplikasi WordPress, dan menampal tajuk serta perihalan yang kami tulis ke dalam pemalam SEO anda sendiri."
 faq:
   - q: "Adakah ia berfungsi dengan cache halaman?"
     a: "Ya. Artikel diterbitkan sebagai hantaran WordPress biasa, jadi pemalam cache anda melayannya seperti mana-mana hantaran yang anda tulis sendiri."
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "Semak laman web WordPress anda secara percuma dan lihat apa yang perlu dibaiki dahulu."
   button: "Semak laman web saya percuma"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-WordPress menggerakkan sebahagian besar laman web di dunia dan memberi anda kawalan penuh ke atas SEO. Kawalan itu datang bersama tanggungjawab: pilihan anda tentang tema, pemalam dan pengehosan menentukan sebaik mana prestasi laman web anda. Panduan ini merangkumi keutamaan umum SEO WordPress dan cara menyambungkan SEOExpress.ai.
+WordPress menggerakkan sebahagian besar laman web di dunia dan memberi anda kawalan penuh ke atas SEO. Kawalan itu datang bersama tanggungjawab: pilihan anda tentang tema, pemalam dan pengehosan menentukan sebaik mana prestasi laman web anda. Panduan ini merangkumi keutamaan umum SEO WordPress dan cara menyambungkan PostingExpress.ai.
 
 ## SEO WordPress sepintas lalu
 
@@ -52,7 +52,7 @@ Anda memerlukan laman web WordPress yang dihoskan sendiri dengan alamat https ya
 
 ## Langkah 1: Sambungkan blog anda
 
-[Semakan percuma untuk laman web WordPress anda](/free-check) hanya memerlukan alamatnya. Penyambungan pula ialah langkah yang membolehkan SEOExpress.ai menerbitkan artikel ke blog WordPress anda. Tiada pemalam yang perlu dipasang: anda melakukannya sekali sahaja, dari Integrasi dalam papan pemuka anda, dengan kata laluan aplikasi. [Halaman Integrasi](/integrations) membandingkan apa yang anda dapat pada setiap platform.
+[Semakan percuma untuk laman web WordPress anda](/free-check) hanya memerlukan alamatnya. Penyambungan pula ialah langkah yang membolehkan PostingExpress.ai menerbitkan artikel ke blog WordPress anda. Tiada pemalam yang perlu dipasang: anda melakukannya sekali sahaja, dari Integrasi dalam papan pemuka anda, dengan kata laluan aplikasi. [Halaman Integrasi](/integrations) membandingkan apa yang anda dapat pada setiap platform.
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "Buka profil anda"
     body: "Log masuk ke admin WordPress anda dan pergi ke “Users”, kemudian “Profile”. Untuk menerbitkan sebagai pengguna lain, pergi ke “Users”, kemudian “Edit” bagi pengguna itu."
   - title: "Buat kata laluan aplikasi"
-    body: "Tatal ke “Application Passwords”, taip nama SEOExpress dan tekan “Add New Application Password”."
+    body: "Tatal ke “Application Passwords”, taip nama PostingExpress dan tekan “Add New Application Password”."
   - title: "Salin kata laluan itu"
     body: "Salin kata laluan yang ditunjukkan oleh WordPress. Ia bukan kata laluan log masuk anda."
-  - title: "Tampal ke dalam SEOExpress.ai"
+  - title: "Tampal ke dalam PostingExpress.ai"
     body: "Dalam papan pemuka anda, buka Integrasi, pilih WordPress dan masukkan alamat blog anda, nama pengguna WordPress anda dan kata laluan aplikasi itu."
 ---
 ::
@@ -74,7 +74,7 @@ Kata laluan aplikasi hanya boleh menerbitkan melalui antara muka WordPress sendi
 
 ## Langkah 2: Berfungsi dengan pemalam SEO anda
 
-Sudah menggunakan Yoast SEO, Rank Math atau All in One SEO? Teruskan. SEOExpress.ai tidak menambah apa-apa pada laman web anda yang boleh bercanggah dengannya: anda menampal tajuk dan perihalan yang kami tulis ke dalam medan pemalam SEO anda sendiri. Untuk melihat rupa cadangan itu, buka [contoh laporan SEO dan GEO](/results).
+Sudah menggunakan Yoast SEO, Rank Math atau All in One SEO? Teruskan. PostingExpress.ai tidak menambah apa-apa pada laman web anda yang boleh bercanggah dengannya: anda menampal tajuk dan perihalan yang kami tulis ke dalam medan pemalam SEO anda sendiri. Untuk melihat rupa cadangan itu, buka [contoh laporan SEO dan GEO](/results).
 
 | Pemalam SEO | Apa yang diuruskannya | Catatan |
 |---|---|---|
@@ -189,7 +189,7 @@ Setiap pemalam menambah kod, risiko dan kadangkala tag yang berganda. Semak pema
 | **1** | Semak tetapan perangkak; pilih satu pemalam SEO; tetapkan tajuk dan perihalan untuk lima halaman teratas | Kelihatan dan jelas |
 | **2** | Kelajuan: cache, pemampatan imej, semakan tema, pembersihan pemalam | Laman web yang lebih pantas |
 | **3** | Pautan kekal, halaman nipis, schema, bahagian Soalan Lazim, butiran penulis dan hubungan | Struktur dan kepercayaan |
-| **4** | Sambungkan SEOExpress.ai; mula menerbit; tambah laman web ke Search Console; semak akses perangkak AI | Asas pertumbuhan berterusan sudah tersedia |
+| **4** | Sambungkan PostingExpress.ai; mula menerbit; tambah laman web ke Search Console; semak akses perangkak AI | Asas pertumbuhan berterusan sudah tersedia |
 
 ## Masalah SEO WordPress yang biasa
 

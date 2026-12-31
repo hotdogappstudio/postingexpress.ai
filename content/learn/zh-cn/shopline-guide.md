@@ -1,13 +1,13 @@
 ---
 title: "SHOPLINE SEO 和 GEO 指南：添加文章和 SEO 修复"
-description: "用 SEOExpress.ai 提升 SHOPLINE 店铺的 SEO 和 AI 可见度：检查你的店铺，把每篇写好的文章粘贴到你的博客，并应用修复内容。"
+description: "用 PostingExpress.ai 提升 SHOPLINE 店铺的 SEO 和 AI 可见度：检查你的店铺，把每篇写好的文章粘贴到你的博客，并应用修复内容。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai 只凭网址就能检查 SHOPLINE 店铺，不用安装任何东西。"
+  - "PostingExpress.ai 只凭网址就能检查 SHOPLINE 店铺，不用安装任何东西。"
   - "直接发布到你的 SHOPLINE 博客的功能即将推出。在那之前，需要你自己把每篇写好的文章粘贴到博客里。"
   - "SHOPLINE 的博客编辑器有一个“代码模式”按钮。在那里把文章以 HTML 形式粘贴进去，文章里的标题、列表和表格都会保持原样。"
   - "为每篇博客文章填好 SEO 标题、描述和预览图，并把博客添加到店铺的菜单里。"
@@ -24,10 +24,10 @@ related: ["any-website-guide", "shopify-guide", "asian-language-seo", "schema-ma
 cta:
   text: "免费检查你的 SHOPLINE 店铺，看看该先修复什么。"
   button: "免费检查我的网站"
-translatedFrom: "7c96e2b994ecc5b9"
+translatedFrom: "96caecbb8cb4382e"
 ---
 
-SHOPLINE 支撑着香港、台湾和东南亚的许多网店，每家 SHOPLINE 店铺都自带博客。本指南讲的是现在怎样把 SEOExpress.ai 用在 SHOPLINE 店铺上：检查、文章（目前需要你自己粘贴到博客里）和修复。
+SHOPLINE 支撑着香港、台湾和东南亚的许多网店，每家 SHOPLINE 店铺都自带博客。本指南讲的是现在怎样把 PostingExpress.ai 用在 SHOPLINE 店铺上：检查、文章（目前需要你自己粘贴到博客里）和修复。
 
 ## SHOPLINE 上现在能用的功能
 
@@ -85,7 +85,7 @@ items:
 SHOPLINE 的博客文章标题最多 80 个字符，SEO 标题最多 55 个字符，描述最多 230 个字符。如果你的内容放不下，就缩短一些。
 ::
 
-回到 SEOExpress.ai，在这篇文章的页面上打开“我已粘贴到我的网站”开关。之后这篇文章在你的列表里就会标记为已发布。
+回到 PostingExpress.ai，在这篇文章的页面上打开“我已粘贴到我的网站”开关。之后这篇文章在你的列表里就会标记为已发布。
 
 ## 第 4 步：把博客放进店铺的菜单
 
@@ -107,7 +107,7 @@ items:
 
 ## 第 5 步：应用 SEO 修复
 
-SEOExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本，还有 robots.txt 规则、llms.txt 和结构化数据。打开待办清单，把每项修复内容复制下来。在 SHOPLINE 上，每一项都附有任何网站都适用的步骤：在 SHOPLINE 后台打开对应的网页、商品或分类，找到它的 SEO 设置，把修复内容粘贴到那里。
+PostingExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本，还有 robots.txt 规则、llms.txt 和结构化数据。打开待办清单，把每项修复内容复制下来。在 SHOPLINE 上，每一项都附有任何网站都适用的步骤：在 SHOPLINE 后台打开对应的网页、商品或分类，找到它的 SEO 设置，把修复内容粘贴到那里。
 
 ::callout{type="tip"}
 如果你的店铺没有办法往网站的根目录里添加文件，就把 llms.txt 的文本放在一个网页上，再从页脚链接到它。
@@ -124,7 +124,7 @@ items:
   - "用纯文字展示价格、配送和退换货规则，不要只放在图片里。"
   - "在重要的网页上添加常见问题（FAQ）。"
   - "让店铺的名称、地址和电话号码在所有地方都保持一致。"
-  - "把 SEOExpress.ai 为你的店铺写好的结构化数据粘贴进去。"
+  - "把 PostingExpress.ai 为你的店铺写好的结构化数据粘贴进去。"
   - "发布文章，每篇回答一个顾客真正会问的问题。"
   - "用免费的 AI 爬虫检查工具，确认 AI 爬虫没有被屏蔽。"
 ---

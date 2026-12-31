@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4 (GA4) là công cụ miễn phí của Google, đếm mọi lượt truy cập vào trang web của bạn và cho biết từng lượt đến từ đâu."
   - "Có 4 bước: tạo một tài sản, thêm trang web của bạn làm luồng dữ liệu web, cài thẻ Google, và kiểm tra báo cáo Thời gian thực."
   - "Analytics chỉ đếm lượt truy cập kể từ ngày thẻ được cài. Công cụ này không thể hiển thị bất cứ thứ gì từ trước đó, vì vậy hãy thiết lập sớm."
-  - "Khi tạo luồng dữ liệu, hãy nhập chính xác địa chỉ trang web của bạn: SEOExpress.ai tìm tài sản của bạn dựa vào địa chỉ đó."
+  - "Khi tạo luồng dữ liệu, hãy nhập chính xác địa chỉ trang web của bạn: PostingExpress.ai tìm tài sản của bạn dựa vào địa chỉ đó."
 faq:
   - q: "Google Analytics 4 có miễn phí không?"
     a: "Có. Phiên bản tiêu chuẩn là miễn phí, và chừng đó là đủ cho một doanh nghiệp nhỏ."
@@ -23,22 +23,22 @@ faq:
     a: "Google cho biết việc thu thập dữ liệu có thể mất đến 30 phút mới bắt đầu. Báo cáo Thời gian thực hiển thị lượt truy cập chỉ sau vài phút, còn các báo cáo đầy đủ có thể mất 24 đến 48 giờ."
   - q: "Tôi có xem được lượt truy cập từ trước khi cài thẻ không?"
     a: "Không. Analytics bắt đầu đếm từ ngày thẻ được cài."
-  - q: "SEOExpress.ai làm gì với Analytics của tôi?"
-    a: "SEOExpress.ai chỉ đọc số liệu của bạn: lượt truy cập, chúng đến từ đâu, và bao nhiêu lượt đến từ các trợ lý AI như ChatGPT và Perplexity. SEOExpress.ai không bao giờ thay đổi bất cứ điều gì trong Analytics của bạn."
+  - q: "PostingExpress.ai làm gì với Analytics của tôi?"
+    a: "PostingExpress.ai chỉ đọc số liệu của bạn: lượt truy cập, chúng đến từ đâu, và bao nhiêu lượt đến từ các trợ lý AI như ChatGPT và Perplexity. PostingExpress.ai không bao giờ thay đổi bất cứ điều gì trong Analytics của bạn."
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
   text: "Bạn muốn biết hôm nay trang web của mình trông ra sao trong mắt Google và các trợ lý AI? Hãy dán liên kết của bạn vào để được kiểm tra miễn phí."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "cd7663492bbd5e02"
+translatedFrom: "d16e692037b40dd3"
 ---
 
-**Google Analytics 4**, hay GA4, là công cụ miễn phí của Google, đếm các lượt truy cập vào trang web của bạn và cho biết từng lượt đến từ đâu: Google, mạng xã hội, một email, hay một trợ lý AI như ChatGPT. Hướng dẫn này giúp bạn bắt đầu từ con số không và thiết lập xong xuôi qua 4 bước, rồi chỉ cho bạn cách kết nối với SEOExpress.ai.
+**Google Analytics 4**, hay GA4, là công cụ miễn phí của Google, đếm các lượt truy cập vào trang web của bạn và cho biết từng lượt đến từ đâu: Google, mạng xã hội, một email, hay một trợ lý AI như ChatGPT. Hướng dẫn này giúp bạn bắt đầu từ con số không và thiết lập xong xuôi qua 4 bước, rồi chỉ cho bạn cách kết nối với PostingExpress.ai.
 
 Nếu bảng điều khiển của bạn hỏi “bạn đã thiết lập Google Analytics 4 cho trang web của mình chưa?”, thì đây chính là trang bạn cần làm theo. Khi đến bước cuối cùng, hãy quay lại và nhấn “Kết nối”.
 
 ## Search Console hay Analytics: tôi cần công cụ nào?
 
-Cả hai. Chúng trả lời những câu hỏi khác nhau, và chỉ một lần đăng nhập Google là kết nối được cả hai với SEOExpress.ai.
+Cả hai. Chúng trả lời những câu hỏi khác nhau, và chỉ một lần đăng nhập Google là kết nối được cả hai với PostingExpress.ai.
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-Hãy kiểm tra xem địa chỉ trong luồng dữ liệu có bị gõ sai không. SEOExpress.ai dò qua các tài sản Analytics của bạn để tìm tài sản có luồng web mang địa chỉ trang web của bạn. Nếu địa chỉ khác đi, chúng tôi không tìm ra được.
+Hãy kiểm tra xem địa chỉ trong luồng dữ liệu có bị gõ sai không. PostingExpress.ai dò qua các tài sản Analytics của bạn để tìm tài sản có luồng web mang địa chỉ trang web của bạn. Nếu địa chỉ khác đi, chúng tôi không tìm ra được.
 ::
 
 Sau này, để tìm lại Mã đo lường, hãy mở **Quản trị**, rồi **Luồng dữ liệu**, và nhấn vào luồng của bạn.
@@ -161,15 +161,15 @@ Google cho biết sau khi cài thẻ, việc thu thập dữ liệu có thể m�
 Nếu trang web của bạn hiện thông báo cookie, khách truy cập không bấm chấp nhận thường sẽ không được đếm. Khi đó Analytics sẽ hiển thị ít lượt truy cập hơn con số thực tế. Điều đó là bình thường.
 ::
 
-## Bước 5: Kết nối Analytics với SEOExpress.ai
+## Bước 5: Kết nối Analytics với PostingExpress.ai
 
-1. Trong bảng điều khiển SEOExpress.ai, nhấn **Kết nối Analytics** ở các bước thiết lập, hoặc **Kết nối** trên trang Tích hợp.
+1. Trong bảng điều khiển PostingExpress.ai, nhấn **Kết nối Analytics** ở các bước thiết lập, hoặc **Kết nối** trên trang Tích hợp.
 2. Chọn đúng tài khoản Google bạn đã dùng ở bước 1.
 3. Trên màn hình cấp quyền của Google, giữ nguyên dấu tích ở ô Analytics rồi nhấn **Tiếp tục**.
 
 Đây cũng chính là lần đăng nhập Google của Search Console, nên nếu bạn giữ dấu tích ở cả hai ô, một lần đăng nhập kết nối được cả hai. Chúng tôi chỉ đọc số liệu của bạn. Chúng tôi không bao giờ thay đổi bất cứ điều gì trong Analytics của bạn.
 
-**Tài sản nằm trong một tài khoản Google khác?** Hãy mở Analytics bằng tài khoản sở hữu tài sản đó, vào **Quản trị**, rồi **Quản lý quyền truy cập vào tài sản**, thêm địa chỉ email của tài khoản Google mà bạn kết nối với SEOExpress.ai, và cấp cho tài khoản đó vai trò **Người xem**. Vai trò Người xem là đủ, vì chúng tôi chỉ đọc.
+**Tài sản nằm trong một tài khoản Google khác?** Hãy mở Analytics bằng tài khoản sở hữu tài sản đó, vào **Quản trị**, rồi **Quản lý quyền truy cập vào tài sản**, thêm địa chỉ email của tài khoản Google mà bạn kết nối với PostingExpress.ai, và cấp cho tài khoản đó vai trò **Người xem**. Vai trò Người xem là đủ, vì chúng tôi chỉ đọc.
 
 ## Điều gì sẽ diễn ra sau đó
 
@@ -177,7 +177,7 @@ Nếu trang web của bạn hiện thông báo cookie, khách truy cập không 
 |---|---|
 | Trong vòng 30 phút | Lượt truy cập của chính bạn trong báo cáo Thời gian thực. |
 | Sau 24 đến 48 giờ | Ngày đầy đủ đầu tiên trong các báo cáo tiêu chuẩn của Analytics. |
-| Trong SEOExpress.ai | Trang “Lượt truy cập & đối thủ” của bạn hiển thị 28 ngày gần nhất: mọi lượt truy cập, chúng đến từ đâu, và bao nhiêu lượt đến từ trợ lý AI. |
+| Trong PostingExpress.ai | Trang “Lượt truy cập & đối thủ” của bạn hiển thị 28 ngày gần nhất: mọi lượt truy cập, chúng đến từ đâu, và bao nhiêu lượt đến từ trợ lý AI. |
 | Không bao giờ | Những lượt truy cập từ trước khi thẻ được cài. |
 
 ## Nếu có trục trặc
@@ -186,7 +186,7 @@ Nếu trang web của bạn hiện thông báo cookie, khách truy cập không 
 |---|---|---|
 | Báo cáo Thời gian thực không thấy ai | Thẻ chưa có trên trang web đang hoạt động, hoặc bạn đã từ chối thông báo cookie | Kiểm tra lại bước 3, chấp nhận cookie trong lượt truy cập của chính bạn, chờ 30 phút |
 | Mỗi lượt truy cập bị đếm hai lần | Thẻ đã được thêm ở hai chỗ | Giữ một thẻ, gỡ thẻ còn lại |
-| SEOExpress.ai không tìm thấy tài sản nào cho trang web của bạn | Luồng dữ liệu có địa chỉ khác, hoặc tài sản nằm trong một tài khoản Google khác | Sửa địa chỉ trong “Quản trị”, rồi “Luồng dữ liệu”, hoặc thêm tài khoản của bạn với vai trò Người xem |
+| PostingExpress.ai không tìm thấy tài sản nào cho trang web của bạn | Luồng dữ liệu có địa chỉ khác, hoặc tài sản nằm trong một tài khoản Google khác | Sửa địa chỉ trong “Quản trị”, rồi “Luồng dữ liệu”, hoặc thêm tài khoản của bạn với vai trò Người xem |
 | Số liệu thấp hơn nhiều so với bạn nghĩ | Khách truy cập từ chối cookie thì không được đếm | Không cần làm gì: hãy so tháng này với tháng khác, đừng so với công cụ khác |
 
 ## Danh sách kiểm tra thiết lập của bạn
@@ -199,10 +199,10 @@ items:
   - "Luồng dữ liệu web có địa chỉ chính xác của trang web tôi."
   - "Thẻ Google được cài một lần, trên mọi trang."
   - "Tôi đã thấy lượt truy cập của chính mình trong báo cáo Thời gian thực."
-  - "Analytics đã được kết nối với SEOExpress.ai bằng cùng một tài khoản Google."
+  - "Analytics đã được kết nối với PostingExpress.ai bằng cùng một tài khoản Google."
 ---
 ::
 
 ## Các bước tiếp theo
 
-Khi đã kết nối cả hai công cụ, bảng điều khiển của bạn cho thấy mọi người tìm kiếm gì và họ làm gì khi vào trang web. Để theo dõi các trợ lý AI nhắc tên doanh nghiệp của bạn thường xuyên đến mức nào, điều mà Analytics không thấy được, hãy đọc [cách đo độ hiển thị trên AI của bạn](/learn/measure-ai-visibility). Bạn chưa dùng SEOExpress.ai? Hãy xem bảng điều khiển và báo cáo trông như thế nào trong [báo cáo SEO và GEO mẫu](/results).
+Khi đã kết nối cả hai công cụ, bảng điều khiển của bạn cho thấy mọi người tìm kiếm gì và họ làm gì khi vào trang web. Để theo dõi các trợ lý AI nhắc tên doanh nghiệp của bạn thường xuyên đến mức nào, điều mà Analytics không thấy được, hãy đọc [cách đo độ hiển thị trên AI của bạn](/learn/measure-ai-visibility). Bạn chưa dùng PostingExpress.ai? Hãy xem bảng điều khiển và báo cáo trông như thế nào trong [báo cáo SEO và GEO mẫu](/results).

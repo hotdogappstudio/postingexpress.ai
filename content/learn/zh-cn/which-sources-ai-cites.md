@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "先免费看看 AI 助手现在是怎么谈论你的生意的。"
   button: "检查我的 AI 可见度"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 当 AI 助手回答一个与你的市场有关的问题时，它引用的来源是一份难得的礼物：你可以直接看到它信任了哪些网页。**引用审计**就是把你那些关键问题下的来源收集起来，让你看清助手都在看哪里，以及哪里缺了你。
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "论坛及其他"
     value: 8.5
-source: "SEOExpress.ai 为演示方法而制作的示例，并非实测数据。"
+source: "PostingExpress.ai 为演示方法而制作的示例，并非实测数据。"
 ---
 ::
 

@@ -133,11 +133,11 @@ console.log('✓ putting a sentence together')
   assert.equal(translateStyleOf('app/components/dash/ScanBar.vue'), 'product')
   assert.equal(translateStyleOf('server/services/sites.service.ts'), 'product')
   assert.equal(translateStyleOf('app/pages/terms.vue'), 'legal')
-  assert.ok(TRANSLATE_KEEP.includes('SEOExpress.ai') && TRANSLATE_KEEP.includes('Growth'), 'the brand and the plan names are kept')
+  assert.ok(TRANSLATE_KEEP.includes('PostingExpress.ai') && TRANSLATE_KEEP.includes('Growth'), 'the brand and the plan names are kept')
   assert.equal(new Set(GLOSSARY_TERMS.map(g => g.term)).size, GLOSSARY_TERMS.length, 'every term is listed once')
   const system = translateSystemPrompt('zh-tw', { Autopilot: '自動駕駛' })
   assert.match(system, /書面語/)
-  assert.ok(system.includes('Traditional Chinese') && system.includes('Autopilot → 自動駕駛') && system.includes('SEOExpress.ai'))
+  assert.ok(system.includes('Traditional Chinese') && system.includes('Autopilot → 自動駕駛') && system.includes('PostingExpress.ai'))
   assert.deepEqual(JSON.parse(translateUserPrompt([{ english: 'Save', style: 'product', where: 'a.vue' }, { english: 'From {Google}', style: 'marketing', marks: true, values: ['count'] }])),
     { 1: { text: 'Save', style: 'product', where: 'a.vue' }, 2: { text: 'From {Google}', style: 'marketing', marks: true, values: ['count'] } })
 
@@ -231,7 +231,7 @@ assert.ok(!languageLinks('https://example.com', '/pricing').some(link => link.hr
   console.log(`✓ the text staff can change: ${texts} texts of ${PAGE_TEXTS.length} page(s), ${SITE_PAGES.length} titles and descriptions`)
 }
 {
-  const site = 'https://www.seoexpress.ai'
+  const site = 'https://www.postingexpress.ai'
   const english = [{ code: 'en', tag: 'en' }]
   const two = [{ code: 'en', tag: 'en' }, { code: 'zh-tw', tag: 'zh-TW' }]
 

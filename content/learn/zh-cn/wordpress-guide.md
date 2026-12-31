@@ -1,6 +1,6 @@
 ---
 title: "WordPress 与 WooCommerce 的 SEO 和 GEO 指南"
-description: "如何提升 WordPress 的 SEO 和 AI 可见度：无需插件就能把博客连接到 SEOExpress.ai、与 Yoast 或 Rank Math 配合使用，并设置发布方式。"
+description: "如何提升 WordPress 的 SEO 和 AI 可见度：无需插件就能把博客连接到 PostingExpress.ai、与 Yoast 或 Rank Math 配合使用，并设置发布方式。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress 给你的掌控权最大，但 SEO 效果取决于你自己选择并维护的设置、插件和主机。"
   - "只用一个 SEO 插件（Yoast SEO、Rank Math 或 All in One SEO），配上速度快的主题和好的主机，并让所有东西保持更新。"
   - "WooCommerce 网店需要独一无二的产品描述、产品 Schema 标记、替代文本（alt 文本）和选购指南。"
-  - "SEOExpress.ai 不需要插件：你用一个 WordPress 应用程序密码连接博客，再把我们写好的标题和描述粘贴到你自己的 SEO 插件里。"
+  - "PostingExpress.ai 不需要插件：你用一个 WordPress 应用程序密码连接博客，再把我们写好的标题和描述粘贴到你自己的 SEO 插件里。"
 faq:
   - q: "它能和页面缓存一起用吗？"
     a: "可以。文章会作为普通的 WordPress 文章发布，所以你的缓存插件会像对待你自己写的文章一样对待它们。"
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "免费检查你的 WordPress 网站，看看该先修复什么。"
   button: "免费检查我的网站"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-互联网上有很大一部分网站是用 WordPress 搭建的，它让你可以完全掌控 SEO。但有掌控权也就有责任：你在主题、插件和主机上做的选择，决定了网站表现的好坏。本指南介绍 WordPress SEO 的一般优先事项，以及如何连接 SEOExpress.ai。
+互联网上有很大一部分网站是用 WordPress 搭建的，它让你可以完全掌控 SEO。但有掌控权也就有责任：你在主题、插件和主机上做的选择，决定了网站表现的好坏。本指南介绍 WordPress SEO 的一般优先事项，以及如何连接 PostingExpress.ai。
 
 ## WordPress SEO 一览
 
@@ -52,7 +52,7 @@ translatedFrom: "9bbd7d76ea81bda7"
 
 ## 第 1 步：连接你的博客
 
-[免费检查你的 WordPress 网站](/free-check)只需要它的网址。连接则是为了让 SEOExpress.ai 能把文章发布到你的 WordPress 博客。不用安装任何插件：连接只需做一次，在控制台的“集成”页面用一个应用程序密码完成。[集成介绍页面](/integrations)对比了你在各个平台上能得到什么。
+[免费检查你的 WordPress 网站](/free-check)只需要它的网址。连接则是为了让 PostingExpress.ai 能把文章发布到你的 WordPress 博客。不用安装任何插件：连接只需做一次，在控制台的“集成”页面用一个应用程序密码完成。[集成介绍页面](/integrations)对比了你在各个平台上能得到什么。
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "打开你的个人资料"
     body: "登录你的 WordPress 后台，前往“Users”，再点击“Profile”。如果要以其他用户的身份发布，请前往“Users”，再点击该用户的“Edit”。"
   - title: "生成应用程序密码"
-    body: "向下滚动到“Application Passwords”，输入名称 SEOExpress，然后点击“Add New Application Password”。"
+    body: "向下滚动到“Application Passwords”，输入名称 PostingExpress，然后点击“Add New Application Password”。"
   - title: "复制密码"
     body: "复制 WordPress 显示的密码。它不是你的登录密码。"
-  - title: "粘贴到 SEOExpress.ai"
+  - title: "粘贴到 PostingExpress.ai"
     body: "在你的控制台中打开“集成”，选择 WordPress，输入你的博客网址、WordPress 用户名和应用程序密码。"
 ---
 ::
@@ -74,7 +74,7 @@ items:
 
 ## 第 2 步：与你的 SEO 插件配合使用
 
-已经在用 Yoast SEO、Rank Math 或 All in One SEO 了？继续用就好。SEOExpress.ai 不会往你的网站里添加任何可能与它冲突的东西：你只需把我们写好的标题和描述粘贴到 SEO 插件自己的字段里。想看看这些建议是什么样子，请打开 [SEO 与 GEO 示例报告](/results)。
+已经在用 Yoast SEO、Rank Math 或 All in One SEO 了？继续用就好。PostingExpress.ai 不会往你的网站里添加任何可能与它冲突的东西：你只需把我们写好的标题和描述粘贴到 SEO 插件自己的字段里。想看看这些建议是什么样子，请打开 [SEO 与 GEO 示例报告](/results)。
 
 | SEO 插件 | 负责什么 | 备注 |
 |---|---|---|
@@ -189,7 +189,7 @@ rows:
 | **第 1 周** | 检查爬虫设置；选定一个 SEO 插件；为最重要的五个页面设置标题和描述 | 能被找到，信息清楚 |
 | **第 2 周** | 速度：缓存、图片压缩、主题检查、清理插件 | 更快的网站 |
 | **第 3 周** | 固定链接、内容单薄的页面、Schema 标记、常见问题板块、作者和联系方式 | 结构和信任 |
-| **第 4 周** | 连接 SEOExpress.ai；开始发布；把网站添加到 Search Console；检查 AI 爬虫能否访问 | 为持续增长做好了准备 |
+| **第 4 周** | 连接 PostingExpress.ai；开始发布；把网站添加到 Search Console；检查 AI 爬虫能否访问 | 为持续增长做好了准备 |
 
 ## 常见的 WordPress SEO 问题
 

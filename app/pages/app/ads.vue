@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Ads — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Ads — PostingExpress.ai'), robots: 'noindex' })
 
 // This tool is not built yet. Its menu tab is greyed out ("Coming soon", see `soon` in app/utils/dashboard.ts), so
 // this page is only reached by typing its address, or from the menu of an account the owner tries new tabs on (see

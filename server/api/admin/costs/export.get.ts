@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
   }
   setResponseHeaders(event, {
     'Content-Type': 'text/csv; charset=utf-8',
-    'Content-Disposition': `attachment; filename="seoexpress-costs-${name}.csv"`
+    'Content-Disposition': `attachment; filename="postingexpress-costs-${name}.csv"`
   })
   return csv
 })

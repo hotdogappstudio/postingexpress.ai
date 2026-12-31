@@ -52,7 +52,8 @@ const fixLevels = (['level1', 'level2', 'level3'] as const).map((id) => {
         <nav class="mt-2 flex-1 px-3 pb-3">
           <div v-for="g in dashGroups" :key="g.label" class="mt-2.5 first:mt-1">
             <p class="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">{{ tx(g.label) }}</p>
-            <span v-for="h in g.hubs" :key="h.id" class="flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-semibold" :class="h.id === 'home' ? 'bg-secondary text-foreground' : 'text-muted-foreground'">
+            <!-- Not Brands: this is the account of SEOExpress, which has no such tab. -->
+            <span v-for="h in g.hubs.filter(x => x.id !== 'brands')" :key="h.id" class="flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-semibold" :class="h.id === 'home' ? 'bg-secondary text-foreground' : 'text-muted-foreground'">
               <span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg" :class="h.id === 'home' ? h.tone : 'bg-muted/70'"><AppIcon :name="h.icon" class="h-3 w-3" /></span>
               {{ tx(h.label) }}
               <span v-if="h.soon" class="ml-auto rounded-full bg-amber-100/70 px-1.5 py-px text-[9px] font-semibold text-amber-800/70">{{ tx('Coming soon') }}</span>

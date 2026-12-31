@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: tx('Your website analysis — SEOExpress.ai'),
+  title: tx('Your website analysis — PostingExpress.ai'),
   description: tx('Start your free trial to run your SEO and GEO analysis on the same 8 Google (SEO) and 8 AI (GEO) checks as every website.'),
   robots: 'noindex'
 })
@@ -465,8 +465,8 @@ const trialIncludesShort = computed(() => (scanPicked.value && (!moduleSales.val
     : tx('Your trial includes 3 AI articles.')))
 /** The welcome of someone who did not pick SEO & GEO Scan: it promises no scan. */
 const welcomeWithoutScan = computed(() => (trialActive.value
-  ? tx("SEOExpress {plan} is active. You won't be charged until {date}, and you can cancel anytime before then. Your dashboard walks you through setup.", { plan: plan.value.name, date: nextChargeDate.value })
-  : tx('SEOExpress {plan} is active. Your dashboard walks you through setup.', { plan: plan.value.name })))
+  ? tx("PostingExpress {plan} is active. You won't be charged until {date}, and you can cancel anytime before then. Your dashboard walks you through setup.", { plan: plan.value.name, date: nextChargeDate.value })
+  : tx('PostingExpress {plan} is active. Your dashboard walks you through setup.', { plan: plan.value.name })))
 /** The same as it is shown: "US$468". */
 const chargeText = computed(() => formatUsd(chargePrice.value, uiTag()))
 
@@ -483,7 +483,7 @@ const openPlanDetails = (e: MouseEvent) => {
   const height = Math.min(900, window.screen.availHeight)
   const left = Math.max(0, Math.round((window.screen.availWidth - width) / 2))
   const top = Math.max(0, Math.round((window.screen.availHeight - height) / 2))
-  const opened = window.open(planDetailsUrl.value, 'seoexpress-plan-details', `popup=yes,width=${width},height=${height},left=${left},top=${top}`)
+  const opened = window.open(planDetailsUrl.value, 'postingexpress-plan-details', `popup=yes,width=${width},height=${height},left=${left},top=${top}`)
   if (!opened) return
   e.preventDefault()
   opened.focus()
@@ -620,7 +620,7 @@ const promo = computed(() => promos[promoIndex.value]!)
 
 const trialSteps = [
   { title: phrase('Today: Instant access'), body: phrase('Activate your trial and explore the platform free of charge.') },
-  { title: phrase('Day 1–7: Experience SEOExpress'), body: phrase('See how you can boost your growth with SEOExpress.') },
+  { title: phrase('Day 1–7: Experience PostingExpress'), body: phrase('See how you can boost your growth with PostingExpress.') },
   { title: phrase('Day 7: End of trial'), body: phrase('Your subscription will start and you will be charged its full cost.') }
 ]
 
@@ -643,7 +643,7 @@ onMounted(() => {
   // The pick made on the price cards of the home page or /pricing is the one this box opens with.
   if (moduleSales.value) {
     try {
-      const saved = JSON.parse(localStorage.getItem('seoexpress-module-pick') ?? 'null')
+      const saved = JSON.parse(localStorage.getItem('postingexpress-module-pick') ?? 'null')
       const wanted = saved ? cleanPick(saved) : null
       if (wanted && pickProblem(wanted) === null) pick.value = wanted
       if (saved?.cycle === 'monthly' || saved?.cycle === 'yearly') cycle.value = saved.cycle
@@ -913,7 +913,7 @@ onBeforeUnmount(() => {
                   </form>
                   <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
                     <PageText :text="tx('By signing up you agree to our [Terms of Service](/terms) and [Privacy Policy](/privacy).')" link="underline" />
-                    {{ tx('If you continue with Google, LINE, Facebook or Naver, SEOExpress.ai may receive your name and email address from that service to create and sign in to your account, and to send you account and report emails.') }}
+                    {{ tx('If you continue with Google, LINE, Facebook or Naver, PostingExpress.ai may receive your name and email address from that service to create and sign in to your account, and to send you account and report emails.') }}
                     {{ tx('Already have an account?') }} <NuxtLink :to="loginLink" class="font-bold text-primary hover:underline">{{ tx('Log in') }}</NuxtLink>
                   </p>
                 </div>
@@ -1011,7 +1011,7 @@ onBeforeUnmount(() => {
                 <div v-else-if="step === 'payment'" key="payment">
                   <h2 id="signup-title" class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ directSubscribe ? tx('Subscribing to') : tx('Start your 7-day free trial') }}</h2>
                   <div class="mt-4 flex items-baseline justify-between gap-3 border-b border-dashed border-border pb-3">
-                    <p class="font-bold text-primary">{{ directSubscribe ? tx('SEOExpress {plan} subscription', { plan: plan.name }) : tx('SEOExpress {plan} 7-day free trial', { plan: plan.name }) }}</p>
+                    <p class="font-bold text-primary">{{ directSubscribe ? tx('PostingExpress {plan} subscription', { plan: plan.name }) : tx('PostingExpress {plan} 7-day free trial', { plan: plan.name }) }}</p>
                     <p class="shrink-0 text-right font-semibold">
                       {{ yearly ? tx('{price} /mo, billed yearly', { price: plan.usdText }) : tx('{price} /mo', { price: plan.usdText }) }}
                       <!-- The price the plan card showed, so this step does not look like a different price. -->
@@ -1099,8 +1099,8 @@ onBeforeUnmount(() => {
                   <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600"><AppIcon name="check" class="h-8 w-8" /></span>
                   <h2 class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ trialActive ? tx('Your free trial has started!') : tx('You\'re subscribed!') }}</h2>
                   <p v-if="!scanPicked" class="mx-auto mt-2 max-w-sm text-sm text-muted-foreground [overflow-wrap:anywhere]">{{ welcomeWithoutScan }}</p>
-                  <p v-else-if="trialActive" class="mx-auto mt-2 max-w-sm text-sm text-muted-foreground [overflow-wrap:anywhere]">{{ tx("SEOExpress {plan} is active. You won't be charged until {date}, and you can cancel anytime before then. Your dashboard walks you through setup, then you can run your full scan of {site}. About 50% of each section is readable until your first payment.", { plan: plan.name, date: nextChargeDate, site: host }) }}</p>
-                  <p v-else class="mx-auto mt-2 max-w-sm text-sm text-muted-foreground [overflow-wrap:anywhere]">{{ tx('SEOExpress {plan} is active. Next, run your full scan of {site} from your dashboard to get the complete report.', { plan: plan.name, site: host }) }}</p>
+                  <p v-else-if="trialActive" class="mx-auto mt-2 max-w-sm text-sm text-muted-foreground [overflow-wrap:anywhere]">{{ tx("PostingExpress {plan} is active. You won't be charged until {date}, and you can cancel anytime before then. Your dashboard walks you through setup, then you can run your full scan of {site}. About 50% of each section is readable until your first payment.", { plan: plan.name, date: nextChargeDate, site: host }) }}</p>
+                  <p v-else class="mx-auto mt-2 max-w-sm text-sm text-muted-foreground [overflow-wrap:anywhere]">{{ tx('PostingExpress {plan} is active. Next, run your full scan of {site} from your dashboard to get the complete report.', { plan: plan.name, site: host }) }}</p>
                   <div class="mt-7 grid grid-cols-1 gap-2" :class="scanPicked ? 'sm:grid-cols-2' : ''">
                     <NuxtLink to="/app" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-primary text-sm font-bold text-white shadow-pop">{{ tx('Go to my dashboard') }} <AppIcon name="arrow" class="h-4 w-4" /></NuxtLink>
                     <button v-if="scanPicked" type="button" class="inline-flex h-11 items-center justify-center rounded-full border border-border text-sm font-bold hover:bg-muted" @click="viewReport">{{ tx('Run my full scan') }}</button>

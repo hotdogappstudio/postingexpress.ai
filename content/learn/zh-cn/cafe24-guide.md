@@ -1,33 +1,33 @@
 ---
 title: "Cafe24 SEO 和 GEO 指南：把文章发布到你的店铺"
-description: "提升 Cafe24 店铺的 SEO 和 AI 可见度：把店铺连接到 SEOExpress.ai，选择文章要发布到的版块，并在 Cafe24 找到每一项 SEO 设置。"
+description: "提升 Cafe24 店铺的 SEO 和 AI 可见度：把店铺连接到 PostingExpress.ai，选择文章要发布到的版块，并在 Cafe24 找到每一项 SEO 设置。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 6
 takeaways:
-  - "Cafe24 店铺没有博客，所以 SEOExpress.ai 会把每篇文章连同配图，以帖子的形式发布到你店铺的某个版块。"
-  - "不用粘贴任何密钥。你只需在 Cafe24 自己的页面上批准 SEOExpress，然后选择版块。"
+  - "Cafe24 店铺没有博客，所以 PostingExpress.ai 会把每篇文章连同配图，以帖子的形式发布到你店铺的某个版块。"
+  - "不用粘贴任何密钥。你只需在 Cafe24 自己的页面上批准 PostingExpress，然后选择版块。"
   - "Cafe24 把 SEO 设置都放在同一个页面上：标题、描述、robots.txt、llms.txt、站点地图，以及用于每个网页的代码。"
   - "Cafe24 的站点地图在你开启之前一直是关闭的。先把它开启，再提交给 Google 和 Naver。"
 faq:
-  - q: "SEOExpress.ai 能看到我 Cafe24 店铺里的哪些内容？"
+  - q: "PostingExpress.ai 能看到我 Cafe24 店铺里的哪些内容？"
     a: "只能看到你店铺的基本信息和版块。它看不到你的订单、顾客或商品。"
   - q: "我应该选哪个版块？"
     a: "选一个访客不用登录就能阅读的版块，例如新闻版块或杂志版块。商品评价、商品咨询和私密咨询的版块不会出现在可选项里。之后你可以在控制台的“集成”页面更换版块。"
   - q: "我的设计会变吗？"
-    a: "不会。SEOExpress.ai 只往你选定的版块里添加帖子。店铺里的其他内容，只有在你自己粘贴修复内容时才会改变。"
+    a: "不会。PostingExpress.ai 只往你选定的版块里添加帖子。店铺里的其他内容，只有在你自己粘贴修复内容时才会改变。"
   - q: "可以断开连接吗？"
     a: "可以，随时在控制台的“集成”页面断开，你还可以在 Cafe24 后台移除这个应用。已发布的帖子会保留在你的店铺里。"
 related: ["shopify-guide", "wordpress-guide", "asian-language-seo", "ai-crawlers-robots-txt"]
 cta:
   text: "免费检查你的 Cafe24 店铺，看看该先修复什么。"
   button: "免费检查我的网站"
-translatedFrom: "38e2abd213a084ed"
+translatedFrom: "2459ccd37deaa3b2"
 ---
 
-Cafe24 是韩国许多网店背后的开店平台，搜索引擎和 AI 助手看重的东西，在它的后台几乎都有对应的设置。大部分提升来自两件事：把 Cafe24 已经提供的 SEO 设置填好，以及在店铺里发布有用的文章。本指南两方面都会讲，也会讲如何连接 SEOExpress.ai。
+Cafe24 是韩国许多网店背后的开店平台，搜索引擎和 AI 助手看重的东西，在它的后台几乎都有对应的设置。大部分提升来自两件事：把 Cafe24 已经提供的 SEO 设置填好，以及在店铺里发布有用的文章。本指南两方面都会讲，也会讲如何连接 PostingExpress.ai。
 
 ## Cafe24 SEO 一览
 
@@ -44,28 +44,28 @@ Cafe24 是韩国许多网店背后的开店平台，搜索引擎和 AI 助手看
 
 ## 开始之前
 
-你需要店铺的 Cafe24 后台登录账号，因为 Cafe24 会请你在那里批准 SEOExpress。你还需要一个用来放文章的版块：它要已启用、在店铺中显示，并且所有人都能阅读，例如新闻版块或杂志版块。连接只需几分钟，而且只需做一次。
+你需要店铺的 Cafe24 后台登录账号，因为 Cafe24 会请你在那里批准 PostingExpress。你还需要一个用来放文章的版块：它要已启用、在店铺中显示，并且所有人都能阅读，例如新闻版块或杂志版块。连接只需几分钟，而且只需做一次。
 
 ## 第 1 步：连接你的 Cafe24 店铺
 
-[免费检查你的 Cafe24 店铺](/free-check)只需要它的网址。连接则是为了让 SEOExpress.ai 能把文章发布到你的店铺。连接只需做一次，在控制台的“集成”页面完成。[集成介绍页面](/integrations)对比了你在各个平台上能得到什么。
+[免费检查你的 Cafe24 店铺](/free-check)只需要它的网址。连接则是为了让 PostingExpress.ai 能把文章发布到你的店铺。连接只需做一次，在控制台的“集成”页面完成。[集成介绍页面](/integrations)对比了你在各个平台上能得到什么。
 
 ::process-steps
 ---
 items:
   - title: "打开“集成”"
-    body: "在你的 SEOExpress.ai 控制台中打开“集成”，选择 Cafe24。"
+    body: "在你的 PostingExpress.ai 控制台中打开“集成”，选择 Cafe24。"
   - title: "输入你的店铺 ID"
     body: "它是你店铺的 Cafe24 网址开头的那一段：yourshop.cafe24.com 中的 yourshop。你自己的域名在这里不能用。"
   - title: "前往 Cafe24"
-    body: "点击“前往 Cafe24”。Cafe24 会请你登录店铺后台，并批准 SEOExpress。"
+    body: "点击“前往 Cafe24”。Cafe24 会请你登录店铺后台，并批准 PostingExpress。"
   - title: "选择版块"
-    body: "Cafe24 会把你带回 SEOExpress.ai。选择文章要发布到的版块，然后保存。"
+    body: "Cafe24 会把你带回 PostingExpress.ai。选择文章要发布到的版块，然后保存。"
 ---
 ::
 
 ::callout{type="tip"}
-不用粘贴任何密钥，Cafe24 给我们的密钥也会加密保存。SEOExpress 只能读取你店铺的基本信息，以及读取和写入店铺的版块。
+不用粘贴任何密钥，Cafe24 给我们的密钥也会加密保存。PostingExpress 只能读取你店铺的基本信息，以及读取和写入店铺的版块。
 ::
 
 ## 第 2 步：设置发布方式
@@ -100,7 +100,7 @@ items:
 
 ## 第 4 步：应用 SEO 修复
 
-SEOExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本。打开待办清单，把每项修复内容复制下来，粘贴到你的 Cafe24 后台。每一项都附有步骤，告诉你该粘贴到哪里。想看看这份清单是什么样子，请打开 [SEO 与 GEO 示例报告](/results)。
+PostingExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本。打开待办清单，把每项修复内容复制下来，粘贴到你的 Cafe24 后台。每一项都附有步骤，告诉你该粘贴到哪里。想看看这份清单是什么样子，请打开 [SEO 与 GEO 示例报告](/results)。
 
 其中大部分都放在同一个页面上：先进入“店铺设置”（쇼핑몰 설정），再进入“基本设置”（기본 설정），然后进入“搜索引擎优化”（검색엔진 최적화(SEO)）。
 
@@ -126,9 +126,9 @@ AI 助手会回答“首尔哪里能买到手工皂”这类问题。它们需�
 ---
 title: "让 AI 读得懂的 Cafe24 清单"
 items:
-  - "把 SEOExpress.ai 为你的店铺写好的 llms.txt 文本，粘贴到 Cafe24 自带的 llms.txt 输入框里。"
+  - "把 PostingExpress.ai 为你的店铺写好的 llms.txt 文本，粘贴到 Cafe24 自带的 llms.txt 输入框里。"
   - "用免费的 AI 爬虫检查工具，确认 AI 爬虫没有被屏蔽。"
-  - "把 SEOExpress.ai 为你的店铺写好的结构化数据粘贴进去。"
+  - "把 PostingExpress.ai 为你的店铺写好的结构化数据粘贴进去。"
   - "用纯文字展示价格、配送和退换货规则，不要只放在图片里。"
   - "商品名称和描述，要按顾客搜索时的说法来写。"
   - "发布文章，每篇回答一个顾客真正会问的问题。"
@@ -148,9 +148,9 @@ items:
 
 ## 常见问题
 
-**SEOExpress.ai 能看到我 Cafe24 店铺里的哪些内容**？只能看到你店铺的基本信息和版块。它看不到你的订单、顾客或商品。
+**PostingExpress.ai 能看到我 Cafe24 店铺里的哪些内容**？只能看到你店铺的基本信息和版块。它看不到你的订单、顾客或商品。
 
-**我的设计会变吗**？不会。SEOExpress.ai 只往你选定的版块里添加帖子。店铺里的其他内容，只有在你自己粘贴修复内容时才会改变。
+**我的设计会变吗**？不会。PostingExpress.ai 只往你选定的版块里添加帖子。店铺里的其他内容，只有在你自己粘贴修复内容时才会改变。
 
 **可以断开连接吗**？可以，随时在控制台的“集成”页面断开，你还可以在 Cafe24 后台移除这个应用。已发布的帖子会保留在你的店铺里。
 

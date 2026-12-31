@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai kiểm tra cửa hàng MakeShop từ địa chỉ của nó và chỉ cho bạn mỗi bản sửa lỗi cần đặt vào đâu trong trang quản trị MakeShop."
+  - "PostingExpress.ai kiểm tra cửa hàng MakeShop từ địa chỉ của nó và chỉ cho bạn mỗi bản sửa lỗi cần đặt vào đâu trong trang quản trị MakeShop."
   - "MakeShop không có blog. Mục thông báo của cửa hàng rất hợp để đăng bài viết: mỗi bài có một trang và một địa chỉ riêng."
   - "MakeShop không cho các dịch vụ khác cách nào để đăng bài thay bạn, nên bạn tự dán từng bài viết hoàn chỉnh vào."
   - "Sơ đồ trang web có nút bật trong trang quản trị của bạn. robots.txt và llms.txt thì không, nhưng bạn có thể tạo một trang cho mỗi tệp."
 faq:
   - q: "Hướng dẫn này dành cho MakeShop ở Nhật Bản hay ở Hàn Quốc?"
     a: "Nhật Bản: các cửa hàng được tạo bằng makeshop.jp. MakeShop ở Hàn Quốc (makeshop.co.kr) là hệ thống của một công ty khác và có hướng dẫn riêng."
-  - q: "Vì sao SEOExpress.ai không thể đăng bài lên MakeShop thay tôi?"
+  - q: "Vì sao PostingExpress.ai không thể đăng bài lên MakeShop thay tôi?"
     a: "MakeShop không cho các dịch vụ khác cách nào để thêm bài viết vào một cửa hàng. Mọi thứ khác vẫn hoạt động: việc kiểm tra, các bản sửa lỗi và các bài viết, mà bạn tự dán vào."
   - q: "Cửa hàng của tôi vẫn dùng Chế độ Cơ bản. Hướng dẫn này có dùng được không?"
     a: "Việc kiểm tra, các bài viết và các màn hình cài đặt SEO thì dùng được. Các bước thay đổi thiết kế dành cho Chế độ Creator. MakeShop ngừng Chế độ Cơ bản vào ngày 31 tháng 3 năm 2027, nên hãy lên kế hoạch chuyển đổi trước."
@@ -24,10 +24,10 @@ related: ["makeshop-korea-guide", "any-website-guide", "asian-language-seo", "ai
 cta:
   text: "Kiểm tra miễn phí cửa hàng MakeShop của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "846f56a033e30af3"
+translatedFrom: "063a43d8ff5ef8eb"
 ---
 
-MakeShop là nền tảng dựng cửa hàng được nhiều cửa hàng trực tuyến ở Nhật Bản sử dụng. Hướng dẫn này dành cho các cửa hàng được tạo bằng makeshop.jp. Hướng dẫn chỉ cách dùng SEOExpress.ai với cửa hàng của bạn: việc kiểm tra, các bài viết (bạn dán vào mục thông báo của cửa hàng) và các bản sửa lỗi, mỗi bản kèm vị trí của nó trong trang quản trị MakeShop. Nếu cửa hàng của bạn ở Hàn Quốc, hãy đọc [hướng dẫn cho MakeShop Korea](/learn/makeshop-korea-guide).
+MakeShop là nền tảng dựng cửa hàng được nhiều cửa hàng trực tuyến ở Nhật Bản sử dụng. Hướng dẫn này dành cho các cửa hàng được tạo bằng makeshop.jp. Hướng dẫn chỉ cách dùng PostingExpress.ai với cửa hàng của bạn: việc kiểm tra, các bài viết (bạn dán vào mục thông báo của cửa hàng) và các bản sửa lỗi, mỗi bản kèm vị trí của nó trong trang quản trị MakeShop. Nếu cửa hàng của bạn ở Hàn Quốc, hãy đọc [hướng dẫn cho MakeShop Korea](/learn/makeshop-korea-guide).
 
 ## Những gì dùng được trên MakeShop Japan hôm nay
 
@@ -78,11 +78,11 @@ items:
 Trong Chế độ Creator, mọi thông báo của bạn được liệt kê tại `/view/news/list`. Hãy đặt liên kết đến trang đó từ menu hoặc chân trang của cửa hàng, để khách truy cập và công cụ tìm kiếm tìm thấy các bài viết của bạn.
 ::
 
-Quay lại SEOExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn.
+Quay lại PostingExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn.
 
 ## Bước 4: Áp dụng các bản sửa lỗi SEO
 
-SEOExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào trang quản trị MakeShop của bạn. Mỗi bản sửa lỗi đều kèm các bước chỉ rõ cần dán vào đâu.
+PostingExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào trang quản trị MakeShop của bạn. Mỗi bản sửa lỗi đều kèm các bước chỉ rõ cần dán vào đâu.
 
 Phần lớn bắt đầu từ cùng một menu: Xây dựng cửa hàng (ショップ構築), rồi Cài đặt (設定), rồi SEO, mạng xã hội và tiếp thị (SEO・SNS・マーケティング).
 
@@ -119,7 +119,7 @@ items:
 
 ## Câu hỏi thường gặp
 
-**Vì sao SEOExpress.ai không thể đăng bài lên MakeShop thay tôi?** MakeShop không cho các dịch vụ khác cách nào để thêm bài viết vào một cửa hàng. Mọi thứ khác vẫn hoạt động: việc kiểm tra, các bản sửa lỗi và các bài viết, mà bạn tự dán vào.
+**Vì sao PostingExpress.ai không thể đăng bài lên MakeShop thay tôi?** MakeShop không cho các dịch vụ khác cách nào để thêm bài viết vào một cửa hàng. Mọi thứ khác vẫn hoạt động: việc kiểm tra, các bản sửa lỗi và các bài viết, mà bạn tự dán vào.
 
 **Cửa hàng của tôi vẫn dùng Chế độ Cơ bản. Hướng dẫn này có dùng được không?** Việc kiểm tra, các bài viết và các màn hình cài đặt SEO thì dùng được. Các bước thay đổi thiết kế dành cho Chế độ Creator. MakeShop ngừng Chế độ Cơ bản vào ngày 31 tháng 3 năm 2027, nên hãy lên kế hoạch chuyển đổi trước.
 

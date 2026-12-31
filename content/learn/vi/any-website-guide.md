@@ -1,13 +1,13 @@
 ---
 title: "SEO và GEO cho mọi trang web: thêm bài viết bằng cách sao chép và dán"
-description: "Dùng SEOExpress.ai với trang web trên bất kỳ nền tảng nào: kiểm tra từ địa chỉ trang web, sao chép từng bài viết ở dạng HTML hoặc Markdown, hoặc nhúng bài viết, rồi dán các bản sửa lỗi vào."
+description: "Dùng PostingExpress.ai với trang web trên bất kỳ nền tảng nào: kiểm tra từ địa chỉ trang web, sao chép từng bài viết ở dạng HTML hoặc Markdown, hoặc nhúng bài viết, rồi dán các bản sửa lỗi vào."
 level: beginner
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai kiểm tra mọi trang web từ địa chỉ của nó. Không cần cài đặt gì và không cần kết nối gì."
+  - "PostingExpress.ai kiểm tra mọi trang web từ địa chỉ của nó. Không cần cài đặt gì và không cần kết nối gì."
   - "Mọi bài viết đều có thể được sao chép ở dạng HTML hoặc Markdown, hoặc tải về dưới dạng tệp, rồi dán vào trang web của bạn."
   - "Tính năng Đăng bằng mã nhúng hiển thị các bài viết của bạn trên một trang của trang web chỉ bằng một đoạn mã, và cho bạn một nguồn cấp RSS."
   - "Mỗi bản sửa lỗi đều được viết sẵn cho bạn, kèm các bước chỉ rõ cần dán vào đâu."
@@ -18,16 +18,16 @@ faq:
     a: "HTML, nếu trình soạn thảo của bạn có chế độ xem HTML hoặc xem mã nguồn: đề mục, danh sách, bảng và liên kết được giữ nguyên. Markdown, nếu trang web của bạn được viết bằng Markdown."
   - q: "Tôi có phải tự tay dán từng bài viết không?"
     a: "Không. Với tính năng Đăng bằng mã nhúng, bạn chỉ dán một đoạn mã một lần, và mọi bài viết bạn bật đều hiển thị ở đó."
-  - q: "Làm sao SEOExpress.ai biết một bài viết đã có trên trang web của tôi?"
-    a: "Bạn báo cho SEOExpress.ai biết: bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn."
+  - q: "Làm sao PostingExpress.ai biết một bài viết đã có trên trang web của tôi?"
+    a: "Bạn báo cho PostingExpress.ai biết: bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn."
 related: ["shopline-guide", "cafe24-guide", "wordpress-guide", "shopify-guide"]
 cta:
   text: "Kiểm tra miễn phí trang web của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "0b49fb1b538779f4"
+translatedFrom: "626ec83841542ec1"
 ---
 
-SEOExpress.ai hoạt động với trang web trên bất kỳ nền tảng nào, kể cả nền tảng mà chúng tôi không đăng bài trực tiếp lên được. Việc kiểm tra chỉ cần địa chỉ trang web của bạn. Các bài viết và bản sửa lỗi được viết sẵn cho bạn, và bạn tự đưa chúng vào trang web của mình. Hướng dẫn này chỉ cho bạn cách làm.
+PostingExpress.ai hoạt động với trang web trên bất kỳ nền tảng nào, kể cả nền tảng mà chúng tôi không đăng bài trực tiếp lên được. Việc kiểm tra chỉ cần địa chỉ trang web của bạn. Các bài viết và bản sửa lỗi được viết sẵn cho bạn, và bạn tự đưa chúng vào trang web của mình. Hướng dẫn này chỉ cho bạn cách làm.
 
 ## Bạn nhận được gì trên mọi trang web
 
@@ -75,7 +75,7 @@ items:
   - title: "Đặt ảnh bìa"
     body: "Hình ảnh của bài viết đi kèm với bài, ở trên cùng. Nếu các bài đăng của bạn có ảnh bìa, hãy lưu hình ảnh từ trang của bài viết rồi tải lên đó."
   - title: "Đăng bài, rồi đánh dấu"
-    body: "Đăng bài. Quay lại SEOExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết, để bài được đánh dấu là đã đăng trong danh sách của bạn."
+    body: "Đăng bài. Quay lại PostingExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết, để bài được đánh dấu là đã đăng trong danh sách của bạn."
 ---
 ::
 
@@ -107,7 +107,7 @@ Một bài đăng riêng là lựa chọn tốt hơn cho công cụ tìm kiếm,
 
 ## Bước 4: Áp dụng các bản sửa lỗi SEO
 
-SEOExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào trang web của bạn.
+PostingExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào trang web của bạn.
 
 | Bản sửa lỗi | Thường được dán vào đâu |
 |---|---|
@@ -129,7 +129,7 @@ title: "Danh sách kiểm tra: mọi trang web sẵn sàng cho AI"
 items:
   - "Hiển thị địa chỉ, giờ mở cửa, giá và dịch vụ bằng văn bản thường, không chỉ trong hình ảnh."
   - "Thêm một mục FAQ vào trang chủ hoặc các trang dịch vụ."
-  - "Dán dữ liệu có cấu trúc mà SEOExpress.ai viết cho trang web của bạn."
+  - "Dán dữ liệu có cấu trúc mà PostingExpress.ai viết cho trang web của bạn."
   - "Giữ tên, địa chỉ và số điện thoại giống nhau trên trang web và Google Business Profile của bạn."
   - "Đăng những bài viết mà mỗi bài trả lời một câu hỏi có thật của khách hàng."
   - "Dùng công cụ kiểm tra trình thu thập dữ liệu AI miễn phí để chắc rằng các trình thu thập dữ liệu AI không bị chặn."

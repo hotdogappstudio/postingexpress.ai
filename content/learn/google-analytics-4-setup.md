@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4 (GA4) is Google's free tool that counts every visit to your website and shows where each one came from."
   - "There are four steps: create a property, add your website as a web data stream, install the Google tag, and check the Realtime report."
   - "Analytics only counts visits from the day the tag is installed. It cannot show anything from before, so set it up early."
-  - "Type your website address exactly when you create the data stream: SEOExpress.ai finds your property by that address."
+  - "Type your website address exactly when you create the data stream: PostingExpress.ai finds your property by that address."
 faq:
   - q: "Is Google Analytics 4 free?"
     a: "Yes. The standard version is free, and it is all a small business needs."
@@ -23,7 +23,7 @@ faq:
     a: "Google says data collection can take up to 30 minutes to begin. The Realtime report shows visits within minutes, and the full reports can take 24 to 48 hours."
   - q: "Can I see visits from before I installed the tag?"
     a: "No. Analytics starts counting on the day the tag is installed."
-  - q: "What does SEOExpress.ai do with my Analytics?"
+  - q: "What does PostingExpress.ai do with my Analytics?"
     a: "It only reads your numbers: visits, where they came from, and how many came from AI assistants such as ChatGPT and Perplexity. It never changes anything in your Analytics."
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
@@ -31,13 +31,13 @@ cta:
   button: "Check my site free"
 ---
 
-**Google Analytics 4**, or GA4, is Google's free tool that counts the visits to your website and shows where each one came from: Google, social media, an email, or an AI assistant such as ChatGPT. This guide takes you from nothing to a working setup in four steps, and then shows how to connect it to SEOExpress.ai.
+**Google Analytics 4**, or GA4, is Google's free tool that counts the visits to your website and shows where each one came from: Google, social media, an email, or an AI assistant such as ChatGPT. This guide takes you from nothing to a working setup in four steps, and then shows how to connect it to PostingExpress.ai.
 
 If your dashboard asked "have you already set up Google Analytics 4?", this is the page to follow. Come back and press Connect when you reach the last step.
 
 ## Search Console or Analytics: which one do I need?
 
-Both. They answer different questions, and one Google sign-in connects both to SEOExpress.ai.
+Both. They answer different questions, and one Google sign-in connects both to PostingExpress.ai.
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -96,7 +96,7 @@ items:
 ::
 
 ::callout{type="warning"}
-Check the address in the data stream for typing mistakes. SEOExpress.ai looks through your Analytics properties for the one whose web stream has your website's address. If the address is different, we cannot find it.
+Check the address in the data stream for typing mistakes. PostingExpress.ai looks through your Analytics properties for the one whose web stream has your website's address. If the address is different, we cannot find it.
 ::
 
 To find the Measurement ID again later, open **Admin**, then **Data streams**, and press your stream.
@@ -160,15 +160,15 @@ Google says data collection can take up to 30 minutes to begin after the tag is 
 If your website shows a cookie banner, a visitor who does not accept is usually not counted. Analytics will then show fewer visits than you really had. That is normal.
 ::
 
-## Step 5: Connect Analytics to SEOExpress.ai
+## Step 5: Connect Analytics to PostingExpress.ai
 
-1. In your SEOExpress.ai dashboard, press **Connect Analytics** in the setup steps, or **Connect** on the Integrations page.
+1. In your PostingExpress.ai dashboard, press **Connect Analytics** in the setup steps, or **Connect** on the Integrations page.
 2. Choose the same Google account you used in step 1.
 3. On Google's permission screen, keep the Analytics box ticked and press **Continue**.
 
 It is the same Google sign-in as for Search Console, so if you keep both boxes ticked, one sign-in connects both. We only read your numbers. We never change anything in your Analytics.
 
-**Is the property in a different Google account?** Open Analytics with the account that owns it, go to **Admin**, then **Property access management**, add the email address of the Google account you connect to SEOExpress.ai, and give it the **Viewer** role. Viewer is enough, because we only read.
+**Is the property in a different Google account?** Open Analytics with the account that owns it, go to **Admin**, then **Property access management**, add the email address of the Google account you connect to PostingExpress.ai, and give it the **Viewer** role. Viewer is enough, because we only read.
 
 ## What to expect afterwards
 
@@ -176,7 +176,7 @@ It is the same Google sign-in as for Search Console, so if you keep both boxes t
 |---|---|
 | Within 30 minutes | Your own visit in the Realtime report. |
 | After 24 to 48 hours | The first full day in Analytics' standard reports. |
-| In SEOExpress.ai | Your Traffic & Rivals page shows the last 28 days: every visit, where it came from, and how many came from AI assistants. |
+| In PostingExpress.ai | Your Traffic & Rivals page shows the last 28 days: every visit, where it came from, and how many came from AI assistants. |
 | Never | Visits from before the tag was installed. |
 
 ## If something goes wrong
@@ -185,7 +185,7 @@ It is the same Google sign-in as for Search Console, so if you keep both boxes t
 |---|---|---|
 | Realtime shows nobody | The tag is not on the live website, or you refused the cookie banner | Check step 3 again, accept cookies on your own visit, wait 30 minutes |
 | Every visit is counted twice | The tag was added in two places | Keep one, remove the other |
-| SEOExpress.ai cannot find a property for your website | The data stream has a different address, or the property is in another Google account | Fix the address under Admin, then Data streams, or add your account as a Viewer |
+| PostingExpress.ai cannot find a property for your website | The data stream has a different address, or the property is in another Google account | Fix the address under Admin, then Data streams, or add your account as a Viewer |
 | The numbers are much lower than you expect | Visitors who refuse cookies are not counted | Nothing: compare month with month, not with other tools |
 
 ## Your setup checklist
@@ -198,10 +198,10 @@ items:
   - "The web data stream has my website's exact address."
   - "The Google tag is installed once, on every page."
   - "I saw my own visit in the Realtime report."
-  - "Analytics is connected to SEOExpress.ai with the same Google account."
+  - "Analytics is connected to PostingExpress.ai with the same Google account."
 ---
 ::
 
 ## Next steps
 
-With both tools connected, your dashboard shows what people search for and what they do when they arrive. To follow how often AI assistants name your business, which Analytics cannot see, read [how to measure your AI visibility](/learn/measure-ai-visibility). Not using SEOExpress.ai yet? See what the dashboard and the report look like in the [sample SEO and GEO report](/results).
+With both tools connected, your dashboard shows what people search for and what they do when they arrive. To follow how often AI assistants name your business, which Analytics cannot see, read [how to measure your AI visibility](/learn/measure-ai-visibility). Not using PostingExpress.ai yet? See what the dashboard and the report look like in the [sample SEO and GEO report](/results).

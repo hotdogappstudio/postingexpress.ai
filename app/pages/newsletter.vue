@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoPage({ title: 'Newsletter — SEOExpress.ai', description: 'Your SEOExpress.ai newsletter subscription.', path: '/newsletter', noindex: true })
+useSeoPage({ title: 'Newsletter — PostingExpress.ai', description: 'Your PostingExpress.ai newsletter subscription.', path: '/newsletter', noindex: true })
 
 const route = useRoute()
 const messages: Record<string, { title: string; body: string }> = {

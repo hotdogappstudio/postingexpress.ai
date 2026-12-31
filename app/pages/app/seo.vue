@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Google Search — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Google Search — PostingExpress.ai'), robots: 'noindex' })
 
 const { selected } = useCurrentSite()
 

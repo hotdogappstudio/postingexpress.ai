@@ -39,7 +39,7 @@ const MODULE_FACTS: Record<ModuleId, (size: PlanId) => string> = {
   social: size => `${ACTION_LIMITS.social_posts.plans[size]} sets of social posts a month, ${websites(size)}`
 }
 const modulePrices = () => [
-  `SEOExpress.ai is sold in separate plans, each in the sizes ${SIZES.map(size => PLANS[size].name).join(', ')}. A customer takes one or several, and starts with a 7-day free trial.`,
+  `PostingExpress.ai is sold in separate plans, each in the sizes ${SIZES.map(size => PLANS[size].name).join(', ')}. A customer takes one or several, and starts with a 7-day free trial.`,
   ...MODULES_ON_SALE.map(m => `${MODULES[m].name}: ${SIZES.map(size => `${PLANS[size].name} (${MODULE_FACTS[m](size)}) US$${modulePrice(m, size, 'yearly')} a month billed yearly, or US$${modulePrice(m, size, 'monthly')} billed monthly`).join('; ')}.`)
 ].join(' ')
 
@@ -53,13 +53,14 @@ export default defineEventHandler(async (event) => {
   const files = await queryCollection(event, 'learn').select('path', 'title', 'description', 'level').all()
   // Guides published from the admin area (Editor articles) are listed with the ones in content/learn.
   const made = (await publishedEditorCards(event)).filter(a => !files.some(f => f.path === a.path))
-  const articles = [...files, ...made]
+  // The guides are about SEO: left out while those parts are switched off (shared/utils/seoFeatures.ts).
+  const articles = seoPageClosed('/learn') ? [] : [...files, ...made]
 
   const link = (title: string, path: string, note?: string | null) => `- [${title}](${site}${path === '/' ? '' : path})${note ? `: ${note}` : ''}`
   const section = (heading: string, links: string[]) => links.length ? `## ${heading}\n${links.join('\n')}` : ''
 
   // What a page's line says after its one-line summary.
-  const more: Record<string, string> = {
+  const more: Record<string, string> = !SEO_FEATURES_LIVE ? {} : {
     '/pricing': modulesBuyable() ? modulePrices() : planPrices(),
     '/learn': 'Each guide starts with key takeaways and shows its last-updated date.'
   }
@@ -75,8 +76,8 @@ export default defineEventHandler(async (event) => {
     : ''
 
   const body = [
-    '# SEOExpress.ai',
-    `> SEOExpress.ai helps small businesses in Asia get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. It scans a website, writes content in the language you choose, builds mentions and fixes technical issues. Being recommended by AI assistants is called GEO (generative engine optimization) or AEO (answer engine optimization). Free guides on SEO, GEO and AEO are published at ${site}/learn.`,
+    '# PostingExpress.ai',
+    !SEO_FEATURES_LIVE ? '> PostingExpress.ai is an AI social media marketing manager for small businesses in Asia. It keeps what a brand sells and how it speaks in one place, and uses that to prepare social media posts for each market. The owner approves every post before it goes out.' : `> PostingExpress.ai helps small businesses in Asia get found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. It scans a website, writes content in the language you choose, builds mentions and fixes technical issues. Being recommended by AI assistants is called GEO (generative engine optimization) or AEO (answer engine optimization). Free guides on SEO, GEO and AEO are published at ${site}/learn.`,
     languages,
     section('Product', pages('product')),
     section('Research', pages('research')),
@@ -84,7 +85,7 @@ export default defineEventHandler(async (event) => {
     ...LEARN_LEVELS.map(l => section(`${l.label} guides`, articles.filter(a => a.level === l.key).map(a => link(a.title, a.path, a.description)))),
     section('Free tools', pages('tools')),
     section('Company', pages('company')),
-    section('Optional', [link('Full text version of the guides\' key points', '/llms-full.txt')])
+    SEO_FEATURES_LIVE && section('Optional', [link('Full text version of the guides\' key points', '/llms-full.txt')])
   ].filter(Boolean).join('\n\n') + '\n'
 
   setResponseHeaders(event, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=3600' })

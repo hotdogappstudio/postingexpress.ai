@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "Alamin kung nasaan ka na sa dalawa: i-paste ang link mo at kumuha ng libreng check ng SEO at AI visibility mo."
   button: "I-check ang SEO at GEO ko nang libre"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 Ang SEO at GEO ay dalawang paraan para mahanap ka. Ang **SEO (search engine optimization)** ang nagpapa-rank sa mga page mo sa search results gaya ng Google at Bing. Ang **GEO (generative engine optimization)** naman ang dahilan para mabanggit at ma-cite ang negosyo mo sa loob ng mga sagot na isinusulat ng mga AI assistant gaya ng ChatGPT, Gemini at AI Overviews ng Google, Perplexity, Microsoft Copilot at Claude.
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "Pang-GEO lang (mga sagot na madaling i-quote, schema, access ng AI crawler, pag-track)"
     value: 20
-source: "Mungkahi ng editor ng SEOExpress.ai, hindi sinukat na data."
+source: "Mungkahi ng editor ng PostingExpress.ai, hindi sinukat na data."
 ---
 ::
 

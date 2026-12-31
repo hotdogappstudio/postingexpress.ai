@@ -1,6 +1,6 @@
 ---
 title: "Gabay sa SEO at GEO para sa WordPress at WooCommerce"
-description: "WordPress SEO at AI visibility: i-connect ang blog mo sa SEOExpress.ai nang walang plugin, isabay sa Yoast o Rank Math, at i-set up ang pag-publish."
+description: "WordPress SEO at AI visibility: i-connect ang blog mo sa PostingExpress.ai nang walang plugin, isabay sa Yoast o Rank Math, at i-set up ang pag-publish."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "Sa WordPress ka may pinakamalaking kontrol, pero nakadepende ang SEO sa mga setting, plugin at hosting na ikaw ang pumipili at nagme-maintain."
   - "Gumamit ng iisang SEO plugin (Yoast SEO, Rank Math o All in One SEO), mabilis na theme at magandang hosting, at panatilihing updated ang lahat."
   - "Kailangan ng mga WooCommerce store ng natatanging description ng produkto, product schema, alt text at mga gabay sa pagbili."
-  - "Hindi kailangan ng plugin ang SEOExpress.ai: iko-connect mo ang blog mo gamit ang application password ng WordPress, at ipe-paste mo sa sarili mong SEO plugin ang mga title at description na isinusulat namin."
+  - "Hindi kailangan ng plugin ang PostingExpress.ai: iko-connect mo ang blog mo gamit ang application password ng WordPress, at ipe-paste mo sa sarili mong SEO plugin ang mga title at description na isinusulat namin."
 faq:
   - q: "Gumagana ba ito kahit may page caching?"
     a: "Oo. Pina-publish ang mga article bilang karaniwang WordPress post, kaya itinuturing ng caching plugin mo ang mga ito na gaya ng kahit anong post na ikaw mismo ang sumulat."
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "I-check nang libre ang WordPress site mo at alamin kung ano ang unang dapat ayusin."
   button: "I-check ang site ko nang libre"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-Malaking bahagi ng web ang pinapatakbo ng WordPress, at binibigyan ka nito ng buong kontrol sa SEO. May kasamang responsibilidad ang kontrol na iyon: ang mga pinipili mong theme, plugin at hosting ang nagtatakda kung gaano kahusay ang takbo ng site mo. Tinatalakay ng gabay na ito ang mga pangkalahatang prayoridad sa SEO ng WordPress at ang pagkonekta sa SEOExpress.ai.
+Malaking bahagi ng web ang pinapatakbo ng WordPress, at binibigyan ka nito ng buong kontrol sa SEO. May kasamang responsibilidad ang kontrol na iyon: ang mga pinipili mong theme, plugin at hosting ang nagtatakda kung gaano kahusay ang takbo ng site mo. Tinatalakay ng gabay na ito ang mga pangkalahatang prayoridad sa SEO ng WordPress at ang pagkonekta sa PostingExpress.ai.
 
 ## WordPress SEO sa isang tingin
 
@@ -52,7 +52,7 @@ Kakailanganin mo ng isang self-hosted na WordPress site na nasa secure na https 
 
 ## Hakbang 1: I-connect ang blog mo
 
-Para sa [libreng check ng WordPress site mo](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa SEOExpress.ai na mag-publish ng mga article sa WordPress blog mo. Walang plugin na kailangang i-install: isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo, gamit ang application password. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
+Para sa [libreng check ng WordPress site mo](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa PostingExpress.ai na mag-publish ng mga article sa WordPress blog mo. Walang plugin na kailangang i-install: isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo, gamit ang application password. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "Buksan ang profile mo"
     body: "Mag-log in sa WordPress admin mo at pumunta sa Users, tapos sa Profile. Para mag-publish bilang ibang user, pumunta sa Users, tapos sa Edit ng user na iyon."
   - title: "Gumawa ng application password"
-    body: "Mag-scroll sa Application Passwords, i-type ang pangalang SEOExpress, at pindutin ang Add New Application Password."
+    body: "Mag-scroll sa Application Passwords, i-type ang pangalang PostingExpress, at pindutin ang Add New Application Password."
   - title: "Kopyahin ang password"
     body: "Kopyahin ang password na ipapakita ng WordPress. Hindi ito ang login password mo."
-  - title: "I-paste ito sa SEOExpress.ai"
+  - title: "I-paste ito sa PostingExpress.ai"
     body: "Sa dashboard mo, buksan ang Mga integration, piliin ang WordPress at ilagay ang address ng blog mo, ang WordPress username mo at ang application password."
 ---
 ::
@@ -74,7 +74,7 @@ Makakapag-post lang ang application password gamit ang sariling interface ng Wor
 
 ## Hakbang 2: Gumagana kasama ng SEO plugin mo
 
-Gumagamit ka na ba ng Yoast SEO, Rank Math o All in One SEO? Ituloy mo lang. Walang idinadagdag ang SEOExpress.ai sa site mo na puwedeng bumangga rito: ipe-paste mo sa mga field mismo ng SEO plugin mo ang mga title at description na isinusulat namin. Para makita kung ano ang itsura ng mga mungkahing iyon, buksan ang [sample na SEO at GEO report](/results).
+Gumagamit ka na ba ng Yoast SEO, Rank Math o All in One SEO? Ituloy mo lang. Walang idinadagdag ang PostingExpress.ai sa site mo na puwedeng bumangga rito: ipe-paste mo sa mga field mismo ng SEO plugin mo ang mga title at description na isinusulat namin. Para makita kung ano ang itsura ng mga mungkahing iyon, buksan ang [sample na SEO at GEO report](/results).
 
 | SEO plugin | Ano ang hinahawakan nito | Mga tala |
 |---|---|---|
@@ -189,7 +189,7 @@ Bawat plugin ay nagdaragdag ng code, panganib at kung minsan ay dobleng tag. Sur
 | **1** | I-check ang mga setting para sa crawler; pumili ng iisang SEO plugin; lagyan ng title at description ang limang pangunahing page | Nakikita at malinaw |
 | **2** | Bilis: caching, pag-compress ng larawan, pagsusuri sa theme, paglilinis ng mga plugin | Mas mabilis na site |
 | **3** | Permalinks, mga page na manipis ang laman, schema, mga FAQ section, detalye ng awtor at contact | Istruktura at tiwala |
-| **4** | Ikonekta ang SEOExpress.ai; simulan ang pag-publish; idagdag ang site sa Search Console; i-check ang access ng mga AI crawler | Naka-set up na ang tuloy-tuloy na paglago |
+| **4** | Ikonekta ang PostingExpress.ai; simulan ang pag-publish; idagdag ang site sa Search Console; i-check ang access ng mga AI crawler | Naka-set up na ang tuloy-tuloy na paglago |
 
 ## Mga karaniwang problema sa SEO ng WordPress
 

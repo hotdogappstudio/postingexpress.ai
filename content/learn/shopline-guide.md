@@ -1,13 +1,13 @@
 ---
 title: "SHOPLINE SEO and GEO guide: add articles and SEO fixes"
-description: "Improve a SHOPLINE shop's SEO and AI visibility with SEOExpress.ai: check your shop, paste each finished article into your blog, and apply the fixes."
+description: "Improve a SHOPLINE shop's SEO and AI visibility with PostingExpress.ai: check your shop, paste each finished article into your blog, and apply the fixes."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai checks a SHOPLINE shop from its address alone. There is nothing to install."
+  - "PostingExpress.ai checks a SHOPLINE shop from its address alone. There is nothing to install."
   - "Publishing straight to your SHOPLINE blog is on the way. Until then, you paste each finished article into your blog yourself."
   - "SHOPLINE's blog editor has a Source button. Paste the article there as HTML, and its headings, lists and tables stay as they are."
   - "Fill in the SEO title, description and preview picture of every post, and add the blog to your shop's menu."
@@ -26,7 +26,7 @@ cta:
   button: "Check my site free"
 ---
 
-SHOPLINE runs many online shops in Hong Kong, Taiwan and Southeast Asia, and every SHOPLINE shop has a blog built in. This guide shows how to use SEOExpress.ai with a SHOPLINE shop today: the check, the articles, which you paste into your blog yourself for now, and the fixes.
+SHOPLINE runs many online shops in Hong Kong, Taiwan and Southeast Asia, and every SHOPLINE shop has a blog built in. This guide shows how to use PostingExpress.ai with a SHOPLINE shop today: the check, the articles, which you paste into your blog yourself for now, and the fixes.
 
 ## What works on SHOPLINE today
 
@@ -84,7 +84,7 @@ items:
 SHOPLINE takes up to 80 characters for a post's title, 55 for its SEO title and 230 for its description. Shorten yours if it does not fit.
 ::
 
-Back in SEOExpress.ai, switch on "I pasted it on my website" on the article's page. The article is then marked as published in your list.
+Back in PostingExpress.ai, switch on "I pasted it on my website" on the article's page. The article is then marked as published in your list.
 
 ## Step 4: Put the blog in your shop's menu
 
@@ -106,7 +106,7 @@ items:
 
 ## Step 5: Apply SEO fixes
 
-SEOExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list and copy each fix. On SHOPLINE each one comes with steps that work on any website: open the page, product or category in your SHOPLINE admin, look for its SEO settings and paste the fix there.
+PostingExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list and copy each fix. On SHOPLINE each one comes with steps that work on any website: open the page, product or category in your SHOPLINE admin, look for its SEO settings and paste the fix there.
 
 ::callout{type="tip"}
 If your shop gives you no way to add a file to its main folder, put the llms.txt text on a page instead and link to it from your footer.
@@ -123,7 +123,7 @@ items:
   - "Show prices, delivery and return rules in plain text, not only in images."
   - "Add an FAQ to your key pages."
   - "Keep your shop's name, address and phone number the same everywhere."
-  - "Paste in the structured data SEOExpress.ai writes for your shop."
+  - "Paste in the structured data PostingExpress.ai writes for your shop."
   - "Publish articles that each answer one real customer question."
   - "Check that AI crawlers are not blocked with the free AI crawler checker."
 ---

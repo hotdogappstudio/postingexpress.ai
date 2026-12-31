@@ -54,7 +54,7 @@ async function priceIdFor(lookupKey: string, cents: number, cycle: BillingCycle,
   const created = await stripe.prices.create({
     currency: 'usd', unit_amount: cents, lookup_key: lookupKey, transfer_lookup_key: true,
     recurring: { interval: cycle === 'yearly' ? 'year' : 'month' },
-    product_data: { name: `SEOExpress.ai ${name}` },
+    product_data: { name: `PostingExpress.ai ${name}` },
     metadata
   })
   return created.id

@@ -89,14 +89,14 @@ export default defineNuxtConfig({
     naverLogin: { clientId: '', clientSecret: '' },
     linkedinLogin: { clientId: '', clientSecret: '' },
     // Emails sent through Resend (NUXT_RESEND_API_KEY / NUXT_RESEND_FROM). siteUrl is the public address
-    // used in email links (NUXT_SITE_URL), e.g. https://seoexpress.ai
+    // used in email links (NUXT_SITE_URL), e.g. https://postingexpress.ai
     // webhookSecret (NUXT_RESEND_WEBHOOK_SECRET) is the signing secret of the Resend webhook that tells us about
     // received email (server/api/resend/webhook.post.ts). Empty: email to our addresses does not reach the admin Inbox.
-    resend: { apiKey: '', from: 'SEOExpress.ai <onboarding@resend.dev>', webhookSecret: '' },
+    resend: { apiKey: '', from: 'PostingExpress.ai <onboarding@resend.dev>', webhookSecret: '' },
     // Help bubble: the confirmation to the customer is sent from this address (NUXT_SUPPORT_EMAIL).
     // The question itself goes to the inbox that matches the topic they picked (shared/utils/supportTopics.ts).
     // The address must be on a domain verified in Resend, like NUXT_RESEND_FROM.
-    supportEmail: 'help@seoexpress.ai',
+    supportEmail: 'help@postingexpress.ai',
     siteUrl: '',
     // 'stripe' charges real cards through Stripe Checkout; 'simulated' is the test mode (NUXT_BILLING_PROVIDER).
     billingProvider: 'simulated',
@@ -111,13 +111,19 @@ export default defineNuxtConfig({
     billingNotifyEmail: '',
     // Payment receipts are sent from this address, and replies to them go to it (NUXT_BILLING_EMAIL).
     // Its domain must be verified in Resend, like NUXT_RESEND_FROM.
-    billingEmail: 'billing@seoexpress.ai',
+    billingEmail: 'billing@postingexpress.ai',
     // Set NUXT_APP_ENV=test to log backend API requests, errors and calls to outside services.
     appEnv: '',
     // Comma-separated owner emails of testing accounts with no plan limits (NUXT_UNLIMITED_EMAILS). Leave empty in production.
     unlimitedEmails: '',
     // Public address used in canonical links, the sitemap and structured data (override with NUXT_PUBLIC_SITE_URL).
-    public: { siteUrl: 'https://www.seoexpress.ai' }
+    public: {
+      siteUrl: 'https://www.postingexpress.ai',
+      // PostingExpress's own tracking codes (NUXT_PUBLIC_TRACKING_GTM_ID and so on, see .env.example). One that is empty
+      // is switched off: its script is not loaded. Never put SEOExpress's codes here, or the two websites' visitors and
+      // sales are counted together.
+      tracking: { gtmId: '', googleTagId: '', googleAdsPurchase: '', clarityId: '', metaPixelId: '' }
+    }
   },
   // The staff admin area is rendered in the browser only: its reports use the viewer's own time zone, and nothing about
   // other people's accounts is ever put into server-rendered HTML that a cache could keep.
@@ -164,10 +170,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'SEOExpress.ai — Get found on Google & recommended by AI, on autopilot',
+      title: 'PostingExpress.ai — Your AI marketing team for Asia',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
-        { name: 'description', content: 'SEOExpress.ai helps Shopify, Wix and WordPress owners rank on Google and get recommended by ChatGPT — on autopilot, in Asian languages.' }
+        { name: 'description', content: 'PostingExpress.ai helps small businesses across Asia plan and write social media posts in the language and style of each market.' }
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },

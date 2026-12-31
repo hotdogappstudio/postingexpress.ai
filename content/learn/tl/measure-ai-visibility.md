@@ -27,7 +27,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "which-sources-ai-cites",
 cta:
   text: "Laktawan muna ang spreadsheet sa una mong pagsilip: gumawa ng libreng check kung paano pinag-uusapan ng mga AI assistant ang negosyo mo."
   button: "I-check ang AI visibility ko"
-translatedFrom: "d94e65a96204f04c"
+translatedFrom: "48116106fed17f08"
 ---
 
 Hindi mo mapapaganda ang hindi mo sinusukat, at parang mailap sukatin ang mga sagot ng AI dahil paiba-iba ang mga ito. Binibigyan ka ng gabay na ito ng simpleng paraang puwedeng ulit-ulitin, na gumagana para sa maliit na negosyo gamit lang ang isang spreadsheet.
@@ -160,7 +160,7 @@ items:
   - label: "Buwan 3 (mga listing sa directory at mga review)"
     value: 37
 max: 100
-source: "Halimbawa lang na ginawa ng SEOExpress.ai para ipakita ang format. Hindi ito sinukat na data; nag-iiba ang totoong resulta at hindi ito ginagarantiya."
+source: "Halimbawa lang na ginawa ng PostingExpress.ai para ipakita ang format. Hindi ito sinukat na data; nag-iiba ang totoong resulta at hindi ito ginagarantiya."
 ---
 ::
 
@@ -181,7 +181,7 @@ source: "Halimbawa lang na ginawa ng SEOExpress.ai para ipakita ang format. Hind
 | **Pagiging maaasahan** | Ikaw ang may kontrol sa paraan | Depende sa paraan ng tool; alamin kung paano ito nagtatanong sa mga assistant |
 | **Pinakabagay para sa** | Unang 3 hanggang 6 na buwan, maliliit na negosyo | Mas mahahabang listahan ng prompt, mga agency, maraming lokasyon |
 
-Isa sa mga ganitong tool ang SEOExpress.ai. Sa bawat AI visibility check, tinatanong nito ang mga AI assistant ng isang set ng mga tanong ng customer at itinatala kung sino ang nababanggit. Ipinapakita ng [sample na SEO at GEO report](/results) kung ano ang lumalabas na resulta, at nakalista sa [mga plan at presyo](/pricing) kung ilang assistant at tanong ang sakop ng bawat plan.
+Isa sa mga ganitong tool ang PostingExpress.ai. Sa bawat AI visibility check, tinatanong nito ang mga AI assistant ng isang set ng mga tanong ng customer at itinatala kung sino ang nababanggit. Ipinapakita ng [sample na SEO at GEO report](/results) kung ano ang lumalabas na resulta, at nakalista sa [mga plan at presyo](/pricing) kung ilang assistant at tanong ang sakop ng bawat plan.
 
 ## Hakbang 5: Gawing aksyon ang mga resulta
 

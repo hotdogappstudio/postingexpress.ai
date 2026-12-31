@@ -1,6 +1,6 @@
 ---
 title: "WordPressとWooCommerceのSEO・GEOガイド"
-description: "WordPressのSEOとAIでの露出度を高める方法を解説します。プラグインなしでブログをSEOExpress.aiに連携する方法、YoastやRank Mathとの併用、公開の設定を取り上げます。"
+description: "WordPressのSEOとAIでの露出度を高める方法を解説します。プラグインなしでブログをPostingExpress.aiに連携する方法、YoastやRank Mathとの併用、公開の設定を取り上げます。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPressは最も自由に調整できますが、SEOの成果は、自分で選んで管理する設定、プラグイン、レンタルサーバーしだいです。"
   - "SEOプラグインは1つだけ（Yoast SEO、Rank Math、All in One SEOのいずれか）にし、高速なテーマと質の良いレンタルサーバーを使い、すべてを最新の状態に保ちましょう。"
   - "WooCommerceのネットショップには、独自の商品説明、商品スキーマ、代替テキスト（alt テキスト）、購入ガイドが必要です。"
-  - "SEOExpress.aiにプラグインは必要ありません。WordPressのアプリケーションパスワードでブログを連携し、当社が書いたタイトルと説明文は、お使いのSEOプラグインに貼り付けます。"
+  - "PostingExpress.aiにプラグインは必要ありません。WordPressのアプリケーションパスワードでブログを連携し、当社が書いたタイトルと説明文は、お使いのSEOプラグインに貼り付けます。"
 faq:
   - q: "ページキャッシュを使っていても動作しますか？"
     a: "はい。記事は通常のWordPressの投稿として公開されるので、キャッシュプラグインは、ご自身で書いた投稿と同じように扱います。"
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "WordPressサイトを無料でチェックして、最初に直すべきところを確認しましょう。"
   button: "無料でサイトをチェック"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-WordPressはウェブ全体の大きな割合で使われており、SEOを思いどおりに調整できます。ただし、その自由には責任が伴います。テーマ、プラグイン、レンタルサーバーの選び方が、サイトの成果を左右するからです。このガイドでは、WordPressのSEOで一般に優先すべきことと、SEOExpress.aiとの連携方法を説明します。
+WordPressはウェブ全体の大きな割合で使われており、SEOを思いどおりに調整できます。ただし、その自由には責任が伴います。テーマ、プラグイン、レンタルサーバーの選び方が、サイトの成果を左右するからです。このガイドでは、WordPressのSEOで一般に優先すべきことと、PostingExpress.aiとの連携方法を説明します。
 
 ## WordPressのSEO早わかり
 
@@ -52,7 +52,7 @@ WordPressはウェブ全体の大きな割合で使われており、SEOを思�
 
 ## ステップ1：ブログを連携する
 
-[WordPressサイトの無料チェック](/free-check)に必要なのは、アドレスだけです。連携は、SEOExpress.aiがWordPressのブログに記事を公開できるようにするためのものです。プラグインのインストールは不要です。行うのは1回だけ。ダッシュボードの「連携サービス」で、アプリケーションパスワードを使って連携します。各プラットフォームで利用できる内容は、[連携サービスのページ](/integrations)で比べられます。
+[WordPressサイトの無料チェック](/free-check)に必要なのは、アドレスだけです。連携は、PostingExpress.aiがWordPressのブログに記事を公開できるようにするためのものです。プラグインのインストールは不要です。行うのは1回だけ。ダッシュボードの「連携サービス」で、アプリケーションパスワードを使って連携します。各プラットフォームで利用できる内容は、[連携サービスのページ](/integrations)で比べられます。
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "プロフィールを開く"
     body: "WordPressの管理画面にログインし、「Users」、次に「Profile」を開きます。別のユーザーとして公開する場合は、「Users」を開き、そのユーザーの「Edit」に進みます。"
   - title: "アプリケーションパスワードを作成する"
-    body: "「Application Passwords」までスクロールし、名前にSEOExpressと入力して、「Add New Application Password」を押します。"
+    body: "「Application Passwords」までスクロールし、名前にPostingExpressと入力して、「Add New Application Password」を押します。"
   - title: "パスワードをコピーする"
     body: "WordPressが表示したパスワードをコピーします。これはログイン用のパスワードではありません。"
-  - title: "SEOExpress.aiに貼り付ける"
+  - title: "PostingExpress.aiに貼り付ける"
     body: "ダッシュボードで「連携サービス」を開いてWordPressを選び、ブログのアドレス、WordPressのユーザー名、アプリケーションパスワードを入力します。"
 ---
 ::
@@ -74,7 +74,7 @@ items:
 
 ## ステップ2：お使いのSEOプラグインと併用する
 
-すでにYoast SEO、Rank Math、All in One SEOをお使いですか？そのまま使い続けてください。SEOExpress.aiは、競合の原因になるものをサイトに一切追加しません。当社が書いたタイトルと説明文を、お使いのSEOプラグインの入力欄にご自身で貼り付けます。その提案がどんなものかは、[SEOとGEOのサンプルレポート](/results)を開くと分かります。
+すでにYoast SEO、Rank Math、All in One SEOをお使いですか？そのまま使い続けてください。PostingExpress.aiは、競合の原因になるものをサイトに一切追加しません。当社が書いたタイトルと説明文を、お使いのSEOプラグインの入力欄にご自身で貼り付けます。その提案がどんなものかは、[SEOとGEOのサンプルレポート](/results)を開くと分かります。
 
 | SEOプラグイン | 担当する機能 | 備考 |
 |---|---|---|
@@ -189,7 +189,7 @@ rows:
 | **第1週** | クローラーの設定を確認する。SEOプラグインを1つ選ぶ。上位5ページのタイトルと説明文を設定する | 見つけてもらえて、内容が伝わる状態 |
 | **第2週** | 速度：キャッシュ、画像圧縮、テーマの見直し、プラグインの整理 | より高速なサイト |
 | **第3週** | パーマリンク、内容の薄いページ、スキーマ、FAQセクション、著者情報と連絡先 | 構造と信頼性 |
-| **第4週** | SEOExpress.aiを連携する。公開を始める。サイトをSearch Consoleに追加する。AIクローラーがアクセスできるか確認する | 継続的に成長する仕組み |
+| **第4週** | PostingExpress.aiを連携する。公開を始める。サイトをSearch Consoleに追加する。AIクローラーがアクセスできるか確認する | 継続的に成長する仕組み |
 
 ## WordPressのSEOでよくある問題
 

@@ -132,7 +132,7 @@ const db = { from: query, auth: { admin: { getUserById: async id => ({ data: { u
 // ---------- What the code finds around it ----------
 const shared = await Promise.all(['phrases', 'uiLanguages', 'plans', 'discounts', 'displayCurrency', 'loginMethod', 'company', 'trialReminder']
   .map(name => load(`export * from './shared/utils/${name}.ts'`, `shared-${name}`)))
-let config = { resend: { apiKey: 'test-key', from: 'SEOExpress.ai <hello@seoexpress.ai>' }, billingEmail: 'billing@seoexpress.ai', siteUrl: 'https://www.seoexpress.ai', billingProvider: 'stripe' }
+let config = { resend: { apiKey: 'test-key', from: 'PostingExpress.ai <hello@postingexpress.ai>' }, billingEmail: 'billing@postingexpress.ai', siteUrl: 'https://www.postingexpress.ai', billingProvider: 'stripe' }
 Object.assign(globalThis, ...shared, {
   __world: null,
   useAdminSupabase: () => db,
@@ -183,22 +183,22 @@ function newWorld(subscriptions) {
 // ---------- The reminder email itself ----------
 const trial = {
   to: 'ann@example.com', name: 'Ann <b>', planName: 'Growth', cycle: 'monthly', amount: 'US$99.00', trialEnds: '10 Jan 2027',
-  card: 'Visa ending 4242', dashboardUrl: 'https://www.seoexpress.ai/app', billingUrl: 'https://www.seoexpress.ai/app/billing'
+  card: 'Visa ending 4242', dashboardUrl: 'https://www.postingexpress.ai/app', billingUrl: 'https://www.postingexpress.ai/app/billing'
 }
 await sendTrialEndingEmail(undefined, trial)
 let mail = sent.pop()
 assert.equal(mail.url, 'https://api.resend.com/emails')
 assert.deepEqual(mail.to, ['ann@example.com'])
-assert.equal(mail.from, 'SEOExpress.ai Billing <billing@seoexpress.ai>')
-assert.equal(mail.reply_to, 'billing@seoexpress.ai')
+assert.equal(mail.from, 'PostingExpress.ai Billing <billing@postingexpress.ai>')
+assert.equal(mail.reply_to, 'billing@postingexpress.ai')
 assert.equal(mail.subject, 'Your free trial ends on 10 Jan 2027')
 // Both versions name the plan, the day, the amount, the card and how to cancel: what the reminder is for.
 for (const body of [mail.text, mail.html]) {
-  assert.match(body, /your free trial of the SEOExpress\.ai Growth plan ends on 10 Jan 2027/)
+  assert.match(body, /your free trial of the PostingExpress\.ai Growth plan ends on 10 Jan 2027/)
   assert.match(body, /When your trial ends on 10 Jan 2027, your card \(Visa ending 4242\) is charged US\$99\.00 automatically for the Growth plan, and then every month until you cancel/)
   assert.match(body, /You do not need to do anything/)
   assert.match(body, /Cancel before 10 Jan 2027 from Plan &(amp;)? billing and you will not be charged/)
-  assert.match(body, /https:\/\/www\.seoexpress\.ai\/app\/billing/)
+  assert.match(body, /https:\/\/www\.postingexpress\.ai\/app\/billing/)
 }
 assert.match(mail.text, /Plan: Growth \(monthly\)/)
 assert.match(mail.text, /First payment: US\$99\.00 on 10 Jan 2027/)
@@ -218,30 +218,30 @@ assert.ok(!/[A-Za-z]{4,} [a-z]{3,} [a-z]{3,}/.test(mail.text.replace(/https?:\S+
 console.log('✓ the reminder names the plan, the day, the amount, the card and how to cancel, in the reader\'s language')
 
 // ---------- The onboarding email itself ----------
-await sendOnboardingSpecialistEmail(undefined, { to: 'bea@shop.hk', name: 'Bea <i>', planName: 'Accelerate', dashboardUrl: 'https://www.seoexpress.ai/app' })
+await sendOnboardingSpecialistEmail(undefined, { to: 'bea@shop.hk', name: 'Bea <i>', planName: 'Accelerate', dashboardUrl: 'https://www.postingexpress.ai/app' })
 mail = sent.pop()
 assert.equal(ONBOARDING_SPECIALIST, 'Tom Brenner')
 assert.deepEqual(mail.to, ['bea@shop.hk'])
 // It comes from the support address, so a reply lands in the support inbox.
-assert.equal(mail.from, 'Tom Brenner <support@seoexpress.ai>')
-assert.equal(mail.reply_to, 'support@seoexpress.ai')
-assert.equal(mail.subject, 'I am Tom Brenner, your onboarding specialist at SEOExpress.ai')
+assert.equal(mail.from, 'Tom Brenner <support@postingexpress.ai>')
+assert.equal(mail.reply_to, 'support@postingexpress.ai')
+assert.equal(mail.subject, 'I am Tom Brenner, your onboarding specialist at PostingExpress.ai')
 for (const body of [mail.text, mail.html]) {
-  assert.match(body, /My name is Tom Brenner and I am your onboarding specialist at SEOExpress\.ai/)
+  assert.match(body, /My name is Tom Brenner and I am your onboarding specialist at PostingExpress\.ai/)
   assert.match(body, /part of your Accelerate plan/)
   assert.match(body, /Connecting your website, Google Search Console, Google Analytics and your blog/)
   assert.match(body, /Running your first scan and reading your report/)
   assert.match(body, /Setting up your articles and Autopilot/)
   assert.match(body, /Any question about how something in your dashboard works/)
   assert.match(body, /Just reply to this email/)
-  assert.match(body, /https:\/\/www\.seoexpress\.ai\/app/)
-  assert.match(body, /Onboarding specialist, SEOExpress\.ai/)
+  assert.match(body, /https:\/\/www\.postingexpress\.ai\/app/)
+  assert.match(body, /Onboarding specialist, PostingExpress\.ai/)
 }
 assert.ok(mail.html.includes('Hi Bea &lt;i&gt;,') && !mail.html.includes('Bea <i>'))
-assert.ok(mail.text.trimEnd().endsWith('Best regards,\nTom Brenner\nOnboarding specialist, SEOExpress.ai'))
+assert.ok(mail.text.trimEnd().endsWith('Best regards,\nTom Brenner\nOnboarding specialist, PostingExpress.ai'))
 await sendOnboardingSpecialistEmail(undefined, { to: 'yui@shop.jp', name: null, planName: 'Accelerate', dashboardUrl: null }, 'jp')
 mail = sent.pop()
-assert.equal(mail.subject, jp['I am {specialist}, your onboarding specialist at SEOExpress.ai'].replace('{specialist}', 'Tom Brenner'))
+assert.equal(mail.subject, jp['I am {specialist}, your onboarding specialist at PostingExpress.ai'].replace('{specialist}', 'Tom Brenner'))
 assert.ok(mail.text.includes('Tom Brenner') && !mail.html.includes('<a '))
 assert.ok(!/[A-Za-z]{4,} [a-z]{3,} [a-z]{3,}/.test(mail.text), `no English sentence is left in the Japanese email:\n${mail.text}`)
 console.log('✓ the onboarding specialist introduces himself from the support address, in the reader\'s language')
@@ -283,7 +283,7 @@ await quiet(() => emailOnboardingIfDue('ken'))
 assert.deepEqual(sent[0].to, ['ken@paid-with.example'])
 assert.ok(sent[0].text.startsWith('Hi Ken,'))
 await quiet(() => emailOnboardingIfDue('yui'))
-assert.equal(sent[1].subject, jp['I am {specialist}, your onboarding specialist at SEOExpress.ai'].replace('{specialist}', 'Tom Brenner'))
+assert.equal(sent[1].subject, jp['I am {specialist}, your onboarding specialist at PostingExpress.ai'].replace('{specialist}', 'Tom Brenner'))
 // The mail service is away: the mark is taken off again, so the next look at the plan tries again.
 newWorld([sub('ann', { plan: 'agency' })])
 mailBroken = true
@@ -395,7 +395,7 @@ try {
   run = await quiet(() => runTrialReminders())
   assert.deepEqual({ due: run.due, sent: run.sent }, { due: 0, sent: 0 })
   assert.equal(world.writes.length, 0)
-  config = { ...config, siteUrl: 'https://www.seoexpress.ai' }
+  config = { ...config, siteUrl: 'https://www.postingexpress.ai' }
 } finally {
   Date.now = realNow
 }

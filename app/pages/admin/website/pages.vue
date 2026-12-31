@@ -6,7 +6,7 @@
  * be put back.
  */
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Website pages — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Website pages — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { can } = useStaff()
 const { say } = useAdminNotice()
@@ -123,7 +123,7 @@ watch(() => [data.value, slots.value, route.query.pictures] as const, ([pages, s
   navigateTo({ path: route.path, query: { ...route.query, pictures: undefined } }, { replace: true })
 }, { immediate: true })
 
-/** How the page's address looks in a Google result: "www.seoexpress.ai › learn › what-is-seo". */
+/** How the page's address looks in a Google result: "www.postingexpress.ai › learn › what-is-seo". */
 const crumb = (path: string) => [site.replace(/^https?:\/\//, ''), ...path.split('/').filter(Boolean)].join(' › ')
 
 const field = 'mt-1 block w-full rounded-xl border border-border bg-white px-3.5 py-2 text-sm outline-none focus:border-primary disabled:bg-muted/50 disabled:text-muted-foreground'

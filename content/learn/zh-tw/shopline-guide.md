@@ -1,13 +1,13 @@
 ---
 title: "SHOPLINE SEO 與 GEO 教學：加入文章和 SEO 修正"
-description: "用 SEOExpress.ai 提升 SHOPLINE 商店的 SEO 和 AI 能見度：檢查您的商店、把每篇寫好的文章貼到部落格，並套用修正。"
+description: "用 PostingExpress.ai 提升 SHOPLINE 商店的 SEO 和 AI 能見度：檢查您的商店、把每篇寫好的文章貼到部落格，並套用修正。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai 只憑網址就能檢查 SHOPLINE 商店，不需要安裝任何東西。"
+  - "PostingExpress.ai 只憑網址就能檢查 SHOPLINE 商店，不需要安裝任何東西。"
   - "直接發布到 SHOPLINE 部落格的功能即將推出。在那之前，請您自己把每篇寫好的文章貼到部落格。"
   - "SHOPLINE 的部落格編輯器有「程式碼模式」按鈕。把文章以 HTML 貼在那裡，內文標題、清單和表格都會保持原樣。"
   - "每篇貼文都要填寫 SEO 標題、描述和預覽圖片，並把部落格加進商店的選單。"
@@ -24,10 +24,10 @@ related: ["any-website-guide", "shopify-guide", "asian-language-seo", "schema-ma
 cta:
   text: "免費檢查您的 SHOPLINE 商店，了解應優先修正的項目。"
   button: "免費檢查我的網站"
-translatedFrom: "7c96e2b994ecc5b9"
+translatedFrom: "96caecbb8cb4382e"
 ---
 
-香港、台灣和東南亞有許多網路商店都在使用 SHOPLINE，而且每一間 SHOPLINE 商店都內建部落格。本教學說明目前如何在 SHOPLINE 商店使用 SEOExpress.ai：檢查、文章（現階段由您自己貼到部落格），以及修正。
+香港、台灣和東南亞有許多網路商店都在使用 SHOPLINE，而且每一間 SHOPLINE 商店都內建部落格。本教學說明目前如何在 SHOPLINE 商店使用 PostingExpress.ai：檢查、文章（現階段由您自己貼到部落格），以及修正。
 
 ## 目前在 SHOPLINE 可以使用的功能
 
@@ -85,7 +85,7 @@ items:
 SHOPLINE 的貼文標題最多 80 個字元，SEO 標題最多 55 個字元，描述最多 230 個字元。放不下的話，請把您的內容縮短。
 ::
 
-回到 SEOExpress.ai，在文章頁面開啟「我已貼到我的網站」。這篇文章就會在您的清單中標記為已發布。
+回到 PostingExpress.ai，在文章頁面開啟「我已貼到我的網站」。這篇文章就會在您的清單中標記為已發布。
 
 ## 步驟 4：把部落格放進商店的選單
 
@@ -107,7 +107,7 @@ items:
 
 ## 步驟 5：套用 SEO 修正
 
-SEOExpress.ai 會檢查您的頁面，並幫您寫出更好的標題、描述和圖片替代文字，還有 robots.txt 規則、llms.txt 和結構化資料。打開您的待辦清單，複製每一項修正。在 SHOPLINE，每一項都附有適用於任何網站的步驟：在 SHOPLINE 管理後台開啟該頁面、商品或分類，找到它的 SEO 設定，把修正貼在那裡。
+PostingExpress.ai 會檢查您的頁面，並幫您寫出更好的標題、描述和圖片替代文字，還有 robots.txt 規則、llms.txt 和結構化資料。打開您的待辦清單，複製每一項修正。在 SHOPLINE，每一項都附有適用於任何網站的步驟：在 SHOPLINE 管理後台開啟該頁面、商品或分類，找到它的 SEO 設定，把修正貼在那裡。
 
 ::callout{type="tip"}
 如果您的商店無法把檔案加到網站的主資料夾，可以改把 llms.txt 的內容放在一個頁面上，再從頁尾連到它。
@@ -124,7 +124,7 @@ items:
   - "價格、運送和退貨規定要用純文字呈現，不要只放在圖片裡。"
   - "在重要頁面加上 FAQ。"
   - "商店的名稱、地址和電話號碼，在每個地方都要一致。"
-  - "把 SEOExpress.ai 為您的商店寫好的結構化資料貼上去。"
+  - "把 PostingExpress.ai 為您的商店寫好的結構化資料貼上去。"
   - "發布文章時，每一篇都回答一個顧客真正會問的問題。"
   - "用免費的 AI 爬蟲檢查工具，確認 AI 爬蟲沒有被封鎖。"
 ---

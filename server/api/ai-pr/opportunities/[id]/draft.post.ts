@@ -2,7 +2,7 @@ import { requireAiPr } from '../../../../services/aiPr/access'
 import { prepareOutreach } from '../../../../services/aiPr/draft'
 
 // "Prepare outreach": look up a public contact on the cited page, then write a localized draft from Brand DNA.
-// Nothing is sent from SEOExpress.ai. The customer copies the draft and sends or posts it themselves.
+// Nothing is sent from PostingExpress.ai. The customer copies the draft and sends or posts it themselves.
 export default defineEventHandler(async (event) => {
   const ws = await requireMember(event, 'pr.send')
   rateLimit(event, 'ai-pr-draft', 12, 60 * 60_000)

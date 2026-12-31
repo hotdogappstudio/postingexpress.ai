@@ -6,7 +6,7 @@ import { formatTicketNo, sendTicketReceivedEmail, sendTicketToSupportEmail } fro
 interface NewTicket { name?: string; email: string; topic: SupportTopicId; message: string; page?: string }
 
 /**
- * Saves a question, then emails it to the inbox that handles its topic and a "we got your question, ticket SX-1234" note to the
+ * Saves a question, then emails it to the inbox that handles its topic and a "we got your question, ticket PX-1234" note to the
  * customer. The saved ticket is the record: if an email fails the ticket still exists, and `confirmed` tells the
  * caller whether the customer's confirmation went out.
  */

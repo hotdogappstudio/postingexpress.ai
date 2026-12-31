@@ -160,7 +160,7 @@ items:
   - label: "第 3 個月（商戶名錄登記和評價）"
     value: 37
 max: 100
-source: "由 SEOExpress.ai 製作的示意例子，用以展示格式。並非實測數據；實際結果因情況而異，不作保證。"
+source: "由 PostingExpress.ai 製作的示意例子，用以展示格式。並非實測數據；實際結果因情況而異，不作保證。"
 ---
 ::
 

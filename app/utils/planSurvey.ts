@@ -5,7 +5,7 @@
  * was taken (shared/utils/planSurvey.ts). Nothing else is kept, and a browser that keeps nothing simply is not
  * compared.
  */
-const KEY = 'seoexpress-plan-survey'
+const KEY = 'postingexpress-plan-survey'
 /** A survey older than this no longer says anything about a plan that is started now. */
 const KEPT_DAYS = 30
 

@@ -350,7 +350,7 @@ const scanReport = {
   }
 }
 globalThis.__reports = {
-  siteUrl: 'https://www.seoexpress.ai',
+  siteUrl: 'https://www.postingexpress.ai',
   send: async (mail) => {
     if (broken.email) throw new Error('Resend is away')
     sent.push(mail)
@@ -441,7 +441,7 @@ world()
 tables.profiles[0].ui_language = 'zh-hk'
 const legacy = await runReports({ dryRun: true, now: at('2027-02-02T00:05:00Z') })
 assert.deepEqual(legacy.emails.map(m => m.language), ['zh-tw', 'zh-tw'])
-assert.equal(legacy.emails[0].subject, stIn('zh-tw', 'Your daily report from SEOExpress.ai'))
+assert.equal(legacy.emails[0].subject, stIn('zh-tw', 'Your daily report from PostingExpress.ai'))
 
 // ---------- Tuesday morning: the daily report ----------
 world()
@@ -453,7 +453,7 @@ assert.deepEqual([result.dryRun, result.mornings, result.wrapUps, result.sent, r
 assert.deepEqual(result.emails.map(m => [m.kind, m.to, m.language]), [['daily', 'ann@shop.hk', 'en'], ['daily', 'boss@shop.hk', 'en']],
   'the owner and the address without a login. Bob turned his daily report off. Nobody twice, nobody invited or turned off')
 const annDaily = result.emails[0]
-assert.equal(annDaily.subject, 'Your daily report from SEOExpress.ai')
+assert.equal(annDaily.subject, 'Your daily report from PostingExpress.ai')
 assert.equal(annDaily.text, [
   'Here is what was done on your account in the last 24 hours.',
   '',
@@ -468,12 +468,12 @@ assert.equal(annDaily.text, [
   '- Wrote “Birthday cakes”. It waits in your calendar for you to press Publish.',
   '- Could not write “Wedding cakes”. Open your calendar to try again.',
   '',
-  'Open your calendar: https://www.seoexpress.ai/app/content',
+  'Open your calendar: https://www.postingexpress.ai/app/content',
   '',
-  'Seeing too many of these emails? Choose which reports you get on the Settings page (https://www.seoexpress.ai/app/settings#reports).'
+  'Seeing too many of these emails? Choose which reports you get on the Settings page (https://www.postingexpress.ai/app/settings#reports).'
 ].join('\n'))
 assert.doesNotMatch(annDaily.text, /Roses in winter|Told yesterday|Old draft|score|health/i, 'only the last day, and no scan results')
-assert.ok(result.emails[1].text.endsWith('You get these emails because ann@shop.hk added your address to the reports of their SEOExpress.ai account. Stop these emails: https://www.seoexpress.ai/api/reports/stop?a=hk&e=boss%40shop.hk&t=signed(report-stop:hk:boss@shop.hk)'), 'an address without a login can take itself off with a signed link')
+assert.ok(result.emails[1].text.endsWith('You get these emails because ann@shop.hk added your address to the reports of their PostingExpress.ai account. Stop these emails: https://www.postingexpress.ai/api/reports/stop?a=hk&e=boss%40shop.hk&t=signed(report-stop:hk:boss@shop.hk)'), 'an address without a login can take itself off with a signed link')
 assert.doesNotMatch(result.emails[1].text, /Settings page/, 'an address without a login has no switches to be sent to')
 
 // The real run sends the same two, and marks both mornings.
@@ -481,8 +481,8 @@ result = await runReports({ now: tuesday })
 assert.deepEqual([result.dryRun, result.mornings, result.wrapUps, result.sent, result.failed, result.emails], [false, 4, 2, 2, 0, undefined])
 assert.deepEqual(sent.map(m => [m.to, m.subject, m.text]), [['ann@shop.hk', annDaily.subject, annDaily.text], ['boss@shop.hk', annDaily.subject, sent[1].text]])
 assert.match(sent[0].html, /Published “<a href="https:\/\/flowers\.hk\/blog\/kowloon" style="color:#6c47ff">Same-day flower delivery in Kowloon<\/a>”/, 'a published article is a link')
-assert.match(sent[0].html, /on the <a href="https:\/\/www\.seoexpress\.ai\/app\/settings#reports" style="color:#6c47ff">Settings page<\/a>\./, 'the words "Settings page" are the link')
-assert.match(sent[0].html, /<a href="https:\/\/www\.seoexpress\.ai\/app\/content"[^>]*>Open your calendar<\/a>/)
+assert.match(sent[0].html, /on the <a href="https:\/\/www\.postingexpress\.ai\/app\/settings#reports" style="color:#6c47ff">Settings page<\/a>\./, 'the words "Settings page" are the link')
+assert.match(sent[0].html, /<a href="https:\/\/www\.postingexpress\.ai\/app\/content"[^>]*>Open your calendar<\/a>/)
 const stamp = new Date(tuesday).toISOString()
 assert.deepEqual(tables.account_settings.map(s => [s.account_id, s.report_checked_at]), [
   ['hk', stamp], ['ny', null], ['quiet', stamp], ['kol', null], ['free', stamp], ['big', stamp]
@@ -531,11 +531,11 @@ tables.account_settings[0].report_checked_at = '2027-02-07T00:00:00.000Z'
 result = await runReports({ dryRun: true, now: monday })
 assert.deepEqual(result.emails.map(m => [m.kind, m.to, m.language]), [['weekly', 'ann@shop.hk', 'en'], ['weekly', 'bob@shop.hk', 'jp'], ['weekly', 'boss@shop.hk', 'en']],
   'nothing was done on Sunday, so there would be no daily report: the weekly one tells the week')
-assert.equal(result.emails[0].subject, 'Your weekly report from SEOExpress.ai')
+assert.equal(result.emails[0].subject, 'Your weekly report from PostingExpress.ai')
 assert.match(result.emails[0].text, /^Here is what was done on your account in the last 7 days\.\n\nflowers\.hk\n- Published “Told yesterday”\n- Published “Same-day flower delivery in Kowloon”/)
 assert.doesNotMatch(result.emails[0].text, /Roses in winter/, 'eleven days ago is not this week')
 // Bob reads Japanese: his report is in his own language, whatever the owner reads.
-assert.equal(result.emails[1].subject, inJp('Your weekly report from SEOExpress.ai'))
+assert.equal(result.emails[1].subject, inJp('Your weekly report from PostingExpress.ai'))
 assert.ok(result.emails[1].text.startsWith(inJp('Here is what was done on your account in the last 7 days.')))
 assert.ok(result.emails[1].text.includes(inJp('Published “{title}”', { title: 'Told yesterday' })))
 // The owner turns the weekly report off: Monday is then a day like the others for her, and for the address that
@@ -663,19 +663,19 @@ assert.equal(annMonthly.text, [
   '- Add an llms.txt file (optional)\n  llms.txt is a short guide to your website for AI tools: who you are and which pages matter. Google does not use it and, as far as we know, no AI assistant has confirmed that it does, so it is a small extra. We wrote one from your pages.',
   '1 more fix is waiting in your fix pack.',
   '',
-  `See the report: https://www.seoexpress.ai/app/report/${checkup.id}#level1`,
+  `See the report: https://www.postingexpress.ai/app/report/${checkup.id}#level1`,
   '',
-  'Seeing too many of these emails? Choose which reports you get on the Settings page (https://www.seoexpress.ai/app/settings#reports).'
+  'Seeing too many of these emails? Choose which reports you get on the Settings page (https://www.postingexpress.ai/app/settings#reports).'
 ].join('\n'), 'two things only: the result, and the five fixes that help most (llms.txt is an optional extra, so it comes last). The robots.txt fix she ticked is not named')
 assert.doesNotMatch(annMonthly.text, /article|Articles/, 'no article work in the monthly email')
 assert.equal(result.emails[1].subject, inJp('Your monthly check-up for {domain}: health {score} ({change})', { domain: 'flowers.hk', score: 82, change: '+4' }))
 assert.ok(result.emails[1].text.includes(inJp('Add an llms.txt file (optional)')), 'our own fixes are in the reader\'s language too')
-assert.match(result.emails[2].text, /Stop these emails: https:\/\/www\.seoexpress\.ai\/api\/reports\/stop\?a=hk&e=boss%40shop\.hk&t=\S+$/)
+assert.match(result.emails[2].text, /Stop these emails: https:\/\/www\.postingexpress\.ai\/api\/reports\/stop\?a=hk&e=boss%40shop\.hk&t=\S+$/)
 
 result = await runReports({ now: eight })
 assert.deepEqual([result.checkupEmails, result.sent, sent.map(m => m.to)], [3, 3, ['ann@shop.hk', 'bob@shop.hk', 'boss@shop.hk']])
 assert.equal(sent[0].text, annMonthly.text)
-assert.match(sent[0].html, new RegExp(`<a href="https://www\\.seoexpress\\.ai/app/report/${checkup.id}#level1"[^>]*>See the report</a>`))
+assert.match(sent[0].html, new RegExp(`<a href="https://www\\.postingexpress\\.ai/app/report/${checkup.id}#level1"[^>]*>See the report</a>`))
 assert.match(sent[0].html, /<b>Add your opening hours<\/b><br><span[^>]*>People ask AI when you are open\.<\/span>/)
 assert.equal(s1().autopilot_emailed_scan_id, checkup.id)
 // Told once.
@@ -811,10 +811,10 @@ tables.articles = work.map(a => ({ ...a, user_id: 'hk' }))
 globalThis.__reports.siteUrl = null
 await runReports({ now: midnight })
 result = await runReports({ dryRun: true, now: at('2027-02-02T00:05:00Z') })
-globalThis.__reports.siteUrl = 'https://www.seoexpress.ai'
+globalThis.__reports.siteUrl = 'https://www.postingexpress.ai'
 assert.ok(result.emails.length >= 4)
 for (const m of result.emails) {
-  assert.doesNotMatch(m.text, /null|undefined|https:\/\/www\.seoexpress/, m.kind)
+  assert.doesNotMatch(m.text, /null|undefined|https:\/\/www\.postingexpress/, m.kind)
   if (m.to !== 'boss@shop.hk') assert.ok(m.text.endsWith(m.language === 'jp' ? inJp('Seeing too many of these emails? Choose which reports you get on the {link}.', { link: inJp('Settings page') }) : 'Choose which reports you get on the Settings page.'))
 }
 

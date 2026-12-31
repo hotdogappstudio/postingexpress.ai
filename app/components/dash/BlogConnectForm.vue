@@ -146,7 +146,7 @@ const label = 'text-xs font-bold text-muted-foreground'
         <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <li>{{ tx('Log in to your WordPress admin.') }}</li>
           <PageText tag="li" bold="" :text="tx('Go to **Users → Profile** (or **Users → Edit** for the user who should publish).')" />
-          <PageText tag="li" bold="" :text="tx('Scroll to **Application Passwords**, type the name **SEOExpress**, and press **Add New Application Password**.')" />
+          <PageText tag="li" bold="" :text="tx('Scroll to **Application Passwords**, type the name **PostingExpress**, and press **Add New Application Password**.')" />
           <li>{{ tx('Copy the password WordPress shows and paste it here.') }}</li>
         </ol>
         <!-- WooCommerce has API keys of its own (ck_…, cs_…). They cannot publish a post, so the owner is told which one to use. -->
@@ -158,7 +158,7 @@ const label = 'text-xs font-bold text-muted-foreground'
         <p class="font-extrabold">{{ tx('Where to find the client ID and secret') }}</p>
         <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <TextParts tag="li" :text="tx('Open the {link} with the account that owns your store.')"><template #link><a href="https://dev.shopify.com/dashboard" target="_blank" rel="noopener noreferrer" class="font-bold text-primary hover:underline">Shopify Dev Dashboard</a></template></TextParts>
-          <PageText tag="li" bold="" :text="tx('Create an app and name it **SEOExpress**.')" />
+          <PageText tag="li" bold="" :text="tx('Create an app and name it **PostingExpress**.')" />
           <PageText tag="li" bold="" :text="tx('In the app\'s access settings, add the permission **write_content**, then release the version.')" />
           <li>{{ tx('Install the app on your store.') }}</li>
           <PageText tag="li" bold="" :text="tx('Open the app\'s **Settings** and copy the **Client ID** and **Client secret** here.')" />
@@ -170,7 +170,7 @@ const label = 'text-xs font-bold text-muted-foreground'
         <p class="font-extrabold">{{ tx('Where to find the access token') }}</p>
         <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <PageText tag="li" bold="" :text="tx('Ask your SHOPLINE contact to switch on **Open API** for your shop. This is needed once.')" />
-          <PageText tag="li" bold="" :text="tx('In SHOPLINE Admin, go to **Settings → Staff Settings** and add a staff member for SEOExpress.')" />
+          <PageText tag="li" bold="" :text="tx('In SHOPLINE Admin, go to **Settings → Staff Settings** and add a staff member for PostingExpress.')" />
           <PageText tag="li" bold="" :text="tx('Open that staff member, go to the **API Auth** tab and tick the blog permissions.')" />
           <PageText tag="li" bold="" :text="tx('Press **Generate**, copy the token and paste it here.')" />
         </ol>
@@ -181,17 +181,17 @@ const label = 'text-xs font-bold text-muted-foreground'
         <p class="font-extrabold">{{ tx('How connecting Cafe24 works') }}</p>
         <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <PageText tag="li" bold="" :text="tx('Type your **shop ID**: the first part of your shop\'s Cafe24 address, **yourshop**.cafe24.com.')" />
-          <PageText tag="li" bold="" :text="tx('Press **Continue to Cafe24**. Cafe24 asks you to log in to your shop\'s admin and approve SEOExpress.')" />
+          <PageText tag="li" bold="" :text="tx('Press **Continue to Cafe24**. Cafe24 asks you to log in to your shop\'s admin and approve PostingExpress.')" />
           <li>{{ tx('Cafe24 brings you back here. Choose the board your articles go in, for example your news or magazine board.') }}</li>
         </ol>
-        <p class="mt-3 text-xs text-muted-foreground">{{ tx('There is no key to paste. SEOExpress can only read your shop\'s basic details and read and write its boards. It cannot see your orders, customers or products. A board post has no cover picture, so the article\'s picture is placed at the top of the post. You can remove the app in your Cafe24 admin anytime. We store Cafe24\'s keys encrypted.') }}</p>
+        <p class="mt-3 text-xs text-muted-foreground">{{ tx('There is no key to paste. PostingExpress can only read your shop\'s basic details and read and write its boards. It cannot see your orders, customers or products. A board post has no cover picture, so the article\'s picture is placed at the top of the post. You can remove the app in your Cafe24 admin anytime. We store Cafe24\'s keys encrypted.') }}</p>
       </template>
 
       <template v-else>
         <p class="font-extrabold">{{ tx('Where to find the API key and site ID') }}</p>
         <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <TextParts tag="li" :text="tx('Open the {link} in your Wix account. Only the account owner can.')"><template #link><a href="https://manage.wix.com/account/api-keys" target="_blank" rel="noopener noreferrer" class="font-bold text-primary hover:underline">{{ tx('API Keys Manager') }}</a></template></TextParts>
-          <PageText tag="li" bold="" :text="tx('Generate a key named **SEOExpress** and give it permission for your site\'s **blog** and **media**.')" />
+          <PageText tag="li" bold="" :text="tx('Generate a key named **PostingExpress** and give it permission for your site\'s **blog** and **media**.')" />
           <li>{{ tx('Copy the key and paste it here. Wix shows it only once.') }}</li>
           <PageText tag="li" bold="" :text="tx('Open your site\'s dashboard. The **site ID** is the long code in the address, right after **/dashboard/**.')" />
         </ol>

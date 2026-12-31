@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Integrations — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Integrations — PostingExpress.ai'), robots: 'noindex' })
 
 const { can } = useCan()
 const { selected } = useCurrentSite()
@@ -151,7 +151,7 @@ const connectBusinessNow = () => { googleBusy.value = true; connectGoogleBusines
       <!-- Cafe24 only: what is still needed before an article can be published (see BlogConnection.needs). -->
       <template v-if="blog?.connection?.platform === 'cafe24'">
         <div v-if="blog.connection.needs === 'reconnect'" role="alert" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          <p class="min-w-0 flex-1"><b>{{ tx('Cafe24 stopped accepting this connection.') }}</b> {{ tx('Articles cannot be published to your shop until you approve SEOExpress in Cafe24 again. Your board stays chosen.') }}</p>
+          <p class="min-w-0 flex-1"><b>{{ tx('Cafe24 stopped accepting this connection.') }}</b> {{ tx('Articles cannot be published to your shop until you approve PostingExpress in Cafe24 again. Your board stays chosen.') }}</p>
           <button v-if="can('integrations.connect')" type="button" :disabled="blogBusy" class="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-bold text-white shadow-pop hover:brightness-110 disabled:opacity-60" @click="reconnectCafe24"><AppIcon name="link" class="h-3.5 w-3.5" />{{ tx('Connect again') }}</button>
         </div>
         <template v-else-if="blog.connection.needs === 'board' || changingBoard">

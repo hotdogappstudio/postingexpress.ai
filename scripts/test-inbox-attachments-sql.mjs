@@ -46,11 +46,11 @@ try {
     const [{ id: sam }] = await tx`insert into public.staff_accounts (email, role) values ('attach-test-sam@example.invalid', 'support') returning id`
     const ticket = async () => (await tx`
       insert into public.support_tickets (email, message, topic, routed_to)
-      values ('attach-test-asker@example.invalid', 'Can you send me my invoice?', 'billing', 'billing@seoexpress.ai') returning id`)[0].id
+      values ('attach-test-asker@example.invalid', 'Can you send me my invoice?', 'billing', 'billing@postingexpress.ai') returning id`)[0].id
     const [asked, other] = [await ticket(), await ticket()]
     const reply = async to => (await tx`
       insert into public.support_ticket_replies (ticket_id, body, sent_from, staff_id, staff_email, staff_role)
-      values (${to}, 'Here it is.', 'billing@seoexpress.ai', ${sam}, 'attach-test-sam@example.invalid', 'support') returning id`)[0].id
+      values (${to}, 'Here it is.', 'billing@postingexpress.ai', ${sam}, 'attach-test-sam@example.invalid', 'support') returning id`)[0].id
     const file = (over = {}) => ({
       ticket_id: asked, file_name: 'Invoice March.pdf', content_type: 'application/pdf', size_bytes: 1234,
       path: `${asked}/${randomUUID()}.pdf`, staff_id: sam, staff_email: 'attach-test-sam@example.invalid', ...over

@@ -7,7 +7,7 @@ import { AiUnavailableError } from '../scan/openrouter'
 import { judgeOverlap, planGuideIdeas, writeGuide, type KnownGuide } from './writer'
 
 /**
- * Editor articles: SEOExpress.ai's own guides on the Learn hub (/learn), managed by staff in the admin area.
+ * Editor articles: PostingExpress.ai's own guides on the Learn hub (/learn), managed by staff in the admin area.
  * (Customers' "AI articles" live in articles.service.ts and have nothing to do with these.)
  *
  * A guide is either a file in the site's code (content/learn/<slug>.md), which is only recorded here so the history

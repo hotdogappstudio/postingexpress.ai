@@ -226,12 +226,12 @@ assert.ok(!existsSync('app/pages/customer-stories.vue'), 'the Reviews page is cu
 // Only real reviews: the home page takes them from the reviews staff approved, and shows nothing while there are none.
 assert.match(home, /\/api\/site\/reviews/)
 assert.match(home, /<section v-if="homeReviews\.length" id="reviews"/, 'no Reviews section without reviews')
-assert.match(home, /v-if="reviewSummary\.count"/, 'no stars at the top without reviews')
+assert.equal((home.match(/<ReviewStars/g) ?? []).length, 1, 'the only stars are inside that section')
 assert.ok(!/id="stories"|videoPlaceholder|reviewSources/.test(home + homeText), 'the made-up customer videos and scores are gone')
 for (const made of ['2,300+', 'Trustpilot', 'Shopify App Store', 'Google Reviews', 'Grace Lin', 'Daniel Wong', 'Yuki Tanaka', 'Ji-woo Park', 'Arif Rahman', 'Siriporn', 'Minh Tran']) {
   assert.ok(!home.includes(made) && !homeText.includes(made), `the home page no longer says "${made}"`)
 }
-assert.match(homeText, /'heroRating', [^\n]*\{rating\}\/5\*\* from \{reviews\}/, 'the score at the top is counted, not typed')
+assert.match(homeText, /'reviewsScore', [^\n]*\{rating\}\/5\*\* from \{reviews\}/, 'the score is counted, not typed')
 for (const made of ['Bloom & Co.', 'Kopi Roasters', 'Saddle & Stitch', 'Noodle Diaries', 'Lotus Flow Yoga', 'GlowLab', '+312%']) assert.ok(!page.includes(made), `the Reviews page no longer says "${made}"`)
 assert.match(page, /\/api\/site\/reviews/)
 assert.match(page, /:id="`review-\$\{r\.id\}`"/, 'a review can be linked to')
@@ -283,7 +283,7 @@ assert.match(read('app/components/review/Mine.vue'), /v-if="gift"[^]*REVIEW_REWA
 const invite = read('app/components/dash/ReviewInvite.vue')
 assert.match(invite, /to="\/app\/review"/)
 assert.match(invite, /!data\.value\.review/, 'the box on the dashboard home goes once the review is written')
-assert.match(read('app/pages/app/index.vue'), /<DashReviewInvite \/>\s*<div class="flex gap-2">\s*<NuxtLink to="\/app\/reports"/, 'it sits above Monthly report and Add website')
+assert.match(read('app/components/dash/SeoHome.vue'), /<DashReviewInvite class="sm:ml-auto" \/>\s*<\/div>/, 'it is the last thing in the heading of the dashboard home, with nothing beside it')
 assert.match(read('app/pages/app/review.vue'), /middleware: 'auth'[^]*<ReviewMine /)
 assert.ok(!page.includes('/app/settings#review') && page.includes('to="/app/review"'), 'the public Reviews page sends customers to the page the review is written on')
 console.log('✓ the thank-you credit')
@@ -350,7 +350,7 @@ console.log('✓ writing help')
 const login = read('server/utils/social-login.ts')
 assert.match(login, /rememberSocialPhoto\(event, data\.user\.id, profile\.picture\)\.catch\(\(\) => null\)\s*\n\s*event\.waitUntil\?\.\(job\)/, 'the picture is copied in the background, and a failure never stops a login')
 assert.ok(!/await rememberSocialPhoto/.test(login))
-for (const callback of ['https://www.seoexpress.ai/api/auth/', '/callback']) assert.ok(read('.cursor/rules/locked-social-login.mdc').includes(callback))
+for (const callback of ['https://<this website>/api/auth/', '/callback']) assert.ok(read('.cursor/rules/locked-social-login.mdc').includes(callback))
 console.log('✓ what the pages do')
 
 console.log('\nAll review checks passed.')

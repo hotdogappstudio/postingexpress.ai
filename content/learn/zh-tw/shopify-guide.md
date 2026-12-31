@@ -1,6 +1,6 @@
 ---
 title: "Shopify SEO 與 GEO 教學：提升 Google 排名與 AI 能見度"
-description: "逐步改善 Shopify SEO：把商店的部落格連結到 SEOExpress.ai、改善商品頁、設定發布方式，並為 AI 助理做好準備。"
+description: "逐步改善 Shopify SEO：把商店的部落格連結到 PostingExpress.ai、改善商品頁、設定發布方式，並為 AI 助理做好準備。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,15 +11,15 @@ takeaways:
   - "Shopify 已提供基本的技術功能（Sitemap、安全結帳、行動版佈景主題），所以大部分的成效來自商品文案、商品系列頁、結構化資料和內容。"
   - "為每一項商品和每一個商品系列寫出獨一無二的標題、meta 描述和圖片替代文字（alt text），是最有價值的修正。"
   - "用純文字清楚寫出運送、退貨和尺寸資訊，對購物的人和 AI 助理都有幫助。"
-  - "只要用一組金鑰連結，SEOExpress.ai 就能把文章直接發布到您的 Shopify 部落格，並提供可直接複製貼上的其他修正內容。"
+  - "只要用一組金鑰連結，PostingExpress.ai 就能把文章直接發布到您的 Shopify 部落格，並提供可直接複製貼上的其他修正內容。"
 faq:
   - q: "會拖慢我的商店嗎？"
-    a: "不會。SEOExpress.ai 不會在您的商店前台加入任何指令碼。它只會發布部落格文章，其他修正則由您自己貼上。"
+    a: "不會。PostingExpress.ai 不會在您的商店前台加入任何指令碼。它只會發布部落格文章，其他修正則由您自己貼上。"
   - q: "文章或修正可以復原嗎？"
     a: "可以。已發布的文章就是一般的 Shopify 部落格文章，您可以在 Shopify 後台編輯、隱藏或刪除。修正是您自己貼上的文字，所以也能用同樣的方式改回來。"
   - q: "我的佈景主題能用嗎？"
     a: "可以。文章會以一般部落格文章的形式發布，所以不管您用哪個佈景主題，都會套用它的外觀。"
-  - q: "SEOExpress.ai 會取得哪些存取權限？"
+  - q: "PostingExpress.ai 會取得哪些存取權限？"
     a: "只有您的商店的內容：部落格文章、頁面、留言和重新導向。它無法存取訂單、顧客或商品，而且我們只會用它來發布部落格文章。"
   - q: "連結需要準備什麼？"
     a: "一間有部落格的 Shopify 商店，以及擁有這間商店的 Shopify 帳號。用來連結部落格的小應用程式，必須和商店屬於同一個 Shopify 帳號。"
@@ -27,10 +27,10 @@ related: ["wix-guide", "wordpress-guide", "schema-markup-guide", "link-building-
 cta:
   text: "免費檢查您的 Shopify 商店，了解應優先修正的項目。"
   button: "免費檢查我的網站"
-translatedFrom: "02d734529c6702f4"
+translatedFrom: "dd7b25bab6de5649"
 ---
 
-Shopify 一開始就給您穩固的技術基礎。顧客能否找到商店，主要取決於商家自行加入的內容和細節。本指南介紹 Shopify SEO 的一般優先事項，也會說明如何把商店連結到 SEOExpress.ai。
+Shopify 一開始就給您穩固的技術基礎。顧客能否找到商店，主要取決於商家自行加入的內容和細節。本指南介紹 Shopify SEO 的一般優先事項，也會說明如何把商店連結到 PostingExpress.ai。
 
 ## Shopify 的內建功能與需自行處理的項目
 
@@ -52,20 +52,20 @@ Shopify 一開始就給您穩固的技術基礎。顧客能否找到商店，主
 
 ## 步驟 1：連結商店的部落格
 
-[免費檢查您的 Shopify 商店](/free-check)只需提供網址。完成連結後，SEOExpress.ai 才能將文章發布至您的 Shopify 部落格。設定只需進行一次：在 Shopify 建立一個小型應用程式，取得金鑰後貼至主控台的「整合服務」。[整合服務頁面](/integrations)比較了您在各個平台上能得到的功能。
+[免費檢查您的 Shopify 商店](/free-check)只需提供網址。完成連結後，PostingExpress.ai 才能將文章發布至您的 Shopify 部落格。設定只需進行一次：在 Shopify 建立一個小型應用程式，取得金鑰後貼至主控台的「整合服務」。[整合服務頁面](/integrations)比較了您在各個平台上能得到的功能。
 
 ::process-steps
 ---
 items:
   - title: "建立應用程式"
-    body: "用擁有您的商店的帳號開啟 Shopify Dev Dashboard，建立一個應用程式，並命名為 SEOExpress。"
+    body: "用擁有您的商店的帳號開啟 Shopify Dev Dashboard，建立一個應用程式，並命名為 PostingExpress。"
   - title: "給它一項權限"
     body: "在應用程式的存取設定中，新增 write_content 權限，然後發布該版本。"
   - title: "安裝到您的商店"
     body: "把應用程式安裝到您的商店。它必須和商店屬於同一個 Shopify 帳號。"
   - title: "複製金鑰"
     body: "開啟應用程式的「設定」，複製「用戶端 ID」和「用戶端密鑰」。"
-  - title: "貼到 SEOExpress.ai"
+  - title: "貼到 PostingExpress.ai"
     body: "在您的主控台開啟「整合服務」，選擇 Shopify，把這兩項連同以 .myshopify.com 結尾的商店網址一起貼上。"
 ---
 ::
@@ -76,7 +76,7 @@ write_content 權限只涵蓋您的商店的內容：部落格文章、頁面、
 
 ## 步驟 2：選擇文章發布位置
 
-Shopify 商店可以有多個部落格。如果您的商店不只一個，SEOExpress.ai 會在連結時問您要發布到哪一個。多數商店會使用預設的「News」部落格，或另外建立一個叫「Guides」或「Journal」的新部落格。
+Shopify 商店可以有多個部落格。如果您的商店不只一個，PostingExpress.ai 會在連結時問您要發布到哪一個。多數商店會使用預設的「News」部落格，或另外建立一個叫「Guides」或「Journal」的新部落格。
 
 - 每篇文章在您的行事曆上都有一個日期。到「設定」選擇新文章要等您核准，還是在排定日期自動發布。
 - 任何文章在發布之前，您都可以編輯。
@@ -85,7 +85,7 @@ Shopify 商店可以有多個部落格。如果您的商店不只一個，SEOExp
 
 ## 步驟 3：改善商品頁和商品系列頁
 
-SEOExpress.ai 會檢查您的商店的頁面，並幫您寫出更好的標題、meta 描述和圖片替代文字。打開您的待辦清單，複製每一項修正，再貼到 Shopify。每一項都附有步驟，告訴您該貼在哪裡。想知道這份清單是什麼樣子，請開啟 [SEO 與 GEO 範例報告](/results)。
+PostingExpress.ai 會檢查您的商店的頁面，並幫您寫出更好的標題、meta 描述和圖片替代文字。打開您的待辦清單，複製每一項修正，再貼到 Shopify。每一項都附有步驟，告訴您該貼在哪裡。想知道這份清單是什麼樣子，請開啟 [SEO 與 GEO 範例報告](/results)。
 
 | 頁面元素 | 不理想的例子 | 比較好的例子 |
 |---|---|---|
@@ -111,7 +111,7 @@ title: "Shopify 商店的 AI 準備檢查清單"
 items:
   - "在主力商品頁加上 FAQ 區塊，回答運送、尺寸和保養的問題。"
   - "把運送和退貨政策做成清楚、公開的頁面。"
-  - "把 SEOExpress.ai 為您的商店名稱、地點和聯絡資訊寫好的結構化資料貼上去。"
+  - "把 PostingExpress.ai 為您的商店名稱、地點和聯絡資訊寫好的結構化資料貼上去。"
   - "把關鍵事實（尺寸、材質、價格、到貨時間）寫成純文字，不要只放在圖片裡。"
   - "您的名稱、地址和電話號碼，在網站和 Google Business Profile 上要完全一致。"
   - "確認 AI 爬蟲沒有被封鎖。可以使用免費的 AI 爬蟲檢查工具。"
@@ -215,7 +215,7 @@ AI 助理和買家問的是同樣實際的問題。如果你的頁面用純文�
 
 ## 常見問題
 
-**會拖慢我的商店嗎**？不會。SEOExpress.ai 不會在您的商店前台加入任何指令碼。它只會發布部落格文章，其他修正則由您自己貼上。
+**會拖慢我的商店嗎**？不會。PostingExpress.ai 不會在您的商店前台加入任何指令碼。它只會發布部落格文章，其他修正則由您自己貼上。
 
 **文章或修正可以復原嗎**？可以。已發布的文章就是一般的 Shopify 部落格文章，您可以在 Shopify 後台編輯、隱藏或刪除。修正是您自己貼上的文字，所以也能用同樣的方式改回來。
 

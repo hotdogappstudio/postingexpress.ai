@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Social — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Social — PostingExpress.ai'), robots: 'noindex' })
 
 // The Social tab: an article becomes one post per network. Every post can be copied and posted by hand; for the
 // networks the website is connected to (see "Accounts") we post it ourselves, now or at a time the person chooses.

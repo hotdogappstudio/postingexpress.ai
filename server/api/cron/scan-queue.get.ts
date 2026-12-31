@@ -5,5 +5,6 @@ import { startWaitingScans } from '../../services/scan/queue'
 // running in this server function after the answer is sent.
 export default defineEventHandler(async (event) => {
   requireCronCall(event, 'scan-queue')
+  if (seoJobClosed('scan-queue')) return { task: 'scan:queue', result: { off: true } }
   return { task: 'scan:queue', result: { started: await startWaitingScans(event) } }
 })

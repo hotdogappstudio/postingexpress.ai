@@ -27,7 +27,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "which-sources-ai-cites",
 cta:
   text: "初次檢查無須建立試算表，即可免費查看 AI 助理如何描述您的商家。"
   button: "檢查我的 AI 能見度"
-translatedFrom: "d94e65a96204f04c"
+translatedFrom: "48116106fed17f08"
 ---
 
 衡量成效是改善表現的基礎，但 AI 的回答可能隨時改變，增加了衡量的難度。本指南介紹一套簡單且可重複執行的方法，小型企業只需使用試算表即可進行。
@@ -160,7 +160,7 @@ items:
   - label: "第 3 個月（目錄登錄與評價）"
     value: 37
 max: 100
-source: "SEOExpress.ai 為示範格式而製作的示意範例。並非實測資料；實際結果各不相同，也不保證能達到。"
+source: "PostingExpress.ai 為示範格式而製作的示意範例。並非實測資料；實際結果各不相同，也不保證能達到。"
 ---
 ::
 
@@ -181,7 +181,7 @@ source: "SEOExpress.ai 為示範格式而製作的示意範例。並非實測資
 | **可靠度** | 方法由您自己掌控 | 取決於工具的方法；要確認它是如何向助理提問的 |
 | **最適合** | 最初的 3 到 6 個月、小型企業 | 較長的提示詞清單、代理商、多個據點 |
 
-SEOExpress.ai 就是這樣的一種工具。每次 AI 能見度檢測都會向 AI 助理提出一組顧客會問的問題，並記錄誰被點名。[SEO 與 GEO 範例報告](/results)顯示會得到什麼結果，[方案與價格](/pricing)則列出每個方案涵蓋多少個 AI 助理和多少個問題。
+PostingExpress.ai 就是這樣的一種工具。每次 AI 能見度檢測都會向 AI 助理提出一組顧客會問的問題，並記錄誰被點名。[SEO 與 GEO 範例報告](/results)顯示會得到什麼結果，[方案與價格](/pricing)則列出每個方案涵蓋多少個 AI 助理和多少個問題。
 
 ## 步驟 5：把結果化為行動
 

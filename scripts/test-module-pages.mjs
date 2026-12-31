@@ -313,30 +313,16 @@ test('the trial of a pick names only the modules picked', () => {
 
 const items = def => Object.fromEntries(m.pageTextItems(def).map(i => [i.id, i]))
 
-test('home page: the module lines are fields of their own, so an old saved line cannot replace them', () => {
+test('home page: it is about social posts, and names no plan, price or module', () => {
   const home = items(m.homeText)
-  const old = home.writeSteps.original
-  const now = home.writeStepsModules.original
-  assert.equal(now.length, old.length, 'still six steps, each with its picture')
-  assert.equal(home.writeStepsModules.fixed, true)
-  const changed = now.map((r, i) => r.title !== old[i].title || r.body !== old[i].body)
-  assert.deepEqual(changed, [false, true, true, false, false, true], 'three steps are reworded, the others are word for word the same')
-  assert.match(now[1].body, /^SEO & GEO Scan finds the keywords/)
-  assert.match(now[2].body, /AI Content writes \{articlesLow\} to \{articlesHigh\} articles a month, depending on the size you pick\./)
-  assert.match(now[5].body, /With SEO & GEO Scan, each scan shows where you stand/)
-  assert.match(home.priceTextModules.original, /SEO & GEO Scan, AI Content, or both/)
-  // A version of the old lines that staff saved changes nothing of the module lines.
-  const saved = m.resolvePageText(m.homeText, { priceText: 'Our three plans start at $39.', writeSteps: old.map(r => ({ ...r, body: 'Your plan includes 4 articles.' })) })
-  assert.equal(saved.priceTextModules, home.priceTextModules.original)
-  assert.deepEqual(saved.writeStepsModules, now)
-  // The prices of the home page are {fromPrice}, which the page fills in: no dollar amount is typed in a line.
-  for (const id of ['minuteOffer']) assert.match(home[id].original, /\{fromPrice\}/)
-  assert.ok(home.compare.original.some(r => /\{fromPrice\}/.test(r.with)) && home.options.original.some(r => /\{fromPrice\}/.test(r.ours)))
+  const words = JSON.stringify(Object.values(home).map(i => i.original))
+  assert.doesNotMatch(words, /\$|SEO|GEO|AI Content|Autopilot|per month|\/mo/)
+  // What the product promises on its first page: the customer approves, and no made-up numbers.
+  assert.match(home.heroNote.original, /approve every post/)
+  assert.doesNotMatch(words, /\d[\d,]*\+|\d+%/)
   const page = read('app/pages/index.vue')
-  assert.match(page, /modules\.value \? lowestModulePrice\(\) : Math\.min\(\.\.\.Object\.values\(PLANS\)\.map\(p => p\.yearly\)\)/, 'the lowest price is read from what is on sale')
-  assert.match(page, /modules\.value \? rows<'title' \| 'body'>\('writeStepsModules'\) : rows<'title' \| 'body'>\('writeSteps'\)/)
-  assert.match(page, /modules \? t\('priceTextModules'\) : t\('priceText'\)/)
-  assert.match(page, /modules \? t\('priceLinkModules'\) : t\('priceLink'\)/)
+  assert.match(page, /id="start"/, 'the price cards lead to it')
+  assert.match(page, /statNetworksText'\) \}\}\s*<span[^>]*>\{\{ tx\('Coming soon'\) \}\}/, 'posting to the networks is not open yet, and says so')
 })
 
 test('FAQ page: the module list has the old questions in their order, the answers modules change, and the questions only modules raise', () => {
@@ -365,7 +351,7 @@ test('FAQ page: the module list has the old questions in their order, the answer
   assert.ok(staff.includes('{seats}') && !/\d/.test(staff) && !/Explore|Growth|Accelerate/.test(staff))
   for (const value of ['sizes', 'seats']) assert.ok(m.faqText.values[value], `the page explains {${value}}`)
   // A smaller size is set by our team, for the renewal; one plan can be stopped alone; the reports stay.
-  assert.match(answer(now, 'Can I move to a smaller size?'), /support@seoexpress\.ai.*next renewal.*nothing is refunded/)
+  assert.match(answer(now, 'Can I move to a smaller size?'), /support@postingexpress\.ai.*next renewal.*nothing is refunded/)
   assert.match(answer(now, 'Can I cancel anytime?'), /stop one plan and keep the other: it runs until your next renewal/)
   assert.match(answer(now, 'What happens to my reports if I stop SEO & GEO Scan?'), /every report made so far stays in your dashboard/)
   assert.match(answer(now, 'Which website platforms do you support?'), /Cafe24/)
@@ -392,13 +378,11 @@ test('FAQ page: the module list has the old questions in their order, the answer
 })
 
 test('the module lines do not speak of the old plans, of extra credits, or with exclamation marks', () => {
-  const home = items(m.homeText)
   const faq = items(m.faqText)
   const lines = [
     ...m.MODULE_IDS.flatMap(module => SIZES.flatMap(size => texts(module, size))),
     ...['monthly', 'yearly'].flatMap(cycle => m.moduleComparison(cycle).flatMap(g => [g.title, g.note ?? '', ...g.rows.map(r => r.label)])),
     m.moduleTrialLine('scan'), m.moduleTrialLine('content'),
-    ...home.writeStepsModules.original.flatMap(r => [r.title, r.body]), home.priceTextModules.original, home.priceLinkModules.original,
     // Every answer the module list has and the old list has not, and the questions it adds.
     ...faq.faqsModules.original.filter(r => !faq.faqs.original.some(o => o.q === r.q && o.a === r.a)).flatMap(r => [r.q, r.a])
   ]
@@ -415,11 +399,11 @@ test('the Pricing page\'s title and description take their price from what is on
   assert.match(page.title, /from US\{fromPrice\}\/mo/)
   assert.match(page.description, /From US\{fromPrice\}\/mo billed yearly\./)
   assert.ok(page.values?.fromPrice, 'the page explains {fromPrice}')
-  assert.equal(m.fillPageText(page.title, { fromPrice: `$${m.lowestModulePrice()}` }), 'SEO Software Pricing from US$7/mo — SEOExpress.ai')
-  assert.equal(m.fillPageText(page.description, { fromPrice: `$${m.lowestModulePrice()}` }), 'Compare SEOExpress.ai plans for small businesses. From US$7/mo billed yearly. Start a 7-day free trial with US$0 due today.')
+  assert.equal(m.fillPageText(page.title, { fromPrice: `$${m.lowestModulePrice()}` }), 'SEO Software Pricing from US$7/mo — PostingExpress.ai')
+  assert.equal(m.fillPageText(page.description, { fromPrice: `$${m.lowestModulePrice()}` }), 'Compare PostingExpress.ai plans for small businesses. From US$7/mo billed yearly. Start a 7-day free trial with US$0 due today.')
   const low = Math.min(...Object.values(m.PLANS).map(p => p.yearly))
-  assert.equal(m.fillPageText(page.title, { fromPrice: `$${low}` }), 'SEO Software Pricing from US$39/mo — SEOExpress.ai', 'before the modules it uses the lowest yearly plan')
-  assert.equal(m.fillPageText(page.description, { fromPrice: `$${low}` }), 'Compare SEOExpress.ai plans for small businesses. From US$39/mo billed yearly. Start a 7-day free trial with US$0 due today.', 'before the modules it uses the lowest yearly plan')
+  assert.equal(m.fillPageText(page.title, { fromPrice: `$${low}` }), 'SEO Software Pricing from US$39/mo — PostingExpress.ai', 'before the modules it uses the lowest yearly plan')
+  assert.equal(m.fillPageText(page.description, { fromPrice: `$${low}` }), 'Compare PostingExpress.ai plans for small businesses. From US$39/mo billed yearly. Start a 7-day free trial with US$0 due today.', 'before the modules it uses the lowest yearly plan')
   assert.match(read('app/pages/pricing.vue'), /const fromPrice = modules\.value \? lowestModulePrice\(\) : Math\.min\(\.\.\.Object\.values\(PLANS\)\.map\(p => p\.yearly\)\)\s*useSeoPage\(\{\s*path: '\/pricing',\s*values: \{ fromPrice: `\$\$\{fromPrice\}` \}/)
 })
 
@@ -441,7 +425,7 @@ test('the price cards: the module picker behind the switch, without "Beta", the 
     assert.ok(!/tx\('Beta'\)|tx\('New'\)/.test(read(file)), `${file}: no "Beta" and no "New" on prices and plans`)
   }
   assert.ok(!/tx\('New'\)/.test(picker), 'never "New" before the owner says so')
-  assert.match(picker, /const PICK_KEY = 'seoexpress-module-pick'/)
+  assert.match(picker, /const PICK_KEY = 'postingexpress-module-pick'/)
   assert.match(picker, /localStorage\.setItem\(PICK_KEY, JSON\.stringify\(\{ scan: pick\.value\.scan, content: pick\.value\.content, social: pick\.value\.social, cycle: props\.billing \}\)\)/)
   assert.match(picker, /function keep\(\) \{\s*try \{[^}]*localStorage\.setItem[^]*?\} catch \{/, 'a browser that keeps nothing does not break the page')
   assert.match(picker, /onMounted\(\(\) => \{[^]*localStorage\.getItem\(PICK_KEY\)[^]*watch\(\[pick, \(\) => props\.billing\], keep/, 'only in the browser, and again whenever the pick or the billing choice changes')
@@ -498,7 +482,7 @@ test('no price is typed into a module page: they are read from MODULES', () => {
 })
 
 test('the other public pages change only behind the switch', () => {
-  for (const file of ['app/pages/pricing.vue', 'app/pages/how-it-works.vue', 'app/pages/free-check.vue', 'app/pages/results.vue', 'app/pages/faq.vue', 'app/pages/index.vue', 'app/components/PageCta.vue', 'app/components/NextPages.vue', 'app/components/home/StepPicture.vue', 'app/pages/learn/[slug].vue']) {
+  for (const file of ['app/pages/pricing.vue', 'app/pages/how-it-works.vue', 'app/pages/free-check.vue', 'app/pages/results.vue', 'app/pages/faq.vue', 'app/components/PageCta.vue', 'app/components/NextPages.vue', 'app/components/home/StepPicture.vue', 'app/pages/learn/[slug].vue']) {
     assert.match(read(file), /const modules = useModuleSales\(\)/, `${file} asks the switch`)
   }
   const llms = read('server/routes/llms.txt.get.ts')
@@ -541,7 +525,7 @@ test('the Terms and the Cancellation Policy: the text of the separate plans only
   const newTerms = after(terms)
   assert.ok(newTerms.includes('Fees are non-refundable except where required by law, or where our Cancellation Policy describes a refund'), 'Q1')
   assert.ok(newTerms.includes('Moving between monthly and yearly starts a new billing period for all your plans on that day.'), 'Q2')
-  assert.ok(newTerms.includes('Write to support@seoexpress.ai before your renewal day.'), 'Q3')
+  assert.ok(newTerms.includes('Write to support@postingexpress.ai before your renewal day.'), 'Q3')
   assert.ok(newTerms.includes('Your plan (Explore, Growth or Accelerate) stays as it is for as long as you keep it.') && !/same price/.test(newTerms), 'Q6')
   assert.ok(newTerms.includes('If a payment fails, your plans stay open for 3 days while you update your card. After that they are paused until the payment goes through'), 'Q7')
   assert.ok(newTerms.includes('we tell you by email at least 30 days before it takes effect'), 'Q8')

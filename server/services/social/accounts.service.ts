@@ -102,7 +102,7 @@ function configured(network: PublishNetworkId, event?: H3Event): boolean {
 
 /**
  * The address a network sends the person back to after they approve. It has to be, letter for letter, the one on
- * file with the network: https://www.seoexpress.ai/api/social/<meta|threads|linkedin|x>/callback
+ * file with the network: https://www.postingexpress.ai/api/social/<meta|threads|linkedin|x>/callback
  */
 export const socialRedirectUri = (event: H3Event, trip: SocialTrip): string =>
   `${getRequestURL(event, { xForwardedHost: true, xForwardedProto: true }).origin}/api/social/${trip}/callback`

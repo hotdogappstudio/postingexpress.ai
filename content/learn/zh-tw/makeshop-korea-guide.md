@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai 只憑網址就能檢查 MakeShop 商店，並告訴您每項修正該放在 MakeShop 管理後台的哪個位置。"
+  - "PostingExpress.ai 只憑網址就能檢查 MakeShop 商店，並告訴您每項修正該放在 MakeShop 管理後台的哪個位置。"
   - "MakeShop 商店沒有部落格，因此文章要放在商店的討論區。每篇寫好的文章都由您自己貼上。"
   - "首頁的標題和描述、robots.txt 和 Sitemap（網站地圖）都在同一個畫面：「搜尋引擎最佳化」。"
   - "開啟 Sitemap 時請勾選「討論區」，否則您的文章不會納入其中。"
 faq:
   - q: "這份教學適用於韓國還是日本的 MakeShop？"
     a: "韓國：用 makeshop.co.kr 架設的商店。日本的 MakeShop (makeshop.jp) 是另一家公司的系統，有自己的教學。"
-  - q: "SEOExpress.ai 能幫我發布到 MakeShop 商店嗎？"
+  - q: "PostingExpress.ai 能幫我發布到 MakeShop 商店嗎？"
     a: "目前還不行。請複製每篇寫好的文章，再貼到商店的討論區。檢查和修正功能則可以完整使用。"
   - q: "文章該放在哪一個討論區？"
     a: "選一個所有人不必登入就能閱讀，而且只有您能發文的討論區，例如最新消息或雜誌討論區。"
@@ -24,10 +24,10 @@ related: ["makeshop-japan-guide", "cafe24-guide", "any-website-guide", "asian-la
 cta:
   text: "免費檢查您的 MakeShop 商店，了解應優先修正的項目。"
   button: "免費檢查我的網站"
-translatedFrom: "79c06daab4d1614e"
+translatedFrom: "1731de958ad75179"
 ---
 
-MakeShop 是韓國歷史悠久的開店平台之一。本教學適用於用 makeshop.co.kr 架設的商店，說明如何在您的商店使用 SEOExpress.ai：檢查、文章（由您貼到討論區），以及修正（每一項都會告訴您在 MakeShop 管理後台的位置）。如果您的商店在日本，請閱讀[日本 MakeShop 教學](/learn/makeshop-japan-guide)。
+MakeShop 是韓國歷史悠久的開店平台之一。本教學適用於用 makeshop.co.kr 架設的商店，說明如何在您的商店使用 PostingExpress.ai：檢查、文章（由您貼到討論區），以及修正（每一項都會告訴您在 MakeShop 管理後台的位置）。如果您的商店在日本，請閱讀[日本 MakeShop 教學](/learn/makeshop-japan-guide)。
 
 ## 目前在韓國 MakeShop 可以使用的功能
 
@@ -78,11 +78,11 @@ items:
 沒有人點得進去的討論區，訪客和搜尋引擎都找不到。請確認商店的選單有連到這個討論區。
 ::
 
-回到 SEOExpress.ai，在文章頁面開啟「我已貼到我的網站」。這篇文章就會在您的清單中標記為已發布。
+回到 PostingExpress.ai，在文章頁面開啟「我已貼到我的網站」。這篇文章就會在您的清單中標記為已發布。
 
 ## 步驟 4：套用 SEO 修正
 
-SEOExpress.ai 會檢查您的頁面，並幫您寫出更好的標題、描述和圖片替代文字，還有 robots.txt 規則、llms.txt 和結構化資料。打開您的待辦清單，複製每一項修正，再貼到您的 MakeShop 管理後台。每一項都附有步驟，告訴您該貼在哪裡。
+PostingExpress.ai 會檢查您的頁面，並幫您寫出更好的標題、描述和圖片替代文字，還有 robots.txt 規則、llms.txt 和結構化資料。打開您的待辦清單，複製每一項修正，再貼到您的 MakeShop 管理後台。每一項都附有步驟，告訴您該貼在哪裡。
 
 大部分的修正都貼在同一個畫面：先到「設定 (설정)」，再到「基本設定 (기본 설정)」，然後是「搜尋引擎最佳化 (검색엔진 최적화)」。
 
@@ -109,9 +109,9 @@ AI 助理會回答像「韓國哪裡買烘焙用具」這樣的問題。它們�
 ---
 title: "MakeShop 商店的 AI 準備清單"
 items:
-  - "MakeShop 會為您的商店寫一份通用的 llms.txt。如果管理後台有顯示 llms.txt 設定，請換成 SEOExpress.ai 根據您自己的頁面寫好的內容。"
+  - "MakeShop 會為您的商店寫一份通用的 llms.txt。如果管理後台有顯示 llms.txt 設定，請換成 PostingExpress.ai 根據您自己的頁面寫好的內容。"
   - "用免費的 AI 爬蟲檢查工具，確認 AI 爬蟲沒有被封鎖。"
-  - "把 SEOExpress.ai 為您的商店寫好的結構化資料貼上去。商品資料由 MakeShop 自動加入。"
+  - "把 PostingExpress.ai 為您的商店寫好的結構化資料貼上去。商品資料由 MakeShop 自動加入。"
   - "價格、運送和退貨規定要用純文字呈現，不要只放在圖片裡。"
   - "發布文章時，每一篇都回答一個顧客真正會問的問題。"
 ---
@@ -119,7 +119,7 @@ items:
 
 ## 常見問題
 
-**SEOExpress.ai 能幫我發布到 MakeShop 商店嗎**？目前還不行。請複製每篇寫好的文章，再貼到商店的討論區。檢查和修正功能則可以完整使用。
+**PostingExpress.ai 能幫我發布到 MakeShop 商店嗎**？目前還不行。請複製每篇寫好的文章，再貼到商店的討論區。檢查和修正功能則可以完整使用。
 
 **文章該放在哪一個討論區**？選一個所有人不必登入就能閱讀，而且只有您能發文的討論區，例如最新消息或雜誌討論區。
 

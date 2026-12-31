@@ -111,8 +111,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   <main>
     <!-- Hero -->
     <section class="dots relative overflow-hidden px-4 pb-12 pt-14 sm:pt-20">
-      <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-violet-200/60 blur-3xl" />
-      <div class="pointer-events-none absolute -right-20 top-32 h-72 w-72 rounded-full bg-amber-200/70 blur-3xl" />
       <div class="relative mx-auto max-w-3xl text-center">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary"><AppIcon name="eye" class="h-3.5 w-3.5" />{{ tx('No surprises') }}</span>
         <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-6xl">{{ tx('Explore a sample SEO and AI visibility report') }}</h1>
@@ -147,7 +145,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <div class="mx-auto max-w-2xl text-center">
           <p class="font-bold text-primary">{{ tx('We practice what we sell') }}</p>
           <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">{{ tx('Our actual SEO & GEO scores') }}</h2>
-          <p class="mt-4 text-lg text-muted-foreground">{{ tx('This is a full scan of seoexpress.ai — Google (SEO) {seo}/100 and AI (GEO) {geo}/100. We use SEOExpress.ai to scan and improve our own web SEO and GEO results.', { seo: ownReport.scores.seo, geo: ownReport.scores.geo }) }}</p>
+          <p class="mt-4 text-lg text-muted-foreground">{{ tx('This is a full scan of our sister website, seoexpress.ai — Google (SEO) {seo}/100 and AI (GEO) {geo}/100. We use SEOExpress.ai to scan and improve our own web SEO and GEO results.', { seo: ownReport.scores.seo, geo: ownReport.scores.geo }) }}</p>
         </div>
         <!-- On wide screens the mascot looks over the top of the first box, left of the words above. -->
         <div class="relative mt-10">

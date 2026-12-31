@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai checks a MakeShop shop from its address and shows where each fix goes in your MakeShop admin."
+  - "PostingExpress.ai checks a MakeShop shop from its address and shows where each fix goes in your MakeShop admin."
   - "A MakeShop shop has no blog, so articles go in a board of your shop. You paste each finished article in yourself."
   - "Your homepage's title and description, robots.txt and the sitemap are all on one screen: Search engine optimization."
   - "Tick Boards when you switch on the sitemap, or your articles are left out of it."
 faq:
   - q: "Is this guide for MakeShop in Korea or in Japan?"
     a: "Korea: shops made with makeshop.co.kr. MakeShop in Japan (makeshop.jp) is a different company's system, with a guide of its own."
-  - q: "Can SEOExpress.ai publish to my MakeShop shop for me?"
+  - q: "Can PostingExpress.ai publish to my MakeShop shop for me?"
     a: "Not today. You copy each finished article and paste it into a board of your shop. The check and the fixes work in full."
   - q: "Which board should I use for articles?"
     a: "One that everyone can read without logging in, and where only you can write, such as a news or magazine board."
@@ -26,7 +26,7 @@ cta:
   button: "Check my site free"
 ---
 
-MakeShop is one of Korea's long-running shop builders. This guide is for shops made with makeshop.co.kr. It shows how to use SEOExpress.ai with your shop: the check, the articles, which you paste into a board, and the fixes, each with its place in your MakeShop admin. For a shop in Japan, read the [MakeShop Japan guide](/learn/makeshop-japan-guide).
+MakeShop is one of Korea's long-running shop builders. This guide is for shops made with makeshop.co.kr. It shows how to use PostingExpress.ai with your shop: the check, the articles, which you paste into a board, and the fixes, each with its place in your MakeShop admin. For a shop in Japan, read the [MakeShop Japan guide](/learn/makeshop-japan-guide).
 
 ## What works on MakeShop Korea today
 
@@ -77,11 +77,11 @@ items:
 A board nobody can click to is not found by visitors or by search engines. Check that your shop's menu links to the board.
 ::
 
-Back in SEOExpress.ai, switch on "I pasted it on my website" on the article's page. The article is then marked as published in your list.
+Back in PostingExpress.ai, switch on "I pasted it on my website" on the article's page. The article is then marked as published in your list.
 
 ## Step 4: Apply SEO fixes
 
-SEOExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list, copy each fix and paste it into your MakeShop admin. Each one comes with the steps for where to paste it.
+PostingExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list, copy each fix and paste it into your MakeShop admin. Each one comes with the steps for where to paste it.
 
 Most of them go on one screen: Settings (설정), then Basic settings (기본 설정), then Search engine optimization (검색엔진 최적화).
 
@@ -108,9 +108,9 @@ AI assistants answer questions like "where to buy baking tools in Korea". They n
 ---
 title: "AI-ready MakeShop checklist"
 items:
-  - "MakeShop writes a general llms.txt for your shop. If your admin shows the llms.txt setting, replace it with the text SEOExpress.ai writes from your own pages."
+  - "MakeShop writes a general llms.txt for your shop. If your admin shows the llms.txt setting, replace it with the text PostingExpress.ai writes from your own pages."
   - "Check that AI crawlers are not blocked with the free AI crawler checker."
-  - "Paste in the structured data SEOExpress.ai writes for your shop. MakeShop adds the product data itself."
+  - "Paste in the structured data PostingExpress.ai writes for your shop. MakeShop adds the product data itself."
   - "Show prices, delivery and return rules in plain text, not only in images."
   - "Publish articles that each answer one real customer question."
 ---
@@ -118,7 +118,7 @@ items:
 
 ## Common questions
 
-**Can SEOExpress.ai publish to my MakeShop shop for me?** Not today. You copy each finished article and paste it into a board of your shop. The check and the fixes work in full.
+**Can PostingExpress.ai publish to my MakeShop shop for me?** Not today. You copy each finished article and paste it into a board of your shop. The check and the fixes work in full.
 
 **Which board should I use for articles?** One that everyone can read without logging in, and where only you can write, such as a news or magazine board.
 

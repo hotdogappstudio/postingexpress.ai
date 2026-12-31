@@ -181,7 +181,7 @@ const db = { from: query, storage, auth }
 
 const config = { unlimitedEmails: ['hal@tester.hk'] }
 /** What the mail code reads from the website's settings. The key is a stand-in: nothing here reaches a mail service. */
-const runtime = { resend: { apiKey: 'test-key', from: 'SEOExpress.ai <hello@seoexpress.ai>' }, billingEmail: 'billing@seoexpress.ai', siteUrl: 'https://www.seoexpress.ai' }
+const runtime = { resend: { apiKey: 'test-key', from: 'PostingExpress.ai <hello@postingexpress.ai>' }, billingEmail: 'billing@postingexpress.ai', siteUrl: 'https://www.postingexpress.ai' }
 const quiet = async (job) => {
   const { error, info } = console
   console.error = console.info = () => {}
@@ -286,6 +286,13 @@ function newWorld() {
     add('site_business_locations', who, { site_id: s1, user_id: who })
     add('content_readings', who, { site_id: s1, user_id: who })
     add('site_content_profiles', who, { site_id: s1, user_id: who }, { site_id: s2, user_id: who })
+    const w1 = id()
+    add('workspaces', who, { id: w1, account_id: who, name: `${who} Studio` })
+    const [b1, b2] = [id(), id()]
+    add('brands', who, { id: b1, workspace_id: w1, name: 'Lumi', archived_at: null }, { id: b2, workspace_id: w1, name: 'Old', archived_at: ago(200) })
+    add('brand_profiles', who, { brand_id: b1, workspace_id: w1, audience: 'Young couples', samples: ['A post'] })
+    add('brand_facts', who, { id: id(), brand_id: b1, workspace_id: w1, title: 'Candle' }, { id: id(), brand_id: b2, workspace_id: w1, title: 'Soap' })
+    add('brand_rules', who, { id: id(), brand_id: b1, workspace_id: w1, text: 'cheap' })
     const [c1, c2] = [id(), id()]
     add('ai_citation_sources', who, { id: c1, site_id: s1 }, { id: c2, site_id: s1 })
     const [o1, o2] = [id(), id()]
@@ -332,7 +339,7 @@ function newWorld() {
     const days = END_DAYS[who] ?? 200
     account(who, 'canceled', who === 'eve' ? [[`trial_started`, 400]] : [['trial_started', days + 60], ['subscribed', days + 53], ['renewed', days + 23], ['canceled', days]], {
       provider: who === 'ivy' ? 'simulated' : 'stripe',
-      email: who === 'gus' ? 'Gus@SEOexpress.ai' : who === 'hal' ? 'hal@tester.hk' : undefined
+      email: who === 'gus' ? 'Gus@PostingExpress.ai' : who === 'hal' ? 'hal@tester.hk' : undefined
     })
   }
   account('jon', 'free', [])
@@ -346,7 +353,7 @@ function newWorld() {
   add('sites', 'fay', { id: 'fay-site', user_id: 'fay', domain: 'fay.hk' })
   add('scans', 'fay', { id: 'fay-scan', user_id: 'fay', site_id: 'fay-site', cost_usd: 0.5, created_at: ago(300) })
   add('articles', 'fay', { id: 'fay-art', user_id: 'fay', site_id: 'fay-site', cost_usd: 0.25, writing_started_at: ago(290), image_path: null, image_options: [], image_uploads: [] })
-  tables.staff_accounts.push({ id: id(), email: 'gus@seoexpress.ai', role: 'support', status: 'active' })
+  tables.staff_accounts.push({ id: id(), email: 'gus@postingexpress.ai', role: 'support', status: 'active' })
   // Lee's own plan ended long ago, and Lee now sits in Kim's team.
   tables.account_members.find(r => r.user_id === 'lee').account_id = 'kim'
   // Ned's login cannot be read.
@@ -615,8 +622,8 @@ await test('the levels: what each may write to', () => {
   const work = tablesRemovedAt('work')
   const all = tablesRemovedAt('all')
   assert.deepEqual(work, ACCOUNT_TABLES.filter(t => t.group === 'work').map(t => t.table))
-  assert.deepEqual(all.filter(t => !work.includes(t)), ['profiles', 'account_settings'])
-  for (const table of ['sites', 'scans', 'scan_pages', 'articles', 'social_posts', 'content_readings', 'site_content_profiles', 'google_connections', 'site_connections', 'social_accounts', 'account_members']) assert.ok(work.includes(table), table)
+  assert.deepEqual(all.filter(t => !work.includes(t)), ['profiles', 'account_settings', 'workspaces'])
+  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'sites', 'scans', 'scan_pages', 'articles', 'social_posts', 'content_readings', 'site_content_profiles', 'google_connections', 'site_connections', 'social_accounts', 'account_members']) assert.ok(work.includes(table), table)
   for (const t of ACCOUNT_TABLES.filter(t => t.group === 'kept' || t.group === 'unsure')) assert.ok(!all.includes(t.table), `${t.table} is never written to`)
   for (const t of ACCOUNT_TABLES) assert.ok(t.why.length > 10 && t.by, `${t.table} says why`)
   // The buckets are the ones the website itself writes to.
@@ -832,7 +839,7 @@ await test('level "work": exactly its tables, only the account that is due, noth
   // being named: the profile of the team member whose login was deleted. It was theirs, and the database takes it.)
   assert.equal(shot(untouched, notMia), keptBefore)
   assert.deepEqual(world.tables.profiles.filter(r => r.id === 'ann-mia'), [])
-  for (const table of ['subscriptions', 'billing_events', 'credit_ledger', 'credit_balances', 'plan_switches', 'ai_usage', 'ai_usage_daily', 'cancel_feedback', 'site_reviews', 'support_tickets', 'site_code_consent', 'audit_log', 'profiles', 'account_settings']) {
+  for (const table of ['subscriptions', 'billing_events', 'credit_ledger', 'credit_balances', 'plan_switches', 'ai_usage', 'ai_usage_daily', 'cancel_feedback', 'site_reviews', 'support_tickets', 'site_code_consent', 'audit_log', 'profiles', 'account_settings', 'workspaces']) {
     assert.ok(rowsOf('ann', table).length > 0, `${table} still has ann's rows`)
   }
   // Every other account is as it was, bob (due tomorrow) included.
@@ -862,7 +869,7 @@ await test('level "work": exactly its tables, only the account that is due, noth
   assert.deepEqual({ ...done, rows: undefined }, { accountId: 'ann', level: 'work', endedAt: ago(90), rows: undefined, files: 5, loginsDeleted: 1, seatsTurnedOff: 2 })
   assert.deepEqual(done.rows, {
     account_members: 2, google_connections: 1, site_connections: 2, social_accounts: 1, site_business_locations: 1, social_posts: 2, articles: 2,
-    content_readings: 1, site_content_profiles: 2, mention_checks: 1, pr_outreach_drafts: 1, pr_opportunities: 2, ai_citation_sources: 2,
+    content_readings: 1, site_content_profiles: 2, brand_profiles: 1, brand_facts: 2, brand_rules: 1, brands: 2, mention_checks: 1, pr_outreach_drafts: 1, pr_opportunities: 2, ai_citation_sources: 2,
     scan_pages: 6, ai_mentions: 2, scans: 3, site_fix_status: 2, site_insights: 2, sites: 2
   })
   assert.deepEqual(world.tables[LOG].find(r => r.action === 'data.removed' && r.target_user_id === 'ann').detail.rows, done.rows)
@@ -991,6 +998,8 @@ await test('level "all": the same, and who the person is. The login is emptied, 
   // The rows that say who she is stay, emptied. What the sales numbers by country read stays.
   assert.deepEqual(rowsOf('ann', 'profiles').filter(r => r.id === 'ann'), [{ of: 'ann', id: 'ann', full_name: null }])
   assert.deepEqual(rowsOf('ann', 'account_settings'), [{ of: 'ann', account_id: 'ann', business_name: '', brand_voice: '', report_recipients: [], country: 'HK', industry: 'retail', language: 'en', timezone: 'Asia/Hong_Kong' }])
+  assert.deepEqual(rowsOf('ann', 'workspaces').map(r => r.name), ['My workspace'])
+  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules']) assert.deepEqual(rowsOf('ann', table), [], table)
   const seat = rowsOf('ann', 'account_members').find(r => r.role === 'owner')
   assert.deepEqual([seat.email, seat.name], ['removed-ann@removed.invalid', null])
   assert.ok(!world.files[AVATAR_FILES_BUCKET].has('ann'))
@@ -1041,8 +1050,8 @@ const LANGUAGES = ['zh-tw', 'zh-cn', 'jp', 'kr', 'th', 'ms', 'vi', 'id', 'tl']
 const phrasesOf = lang => JSON.parse(read(`i18n/phrases/${lang}.json`))
 const longDay = (at, lang) => new Date(at).toLocaleDateString(lang ? uiLanguageTag(lang) : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const SAYS = {
-  title: 'Your SEOExpress.ai data will be deleted on {date}',
-  ended: 'Your SEOExpress.ai plan ended on {ended}. Under our Cancellation Policy, we keep your account data for {days} days after a plan ends, in case you come back.',
+  title: 'Your PostingExpress.ai data will be deleted on {date}',
+  ended: 'Your PostingExpress.ai plan ended on {ended}. Under our Cancellation Policy, we keep your account data for {days} days after a plan ends, in case you come back.',
   when: 'On {date} we will delete this data. This cannot be undone.',
   whatWork: 'What will be deleted: your websites, your scan reports, your articles and their pictures, your social posts, your connections to Google, to your blog and to social networks, your team, and everything else you made in your dashboard.',
   staysWork: 'Your login and your billing history stay, so you can still log in and start again.',
@@ -1075,18 +1084,18 @@ await test('the email goes out first, then its line in the log, and the data is 
   // The email: to the address of the owner's login, from the support address, with the day and the way back.
   const [toAnn, toBob] = world.sent
   assert.deepEqual([toAnn.to, toBob.to], [['ann@shop.hk'], ['bob@shop.hk']])
-  assert.equal(toAnn.from, 'SEOExpress.ai <support@seoexpress.ai>')
-  assert.equal(toAnn.reply_to, 'support@seoexpress.ai')
-  assert.equal(toAnn.subject, 'Your SEOExpress.ai data will be deleted on 15 March 2027')
+  assert.equal(toAnn.from, 'PostingExpress.ai <support@postingexpress.ai>')
+  assert.equal(toAnn.reply_to, 'support@postingexpress.ai')
+  assert.equal(toAnn.subject, 'Your PostingExpress.ai data will be deleted on 15 March 2027')
   for (const body of [toAnn.text, toAnn.html]) {
     assert.ok(body.includes('Hi ann,'))
-    assert.ok(body.includes('Your SEOExpress.ai plan ended on 1 December 2026. Under our Cancellation Policy, we keep your account data for 90 days after a plan ends'))
+    assert.ok(body.includes('Your PostingExpress.ai plan ended on 1 December 2026. Under our Cancellation Policy, we keep your account data for 90 days after a plan ends'))
     assert.ok(body.includes('On 15 March 2027 we will delete this data. This cannot be undone.'))
     assert.ok(body.includes(SAYS.whatWork) && body.includes(SAYS.staysWork))
     assert.ok(body.includes('To keep your data, start a plan before 15 March 2027.'))
-    assert.ok(body.includes('https://www.seoexpress.ai/app/billing'))
+    assert.ok(body.includes('https://www.postingexpress.ai/app/billing'))
   }
-  assert.ok(toBob.text.includes('Your SEOExpress.ai plan ended on 2 December 2026.'))
+  assert.ok(toBob.text.includes('Your PostingExpress.ai plan ended on 2 December 2026.'))
 
   // The same moment, once more: nobody is written to twice, and nobody is due.
   world.writes = []
@@ -1228,7 +1237,7 @@ await test('without the website\'s address the email would have no way back in i
     assert.deepEqual(said.length, 1)
     assert.match(said[0], /NUXT_SITE_URL is missing.*No warning email was sent\./)
   } finally {
-    runtime.siteUrl = 'https://www.seoexpress.ai'
+    runtime.siteUrl = 'https://www.postingexpress.ai'
   }
   assert.equal(world.mailAsked, 0)
   assert.deepEqual(world.writes, [])
@@ -1268,7 +1277,7 @@ await test('a reader of Japanese gets it in Japanese, and at level "all" it says
   assert.deepEqual(mail.to, ['bob@shop.hk'])
   const date = longDay('2027-03-15', 'jp')
   assert.equal(mail.subject, fill(SAYS.title, { date }))
-  assert.notEqual(mail.subject, 'Your SEOExpress.ai data will be deleted on 15 March 2027')
+  assert.notEqual(mail.subject, 'Your PostingExpress.ai data will be deleted on 15 March 2027')
   for (const sentence of [fill(SAYS.ended, { ended: longDay(ago(89), 'jp'), days: 90 }), fill(SAYS.when, { date }), fill(SAYS.whatAll), fill(SAYS.staysAll), fill(SAYS.keep, { date })]) {
     assert.ok(mail.text.includes(sentence), sentence)
   }
@@ -1278,35 +1287,35 @@ await test('a reader of Japanese gets it in Japanese, and at level "all" it says
 
 await test('the email names the day, what is deleted and what stays, and differs by level', async () => {
   newWorld()
-  const mail = { to: 'ann@shop.hk', name: 'Ann <b>', level: 'work', endedAt: '2026-12-01T23:30:00.000Z', removeOn: '2027-03-15', keptDays: 90, billingUrl: 'https://www.seoexpress.ai/app/billing' }
+  const mail = { to: 'ann@shop.hk', name: 'Ann <b>', level: 'work', endedAt: '2026-12-01T23:30:00.000Z', removeOn: '2027-03-15', keptDays: 90, billingUrl: 'https://www.postingexpress.ai/app/billing' }
   await sendDataRemovalWarningEmail(undefined, mail)
   await sendDataRemovalWarningEmail(undefined, { ...mail, level: 'all', name: null })
   const [work, all] = world.sent
   const lines = (hello, what, stays) => [
     hello, '',
-    'Your SEOExpress.ai data will be deleted on 15 March 2027', '',
-    'Your SEOExpress.ai plan ended on 1 December 2026. Under our Cancellation Policy, we keep your account data for 90 days after a plan ends, in case you come back.', '',
+    'Your PostingExpress.ai data will be deleted on 15 March 2027', '',
+    'Your PostingExpress.ai plan ended on 1 December 2026. Under our Cancellation Policy, we keep your account data for 90 days after a plan ends, in case you come back.', '',
     'On 15 March 2027 we will delete this data. This cannot be undone.', '',
     what, stays, '',
-    'To keep your data, start a plan before 15 March 2027.', 'https://www.seoexpress.ai/app/billing', '',
-    'Questions? Write to support@seoexpress.ai.', '',
-    'The SEOExpress.ai team'
+    'To keep your data, start a plan before 15 March 2027.', 'https://www.postingexpress.ai/app/billing', '',
+    'Questions? Write to support@postingexpress.ai.', '',
+    'The PostingExpress.ai team'
   ].join('\n')
   // Word for word, at each level.
   assert.equal(work.text, lines('Hi Ann <b>,', SAYS.whatWork, SAYS.staysWork))
   assert.equal(all.text, lines('Hi,', SAYS.whatAll, SAYS.staysAll))
   for (const sent of [work, all]) {
-    assert.equal(sent.subject, 'Your SEOExpress.ai data will be deleted on 15 March 2027')
-    assert.deepEqual([sent.to, sent.from, sent.reply_to], [['ann@shop.hk'], 'SEOExpress.ai <support@seoexpress.ai>', 'support@seoexpress.ai'])
+    assert.equal(sent.subject, 'Your PostingExpress.ai data will be deleted on 15 March 2027')
+    assert.deepEqual([sent.to, sent.from, sent.reply_to], [['ann@shop.hk'], 'PostingExpress.ai <support@postingexpress.ai>', 'support@postingexpress.ai'])
     for (const body of [sent.text, sent.html]) {
       // No exclamation mark, no code word, no mark for bold, and no value that was never filled in.
       assert.ok(!/[!！]|\bmodules?\b|\*\*|undefined|null|NaN|Invalid|\{\w+\}/i.test(body.replace(/<!--.*?-->/g, '')), body)
       assert.ok(body.includes('15 March 2027') && body.includes('1 December 2026') && body.includes('90 days') && body.includes('This cannot be undone.'))
-      assert.ok(body.includes('support@seoexpress.ai'))
+      assert.ok(body.includes('support@postingexpress.ai'))
     }
     // One button, to Plan & billing: the one page an account whose plan has ended can open.
     assert.equal(sent.html.match(/<a /g).length, 1)
-    assert.match(sent.html, /<a href="https:\/\/www\.seoexpress\.ai\/app\/billing"[^>]*>Choose my plan<\/a>/)
+    assert.match(sent.html, /<a href="https:\/\/www\.postingexpress\.ai\/app\/billing"[^>]*>Choose my plan<\/a>/)
   }
   // What goes and what stays is said for the level in force, and only for that one.
   for (const body of [work.text, work.html]) {
@@ -1336,13 +1345,13 @@ await test('every sentence of the email is in the nine languages', async () => {
   const start = source.indexOf('export async function sendDataRemovalWarningEmail(')
   const body = source.slice(start, source.indexOf('\n}', start))
   const sentences = [...body.matchAll(/stIn\(lang, '((?:[^'\\]|\\.)*)'/g)].map(m => m[1])
-  const old = ['Hi {name},', 'Hi,', 'Choose my plan', 'Questions? Write to {email}.', 'The SEOExpress.ai team']
+  const old = ['Hi {name},', 'Hi,', 'Choose my plan', 'Questions? Write to {email}.', 'The PostingExpress.ai team']
   assert.deepEqual(sentences.filter(s => !old.includes(s)).sort(), Object.values(SAYS).sort(), 'the sentences this test knows are the ones the email is made of')
   assert.equal(sentences.length, Object.values(SAYS).length + old.length)
   // Written like the other emails: whole sentences through stIn, none put together from pieces.
   assert.doesNotMatch(body, /stIn\(lang, `|stIn\(lang, '[^']*' \+/)
   const valuesIn = text => [...text.matchAll(/(?<!\{)\{(\w+)\}(?!\})/g)].map(m => m[1]).sort().join(',')
-  const mail = { to: 'ann@shop.hk', name: 'Ann', level: 'work', endedAt: '2026-12-01T23:30:00.000Z', removeOn: '2027-03-15', keptDays: 90, billingUrl: 'https://www.seoexpress.ai/app/billing' }
+  const mail = { to: 'ann@shop.hk', name: 'Ann', level: 'work', endedAt: '2026-12-01T23:30:00.000Z', removeOn: '2027-03-15', keptDays: 90, billingUrl: 'https://www.postingexpress.ai/app/billing' }
   for (const lang of LANGUAGES) {
     const table = phrasesOf(lang)
     for (const english of sentences) {
@@ -1368,7 +1377,7 @@ await test('every sentence of the email is in the nine languages', async () => {
     for (const sent of [work, all]) {
       for (const english of ['will be deleted', 'plan ended on', 'we will delete this data', 'cannot be undone', 'billing history stay', 'no longer log in', 'To keep your data']) assert.ok(!sent.text.includes(english), `${lang}: English is left in the email: ${english}`)
       assert.ok(!/[!！]|\{\w+\}|undefined|Invalid/.test(sent.text), `${lang}: ${sent.text}`)
-      assert.ok(sent.text.includes('https://www.seoexpress.ai/app/billing') && sent.text.includes('support@seoexpress.ai') && sent.text.includes('90'))
+      assert.ok(sent.text.includes('https://www.postingexpress.ai/app/billing') && sent.text.includes('support@postingexpress.ai') && sent.text.includes('90'))
     }
   }
 })

@@ -24,7 +24,7 @@ faq:
     a: "Yahoo! Japan's web search has used Google's search technology for years, so good Google SEO in Japanese carries over, though it also has its own services and local features."
 related: ["what-is-geo", "how-ai-assistants-choose-who-to-recommend", "schema-markup-guide", "measure-ai-visibility"]
 cta:
-  text: "SEOExpress.ai writes in 12+ Asian languages. See how your site looks to Google and AI assistants in your market."
+  text: "PostingExpress.ai writes in 12+ Asian languages. See how your site looks to Google and AI assistants in your market."
   button: "Check my site free"
 ---
 
@@ -163,7 +163,7 @@ You do not need all of them at once. Start where your customers already are. Thi
 | **Machine draft plus native edit** | Good when the editor knows the market | Low to medium | Fast | Most small business pages |
 | **Written natively from local research** | Best | Highest | Slowest | Home page, top products, flagship guides |
 
-A sensible small-business mix is native writing for the five pages that earn the most, and machine draft plus native edit for the rest. SEOExpress.ai writes each article in the language itself, not as a translation of an English draft: read a [sample article in each language](/languages) and judge for yourself.
+A sensible small-business mix is native writing for the five pages that earn the most, and machine draft plus native edit for the rest. PostingExpress.ai writes each article in the language itself, not as a translation of an English draft: read a [sample article in each language](/languages) and judge for yourself.
 
 ## Titles in Chinese, Japanese and Korean
 

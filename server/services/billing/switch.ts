@@ -135,7 +135,7 @@ export async function loadSwitchOffer(ws: Workspace): Promise<SwitchOffer> {
 
 // ---------- The switch ----------
 
-const closed = () => createError({ statusCode: 409, message: 'This offer has ended. Please write to support@seoexpress.ai and we will help you.' })
+const closed = () => createError({ statusCode: 409, message: 'This offer has ended. Please write to support@postingexpress.ai and we will help you.' })
 const notYet = () => createError({ statusCode: 409, message: 'The new plans are not open for switching yet. Please try again later.' })
 
 /**

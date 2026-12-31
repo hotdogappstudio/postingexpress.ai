@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4 (GA4) adalah alat gratis dari Google yang menghitung setiap kunjungan ke situs web Anda dan menunjukkan dari mana asal tiap kunjungan."
   - "Ada empat langkah: buat properti, tambahkan situs web Anda sebagai aliran data web, pasang tag Google, dan periksa laporan Realtime."
   - "Analytics hanya menghitung kunjungan sejak hari tag dipasang. Kunjungan sebelum itu tidak bisa ditampilkan, jadi siapkan sedini mungkin."
-  - "Ketik alamat situs web Anda dengan tepat saat membuat aliran data: SEOExpress.ai menemukan properti Anda berdasarkan alamat itu."
+  - "Ketik alamat situs web Anda dengan tepat saat membuat aliran data: PostingExpress.ai menemukan properti Anda berdasarkan alamat itu."
 faq:
   - q: "Apakah Google Analytics 4 gratis?"
     a: "Ya. Versi standarnya gratis, dan itu sudah mencukupi semua kebutuhan usaha kecil."
@@ -23,22 +23,22 @@ faq:
     a: "Menurut Google, pengumpulan data bisa memerlukan waktu hingga 30 menit untuk dimulai. Laporan Realtime menampilkan kunjungan dalam hitungan menit, sedangkan laporan lengkap bisa memerlukan 24 sampai 48 jam."
   - q: "Bisakah saya melihat kunjungan dari sebelum tag dipasang?"
     a: "Tidak. Analytics mulai menghitung pada hari tag dipasang."
-  - q: "Apa yang dilakukan SEOExpress.ai dengan Analytics saya?"
-    a: "Hanya membaca angka Anda: kunjungan, dari mana asalnya, dan berapa banyak yang datang dari asisten AI seperti ChatGPT dan Perplexity. SEOExpress.ai tidak pernah mengubah apa pun di Analytics Anda."
+  - q: "Apa yang dilakukan PostingExpress.ai dengan Analytics saya?"
+    a: "Hanya membaca angka Anda: kunjungan, dari mana asalnya, dan berapa banyak yang datang dari asisten AI seperti ChatGPT dan Perplexity. PostingExpress.ai tidak pernah mengubah apa pun di Analytics Anda."
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
   text: "Ingin tahu bagaimana situs web Anda terlihat di mata Google dan asisten AI hari ini? Tempel tautan Anda dan dapatkan pemeriksaan gratis."
   button: "Periksa situs saya gratis"
-translatedFrom: "cd7663492bbd5e02"
+translatedFrom: "d16e692037b40dd3"
 ---
 
-**Google Analytics 4**, atau GA4, adalah alat gratis dari Google yang menghitung kunjungan ke situs web Anda dan menunjukkan dari mana asal tiap kunjungan: Google, media sosial, email, atau asisten AI seperti ChatGPT. Panduan ini menuntun Anda dari nol sampai semuanya siap dipakai dalam empat langkah, lalu menunjukkan cara menghubungkannya ke SEOExpress.ai.
+**Google Analytics 4**, atau GA4, adalah alat gratis dari Google yang menghitung kunjungan ke situs web Anda dan menunjukkan dari mana asal tiap kunjungan: Google, media sosial, email, atau asisten AI seperti ChatGPT. Panduan ini menuntun Anda dari nol sampai semuanya siap dipakai dalam empat langkah, lalu menunjukkan cara menghubungkannya ke PostingExpress.ai.
 
 Jika dasbor Anda bertanya “sudah menyiapkan Google Analytics 4?”, inilah halaman yang perlu Anda ikuti. Setelah sampai di langkah terakhir, kembalilah ke dasbor dan tekan Hubungkan.
 
 ## Search Console atau Analytics: mana yang saya perlukan?
 
-Keduanya. Masing-masing menjawab pertanyaan yang berbeda, dan satu kali masuk dengan Google menghubungkan keduanya ke SEOExpress.ai.
+Keduanya. Masing-masing menjawab pertanyaan yang berbeda, dan satu kali masuk dengan Google menghubungkan keduanya ke PostingExpress.ai.
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-Periksa alamat di aliran data, jangan sampai ada salah ketik. SEOExpress.ai menelusuri properti Analytics Anda untuk mencari properti yang aliran webnya memakai alamat situs web Anda. Jika alamatnya berbeda, kami tidak bisa menemukannya.
+Periksa alamat di aliran data, jangan sampai ada salah ketik. PostingExpress.ai menelusuri properti Analytics Anda untuk mencari properti yang aliran webnya memakai alamat situs web Anda. Jika alamatnya berbeda, kami tidak bisa menemukannya.
 ::
 
 Untuk menemukan Measurement ID lagi nanti, buka **“Admin”**, lalu **“Data streams”** (Aliran data), dan tekan aliran Anda.
@@ -161,15 +161,15 @@ Menurut Google, pengumpulan data bisa memerlukan waktu hingga 30 menit untuk dim
 Jika situs web Anda menampilkan banner cookie, pengunjung yang tidak menyetujuinya biasanya tidak terhitung. Akibatnya, Analytics menampilkan kunjungan lebih sedikit daripada yang sebenarnya. Itu wajar.
 ::
 
-## Langkah 5: Hubungkan Analytics ke SEOExpress.ai
+## Langkah 5: Hubungkan Analytics ke PostingExpress.ai
 
-1. Di dasbor SEOExpress.ai Anda, tekan **Hubungkan Analytics** di langkah-langkah penyiapan, atau **Hubungkan** di halaman Integrasi.
+1. Di dasbor PostingExpress.ai Anda, tekan **Hubungkan Analytics** di langkah-langkah penyiapan, atau **Hubungkan** di halaman Integrasi.
 2. Pilih akun Google yang sama dengan yang Anda pakai di langkah 1.
 3. Di layar izin Google, biarkan kotak Analytics tetap dicentang dan tekan **“Continue”** (Lanjutkan).
 
 Proses masuk Google ini sama dengan yang dipakai untuk Search Console, jadi jika Anda membiarkan kedua kotak tetap dicentang, satu kali masuk menghubungkan keduanya. Kami hanya membaca angka Anda. Kami tidak pernah mengubah apa pun di Analytics Anda.
 
-**Propertinya ada di akun Google lain?** Buka Analytics dengan akun pemiliknya, pilih **“Admin”**, lalu **“Property access management”** (Pengelolaan akses properti), tambahkan alamat email akun Google yang Anda hubungkan ke SEOExpress.ai, dan beri peran **“Viewer”**. “Viewer” sudah cukup, karena kami hanya membaca.
+**Propertinya ada di akun Google lain?** Buka Analytics dengan akun pemiliknya, pilih **“Admin”**, lalu **“Property access management”** (Pengelolaan akses properti), tambahkan alamat email akun Google yang Anda hubungkan ke PostingExpress.ai, dan beri peran **“Viewer”**. “Viewer” sudah cukup, karena kami hanya membaca.
 
 ## Apa yang bisa diharapkan setelahnya
 
@@ -177,7 +177,7 @@ Proses masuk Google ini sama dengan yang dipakai untuk Search Console, jadi jika
 |---|---|
 | Dalam 30 menit | Kunjungan Anda sendiri di laporan Realtime. |
 | Setelah 24 sampai 48 jam | Hari penuh pertama di laporan standar Analytics. |
-| Di SEOExpress.ai | Halaman Trafik & Pesaing Anda menampilkan 28 hari terakhir: setiap kunjungan, dari mana asalnya, dan berapa banyak yang datang dari asisten AI. |
+| Di PostingExpress.ai | Halaman Trafik & Pesaing Anda menampilkan 28 hari terakhir: setiap kunjungan, dari mana asalnya, dan berapa banyak yang datang dari asisten AI. |
 | Tidak akan pernah | Kunjungan dari sebelum tag dipasang. |
 
 ## Jika ada yang tidak beres
@@ -186,7 +186,7 @@ Proses masuk Google ini sama dengan yang dipakai untuk Search Console, jadi jika
 |---|---|---|
 | “Realtime” tidak menampilkan siapa pun | Tag belum ada di situs web yang sudah tayang, atau Anda menolak banner cookie | Periksa lagi langkah 3, setujui cookie pada kunjungan Anda sendiri, tunggu 30 menit |
 | Setiap kunjungan terhitung dua kali | Tag ditambahkan di dua tempat | Pertahankan satu, hapus yang lain |
-| SEOExpress.ai tidak bisa menemukan properti untuk situs web Anda | Aliran data memakai alamat yang berbeda, atau propertinya ada di akun Google lain | Perbaiki alamatnya di “Admin”, lalu “Data streams”, atau tambahkan akun Anda sebagai “Viewer” |
+| PostingExpress.ai tidak bisa menemukan properti untuk situs web Anda | Aliran data memakai alamat yang berbeda, atau propertinya ada di akun Google lain | Perbaiki alamatnya di “Admin”, lalu “Data streams”, atau tambahkan akun Anda sebagai “Viewer” |
 | Angkanya jauh lebih rendah daripada perkiraan Anda | Pengunjung yang menolak cookie tidak terhitung | Tidak perlu berbuat apa-apa: bandingkan bulan dengan bulan, bukan dengan alat lain |
 
 ## Daftar periksa penyiapan Anda
@@ -199,10 +199,10 @@ items:
   - "Aliran data web memakai alamat persis situs web saya."
   - "Tag Google dipasang satu kali, di setiap halaman."
   - "Saya sudah melihat kunjungan saya sendiri di laporan Realtime."
-  - "Analytics sudah terhubung ke SEOExpress.ai dengan akun Google yang sama."
+  - "Analytics sudah terhubung ke PostingExpress.ai dengan akun Google yang sama."
 ---
 ::
 
 ## Langkah selanjutnya
 
-Setelah kedua alat terhubung, dasbor Anda menunjukkan apa yang dicari orang dan apa yang mereka lakukan setelah tiba di situs web Anda. Untuk memantau seberapa sering asisten AI menyebut usaha Anda, hal yang tidak bisa dilihat Analytics, baca [cara mengukur visibilitas AI Anda](/learn/measure-ai-visibility). Belum memakai SEOExpress.ai? Lihat seperti apa dasbor dan laporannya di [contoh laporan SEO dan GEO](/results).
+Setelah kedua alat terhubung, dasbor Anda menunjukkan apa yang dicari orang dan apa yang mereka lakukan setelah tiba di situs web Anda. Untuk memantau seberapa sering asisten AI menyebut usaha Anda, hal yang tidak bisa dilihat Analytics, baca [cara mengukur visibilitas AI Anda](/learn/measure-ai-visibility). Belum memakai PostingExpress.ai? Lihat seperti apa dasbor dan laporannya di [contoh laporan SEO dan GEO](/results).

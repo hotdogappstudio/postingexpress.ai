@@ -11,7 +11,7 @@ takeaways:
   - "Google Search Console là công cụ miễn phí của Google, cho bạn biết những lượt tìm kiếm nào đưa mọi người đến trang web của bạn. Việc thiết lập mất khoảng 15 phút."
   - "Có 4 bước: thêm trang web của bạn, chứng minh bạn là chủ sở hữu, gửi sơ đồ trang web, và yêu cầu Google lập chỉ mục những trang quan trọng nhất."
   - "Trên Shopify và Wix, sơ đồ trang web nằm ở /sitemap.xml. Trên WordPress, nó nằm ở /wp-sitemap.xml, hoặc /sitemap_index.xml khi do một plugin SEO tạo ra."
-  - "Hãy làm việc này trước khi kết nối Search Console với SEOExpress.ai, và đăng nhập bằng cùng một tài khoản Google, để chúng tôi đọc được số liệu Google thật của bạn."
+  - "Hãy làm việc này trước khi kết nối Search Console với PostingExpress.ai, và đăng nhập bằng cùng một tài khoản Google, để chúng tôi đọc được số liệu Google thật của bạn."
 faq:
   - q: "Google Search Console có miễn phí không?"
     a: "Có. Công cụ này miễn phí cho mọi trang web, và bạn chỉ cần một tài khoản Google."
@@ -20,19 +20,19 @@ faq:
   - q: "Bao lâu thì tôi thấy số liệu?"
     a: "Google cho biết dữ liệu bắt đầu xuất hiện vài ngày sau khi bạn thêm trang web. Một trang web mới, còn ít khách truy cập thì lúc đầu có thể hiển thị rất ít số liệu."
   - q: "Tôi nên chọn tài sản loại Miền hay loại Tiền tố URL?"
-    a: "Loại nào cũng dùng được với SEOExpress.ai. Tài sản loại Tiền tố URL dễ xác minh hơn trên Shopify, Wix và WordPress. Tài sản loại Miền bao gồm mọi phiên bản địa chỉ của bạn, nhưng bạn phải thêm một bản ghi tại công ty nơi bạn mua tên miền."
+    a: "Loại nào cũng dùng được với PostingExpress.ai. Tài sản loại Tiền tố URL dễ xác minh hơn trên Shopify, Wix và WordPress. Tài sản loại Miền bao gồm mọi phiên bản địa chỉ của bạn, nhưng bạn phải thêm một bản ghi tại công ty nơi bạn mua tên miền."
   - q: "Sơ đồ trang web của tôi nằm ở đâu?"
     a: "Trên Shopify và Wix, hãy thêm /sitemap.xml vào cuối địa chỉ trang web của bạn. Trên WordPress, hãy thử /wp-sitemap.xml, hoặc /sitemap_index.xml nếu bạn dùng Yoast SEO hay Rank Math."
-  - q: "SEOExpress.ai làm gì với Search Console của tôi?"
-    a: "SEOExpress.ai chỉ đọc số liệu của bạn: lượt nhấp, số lần bạn được hiển thị, cùng những lượt tìm kiếm và những trang tạo ra các con số đó. SEOExpress.ai không bao giờ thay đổi bất cứ điều gì trong Search Console của bạn."
+  - q: "PostingExpress.ai làm gì với Search Console của tôi?"
+    a: "PostingExpress.ai chỉ đọc số liệu của bạn: lượt nhấp, số lần bạn được hiển thị, cùng những lượt tìm kiếm và những trang tạo ra các con số đó. PostingExpress.ai không bao giờ thay đổi bất cứ điều gì trong Search Console của bạn."
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
   text: "Bạn chưa rõ hôm nay Google thấy gì trên trang web của mình? Hãy dán liên kết của bạn vào để được kiểm tra miễn phí."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "2b8a56e948aa3b98"
+translatedFrom: "3d81ed17df11b69b"
 ---
 
-**Google Search Console** là công cụ miễn phí của Google dành cho chủ trang web. Công cụ này cho biết những lượt tìm kiếm nào đưa mọi người đến trang web của bạn, các trang của bạn xuất hiện trên Google thường xuyên đến mức nào, và Google có gặp khó khăn khi đọc trang nào không. Hướng dẫn này giúp bạn bắt đầu từ con số không và thiết lập xong xuôi qua 4 bước, rồi chỉ cho bạn cách kết nối với SEOExpress.ai.
+**Google Search Console** là công cụ miễn phí của Google dành cho chủ trang web. Công cụ này cho biết những lượt tìm kiếm nào đưa mọi người đến trang web của bạn, các trang của bạn xuất hiện trên Google thường xuyên đến mức nào, và Google có gặp khó khăn khi đọc trang nào không. Hướng dẫn này giúp bạn bắt đầu từ con số không và thiết lập xong xuôi qua 4 bước, rồi chỉ cho bạn cách kết nối với PostingExpress.ai.
 
 Nếu bảng điều khiển của bạn hỏi “bạn đã thiết lập Google Search Console cho trang web của mình chưa?”, thì đây chính là trang bạn cần làm theo. Khi đến bước cuối cùng, hãy quay lại và nhấn “Kết nối”.
 
@@ -76,7 +76,7 @@ items:
 | **Cách xác minh** | Nhiều cách, trong đó có cách thêm một dòng mã vào trang web | Chỉ bằng một bản ghi tại công ty nơi bạn mua tên miền |
 | **Phù hợp nhất với** | Chủ trang web Shopify, Wix và WordPress muốn làm cho nhanh | Chủ trang web có thể thay đổi cài đặt tên miền của mình |
 
-Cả hai loại đều dùng được với SEOExpress.ai. Nếu chưa chắc, hãy chọn “Tiền tố URL” và nhập địa chỉ đúng y như trình duyệt hiển thị khi bạn mở trang chủ.
+Cả hai loại đều dùng được với PostingExpress.ai. Nếu chưa chắc, hãy chọn “Tiền tố URL” và nhập địa chỉ đúng y như trình duyệt hiển thị khi bạn mở trang chủ.
 
 ## Bước 2: Chứng minh trang web là của bạn
 
@@ -174,17 +174,17 @@ items:
 
 Hãy làm lại như vậy mỗi khi bạn xuất bản một trang mới quan trọng hoặc thay đổi nhiều ở một trang.
 
-## Bước 5: Kết nối Search Console với SEOExpress.ai
+## Bước 5: Kết nối Search Console với PostingExpress.ai
 
 Giờ thì bảng điều khiển đã có số liệu để đọc.
 
-1. Trong bảng điều khiển SEOExpress.ai, nhấn **Kết nối Search Console** ở các bước thiết lập, hoặc **Kết nối** trên trang Tích hợp.
+1. Trong bảng điều khiển PostingExpress.ai, nhấn **Kết nối Search Console** ở các bước thiết lập, hoặc **Kết nối** trên trang Tích hợp.
 2. Chọn đúng tài khoản Google bạn đã dùng ở bước 1.
 3. Trên màn hình cấp quyền của Google, giữ nguyên dấu tích ở ô Search Console rồi nhấn **Tiếp tục**.
 
 Chúng tôi chỉ đọc số liệu của bạn. Chúng tôi không bao giờ thay đổi bất cứ điều gì trong Search Console của bạn. Nếu bạn muốn biết chúng tôi thu thập thông tin gì từ bạn, hãy [nhấp vào đây](/privacy).
 
-**Tài sản nằm trong một tài khoản Google khác?** Hãy mở Search Console bằng tài khoản sở hữu tài sản đó, vào **Cài đặt**, rồi **Người dùng và quyền**, nhấn **Thêm người dùng** và nhập địa chỉ email của tài khoản Google mà bạn kết nối với SEOExpress.ai. Quyền “Restricted” (bị hạn chế) là đủ, vì chúng tôi chỉ đọc.
+**Tài sản nằm trong một tài khoản Google khác?** Hãy mở Search Console bằng tài khoản sở hữu tài sản đó, vào **Cài đặt**, rồi **Người dùng và quyền**, nhấn **Thêm người dùng** và nhập địa chỉ email của tài khoản Google mà bạn kết nối với PostingExpress.ai. Quyền “Restricted” (bị hạn chế) là đủ, vì chúng tôi chỉ đọc.
 
 ## Điều gì sẽ diễn ra sau đó
 
@@ -193,7 +193,7 @@ Chúng tôi chỉ đọc số liệu của bạn. Chúng tôi không bao giờ t
 | Ngay trong ngày | Tài sản đã được tạo và đã xác minh. Các báo cáo vẫn còn trống. |
 | Sau vài ngày | Những lượt nhấp và lượt hiển thị đầu tiên xuất hiện trong báo cáo Hiệu suất (Performance) của Search Console. |
 | Mỗi ngày sau đó | Số liệu của Search Console thường chậm khoảng 2 ngày, nên lượt truy cập hôm nay sẽ hiện ra vào ngày kia. |
-| Trong SEOExpress.ai | Trang “Trang chủ” và trang “Lượt truy cập & đối thủ” của bạn hiển thị 28 ngày gần nhất: lượt nhấp, lượt hiển thị, các lượt tìm kiếm hàng đầu và các trang hàng đầu. |
+| Trong PostingExpress.ai | Trang “Trang chủ” và trang “Lượt truy cập & đối thủ” của bạn hiển thị 28 ngày gần nhất: lượt nhấp, lượt hiển thị, các lượt tìm kiếm hàng đầu và các trang hàng đầu. |
 
 ## Nếu có trục trặc
 
@@ -202,7 +202,7 @@ Chúng tôi chỉ đọc số liệu của bạn. Chúng tôi không bao giờ t
 | Xác minh không thành công | Thẻ chưa có trên trang chủ đang hoạt động, hoặc trang web còn ẩn sau mật khẩu | Xuất bản trang web, chờ 15 phút, rồi nhấn “Xác minh” lần nữa |
 | Sơ đồ trang web báo “Không thể tìm nạp” | Địa chỉ bị sai, hoặc trang web đang chặn Google | Mở địa chỉ sơ đồ trang web trong trình duyệt. Nếu mở được, hãy chờ vài ngày: Google sẽ tự thử lại |
 | Trang “Sơ đồ trang web” không cho bạn gửi | Bạn là người dùng của tài sản, không phải chủ sở hữu | Nhờ một chủ sở hữu gửi giúp, hoặc nhờ họ đặt bạn làm chủ sở hữu |
-| SEOExpress.ai báo trang web của bạn không có trong Search Console | Bạn đã kết nối một tài khoản Google khác với tài khoản sở hữu tài sản | Kết nối lại bằng đúng tài khoản, hoặc thêm tài khoản của bạn trong mục “Người dùng và quyền” |
+| PostingExpress.ai báo trang web của bạn không có trong Search Console | Bạn đã kết nối một tài khoản Google khác với tài khoản sở hữu tài sản | Kết nối lại bằng đúng tài khoản, hoặc thêm tài khoản của bạn trong mục “Người dùng và quyền” |
 | Mọi thứ đã thiết lập xong nhưng số liệu vẫn bằng 0 | Trang web còn mới, hoặc Google chưa hiển thị trang web trong lượt tìm kiếm nào | Hãy chờ vài tuần và tiếp tục đăng những trang hữu ích |
 
 ## Danh sách kiểm tra thiết lập của bạn
@@ -215,10 +215,10 @@ items:
   - "Thẻ hoặc bản ghi xác minh vẫn còn nguyên ở chỗ cũ."
   - "Sơ đồ trang web của tôi đã được gửi và có trạng thái “Thành công”."
   - "Tôi đã yêu cầu Google lập chỉ mục trang chủ và những trang quan trọng nhất của mình."
-  - "Search Console đã được kết nối với SEOExpress.ai bằng cùng một tài khoản Google."
+  - "Search Console đã được kết nối với PostingExpress.ai bằng cùng một tài khoản Google."
 ---
 ::
 
 ## Các bước tiếp theo
 
-Search Console cho thấy những lượt truy cập đến từ Google. Để xem mọi lượt truy cập, kể cả những lượt do trợ lý AI đưa đến, hãy [thiết lập Google Analytics 4](/learn/google-analytics-4-setup) nữa. Để hiểu các con số có ý nghĩa gì, hãy đọc [SEO là gì?](/learn/what-is-seo). Bạn chưa dùng SEOExpress.ai? Một lần [kiểm tra trang web miễn phí](/free-check) cho thấy hiện nay Google và các trợ lý AI nhìn trang web của bạn ra sao.
+Search Console cho thấy những lượt truy cập đến từ Google. Để xem mọi lượt truy cập, kể cả những lượt do trợ lý AI đưa đến, hãy [thiết lập Google Analytics 4](/learn/google-analytics-4-setup) nữa. Để hiểu các con số có ý nghĩa gì, hãy đọc [SEO là gì?](/learn/what-is-seo). Bạn chưa dùng PostingExpress.ai? Một lần [kiểm tra trang web miễn phí](/free-check) cho thấy hiện nay Google và các trợ lý AI nhìn trang web của bạn ra sao.

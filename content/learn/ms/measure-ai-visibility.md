@@ -27,7 +27,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "which-sources-ai-cites",
 cta:
   text: "Langkau hamparan untuk tinjauan pertama anda: jalankan semakan percuma tentang cara pembantu AI bercakap mengenai perniagaan anda."
   button: "Semak keterlihatan AI saya"
-translatedFrom: "d94e65a96204f04c"
+translatedFrom: "48116106fed17f08"
 ---
 
 Anda tidak boleh menambah baik apa yang tidak anda ukur, dan jawapan AI terasa sukar diukur kerana sentiasa berubah-ubah. Panduan ini memberi anda kaedah yang mudah dan boleh diulang, sesuai untuk perniagaan kecil yang hanya bermodalkan hamparan.
@@ -160,7 +160,7 @@ items:
   - label: "Bulan 3 (penyenaraian direktori dan ulasan)"
     value: 37
 max: 100
-source: "Contoh ilustrasi yang disediakan oleh SEOExpress.ai untuk menunjukkan format. Bukan data yang diukur; keputusan sebenar berbeza-beza dan tidak dijamin."
+source: "Contoh ilustrasi yang disediakan oleh PostingExpress.ai untuk menunjukkan format. Bukan data yang diukur; keputusan sebenar berbeza-beza dan tidak dijamin."
 ---
 ::
 
@@ -181,7 +181,7 @@ source: "Contoh ilustrasi yang disediakan oleh SEOExpress.ai untuk menunjukkan f
 | **Kebolehpercayaan** | Anda mengawal kaedahnya | Bergantung pada kaedah alat itu; semak cara alat itu bertanya kepada pembantu |
 | **Paling sesuai untuk** | 3 hingga 6 bulan pertama, perniagaan kecil | Senarai gesaan yang lebih besar, agensi, banyak lokasi |
 
-SEOExpress.ai ialah salah satu alat sedemikian. Setiap semakan keterlihatan AI mengemukakan satu set soalan pelanggan kepada pembantu AI dan mencatat siapa yang disebut. [Contoh laporan SEO dan GEO](/results) menunjukkan hasil yang anda terima, dan [pelan dan harga](/pricing) menyenaraikan bilangan pembantu AI dan soalan yang diliputi oleh setiap pelan.
+PostingExpress.ai ialah salah satu alat sedemikian. Setiap semakan keterlihatan AI mengemukakan satu set soalan pelanggan kepada pembantu AI dan mencatat siapa yang disebut. [Contoh laporan SEO dan GEO](/results) menunjukkan hasil yang anda terima, dan [pelan dan harga](/pricing) menyenaraikan bilangan pembantu AI dan soalan yang diliputi oleh setiap pelan.
 
 ## Langkah 5: Tukar keputusan menjadi tindakan
 

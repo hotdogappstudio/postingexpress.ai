@@ -1,6 +1,6 @@
 ---
 title: "WordPress and WooCommerce SEO and GEO guide"
-description: "How to improve WordPress SEO and AI visibility: connect your blog to SEOExpress.ai without a plugin, work with Yoast or Rank Math, and set up publishing."
+description: "Improve WordPress SEO and AI visibility: connect your blog to PostingExpress.ai without a plugin, work with Yoast or Rank Math, and set up publishing."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress gives you the most control, but SEO depends on settings, plugins and hosting that you choose and maintain."
   - "Use one SEO plugin (Yoast SEO, Rank Math or All in One SEO), a fast theme and good hosting, and keep everything updated."
   - "WooCommerce stores need unique product descriptions, product schema, alt text and buying guides."
-  - "SEOExpress.ai needs no plugin: you connect your blog with a WordPress application password, and paste the titles and descriptions we write into your own SEO plugin."
+  - "PostingExpress.ai needs no plugin: you connect your blog with a WordPress application password, and paste the titles and descriptions we write into your own SEO plugin."
 faq:
   - q: "Does it work with page caching?"
     a: "Yes. Articles are published as normal WordPress posts, so your caching plugin treats them like any post you write yourself."
@@ -29,7 +29,7 @@ cta:
   button: "Check my site free"
 ---
 
-WordPress powers a large share of the web and gives you full control over SEO. That control comes with responsibility: the choices you make about themes, plugins and hosting decide how well your site performs. This guide covers general WordPress SEO priorities and connecting SEOExpress.ai.
+WordPress powers a large share of the web and gives you full control over SEO. That control comes with responsibility: the choices you make about themes, plugins and hosting decide how well your site performs. This guide covers general WordPress SEO priorities and connecting PostingExpress.ai.
 
 ## WordPress SEO at a glance
 
@@ -51,7 +51,7 @@ You will need a self-hosted WordPress site on a secure https address, and a Word
 
 ## Step 1: Connect your blog
 
-A [free check of your WordPress site](/free-check) needs only its address. Connecting is what lets SEOExpress.ai publish articles to your WordPress blog. There is no plugin to install: you do it once, from Integrations in your dashboard, with an application password. The [Integrations page](/integrations) compares what you get on each platform.
+A [free check of your WordPress site](/free-check) needs only its address. Connecting is what lets PostingExpress.ai publish articles to your WordPress blog. There is no plugin to install: you do it once, from Integrations in your dashboard, with an application password. The [Integrations page](/integrations) compares what you get on each platform.
 
 ::process-steps
 ---
@@ -59,10 +59,10 @@ items:
   - title: "Open your profile"
     body: "Log in to your WordPress admin and go to Users, then Profile. To publish as another user, go to Users, then Edit for that user."
   - title: "Make an application password"
-    body: "Scroll to Application Passwords, type the name SEOExpress and press Add New Application Password."
+    body: "Scroll to Application Passwords, type the name PostingExpress and press Add New Application Password."
   - title: "Copy the password"
     body: "Copy the password WordPress shows. It is not your login password."
-  - title: "Paste it into SEOExpress.ai"
+  - title: "Paste it into PostingExpress.ai"
     body: "In your dashboard, open Integrations, choose WordPress and enter your blog address, your WordPress username and the application password."
 ---
 ::
@@ -73,7 +73,7 @@ An application password can only post through WordPress's own interface. You can
 
 ## Step 2: Works with your SEO plugin
 
-Already using Yoast SEO, Rank Math or All in One SEO? Keep it. SEOExpress.ai adds nothing to your site that could conflict with it: you paste the titles and descriptions we write into your SEO plugin's own fields. To see what those suggestions look like, open the [sample SEO and GEO report](/results).
+Already using Yoast SEO, Rank Math or All in One SEO? Keep it. PostingExpress.ai adds nothing to your site that could conflict with it: you paste the titles and descriptions we write into your SEO plugin's own fields. To see what those suggestions look like, open the [sample SEO and GEO report](/results).
 
 | SEO plugin | What it handles | Notes |
 |---|---|---|
@@ -188,7 +188,7 @@ Every plugin adds code, risk and sometimes duplicated tags. Review yours twice a
 | **1** | Check crawler settings; pick one SEO plugin; set titles and descriptions for the top five pages | Visible and clear |
 | **2** | Speed: caching, image compression, theme review, plugin clean-up | A faster site |
 | **3** | Permalinks, thin pages, schema, FAQ sections, author and contact details | Structure and trust |
-| **4** | Connect SEOExpress.ai; start publishing; add the site to Search Console; check AI crawler access | Ongoing growth set up |
+| **4** | Connect PostingExpress.ai; start publishing; add the site to Search Console; check AI crawler access | Ongoing growth set up |
 
 ## Common WordPress SEO issues
 

@@ -29,6 +29,6 @@ export default defineEventHandler(async (event): Promise<CheckoutSummary> => {
   // that first reading starts here, behind this answer, so it is under way while the thank-you page is read. It starts
   // nothing for a website that works from full scans or is being read already, and records its cost as every reading
   // does (see runContentReading). It never stops this answer: the dashboard and the hourly round start it too.
-  if (summary.status === 'paid' && summary.domain) await openReadingFor(event, ws, summary.domain).catch(err => console.warn('[billing] first content reading not started:', (err as Error).message))
+  if (SEO_FEATURES_LIVE && summary.status === 'paid' && summary.domain) await openReadingFor(event, ws, summary.domain).catch(err => console.warn('[billing] first content reading not started:', (err as Error).message))
   return summary
 })

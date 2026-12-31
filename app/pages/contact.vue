@@ -5,9 +5,9 @@ const pageUrl = pageAddress(site, '/contact', useAddressLanguage().value)
 useSeoPage({ path: '/contact', jsonLd: seo => [companyPageLd(site, 'ContactPage', pageUrl, seo)] })
 
 const channels = [
-  { icon: 'chat', title: phrase('Sales & demos'), body: phrase('Questions about plans or a walkthrough for your team.'), email: 'hello@seoexpress.ai' },
-  { icon: 'shield', title: phrase('Customer support'), body: phrase('Help with your account, billing or connected websites.'), email: 'support@seoexpress.ai' },
-  { icon: 'link', title: phrase('Partnerships & press'), body: phrase('Agencies, platforms, media and integration partners.'), email: 'partners@seoexpress.ai' }
+  { icon: 'chat', title: phrase('Sales & demos'), body: phrase('Questions about plans or a walkthrough for your team.'), email: 'hello@postingexpress.ai' },
+  { icon: 'shield', title: phrase('Customer support'), body: phrase('Help with your account, billing or connected websites.'), email: 'support@postingexpress.ai' },
+  { icon: 'link', title: phrase('Partnerships & press'), body: phrase('Agencies, platforms, media and integration partners.'), email: 'partners@postingexpress.ai' }
 ]
 
 // Office addresses shown under "Office hours". A phone number only becomes a tap-to-call link when it starts with "+".

@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { isDay } from './adminRange'
 import { ARTICLE_INTERVAL } from './articleShare'
 import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
+import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
 import { cleanCountry, isCountry } from './countries'
 import { normalizeCode } from './discounts'
 import { cleanDomain } from './domain'
@@ -47,6 +48,52 @@ export const verifyEmailSchema = z.object({
 export const EMAIL_NOT_CONFIRMED = 'EMAIL_NOT_CONFIRMED'
 
 const domain = z.string().transform(cleanDomain).pipe(z.string().min(1, { error: 'Please enter a website address like yourshop.com' }).max(253))
+
+/** A brand: only its name is needed. The website is kept as its bare name, or null when the brand has none. */
+export const brandSchema = z.object({
+  name: z.string().trim().min(1, { error: 'Please enter a name for the brand.' }).max(80, { error: 'Please keep the brand name under 80 characters.' }),
+  website: z.string().trim().max(300).default('')
+    .refine(v => !v || !!cleanDomain(v), { error: 'Please enter a website address like yourshop.com' })
+    .transform(v => cleanDomain(v) || null),
+  description: z.string().trim().max(600, { error: 'Please keep the description under 600 characters.' }).default('')
+})
+
+// ---------- The Brand Brain (see brandBrain.ts) ----------
+/** The address a fact comes from: a web page, with http(s) in front when it was typed without. Blank: none. */
+const sourceUrl = z.string().trim().max(500, { error: 'Please keep the link under 500 characters.' }).default('')
+  .transform(v => (!v || /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`))
+  .refine((v) => {
+    if (!v) return true
+    try {
+      const url = new URL(v)
+      return /^https?:$/.test(url.protocol) && !url.username && url.hostname.includes('.')
+    } catch { return false }
+  }, { error: 'Please enter a link like yourshop.com/product' })
+  .transform(v => v || null)
+
+export const brandBasicsSchema = brandSchema.extend({
+  audience: z.string().trim().max(600, { error: 'Please keep who buys from you under 600 characters.' }).default(''),
+  difference: z.string().trim().max(600, { error: 'Please keep what makes you different under 600 characters.' }).default(''),
+  howToBuy: z.string().trim().max(300, { error: 'Please keep how customers buy under 300 characters.' }).default('')
+})
+export const brandVoiceSchema = z.object({
+  tones: z.array(z.enum(BRAND_TONE_IDS)).max(MAX_BRAND_TONES, { error: 'Please choose up to 3 words for the voice.' }).default([]).transform(v => [...new Set(v)]),
+  emoji: z.enum(BRAND_EMOJI_IDS).default('few'),
+  voiceNotes: z.string().trim().max(600, { error: 'Please keep the notes about the voice under 600 characters.' }).default(''),
+  // An empty box is not a post.
+  samples: z.array(z.string().trim().max(2000, { error: 'Please keep each sample post under 2,000 characters.' })).default([])
+    .transform(v => v.filter(Boolean)).refine(v => v.length <= MAX_BRAND_SAMPLES, { error: 'Please keep it to 10 sample posts.' })
+})
+export const brandFactSchema = z.object({
+  kind: z.enum(BRAND_FACT_KINDS),
+  title: z.string().trim().min(1, { error: 'Please enter a name for the product or fact.' }).max(120, { error: 'Please keep the name under 120 characters.' }),
+  details: z.string().trim().max(1000, { error: 'Please keep the details under 1,000 characters.' }).default(''),
+  sourceUrl
+})
+export const brandRuleSchema = z.object({
+  kind: z.enum(BRAND_RULE_KINDS),
+  text: z.string().trim().min(1, { error: 'Please write the rule first.' }).max(200, { error: 'Please keep the rule under 200 characters.' })
+})
 
 /** A country from our list, as its ISO code. */
 const countryCode = z.string().transform(cleanCountry).refine(isCountry, { error: 'Please choose a country from the list.' })
@@ -519,6 +566,11 @@ export type SupportTicketInput = z.input<typeof supportTicketSchema>
 export type LoginInput = z.input<typeof loginSchema>
 export type SignupInput = z.input<typeof signupSchema>
 export type AddSiteInput = z.infer<typeof addSiteSchema>
+export type BrandInput = z.infer<typeof brandSchema>
+export type BrandBasicsInput = z.infer<typeof brandBasicsSchema>
+export type BrandVoiceInput = z.infer<typeof brandVoiceSchema>
+export type BrandFactInput = z.infer<typeof brandFactSchema>
+export type BrandRuleInput = z.infer<typeof brandRuleSchema>
 /** What the "where is your business" boxes send: a country code, and the optional city and service area. */
 export type SitePlace = z.input<typeof siteLocationSchema>
 export type UpdateAccountInput = z.infer<typeof updateAccountSchema>

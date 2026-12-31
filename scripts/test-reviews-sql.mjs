@@ -182,7 +182,7 @@ export { audit, useStandIn, reviewFilePath, readReviewPath, REVIEW_FILES } from 
 })
 const s = await import(`${pathToFileURL(join(work, 'bundle.mjs')).href}?${stamp}`)
 const event = {}
-const staff = { id: '00000000-0000-0000-0000-000000000000', email: 'automatic-test@seoexpress.ai', role: 'super_admin' }
+const staff = { id: '00000000-0000-0000-0000-000000000000', email: 'automatic-test@postingexpress.ai', role: 'super_admin' }
 const check = (schema, input) => schema.parse(input)
 /** The message and status code of a request the server must refuse. */
 async function refusedBy(run) {

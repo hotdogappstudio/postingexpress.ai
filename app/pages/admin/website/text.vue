@@ -9,7 +9,7 @@
  * The page's address is in the query: /admin/website/text?path=/pricing
  */
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Page text — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Page text — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const route = useRoute()
 const { can } = useStaff()

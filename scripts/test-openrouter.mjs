@@ -36,7 +36,7 @@ for (const [name, model, web, reasoning] of ENGINES) {
   try {
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
-      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'HTTP-Referer': 'https://seoexpress.ai', 'X-Title': 'SEOExpress.ai' },
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'HTTP-Referer': 'https://postingexpress.ai', 'X-Title': 'PostingExpress.ai' },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(120_000)
     })

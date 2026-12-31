@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "GEO 專屬（便於引述的答案、schema、讓 AI 爬蟲可以爬取、追蹤）"
     value: 20
-source: "SEOExpress.ai 編輯部建議，並非實測數據。"
+source: "PostingExpress.ai 編輯部建議，並非實測數據。"
 ---
 ::
 

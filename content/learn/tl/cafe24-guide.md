@@ -1,33 +1,33 @@
 ---
 title: "Gabay sa SEO at GEO ng Cafe24: mag-publish ng mga article sa tindahan mo"
-description: "Pagandahin ang SEO at AI visibility ng tindahan sa Cafe24: i-connect ito sa SEOExpress.ai, piliin ang board na paglalagyan ng mga article mo, at hanapin ang bawat SEO setting sa Cafe24."
+description: "Pagandahin ang SEO at AI visibility ng tindahan sa Cafe24: i-connect ito sa PostingExpress.ai, piliin ang board na paglalagyan ng mga article mo, at hanapin ang bawat SEO setting sa Cafe24."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 6
 takeaways:
-  - "Walang blog ang tindahan sa Cafe24, kaya pina-publish ng SEOExpress.ai ang bawat article, kasama ang larawan nito, bilang post sa isa sa mga board ng tindahan mo."
-  - "Walang access key na kailangang i-paste. I-approve mo lang ang SEOExpress sa sariling screen ng Cafe24, tapos piliin ang board."
+  - "Walang blog ang tindahan sa Cafe24, kaya pina-publish ng PostingExpress.ai ang bawat article, kasama ang larawan nito, bilang post sa isa sa mga board ng tindahan mo."
+  - "Walang access key na kailangang i-paste. I-approve mo lang ang PostingExpress sa sariling screen ng Cafe24, tapos piliin ang board."
   - "Nasa iisang screen ang mga SEO setting ng Cafe24: mga title, description, robots.txt, llms.txt, ang sitemap at code para sa bawat page."
   - "Naka-off ang sitemap ng Cafe24 hangga't hindi mo ito ino-on. I-on ito, tapos i-submit sa Google at Naver."
 faq:
-  - q: "Ano ang nakikita ng SEOExpress.ai sa tindahan ko sa Cafe24?"
+  - q: "Ano ang nakikita ng PostingExpress.ai sa tindahan ko sa Cafe24?"
     a: "Ang mga basic na detalye lang ng tindahan mo at ang mga board nito. Hindi nito nakikita ang mga order, customer o produkto mo."
   - q: "Aling board ang dapat kong piliin?"
     a: "Isang board na nababasa ng mga bisita kahit hindi naka-log in, gaya ng news o magazine board. Hindi kasama sa mga pagpipilian ang mga board para sa product review, tanong tungkol sa produkto at pribadong tanong. Puwede mong palitan ang board sa ibang pagkakataon mula sa page na Mga integration sa dashboard mo."
   - q: "Magbabago ba ang design ko?"
-    a: "Hindi. Mga post lang sa board na pinili mo ang idinadagdag ng SEOExpress.ai. Ang lahat ng iba pa sa tindahan mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix."
+    a: "Hindi. Mga post lang sa board na pinili mo ang idinadagdag ng PostingExpress.ai. Ang lahat ng iba pa sa tindahan mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix."
   - q: "Puwede ba akong mag-disconnect?"
     a: "Oo, kahit kailan mula sa page na Mga integration sa dashboard mo, at puwede mong alisin ang app sa Cafe24 admin mo. Mananatili sa tindahan mo ang mga post na na-publish na."
 related: ["shopify-guide", "wordpress-guide", "asian-language-seo", "ai-crawlers-robots-txt"]
 cta:
   text: "I-check nang libre ang tindahan mo sa Cafe24 at alamin kung ano ang unang dapat ayusin."
   button: "I-check ang site ko nang libre"
-translatedFrom: "38e2abd213a084ed"
+translatedFrom: "2459ccd37deaa3b2"
 ---
 
-Ang Cafe24 ang shop builder na gamit ng marami sa mga online na tindahan sa Korea, at may setting ang admin nito para sa halos lahat ng tinitingnan ng mga search engine at AI assistant. Karamihan ng pakinabang ay galing sa dalawang bagay: ang pagpuno sa mga SEO setting na ibinibigay na ng Cafe24, at ang pag-publish ng kapaki-pakinabang na mga article sa tindahan mo. Tinatalakay ng gabay na ito ang dalawang iyon, at kung paano i-connect ang SEOExpress.ai.
+Ang Cafe24 ang shop builder na gamit ng marami sa mga online na tindahan sa Korea, at may setting ang admin nito para sa halos lahat ng tinitingnan ng mga search engine at AI assistant. Karamihan ng pakinabang ay galing sa dalawang bagay: ang pagpuno sa mga SEO setting na ibinibigay na ng Cafe24, at ang pag-publish ng kapaki-pakinabang na mga article sa tindahan mo. Tinatalakay ng gabay na ito ang dalawang iyon, at kung paano i-connect ang PostingExpress.ai.
 
 ## Cafe24 SEO sa isang tingin
 
@@ -44,28 +44,28 @@ Korean ang wika ng Cafe24 admin sa karamihan ng tindahan, kaya binabanggit dito 
 
 ## Bago ka magsimula
 
-Kailangan mo ang login ng Cafe24 admin ng tindahan mo, dahil doon hihilingin ng Cafe24 na i-approve mo ang SEOExpress. Kailangan mo rin ng board para sa mga article mo: board na naka-on, ipinapakita sa tindahan mo at bukas para mabasa ng lahat, halimbawa isang news o magazine board. Ilang minuto lang ang pag-connect, at isang beses mo lang itong gagawin.
+Kailangan mo ang login ng Cafe24 admin ng tindahan mo, dahil doon hihilingin ng Cafe24 na i-approve mo ang PostingExpress. Kailangan mo rin ng board para sa mga article mo: board na naka-on, ipinapakita sa tindahan mo at bukas para mabasa ng lahat, halimbawa isang news o magazine board. Ilang minuto lang ang pag-connect, at isang beses mo lang itong gagawin.
 
 ## Hakbang 1: I-connect ang tindahan mo sa Cafe24
 
-Para sa [libreng check ng tindahan mo sa Cafe24](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa SEOExpress.ai na mag-publish ng mga article sa tindahan mo. Isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
+Para sa [libreng check ng tindahan mo sa Cafe24](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa PostingExpress.ai na mag-publish ng mga article sa tindahan mo. Isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
 
 ::process-steps
 ---
 items:
   - title: "Buksan ang Mga integration"
-    body: "Sa SEOExpress.ai dashboard mo, buksan ang Mga integration at piliin ang Cafe24."
+    body: "Sa PostingExpress.ai dashboard mo, buksan ang Mga integration at piliin ang Cafe24."
   - title: "I-type ang shop ID mo"
     body: "Ito ang unang bahagi ng Cafe24 address ng tindahan mo: ang yourshop sa yourshop.cafe24.com. Hindi gagana rito ang sarili mong domain."
   - title: "Magpatuloy sa Cafe24"
-    body: "Pindutin ang Magpatuloy sa Cafe24. Hihilingin ng Cafe24 na mag-log in ka sa admin ng tindahan mo at i-approve ang SEOExpress."
+    body: "Pindutin ang Magpatuloy sa Cafe24. Hihilingin ng Cafe24 na mag-log in ka sa admin ng tindahan mo at i-approve ang PostingExpress."
   - title: "Pumili ng board"
-    body: "Ibabalik ka ng Cafe24 sa SEOExpress.ai. Piliin ang board na paglalagyan ng mga article mo at i-save."
+    body: "Ibabalik ka ng Cafe24 sa PostingExpress.ai. Piliin ang board na paglalagyan ng mga article mo at i-save."
 ---
 ::
 
 ::callout{type="tip"}
-Walang access key na kailangang i-paste, at itinatago namin nang naka-encrypt ang mga access key na ibinibigay sa amin ng Cafe24. Ang kaya lang gawin ng SEOExpress ay basahin ang mga basic na detalye ng tindahan mo, at magbasa at magsulat sa mga board nito.
+Walang access key na kailangang i-paste, at itinatago namin nang naka-encrypt ang mga access key na ibinibigay sa amin ng Cafe24. Ang kaya lang gawin ng PostingExpress ay basahin ang mga basic na detalye ng tindahan mo, at magbasa at magsulat sa mga board nito.
 ::
 
 ## Hakbang 2: I-set up ang pag-publish
@@ -100,7 +100,7 @@ items:
 
 ## Hakbang 4: I-apply ang mga SEO fix
 
-Chine-check ng SEOExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa Cafe24 admin mo. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste. Para makita kung ano ang itsura ng listahang iyon, buksan ang [sample na SEO at GEO report](/results).
+Chine-check ng PostingExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa Cafe24 admin mo. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste. Para makita kung ano ang itsura ng listahang iyon, buksan ang [sample na SEO at GEO report](/results).
 
 Karamihan sa mga ito ay sa iisang screen inilalagay: Store settings (쇼핑몰 설정), tapos Basic settings (기본 설정), tapos Search engine optimization (검색엔진 최적화(SEO)).
 
@@ -126,9 +126,9 @@ Sumasagot ang mga AI assistant sa mga tanong gaya ng “saan makakabili ng handm
 ---
 title: "Checklist ng tindahan sa Cafe24 na handa sa AI"
 items:
-  - "I-paste sa sariling llms.txt box ng Cafe24 ang llms.txt text na isinusulat ng SEOExpress.ai para sa tindahan mo."
+  - "I-paste sa sariling llms.txt box ng Cafe24 ang llms.txt text na isinusulat ng PostingExpress.ai para sa tindahan mo."
   - "Tiyaking hindi naka-block ang mga AI crawler gamit ang libreng robots.txt checker para sa AI crawler."
-  - "I-paste ang structured data na isinusulat ng SEOExpress.ai para sa tindahan mo."
+  - "I-paste ang structured data na isinusulat ng PostingExpress.ai para sa tindahan mo."
   - "Ipakita ang mga presyo at ang mga patakaran sa delivery at return bilang plain text, hindi lang sa mga larawan."
   - "Isulat ang mga pangalan at description ng produkto sa paraang sine-search ng mga customer mo."
   - "Mag-publish ng mga article na bawat isa ay sumasagot sa isang totoong tanong ng customer."
@@ -148,9 +148,9 @@ items:
 
 ## Mga karaniwang tanong
 
-**Ano ang nakikita ng SEOExpress.ai sa tindahan ko sa Cafe24?** Ang mga basic na detalye lang ng tindahan mo at ang mga board nito. Hindi nito nakikita ang mga order, customer o produkto mo.
+**Ano ang nakikita ng PostingExpress.ai sa tindahan ko sa Cafe24?** Ang mga basic na detalye lang ng tindahan mo at ang mga board nito. Hindi nito nakikita ang mga order, customer o produkto mo.
 
-**Magbabago ba ang design ko?** Hindi. Mga post lang sa board na pinili mo ang idinadagdag ng SEOExpress.ai. Ang lahat ng iba pa sa tindahan mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix.
+**Magbabago ba ang design ko?** Hindi. Mga post lang sa board na pinili mo ang idinadagdag ng PostingExpress.ai. Ang lahat ng iba pa sa tindahan mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix.
 
 **Puwede ba akong mag-disconnect?** Oo, kahit kailan mula sa page na Mga integration sa dashboard mo, at puwede mong alisin ang app sa Cafe24 admin mo. Mananatili sa tindahan mo ang mga post na na-publish na.
 

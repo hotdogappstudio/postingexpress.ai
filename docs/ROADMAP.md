@@ -1,0 +1,73 @@
+# Development Roadmap
+
+Approved by the owner on 31 December 2026. It replaces the earlier milestones 0 to 6.
+
+## Done
+- Copy of the SEOExpress code, renamed, with its own logo, database and white theme.
+- Accounts, teams, payments, admin area, 10 languages.
+- Workspaces and brands (Beta).
+- New home page.
+
+## First: separate the SEO parts
+Everything that does not help with social posts is switched off with one switch (`shared/utils/seoFeatures.ts`) and listed in `docs/SEO_LEFTOVERS.md`. Nothing is deleted.
+
+## Stage 1: from photo to approved post (the first version to sell)
+1. Brand Brain, filled in by hand. **Built on 31 December 2026 (Beta).**
+2. Market profiles: 11 markets, several per brand.
+3. Photo library.
+4. Read the website with AI and fill in the same form, marked "Please check". *Needs an OpenRouter key of this project.*
+5. Campaigns: photo, ideas, then a draft for each market and network (Instagram, Facebook, Threads, X).
+6. Approval, with "Approve all". The copied autopilot, which posts articles without asking, is replaced by the new switches.
+7. Calendar, with copy-and-post by hand.
+8. Several accounts per network and one push to all of them, each network opened after one real test post. Then the switches "Choose the day and time" and "Post without my OK". *Needs a Meta developer app (reviewed by Meta) and an X developer account with paid credit.*
+9. AI pictures.
+10. Plans, monthly AI limits, the new sign-up (`/start`) and the rest of the public website. *Needs the prices and the first customer group.*
+
+Exit criteria: a customer turns a product photo into approved posts that are scheduled or published.
+
+## Stage 2: autopilot
+Trend research per market with sources and dates, weekly drafts, the remaining autopilot switches and "Full autopilot", results and learning, LinkedIn and TikTok, competitor watch, short videos.
+
+## Stage 3: agency
+One inbox with suggested replies, ads, white label.
+
+## At the end: decide on the separated SEO parts
+Go through `docs/SEO_LEFTOVERS.md` with the owner. Only what the owner chooses is removed, after a backup, code first and database tables last.
+
+## Site map
+
+### Public website
+| Address | What it is |
+|---|---|
+| `/` | Home (new layout done) |
+| `/how-it-works`, `/languages`, `/integrations`, `/faq`, `/about` | Kept, to be rewritten for social posts |
+| `/pricing` | New plans, once the owner decides the prices |
+| `/customer-stories`, `/learn` | Decide later (see SEO_LEFTOVERS.md) |
+| `/start` | New sign-up: brand name, website (optional), market, first photo |
+| `/free-check`, `/scan` | SEO, open only until `/start` works, because signing up goes through them |
+
+### Customer dashboard
+| Group | Pages |
+|---|---|
+| Overview | `/app` Home (what to post, what needs my OK, what is scheduled, how accounts do), `/app/approvals` |
+| My brand | `/app/brands`, `/app/brands/[id]` Brand Brain (basics, products and facts, voice, rules, markets, learned), `/app/library` |
+| Create | `/app/ideas`, `/app/campaigns`, `/app/campaigns/new`, `/app/campaigns/[id]` |
+| Publish | `/app/calendar`, `/app/inbox` (stage 3) |
+| Grow | `/app/analytics` (stage 2), `/app/ads` (stage 3) |
+| Manage | `/app/channels`, `/app/autopilot`, `/app/settings`, `/app/billing` |
+
+### Admin
+Same layout. Added later: Publishing (failed posts, broken connections), AI cost per brand and campaign on the Costs page, language quality results.
+
+## Known change ahead
+In the copied code a post belongs to a website and an article, and a website has one account per network (`social_accounts`, `social_posts`). At steps 5 to 8 a post must belong to a brand and a campaign, and a brand must hold several accounts per network, each linked to its markets.
+
+## Build discipline
+At each step:
+1. Write acceptance criteria.
+2. Implement a vertical slice.
+3. Add unit/integration tests.
+4. Run lint, typecheck and tests.
+5. Review security and tenant isolation.
+6. Update docs and migration notes.
+7. Do not begin the next step until the current one works end-to-end.

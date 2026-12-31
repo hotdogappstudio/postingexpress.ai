@@ -22,7 +22,7 @@ const article = page.value
 const translated = article.language !== UI_LANGUAGE_DEFAULT
 const level = levelOf(article.level)!
 const site = useSiteUrl()
-// Where this language's pages start: https://www.seoexpress.ai/jp for a guide in Japanese.
+// Where this language's pages start: https://www.postingexpress.ai/jp for a guide in Japanese.
 const home = translated ? `${site}/${article.language}` : site
 
 // Related articles listed in the frontmatter, and the next article in the first learning path this one belongs to.
@@ -69,7 +69,7 @@ useSeoPage({
       dateModified: article.updated,
       mainEntityOfPage: `${home}${path}`,
       author: articleAuthorLd(site),
-      publisher: { '@type': 'Organization', '@id': organizationId(site), name: 'SEOExpress.ai', url: site },
+      publisher: { '@type': 'Organization', '@id': organizationId(site), name: 'PostingExpress.ai', url: site },
       articleSection: names.topic,
       timeRequired: `PT${article.readMinutes}M`
     },
@@ -146,7 +146,7 @@ const cta = computed(() => article.cta ?? { text: tx('Want to see how your own s
 
           <ContentRenderer :value="article" class="learn-prose mt-8" />
 
-          <LearnPrimarySources v-if="article.topic === 'geo' || article.topic === 'seo'" />
+          <LearnPrimarySources v-if="article.topic === 'geo'" />
 
           <section v-if="article.faq?.length" class="mt-12" aria-labelledby="faq">
             <h2 id="faq" class="text-2xl font-extrabold">{{ tx('Frequently asked questions') }}</h2>
@@ -181,7 +181,7 @@ const cta = computed(() => article.cta ?? { text: tx('Want to see how your own s
     </section>
 
     <!-- Sold in modules, the words under the heading are PageCta's own: what a trial includes depends on what is picked. -->
-    <PageCta v-if="modules" :eyebrow="tx('Put it into practice')" :title="tx('Let SEOExpress.ai do the work for you')" />
-    <PageCta v-else :eyebrow="tx('Put it into practice')" :title="tx('Let SEOExpress.ai do the work for you')" :body="tx('Paste your website link and start your 7-day free trial: a health check, an article plan and an AI visibility score. $0 today, cancel anytime.')" />
+    <PageCta v-if="modules" :eyebrow="tx('Put it into practice')" :title="tx('Let PostingExpress.ai do the work for you')" />
+    <PageCta v-else :eyebrow="tx('Put it into practice')" :title="tx('Let PostingExpress.ai do the work for you')" :body="tx('Paste your website link and start your 7-day free trial: a health check, an article plan and an AI visibility score. $0 today, cancel anytime.')" />
   </main>
 </template>

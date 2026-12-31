@@ -445,6 +445,9 @@ export async function removeAccountData(accountId: string): Promise<AdminDataRem
   await remove('articles', 'user_id', accountId)
   await remove('content_readings', 'user_id', accountId)
   await remove('site_content_profiles', 'user_id', accountId)
+  // The brands go, the empty workspace stays (see dataRemoval.ts).
+  const workspaceIds = (await readAll('read workspaces', (from, to) => db.from('workspaces').select('id').eq('account_id', accountId).order('id').range(from, to))).map(r => String(r.id))
+  for (const table of ['brand_profiles', 'brand_facts', 'brand_rules', 'brands']) await removeIn(table, 'workspace_id', workspaceIds)
 
   const siteIds = (await readAll('read websites', (from, to) => db.from('sites').select('id').eq('user_id', accountId).order('id').range(from, to))).map(r => String(r.id))
   const opportunityIds = await idsOf('pr_opportunities', 'site_id', siteIds)
@@ -471,6 +474,7 @@ export async function removeAccountData(accountId: string): Promise<AdminDataRem
     const email = removedEmail(accountId)
     await emptied('profiles', 'id', { full_name: null })
     await emptied('account_settings', 'account_id', { business_name: '', brand_voice: '', report_recipients: [] })
+    await emptied('workspaces', 'account_id', { name: 'My workspace' })
     const seat = await table('account_members').update({ email, name: null }).eq('account_id', accountId).eq('user_id', accountId)
     if (seat.error) fail('empty the owner\'s seat', seat.error)
     const picture = await db.storage.from(AVATAR_FILES_BUCKET).remove([accountId])

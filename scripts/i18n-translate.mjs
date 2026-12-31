@@ -78,7 +78,7 @@ async function ask(system, user) {
     try {
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://seoexpress.ai', 'X-Title': 'SEOExpress.ai translations' },
+        headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://postingexpress.ai', 'X-Title': 'PostingExpress.ai translations' },
         body: JSON.stringify({
           model,
           messages: [{ role: 'system', content: system }, { role: 'user', content: user }],

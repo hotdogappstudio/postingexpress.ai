@@ -26,7 +26,7 @@ export const DATA_REMOVAL_AHEAD_DAYS = 30
  * How much goes. Chosen by the owner, here, and nowhere else.
  *
  *  'work'  The account's working data: websites, scans and reports, articles with their pictures, content readings,
- *          Brand DNA and keywords, social posts, every connection with its keys, the team. The login stays, so the
+ *          Brand DNA and keywords, brands, social posts, every connection with its keys, the team. The login stays, so the
  *          person can sign in and start again, and so do the plan row and everything the books need.
  *  'all'   The same, and what says who the person is: the name on the profile, the login's email address and
  *          password, the business name, the account picture. The login is EMPTIED, not deleted: the billing history,
@@ -328,6 +328,10 @@ export const ACCOUNT_TABLES: readonly TableRule[] = [
   { table: 'articles', group: 'work', by: 'user_id', onDelete: 'cascade', why: 'articles; their pictures are files in storage' },
   { table: 'content_readings', group: 'work', by: 'user_id', onDelete: 'cascade', why: 'the content reading of a website: pages, keywords, keyword plan' },
   { table: 'site_content_profiles', group: 'work', by: 'user_id', onDelete: 'cascade', why: 'Brand DNA and the content brief' },
+  { table: 'brand_profiles', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: who a brand is for, its voice and sample posts' },
+  { table: 'brand_facts', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: products and facts' },
+  { table: 'brand_rules', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: rules' },
+  { table: 'brands', group: 'work', by: 'workspaces.id', onDelete: 'cascade', why: 'the brands of the workspace, archived ones too' },
   // AI PR: the pages AI assistants cited for a website, and what was made of them. They hang on the website only.
   { table: 'mention_checks', group: 'work', by: 'pr_opportunities.id', onDelete: 'cascade', why: 'AI PR: checks of a listing' },
   { table: 'pr_outreach_drafts', group: 'work', by: 'pr_opportunities.id', onDelete: 'cascade', why: 'AI PR: drafted emails' },
@@ -350,6 +354,10 @@ export const ACCOUNT_TABLES: readonly TableRule[] = [
   { table: 'profiles', group: 'all', by: 'id', onDelete: 'cascade', why: 'the name on the profile: emptied' },
   // The country, industry, language and time zone stay: the admin's sales numbers by country read them.
   { table: 'account_settings', group: 'all', by: 'account_id', onDelete: 'cascade', why: 'business name, brand voice and report recipients: emptied' },
+
+  // The empty workspace stays at 'work': it is made once, with the owner's seat, and a person who signs in and starts
+  // again needs it to add a brand.
+  { table: 'workspaces', group: 'all', by: 'account_id', onDelete: 'cascade', why: 'the name of the workspace: set back to the standard one' },
 
   // ----- kept: the books -----
   { table: 'subscriptions', group: 'kept', by: 'user_id', onDelete: 'cascade', why: 'the plan row, with the Stripe customer and subscription' },

@@ -1,33 +1,33 @@
 ---
 title: "Panduan SEO dan GEO Cafe24: terbitkan artikel ke kedai anda"
-description: "Tingkatkan SEO dan keterlihatan AI kedai Cafe24: sambungkan kedai anda ke SEOExpress.ai, pilih papan buletin untuk artikel anda, dan cari setiap tetapan SEO di Cafe24."
+description: "Tingkatkan SEO dan keterlihatan AI kedai Cafe24: sambungkan kedai anda ke PostingExpress.ai, pilih papan buletin untuk artikel anda, dan cari setiap tetapan SEO di Cafe24."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 6
 takeaways:
-  - "Kedai Cafe24 tiada blog, jadi SEOExpress.ai menerbitkan setiap artikel, berserta gambarnya, sebagai hantaran dalam salah satu papan buletin kedai anda."
-  - "Tiada kunci akses yang perlu ditampal. Anda meluluskan SEOExpress di skrin Cafe24 sendiri, kemudian memilih papan buletin."
+  - "Kedai Cafe24 tiada blog, jadi PostingExpress.ai menerbitkan setiap artikel, berserta gambarnya, sebagai hantaran dalam salah satu papan buletin kedai anda."
+  - "Tiada kunci akses yang perlu ditampal. Anda meluluskan PostingExpress di skrin Cafe24 sendiri, kemudian memilih papan buletin."
   - "Cafe24 menempatkan tetapan SEOnya di satu skrin: tajuk, perihalan, robots.txt, llms.txt, peta laman dan kod untuk setiap halaman."
   - "Peta laman Cafe24 dimatikan sehingga anda menghidupkannya. Hidupkannya, kemudian hantar kepada Google dan Naver."
 faq:
-  - q: "Apakah yang boleh dilihat oleh SEOExpress.ai dalam kedai Cafe24 saya?"
+  - q: "Apakah yang boleh dilihat oleh PostingExpress.ai dalam kedai Cafe24 saya?"
     a: "Hanya butiran asas kedai anda dan papan buletinnya. Ia tidak dapat melihat pesanan, pelanggan atau produk anda."
   - q: "Papan buletin mana yang patut saya pilih?"
     a: "Papan buletin yang boleh dibaca oleh pelawat tanpa log masuk, seperti papan buletin berita atau majalah. Papan buletin untuk ulasan produk, soalan produk dan soalan peribadi tidak ditawarkan. Anda boleh menukar papan buletin kemudian dari Integrasi dalam papan pemuka anda."
   - q: "Adakah reka bentuk saya akan berubah?"
-    a: "Tidak. SEOExpress.ai hanya menambah hantaran pada papan buletin yang anda pilih. Semua yang lain di kedai anda hanya berubah apabila anda sendiri menampal sesuatu pembaikan."
+    a: "Tidak. PostingExpress.ai hanya menambah hantaran pada papan buletin yang anda pilih. Semua yang lain di kedai anda hanya berubah apabila anda sendiri menampal sesuatu pembaikan."
   - q: "Bolehkah saya memutuskan sambungan?"
     a: "Ya, pada bila-bila masa dari Integrasi dalam papan pemuka anda, dan anda boleh membuang aplikasi itu di admin Cafe24 anda. Hantaran yang telah diterbitkan kekal di kedai anda."
 related: ["shopify-guide", "wordpress-guide", "asian-language-seo", "ai-crawlers-robots-txt"]
 cta:
   text: "Semak kedai Cafe24 anda secara percuma dan lihat apa yang perlu dibaiki dahulu."
   button: "Semak laman web saya percuma"
-translatedFrom: "38e2abd213a084ed"
+translatedFrom: "2459ccd37deaa3b2"
 ---
 
-Cafe24 ialah pembina kedai di sebalik banyak kedai dalam talian di Korea, dan adminnya mempunyai tetapan untuk hampir semua perkara yang dilihat oleh enjin carian dan pembantu AI. Kebanyakan peningkatan datang daripada dua perkara: mengisi tetapan SEO yang sudah disediakan oleh Cafe24, dan menerbitkan artikel yang berguna di kedai anda. Panduan ini merangkumi kedua-duanya, dan juga cara menyambungkan SEOExpress.ai.
+Cafe24 ialah pembina kedai di sebalik banyak kedai dalam talian di Korea, dan adminnya mempunyai tetapan untuk hampir semua perkara yang dilihat oleh enjin carian dan pembantu AI. Kebanyakan peningkatan datang daripada dua perkara: mengisi tetapan SEO yang sudah disediakan oleh Cafe24, dan menerbitkan artikel yang berguna di kedai anda. Panduan ini merangkumi kedua-duanya, dan juga cara menyambungkan PostingExpress.ai.
 
 ## SEO Cafe24 sepintas lalu
 
@@ -44,28 +44,28 @@ Admin Cafe24 adalah dalam bahasa Korea bagi kebanyakan kedai, jadi setiap skrin 
 
 ## Sebelum anda bermula
 
-Anda memerlukan maklumat log masuk admin Cafe24 kedai anda, kerana Cafe24 akan meminta anda meluluskan SEOExpress di situ. Anda juga memerlukan papan buletin untuk artikel anda: papan buletin yang dihidupkan, dipaparkan di kedai anda dan terbuka untuk dibaca oleh semua orang, contohnya papan buletin berita atau majalah. Penyambungan mengambil masa beberapa minit sahaja, dan anda hanya perlu melakukannya sekali.
+Anda memerlukan maklumat log masuk admin Cafe24 kedai anda, kerana Cafe24 akan meminta anda meluluskan PostingExpress di situ. Anda juga memerlukan papan buletin untuk artikel anda: papan buletin yang dihidupkan, dipaparkan di kedai anda dan terbuka untuk dibaca oleh semua orang, contohnya papan buletin berita atau majalah. Penyambungan mengambil masa beberapa minit sahaja, dan anda hanya perlu melakukannya sekali.
 
 ## Langkah 1: Sambungkan kedai Cafe24 anda
 
-[Semakan percuma untuk kedai Cafe24 anda](/free-check) hanya memerlukan alamatnya. Penyambungan pula ialah langkah yang membolehkan SEOExpress.ai menerbitkan artikel ke kedai anda. Anda melakukannya sekali sahaja, dari Integrasi dalam papan pemuka anda. [Halaman Integrasi](/integrations) membandingkan apa yang anda dapat pada setiap platform.
+[Semakan percuma untuk kedai Cafe24 anda](/free-check) hanya memerlukan alamatnya. Penyambungan pula ialah langkah yang membolehkan PostingExpress.ai menerbitkan artikel ke kedai anda. Anda melakukannya sekali sahaja, dari Integrasi dalam papan pemuka anda. [Halaman Integrasi](/integrations) membandingkan apa yang anda dapat pada setiap platform.
 
 ::process-steps
 ---
 items:
   - title: "Buka Integrasi"
-    body: "Dalam papan pemuka SEOExpress.ai anda, buka Integrasi dan pilih Cafe24."
+    body: "Dalam papan pemuka PostingExpress.ai anda, buka Integrasi dan pilih Cafe24."
   - title: "Taip ID kedai anda"
     body: "ID kedai ialah bahagian pertama alamat Cafe24 kedai anda: yourshop dalam yourshop.cafe24.com. Domain anda sendiri tidak boleh digunakan di sini."
   - title: "Teruskan ke Cafe24"
-    body: "Tekan Teruskan ke Cafe24. Cafe24 akan meminta anda log masuk ke admin kedai anda dan meluluskan SEOExpress."
+    body: "Tekan Teruskan ke Cafe24. Cafe24 akan meminta anda log masuk ke admin kedai anda dan meluluskan PostingExpress."
   - title: "Pilih papan buletin"
-    body: "Cafe24 akan membawa anda kembali ke SEOExpress.ai. Pilih papan buletin untuk artikel anda dan simpan."
+    body: "Cafe24 akan membawa anda kembali ke PostingExpress.ai. Pilih papan buletin untuk artikel anda dan simpan."
 ---
 ::
 
 ::callout{type="tip"}
-Tiada kunci akses yang perlu ditampal, dan kami menyimpan kunci akses yang diberikan oleh Cafe24 dalam bentuk tersulit. SEOExpress hanya boleh membaca butiran asas kedai anda serta membaca dan menulis pada papan buletinnya.
+Tiada kunci akses yang perlu ditampal, dan kami menyimpan kunci akses yang diberikan oleh Cafe24 dalam bentuk tersulit. PostingExpress hanya boleh membaca butiran asas kedai anda serta membaca dan menulis pada papan buletinnya.
 ::
 
 ## Langkah 2: Sediakan penerbitan
@@ -100,7 +100,7 @@ items:
 
 ## Langkah 4: Terapkan pembaikan SEO
 
-SEOExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam admin Cafe24 anda. Setiap satu disertakan langkah-langkah yang menunjukkan tempat untuk menampalnya. Untuk melihat rupa senarai itu, buka [contoh laporan SEO dan GEO](/results).
+PostingExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam admin Cafe24 anda. Setiap satu disertakan langkah-langkah yang menunjukkan tempat untuk menampalnya. Untuk melihat rupa senarai itu, buka [contoh laporan SEO dan GEO](/results).
 
 Kebanyakannya dimasukkan di satu skrin: Tetapan kedai (쇼핑몰 설정), kemudian Tetapan asas (기본 설정), kemudian Pengoptimuman enjin carian (검색엔진 최적화(SEO)).
 
@@ -126,9 +126,9 @@ Pembantu AI menjawab soalan seperti “di mana nak beli sabun buatan tangan di S
 ---
 title: "Senarai semak Cafe24 yang sedia untuk AI"
 items:
-  - "Tampal teks llms.txt yang ditulis oleh SEOExpress.ai untuk kedai anda ke dalam kotak llms.txt Cafe24 sendiri."
+  - "Tampal teks llms.txt yang ditulis oleh PostingExpress.ai untuk kedai anda ke dalam kotak llms.txt Cafe24 sendiri."
   - "Semak bahawa perangkak AI tidak disekat dengan penyemak perangkak AI percuma."
-  - "Tampal data berstruktur yang ditulis oleh SEOExpress.ai untuk kedai anda."
+  - "Tampal data berstruktur yang ditulis oleh PostingExpress.ai untuk kedai anda."
   - "Paparkan harga, penghantaran dan peraturan pemulangan dalam teks biasa, bukan dalam imej sahaja."
   - "Tulis nama dan perihalan produk mengikut cara pelanggan anda mencarinya."
   - "Terbitkan artikel yang setiap satunya menjawab satu soalan sebenar pelanggan."
@@ -148,9 +148,9 @@ items:
 
 ## Soalan lazim
 
-**Apakah yang boleh dilihat oleh SEOExpress.ai dalam kedai Cafe24 saya?** Hanya butiran asas kedai anda dan papan buletinnya. Ia tidak dapat melihat pesanan, pelanggan atau produk anda.
+**Apakah yang boleh dilihat oleh PostingExpress.ai dalam kedai Cafe24 saya?** Hanya butiran asas kedai anda dan papan buletinnya. Ia tidak dapat melihat pesanan, pelanggan atau produk anda.
 
-**Adakah reka bentuk saya akan berubah?** Tidak. SEOExpress.ai hanya menambah hantaran pada papan buletin yang anda pilih. Semua yang lain di kedai anda hanya berubah apabila anda sendiri menampal sesuatu pembaikan.
+**Adakah reka bentuk saya akan berubah?** Tidak. PostingExpress.ai hanya menambah hantaran pada papan buletin yang anda pilih. Semua yang lain di kedai anda hanya berubah apabila anda sendiri menampal sesuatu pembaikan.
 
 **Bolehkah saya memutuskan sambungan?** Ya, pada bila-bila masa dari Integrasi dalam papan pemuka anda, dan anda boleh membuang aplikasi itu di admin Cafe24 anda. Hantaran yang telah diterbitkan kekal di kedai anda.
 

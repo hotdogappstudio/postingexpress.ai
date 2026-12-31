@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai menyemak kedai MakeShop berdasarkan alamatnya dan menunjukkan tempat setiap pembaikan perlu dimasukkan di admin MakeShop anda."
+  - "PostingExpress.ai menyemak kedai MakeShop berdasarkan alamatnya dan menunjukkan tempat setiap pembaikan perlu dimasukkan di admin MakeShop anda."
   - "MakeShop tiada blog. Notis kedai sesuai untuk artikel: setiap satu mendapat halaman dan alamatnya sendiri."
   - "MakeShop tidak menyediakan cara untuk perkhidmatan lain menerbitkan artikel bagi pihak anda, jadi anda tampal sendiri setiap artikel yang siap."
   - "Peta laman boleh dihidupkan di admin anda. robots.txt dan llms.txt tiada suis seperti itu, tetapi anda boleh membuat satu halaman untuk setiap satu."
 faq:
   - q: "Adakah panduan ini untuk MakeShop di Jepun atau di Korea?"
     a: "Jepun: kedai yang dibina dengan makeshop.jp. MakeShop di Korea (makeshop.co.kr) ialah sistem syarikat lain, dan ada panduannya sendiri."
-  - q: "Mengapa SEOExpress.ai tidak boleh menerbitkan ke MakeShop untuk saya?"
+  - q: "Mengapa PostingExpress.ai tidak boleh menerbitkan ke MakeShop untuk saya?"
     a: "MakeShop tidak menyediakan cara untuk perkhidmatan lain menambah artikel pada sesebuah kedai. Semua yang lain berfungsi: semakan, pembaikan dan artikel, yang anda tampal sendiri."
   - q: "Kedai saya masih menggunakan Mod asas. Adakah panduan ini boleh digunakan?"
     a: "Semakan, artikel dan skrin tetapan SEO boleh digunakan. Langkah yang mengubah reka bentuk anda adalah untuk Mod kreator. MakeShop akan menamatkan Mod asas pada 31 Mac 2027, jadi rancang perpindahan anda dahulu."
@@ -24,10 +24,10 @@ related: ["makeshop-korea-guide", "any-website-guide", "asian-language-seo", "ai
 cta:
   text: "Semak kedai MakeShop anda secara percuma dan lihat apa yang perlu dibaiki dahulu."
   button: "Semak laman web saya percuma"
-translatedFrom: "846f56a033e30af3"
+translatedFrom: "063a43d8ff5ef8eb"
 ---
 
-MakeShop ialah pembina kedai yang digunakan oleh banyak kedai dalam talian di Jepun. Panduan ini adalah untuk kedai yang dibina dengan makeshop.jp. Ia menunjukkan cara menggunakan SEOExpress.ai dengan kedai anda: semakan, artikel, yang anda tampal ke dalam notis kedai anda, dan pembaikan, setiap satu dengan tempatnya di admin MakeShop anda. Untuk kedai di Korea, baca [panduan MakeShop Korea](/learn/makeshop-korea-guide).
+MakeShop ialah pembina kedai yang digunakan oleh banyak kedai dalam talian di Jepun. Panduan ini adalah untuk kedai yang dibina dengan makeshop.jp. Ia menunjukkan cara menggunakan PostingExpress.ai dengan kedai anda: semakan, artikel, yang anda tampal ke dalam notis kedai anda, dan pembaikan, setiap satu dengan tempatnya di admin MakeShop anda. Untuk kedai di Korea, baca [panduan MakeShop Korea](/learn/makeshop-korea-guide).
 
 ## Apa yang berfungsi di MakeShop Japan hari ini
 
@@ -78,11 +78,11 @@ items:
 Dalam Mod kreator, semua notis anda disenaraikan di `/view/news/list`. Buat pautan ke halaman itu dari menu atau footer kedai anda, supaya pelawat dan enjin carian menemui artikel anda.
 ::
 
-Kembali ke SEOExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda.
+Kembali ke PostingExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda.
 
 ## Langkah 4: Terapkan pembaikan SEO
 
-SEOExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam admin MakeShop anda. Setiap satu disertakan langkah-langkah yang menunjukkan tempat untuk menampalnya.
+PostingExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam admin MakeShop anda. Setiap satu disertakan langkah-langkah yang menunjukkan tempat untuk menampalnya.
 
 Kebanyakannya bermula di menu yang sama: Pembinaan kedai (ショップ構築), kemudian Tetapan (設定), kemudian SEO, media sosial dan pemasaran (SEO・SNS・マーケティング).
 
@@ -119,7 +119,7 @@ items:
 
 ## Soalan lazim
 
-**Mengapa SEOExpress.ai tidak boleh menerbitkan ke MakeShop untuk saya?** MakeShop tidak menyediakan cara untuk perkhidmatan lain menambah artikel pada sesebuah kedai. Semua yang lain berfungsi: semakan, pembaikan dan artikel, yang anda tampal sendiri.
+**Mengapa PostingExpress.ai tidak boleh menerbitkan ke MakeShop untuk saya?** MakeShop tidak menyediakan cara untuk perkhidmatan lain menambah artikel pada sesebuah kedai. Semua yang lain berfungsi: semakan, pembaikan dan artikel, yang anda tampal sendiri.
 
 **Kedai saya masih menggunakan Mod asas. Adakah panduan ini boleh digunakan?** Semakan, artikel dan skrin tetapan SEO boleh digunakan. Langkah yang mengubah reka bentuk anda adalah untuk Mod kreator. MakeShop akan menamatkan Mod asas pada 31 Mac 2027, jadi rancang perpindahan anda dahulu.
 

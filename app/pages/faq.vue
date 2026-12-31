@@ -33,11 +33,11 @@ const englishFaqs = computed(() => {
 // Headings a visitor can scan. A question staff rewrote, which no longer matches the original, stays below the groups.
 const FAQ_SECTIONS = [
   { title: phrase('Setup'), questions: [
-    "I'm not good with computers. Can I still use SEOExpress.ai?",
+    "I'm not good with computers. Can I still use PostingExpress.ai?",
     'Is it harder to use than my Shopify or Wix admin?',
     'Do I need to install anything or touch any code?',
     "Can't I do this myself with Google, AI and free tools?",
-    'Will SEOExpress.ai change my store design or products?',
+    'Will PostingExpress.ai change my store design or products?',
     'Can my staff help manage it?',
     'How soon will I see more visitors?',
     'Will the articles sound like me? Can they be in my language?',
@@ -120,7 +120,7 @@ const openFaq = ref(0)
                 <p v-show="openFaq === f.i" class="px-5 pb-5 leading-relaxed text-muted-foreground sm:px-6 sm:pb-6"><PageText :text="f.a" /></p>
               </div>
             </div>
-            <PageText v-if="group.title === 'Website platforms'" tag="p" class="mt-3 text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[Supported website platforms and setup options](/integrations)')" />
+            <PageText v-if="SEO_FEATURES_LIVE && group.title === 'Website platforms'" tag="p" class="mt-3 text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[Supported website platforms and setup options](/integrations)')" />
           </div>
           <div v-if="faqGroups.rest.length" class="space-y-3">
             <div v-for="f in faqGroups.rest" :key="f.i" class="overflow-hidden rounded-3xl border border-border bg-cream">

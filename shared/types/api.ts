@@ -72,6 +72,52 @@ export interface Account {
   earlyTabs: boolean
 }
 
+/** A business, shop or product line the account makes posts for (see server/services/brands.service.ts). */
+export interface Brand {
+  id: string
+  name: string
+  /** The bare name ("yourshop.com"). Null: a brand without a website. */
+  website: string | null
+  description: string
+  /** Set while the brand is put away. Nothing of it is deleted. */
+  archivedAt: string | null
+  createdAt: string
+  /** The parts of its Brand Brain that have something in them (see shared/utils/brandBrain.ts). */
+  parts: BrandPart[]
+}
+/** A product the brand sells, or something that is true about it. Posts may only say what is written here. */
+export interface BrandFact {
+  id: string
+  kind: BrandFactKind
+  title: string
+  details: string
+  /** Where it can be read. Null: the owner told us. */
+  sourceUrl: string | null
+  /** The day that address was last given ('2027-01-05'). */
+  sourceCheckedOn: string | null
+}
+/** Something the owner wrote down. A rule always wins over anything the AI learns or suggests. */
+export interface BrandRule { id: string; kind: BrandRuleKind; text: string }
+/** Everything on a brand's page (see server/services/brandBrain.service.ts). */
+export interface BrandBrain {
+  brand: Brand
+  audience: string
+  difference: string
+  howToBuy: string
+  tones: BrandTone[]
+  emoji: BrandEmoji
+  voiceNotes: string
+  /** Posts the owner likes, as they typed or pasted them. */
+  samples: string[]
+  facts: BrandFact[]
+  rules: BrandRule[]
+}
+export interface BrandList {
+  brands: Brand[]
+  /** How many brands can be in use at once. Archived ones do not count. */
+  limit: number
+}
+
 export interface Site {
   id: string
   domain: string

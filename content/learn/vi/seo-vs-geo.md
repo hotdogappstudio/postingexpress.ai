@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "Xem bạn đang đứng ở đâu trên cả hai mặt: dán liên kết của bạn để được kiểm tra miễn phí SEO và độ hiển thị trên AI."
   button: "Kiểm tra SEO và GEO miễn phí"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO và GEO là hai cách để được tìm thấy. **SEO (tối ưu hóa công cụ tìm kiếm)** giúp các trang của bạn xếp hạng trong kết quả tìm kiếm của các công cụ như Google và Bing. **GEO (tối ưu hóa cho công cụ tạo sinh)** giúp doanh nghiệp của bạn được nhắc đến và trích dẫn ngay trong câu trả lời do các trợ lý AI viết, chẳng hạn ChatGPT, Gemini và AI Overviews của Google, Perplexity, Microsoft Copilot và Claude.
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "Chỉ dành cho GEO (câu trả lời dễ trích dẫn, schema, quyền truy cập cho trình thu thập dữ liệu AI, theo dõi)"
     value: 20
-source: "Gợi ý của ban biên tập SEOExpress.ai, không phải dữ liệu đo lường."
+source: "Gợi ý của ban biên tập PostingExpress.ai, không phải dữ liệu đo lường."
 ---
 ::
 

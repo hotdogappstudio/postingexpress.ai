@@ -12,8 +12,8 @@ const sections: ArticleSection[] = [
     id: 'intro',
     title: phrase('Who we are'),
     paragraphs: [
-      phrase('SEOExpress.ai ("we", "us") provides automated SEO and AI-visibility services for websites. This policy explains what personal data we collect, why we collect it, and the choices you have. It applies to seoexpress.ai, our web app, and our platform integrations.'),
-      phrase('If you have questions, contact our privacy team at support@seoexpress.ai.')
+      phrase('PostingExpress.ai ("we", "us") provides automated SEO and AI-visibility services for websites. This policy explains what personal data we collect, why we collect it, and the choices you have. It applies to postingexpress.ai, our web app, and our platform integrations.'),
+      phrase('If you have questions, contact our privacy team at support@postingexpress.ai.')
     ]
   },
   {
@@ -45,8 +45,8 @@ const sections: ArticleSection[] = [
     id: 'google',
     title: phrase('Google data'),
     paragraphs: [
-      phrase('If you connect your Google account in the dashboard, you choose which Google services we may access. We use this access only to show your own data to you in SEOExpress.ai and to carry out the actions you ask for.'),
-      phrase('SEOExpress.ai\'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.')
+      phrase('If you connect your Google account in the dashboard, you choose which Google services we may access. We use this access only to show your own data to you in PostingExpress.ai and to carry out the actions you ask for.'),
+      phrase('PostingExpress.ai\'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.')
     ],
     bullets: [
       phrase('What we access: for the websites in your account, read-only Google Search Console data (clicks, impressions, search queries, pages and devices) and read-only Google Analytics 4 reports (visits and where they came from). If you also connect Google Business Profile from the Local tab: your business locations, profile details and customer reviews, and permission to post review replies'),
@@ -55,13 +55,13 @@ const sections: ArticleSection[] = [
       phrase('Who can see it: only you and the people in your account'),
       phrase('Third-party sharing of Google user data: we share Google user data only with our cloud hosting provider (to store the encrypted access key and the connected Google account email) and, when you ask for an AI draft of a review reply, with our AI model provider (review text only). We do not sell Google user data, share it with advertisers, or otherwise transfer it to third parties. We may disclose it when required by law'),
       phrase('What we never do: sell your Google data, use it for advertising, or use it to train AI models. Our staff do not read it unless you ask us to (for example in a support request), it is needed for security, or the law requires it'),
-      phrase('How to remove access: disconnect Google in your dashboard at any time. We then delete the stored key and ask Google to cancel our access. You can also remove our access at myaccount.google.com/permissions. To delete your account and all stored personal data, follow the steps on our Data Deletion page at seoexpress.ai/data-deletion')
+      phrase('How to remove access: disconnect Google in your dashboard at any time. We then delete the stored key and ask Google to cancel our access. You can also remove our access at myaccount.google.com/permissions. To delete your account and all stored personal data, follow the steps on our Data Deletion page at postingexpress.ai/data-deletion')
     ]
   },
   {
     id: 'sharing',
     title: phrase('Who we share it with'),
-    paragraphs: [phrase('We share data only with service providers who help us run SEOExpress.ai — such as cloud hosting, payment processing, email delivery and AI model providers — under contracts that require them to protect it. For Google user data specifically: our cloud host stores the encrypted access key and connected account email; our AI model provider receives review text only when you ask for an AI draft of a review reply. We do not otherwise transfer Google user data to third parties. We may also disclose data when required by law or as part of a merger or acquisition.')]
+    paragraphs: [phrase('We share data only with service providers who help us run PostingExpress.ai — such as cloud hosting, payment processing, email delivery and AI model providers — under contracts that require them to protect it. For Google user data specifically: our cloud host stores the encrypted access key and connected account email; our AI model provider receives review text only when you ask for an AI draft of a review reply. We do not otherwise transfer Google user data to third parties. We may also disclose data when required by law or as part of a merger or acquisition.')]
   },
   {
     id: 'cookies',
@@ -82,7 +82,7 @@ const sections: ArticleSection[] = [
     bullets: [
       phrase('Access and get a copy of your personal data'),
       phrase('Correct inaccurate data'),
-      phrase('Delete your data or close your account (see how on our Data Deletion page at seoexpress.ai/data-deletion)'),
+      phrase('Delete your data or close your account (see how on our Data Deletion page at postingexpress.ai/data-deletion)'),
       phrase('Object to or restrict certain processing, including marketing emails'),
       phrase('Withdraw consent at any time')
     ]

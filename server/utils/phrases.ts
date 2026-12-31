@@ -19,7 +19,7 @@ import tl from '~~/i18n/phrases/tl.json'
  *   throw sayError(409, '{domain} is already in your account.', { domain })
  *       A message with something that changes in it.
  *   st(event, 'Saved.')                       any other text for the person who made this request
- *   stIn(language, 'Welcome to SEOExpress.ai')    text for somebody else (an email to a customer, say)
+ *   stIn(language, 'Welcome to PostingExpress.ai')    text for somebody else (an email to a customer, say)
  *   sayFor(event)                             to hand to a shared function that takes `say`
  *
  * The admin area is English: requests to /api/admin are never translated.

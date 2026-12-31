@@ -16,12 +16,12 @@ const sectionsBefore: ArticleSection[] = [
   {
     id: 'agreement',
     title: phrase('Agreement to these terms'),
-    paragraphs: [phrase('By creating an account or using SEOExpress.ai, you agree to these Terms of Service and our Privacy Policy. If you use SEOExpress.ai on behalf of a business, you confirm you are authorised to accept these terms for that business.')]
+    paragraphs: [phrase('By creating an account or using PostingExpress.ai, you agree to these Terms of Service and our Privacy Policy. If you use PostingExpress.ai on behalf of a business, you confirm you are authorised to accept these terms for that business.')]
   },
   {
     id: 'service',
     title: phrase('The service'),
-    paragraphs: [phrase('SEOExpress.ai analyses websites you connect, creates and publishes content, suggests and applies SEO improvements, reports on your backlinks, and reports on your visibility in search engines and AI assistants. Features vary by plan and may change as we improve the product.')]
+    paragraphs: [phrase('PostingExpress.ai analyses websites you connect, creates and publishes content, suggests and applies SEO improvements, reports on your backlinks, and reports on your visibility in search engines and AI assistants. Features vary by plan and may change as we improve the product.')]
   },
   {
     id: 'account',
@@ -47,14 +47,14 @@ const sectionsBefore: ArticleSection[] = [
     id: 'content',
     title: phrase('Content ownership'),
     paragraphs: [
-      phrase('You own the content SEOExpress.ai creates for your website once it is published or exported, including after you cancel. You also keep all rights to the content and data already on your website.'),
+      phrase('You own the content PostingExpress.ai creates for your website once it is published or exported, including after you cancel. You also keep all rights to the content and data already on your website.'),
       phrase('You give us a limited licence to access and process your website content only as needed to provide the service. You are responsible for reviewing published content and making sure it is accurate for your business.')
     ]
   },
   {
     id: 'acceptable-use',
     title: phrase('Acceptable use'),
-    paragraphs: [phrase('You agree not to use SEOExpress.ai to:')],
+    paragraphs: [phrase('You agree not to use PostingExpress.ai to:')],
     bullets: [
       phrase('Promote illegal products or services, or publish misleading, hateful or harmful content'),
       phrase('Infringe anyone\'s intellectual property or privacy'),
@@ -65,12 +65,12 @@ const sectionsBefore: ArticleSection[] = [
   {
     id: 'results',
     title: phrase('No guaranteed rankings'),
-    paragraphs: [phrase('Search engines and AI assistants make their own decisions. While SEOExpress.ai follows established best practices, we cannot guarantee specific rankings, traffic, AI mentions or sales.')]
+    paragraphs: [phrase('Search engines and AI assistants make their own decisions. While PostingExpress.ai follows established best practices, we cannot guarantee specific rankings, traffic, AI mentions or sales.')]
   },
   {
     id: 'liability',
     title: phrase('Limitation of liability'),
-    paragraphs: [phrase('To the maximum extent permitted by law, SEOExpress.ai is provided "as is", and our total liability for any claim is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses such as lost profits.')]
+    paragraphs: [phrase('To the maximum extent permitted by law, PostingExpress.ai is provided "as is", and our total liability for any claim is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses such as lost profits.')]
   },
   {
     id: 'termination',
@@ -82,7 +82,7 @@ const sectionsBefore: ArticleSection[] = [
     title: phrase('Governing law & contact'),
     paragraphs: [
       phrase('These terms are governed by the laws of the Hong Kong Special Administrative Region. Disputes will be handled by the courts of Hong Kong, unless local consumer law gives you other rights.'),
-      phrase('Questions about these terms? Email support@seoexpress.ai.')
+      phrase('Questions about these terms? Email support@postingexpress.ai.')
     ]
   }
 ]
@@ -92,7 +92,7 @@ const sectionsBefore: ArticleSection[] = [
 const service: ArticleSection = {
   id: 'service',
   title: phrase('The service'),
-  paragraphs: [phrase('SEOExpress.ai analyses websites you connect, creates and publishes content, suggests and applies SEO improvements, reports on your backlinks, and reports on your visibility in search engines and AI assistants. What you can use depends on the plans you hold and their sizes, and may change as we improve the product.')]
+  paragraphs: [phrase('PostingExpress.ai analyses websites you connect, creates and publishes content, suggests and applies SEO improvements, reports on your backlinks, and reports on your visibility in search engines and AI assistants. What you can use depends on the plans you hold and their sizes, and may change as we improve the product.')]
 }
 const billing: ArticleSection = {
   id: 'billing',
@@ -116,7 +116,7 @@ const changing: ArticleSection = {
   bullets: [
     phrase('Adding a plan, or moving a plan up a size, starts right away. That day you are charged only for the days left until your renewal: the new plan\'s price when you add one, the difference in price when you move up a size. From the renewal on you pay the full price. Your renewal day does not change'),
     phrase('Removing a plan is something you do yourself in Plan & billing. The plan runs until your next renewal and ends on that day. Nothing is refunded'),
-    phrase('Moving a plan down a size is done by our team. Write to support@seoexpress.ai before your renewal day. You may first have to take websites or team members off that plan so that it fits the smaller size. The smaller size and its price start at your next renewal. Until then you keep the size you have, and nothing is refunded'),
+    phrase('Moving a plan down a size is done by our team. Write to support@postingexpress.ai before your renewal day. You may first have to take websites or team members off that plan so that it fits the smaller size. The smaller size and its price start at your next renewal. Until then you keep the size you have, and nothing is refunded'),
     phrase('During a free trial any change starts at once, and nothing is charged until the trial ends. A plan you add after your trial has no free trial of its own'),
     // Held against Stripe in the rehearsal of 30 December 2026 (test mode): the new period starts that day, and on a
     // move from yearly to monthly what is left over of the year goes back to the card (the owner, the same day).
@@ -132,7 +132,7 @@ const plansBefore: ArticleSection = {
 const changes: ArticleSection = {
   id: 'changes',
   title: phrase('Changes to these terms'),
-  paragraphs: [phrase('We may change these terms as the service changes. When a change affects what you pay or what you get, we tell you by email at least 30 days before it takes effect. The date at the top of this page says when the terms were last changed. If you keep using SEOExpress.ai after a change has taken effect, the new terms apply to you.')]
+  paragraphs: [phrase('We may change these terms as the service changes. When a change affects what you pay or what you get, we tell you by email at least 30 days before it takes effect. The date at the top of this page says when the terms were last changed. If you keep using PostingExpress.ai after a change has taken effect, the new terms apply to you.')]
 }
 // The other sections are the ones from before, in their places: the two new ones about plans follow the billing,
 // and the one about changes to the terms comes before the last.

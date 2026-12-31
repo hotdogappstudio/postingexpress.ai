@@ -1,13 +1,13 @@
 ---
 title: "Panduan SEO dan GEO SHOPLINE: tambah artikel dan pembaikan SEO"
-description: "Tingkatkan SEO dan keterlihatan AI kedai SHOPLINE dengan SEOExpress.ai: semak kedai anda, tampal setiap artikel yang siap ke dalam blog anda, dan terapkan pembaikan."
+description: "Tingkatkan SEO dan keterlihatan AI kedai SHOPLINE dengan PostingExpress.ai: semak kedai anda, tampal setiap artikel yang siap ke dalam blog anda, dan terapkan pembaikan."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai menyemak kedai SHOPLINE berdasarkan alamatnya sahaja. Tiada apa-apa yang perlu dipasang."
+  - "PostingExpress.ai menyemak kedai SHOPLINE berdasarkan alamatnya sahaja. Tiada apa-apa yang perlu dipasang."
   - "Penerbitan terus ke blog SHOPLINE anda akan tiba tidak lama lagi. Sementara itu, anda tampal sendiri setiap artikel yang siap ke dalam blog anda."
   - "Editor blog SHOPLINE mempunyai butang “Source”. Tampal artikel di situ sebagai HTML, dan tajuk kecil, senarai serta jadualnya kekal seperti asal."
   - "Isi tajuk SEO, perihalan dan gambar pratonton bagi setiap hantaran, dan tambah blog itu pada menu kedai anda."
@@ -24,10 +24,10 @@ related: ["any-website-guide", "shopify-guide", "asian-language-seo", "schema-ma
 cta:
   text: "Semak kedai SHOPLINE anda secara percuma dan lihat apa yang perlu dibaiki dahulu."
   button: "Semak laman web saya percuma"
-translatedFrom: "7c96e2b994ecc5b9"
+translatedFrom: "96caecbb8cb4382e"
 ---
 
-SHOPLINE menjadi platform bagi banyak kedai dalam talian di Hong Kong, Taiwan dan Asia Tenggara, dan setiap kedai SHOPLINE mempunyai blog terbina dalam. Panduan ini menunjukkan cara menggunakan SEOExpress.ai dengan kedai SHOPLINE hari ini: semakan, artikel, yang buat masa ini anda tampal sendiri ke dalam blog anda, dan pembaikan.
+SHOPLINE menjadi platform bagi banyak kedai dalam talian di Hong Kong, Taiwan dan Asia Tenggara, dan setiap kedai SHOPLINE mempunyai blog terbina dalam. Panduan ini menunjukkan cara menggunakan PostingExpress.ai dengan kedai SHOPLINE hari ini: semakan, artikel, yang buat masa ini anda tampal sendiri ke dalam blog anda, dan pembaikan.
 
 ## Apa yang berfungsi di SHOPLINE hari ini
 
@@ -85,7 +85,7 @@ items:
 SHOPLINE menerima sehingga 80 aksara untuk tajuk hantaran, 55 untuk tajuk SEO dan 230 untuk perihalannya. Pendekkan teks anda jika ia tidak muat.
 ::
 
-Kembali ke SEOExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda.
+Kembali ke PostingExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda.
 
 ## Langkah 4: Letakkan blog dalam menu kedai anda
 
@@ -107,7 +107,7 @@ items:
 
 ## Langkah 5: Terapkan pembaikan SEO
 
-SEOExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda dan salin setiap pembaikan. Di SHOPLINE, setiap satu disertakan langkah yang sesuai untuk mana-mana laman web: buka halaman, produk atau kategori itu di admin SHOPLINE anda, cari tetapan SEOnya dan tampal pembaikan itu di situ.
+PostingExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda dan salin setiap pembaikan. Di SHOPLINE, setiap satu disertakan langkah yang sesuai untuk mana-mana laman web: buka halaman, produk atau kategori itu di admin SHOPLINE anda, cari tetapan SEOnya dan tampal pembaikan itu di situ.
 
 ::callout{type="tip"}
 Jika kedai anda tidak membenarkan anda menambah fail ke folder utamanya, letakkan teks llms.txt itu pada satu halaman dan buat pautan kepadanya dari footer laman anda.
@@ -124,7 +124,7 @@ items:
   - "Paparkan harga, penghantaran dan peraturan pemulangan dalam teks biasa, bukan dalam imej sahaja."
   - "Tambah FAQ pada halaman penting anda."
   - "Pastikan nama, alamat dan nombor telefon kedai anda sama di semua tempat."
-  - "Tampal data berstruktur yang ditulis oleh SEOExpress.ai untuk kedai anda."
+  - "Tampal data berstruktur yang ditulis oleh PostingExpress.ai untuk kedai anda."
   - "Terbitkan artikel yang setiap satunya menjawab satu soalan sebenar pelanggan."
   - "Semak bahawa perangkak AI tidak disekat dengan penyemak perangkak AI percuma."
 ---

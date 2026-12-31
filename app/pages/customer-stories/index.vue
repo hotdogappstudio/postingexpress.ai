@@ -50,7 +50,7 @@ onMounted(async () => {
       <div class="mx-auto max-w-3xl text-center">
         <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('Customer reviews') }}</span>
         <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('What our {mark}')"><template #mark><span class="squiggle">{{ tx('customers say') }}</span></template></TextParts>
-        <p class="mt-4 text-base text-muted-foreground sm:text-lg">{{ tx('Every review on this page comes from a real customer of SEOExpress.ai, in their own words.') }}</p>
+        <p class="mt-4 text-base text-muted-foreground sm:text-lg">{{ tx('Every review on this page comes from a real customer of PostingExpress.ai, in their own words.') }}</p>
         <p class="mt-2 text-sm text-muted-foreground">{{ tx('Where the writer shared it, you will see their role, business type and city next to their name — only details they approved.') }}</p>
         <div v-if="summary.count" class="mt-6 inline-flex items-center gap-3 rounded-full border border-border bg-white px-5 py-2.5 shadow-soft">
           <ReviewStars :rating="summary.average" />
@@ -59,7 +59,8 @@ onMounted(async () => {
       </div>
     </section>
 
-    <section class="border-b border-border/70 px-4 py-12">
+    <!-- SEO studies: switched off with the rest (shared/utils/seoFeatures.ts). -->
+    <section v-if="SEO_FEATURES_LIVE" class="border-b border-border/70 px-4 py-12">
       <div class="mx-auto max-w-6xl">
         <h2 class="text-2xl font-extrabold">{{ tx('Results you can verify') }}</h2>
         <p class="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">{{ tx('Research findings from our HTTP pilots, with named sources. Customer case studies with permission appear here when we publish them.') }}</p>
@@ -80,7 +81,7 @@ onMounted(async () => {
         <p class="mt-6 text-sm text-muted-foreground">
           <NuxtLinkLocale to="/research" class="font-bold text-primary hover:underline">{{ tx('Research & Insights') }}</NuxtLinkLocale>
           ·
-          <a href="mailto:hello@seoexpress.ai?subject=Case%20study" class="font-bold text-primary hover:underline">{{ tx('Ask to be featured') }}</a>
+          <a href="mailto:hello@postingexpress.ai?subject=Case%20study" class="font-bold text-primary hover:underline">{{ tx('Ask to be featured') }}</a>
         </p>
       </div>
     </section>
@@ -99,7 +100,7 @@ onMounted(async () => {
           <button type="button" class="inline-flex h-11 items-center rounded-full border border-border bg-white px-6 text-sm font-bold shadow-soft transition hover:border-primary hover:text-primary" @click="shown += STEP">{{ tx('Show more reviews') }}</button>
         </p>
         <p class="mt-10 text-center text-sm text-muted-foreground">
-          {{ tx('Using SEOExpress.ai yourself?') }} <NuxtLink to="/app/review" class="font-bold text-primary hover:underline">{{ tx('Leave a review') }}</NuxtLink>
+          {{ tx('Using PostingExpress.ai yourself?') }} <NuxtLink to="/app/review" class="font-bold text-primary hover:underline">{{ tx('Leave a review') }}</NuxtLink>
         </p>
       </div>
 
@@ -108,12 +109,12 @@ onMounted(async () => {
         <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-secondary text-primary"><AppIcon name="star" class="h-7 w-7" filled /></span>
         <h2 class="mt-5 text-2xl font-extrabold">{{ tx('The first reviews are on their way') }}</h2>
         <p class="mt-3 text-muted-foreground">{{ tx('We only show reviews written by our own customers, so this page fills up as they send theirs in.') }}</p>
-        <p class="mt-6 font-semibold">{{ tx('Using SEOExpress.ai yourself? Be the first to tell others how it works for you.') }}</p>
+        <p class="mt-6 font-semibold">{{ tx('Using PostingExpress.ai yourself? Be the first to tell others how it works for you.') }}</p>
         <NuxtLink to="/app/review" class="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white"><AppIcon name="pen" class="h-4 w-4" />{{ tx('Leave a review') }}</NuxtLink>
       </div>
     </section>
 
-    <PageCta :title="tx('Write your own success story')" :body="tx('Join small businesses across Asia growing on Google and AI with SEOExpress.ai.')">
+    <PageCta :title="tx('Write your own success story')" :body="tx('Join small businesses across Asia growing on Google and AI with PostingExpress.ai.')">
       <template #above>
         <!-- Extended empty space with a large upper-body mascot speaking a 5-star thank-you bubble above the purple box. -->
         <div class="mx-auto mt-12 flex flex-col items-center px-2 sm:mt-20 print:hidden">

@@ -148,8 +148,8 @@ export async function chat<T extends z.ZodType = z.ZodString>(opts: ChatOptions<
         headers: {
           authorization: `Bearer ${key}`,
           'content-type': 'application/json',
-          'HTTP-Referer': 'https://seoexpress.ai',
-          'X-Title': 'SEOExpress.ai'
+          'HTTP-Referer': 'https://postingexpress.ai',
+          'X-Title': 'PostingExpress.ai'
         },
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(wait)

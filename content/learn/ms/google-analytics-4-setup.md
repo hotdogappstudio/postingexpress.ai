@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4 (GA4) ialah alat percuma Google yang mengira setiap lawatan ke laman web anda dan menunjukkan dari mana setiap lawatan itu datang."
   - "Ada empat langkah: cipta “property”, tambah laman web anda sebagai strim data web, pasang tag Google, dan semak laporan “Realtime” (masa nyata)."
   - "Analytics hanya mengira lawatan mulai hari tag itu dipasang. Ia tidak dapat menunjukkan apa-apa sebelum itu, jadi sediakannya seawal mungkin."
-  - "Taip alamat laman web anda dengan tepat semasa mencipta strim data: SEOExpress.ai mencari “property” anda berdasarkan alamat itu."
+  - "Taip alamat laman web anda dengan tepat semasa mencipta strim data: PostingExpress.ai mencari “property” anda berdasarkan alamat itu."
 faq:
   - q: "Adakah Google Analytics 4 percuma?"
     a: "Ya. Versi standardnya percuma, dan itu sudah mencukupi untuk perniagaan kecil."
@@ -23,22 +23,22 @@ faq:
     a: "Menurut Google, pengumpulan data boleh mengambil masa sehingga 30 minit untuk bermula. Laporan “Realtime” menunjukkan lawatan dalam masa beberapa minit, dan laporan penuh boleh mengambil masa 24 hingga 48 jam."
   - q: "Bolehkah saya melihat lawatan sebelum saya memasang tag itu?"
     a: "Tidak. Analytics mula mengira pada hari tag itu dipasang."
-  - q: "Apakah yang SEOExpress.ai lakukan dengan Analytics saya?"
+  - q: "Apakah yang PostingExpress.ai lakukan dengan Analytics saya?"
     a: "Ia hanya membaca angka anda: lawatan, dari mana datangnya, dan berapa banyak yang datang daripada pembantu AI seperti ChatGPT dan Perplexity. Ia tidak sekali-kali mengubah apa-apa dalam Analytics anda."
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
   text: "Ingin tahu bagaimana rupa laman web anda di mata Google dan pembantu AI hari ini? Tampal pautan anda dan dapatkan semakan percuma."
   button: "Semak laman web saya percuma"
-translatedFrom: "cd7663492bbd5e02"
+translatedFrom: "d16e692037b40dd3"
 ---
 
-**Google Analytics 4**, atau GA4, ialah alat percuma Google yang mengira lawatan ke laman web anda dan menunjukkan dari mana setiap lawatan itu datang: Google, media sosial, e-mel, atau pembantu AI seperti ChatGPT. Panduan ini membimbing anda dari kosong hingga semuanya siap berfungsi dalam empat langkah, kemudian menunjukkan cara menyambungkannya ke SEOExpress.ai.
+**Google Analytics 4**, atau GA4, ialah alat percuma Google yang mengira lawatan ke laman web anda dan menunjukkan dari mana setiap lawatan itu datang: Google, media sosial, e-mel, atau pembantu AI seperti ChatGPT. Panduan ini membimbing anda dari kosong hingga semuanya siap berfungsi dalam empat langkah, kemudian menunjukkan cara menyambungkannya ke PostingExpress.ai.
 
 Jika papan pemuka anda bertanya “sudahkah anda menyediakan Google Analytics 4?”, inilah halaman yang perlu anda ikuti. Kembali ke papan pemuka dan tekan “Sambungkan” apabila anda sampai ke langkah terakhir.
 
 ## Search Console atau Analytics: yang mana satu saya perlukan?
 
-Kedua-duanya. Masing-masing menjawab soalan yang berbeza, dan satu log masuk Google menyambungkan kedua-duanya ke SEOExpress.ai.
+Kedua-duanya. Masing-masing menjawab soalan yang berbeza, dan satu log masuk Google menyambungkan kedua-duanya ke PostingExpress.ai.
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-Semak alamat dalam strim data itu supaya tiada kesilapan menaip. SEOExpress.ai meneliti semua “property” Analytics anda untuk mencari yang strim webnya mempunyai alamat laman web anda. Jika alamatnya berbeza, kami tidak dapat menemuinya.
+Semak alamat dalam strim data itu supaya tiada kesilapan menaip. PostingExpress.ai meneliti semua “property” Analytics anda untuk mencari yang strim webnya mempunyai alamat laman web anda. Jika alamatnya berbeza, kami tidak dapat menemuinya.
 ::
 
 Untuk mencari “Measurement ID” itu semula kemudian, buka **Admin**, kemudian **Data streams**, dan tekan strim anda.
@@ -161,15 +161,15 @@ Menurut Google, pengumpulan data boleh mengambil masa sehingga 30 minit untuk be
 Jika laman web anda memaparkan sepanduk kuki, pelawat yang tidak menerimanya biasanya tidak dikira. Analytics kemudiannya akan menunjukkan lawatan yang lebih sedikit daripada jumlah sebenar. Itu perkara biasa.
 ::
 
-## Langkah 5: Sambungkan Analytics ke SEOExpress.ai
+## Langkah 5: Sambungkan Analytics ke PostingExpress.ai
 
-1. Dalam papan pemuka SEOExpress.ai anda, tekan **Sambungkan Analytics** dalam langkah-langkah persediaan, atau **Sambungkan** di halaman Integrasi.
+1. Dalam papan pemuka PostingExpress.ai anda, tekan **Sambungkan Analytics** dalam langkah-langkah persediaan, atau **Sambungkan** di halaman Integrasi.
 2. Pilih akaun Google yang sama yang anda gunakan dalam langkah 1.
 3. Pada skrin kebenaran Google, pastikan kotak Analytics kekal bertanda dan tekan **Continue**.
 
 Ini log masuk Google yang sama seperti untuk Search Console, jadi jika kedua-dua kotak kekal bertanda, satu log masuk menyambungkan kedua-duanya. Kami hanya membaca angka anda. Kami tidak sekali-kali mengubah apa-apa dalam Analytics anda.
 
-**Adakah “property” itu berada dalam akaun Google yang lain?** Buka Analytics dengan akaun yang memilikinya, pergi ke **Admin**, kemudian **Property access management**, tambah alamat e-mel akaun Google yang anda sambungkan ke SEOExpress.ai, dan berikannya peranan **Viewer**. Peranan “Viewer” sudah memadai, kerana kami hanya membaca.
+**Adakah “property” itu berada dalam akaun Google yang lain?** Buka Analytics dengan akaun yang memilikinya, pergi ke **Admin**, kemudian **Property access management**, tambah alamat e-mel akaun Google yang anda sambungkan ke PostingExpress.ai, dan berikannya peranan **Viewer**. Peranan “Viewer” sudah memadai, kerana kami hanya membaca.
 
 ## Apa yang boleh dijangka selepas itu
 
@@ -177,7 +177,7 @@ Ini log masuk Google yang sama seperti untuk Search Console, jadi jika kedua-dua
 |---|---|
 | Dalam masa 30 minit | Lawatan anda sendiri dalam laporan “Realtime”. |
 | Selepas 24 hingga 48 jam | Hari penuh yang pertama dalam laporan standard Analytics. |
-| Dalam SEOExpress.ai | Halaman “Trafik & Pesaing” anda memaparkan 28 hari terakhir: setiap lawatan, dari mana datangnya, dan berapa banyak yang datang daripada pembantu AI. |
+| Dalam PostingExpress.ai | Halaman “Trafik & Pesaing” anda memaparkan 28 hari terakhir: setiap lawatan, dari mana datangnya, dan berapa banyak yang datang daripada pembantu AI. |
 | Tidak sama sekali | Lawatan sebelum tag itu dipasang. |
 
 ## Jika berlaku masalah
@@ -186,7 +186,7 @@ Ini log masuk Google yang sama seperti untuk Search Console, jadi jika kedua-dua
 |---|---|---|
 | “Realtime” tidak menunjukkan sesiapa | Tag itu tiada pada laman web yang sudah diterbitkan, atau anda menolak sepanduk kuki | Semak langkah 3 sekali lagi, terima kuki semasa lawatan anda sendiri, tunggu 30 minit |
 | Setiap lawatan dikira dua kali | Tag itu ditambah di dua tempat | Kekalkan satu, buang yang satu lagi |
-| SEOExpress.ai tidak dapat menemui “property” untuk laman web anda | Strim data itu mempunyai alamat yang berbeza, atau “property” itu berada dalam akaun Google lain | Betulkan alamat itu di bawah “Admin”, kemudian “Data streams”, atau tambah akaun anda sebagai “Viewer” |
+| PostingExpress.ai tidak dapat menemui “property” untuk laman web anda | Strim data itu mempunyai alamat yang berbeza, atau “property” itu berada dalam akaun Google lain | Betulkan alamat itu di bawah “Admin”, kemudian “Data streams”, atau tambah akaun anda sebagai “Viewer” |
 | Angkanya jauh lebih rendah daripada jangkaan anda | Pelawat yang menolak kuki tidak dikira | Tidak perlu buat apa-apa: bandingkan bulan dengan bulan, bukan dengan alat lain |
 
 ## Senarai semak persediaan anda
@@ -199,10 +199,10 @@ items:
   - "Strim data web mempunyai alamat laman web saya yang tepat."
   - "Tag Google dipasang sekali sahaja, pada setiap halaman."
   - "Saya nampak lawatan saya sendiri dalam laporan “Realtime”."
-  - "Analytics telah disambungkan ke SEOExpress.ai dengan akaun Google yang sama."
+  - "Analytics telah disambungkan ke PostingExpress.ai dengan akaun Google yang sama."
 ---
 ::
 
 ## Langkah seterusnya
 
-Apabila kedua-dua alat disambungkan, papan pemuka anda menunjukkan apa yang orang cari dan apa yang mereka lakukan setelah tiba. Untuk mengikuti sekerap mana pembantu AI menyebut nama perniagaan anda, sesuatu yang tidak dapat dilihat oleh Analytics, baca [cara mengukur keterlihatan AI anda](/learn/measure-ai-visibility). Belum menggunakan SEOExpress.ai? Lihat rupa papan pemuka dan laporannya dalam [contoh laporan SEO dan GEO](/results).
+Apabila kedua-dua alat disambungkan, papan pemuka anda menunjukkan apa yang orang cari dan apa yang mereka lakukan setelah tiba. Untuk mengikuti sekerap mana pembantu AI menyebut nama perniagaan anda, sesuatu yang tidak dapat dilihat oleh Analytics, baca [cara mengukur keterlihatan AI anda](/learn/measure-ai-visibility). Belum menggunakan PostingExpress.ai? Lihat rupa papan pemuka dan laporannya dalam [contoh laporan SEO dan GEO](/results).

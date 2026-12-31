@@ -23,8 +23,8 @@ defineProps<{ title: string; text?: string; icon?: string }>()
 
       <p class="mt-6 text-center text-xs leading-relaxed text-zinc-400">
         <slot name="below">
-          For SEOExpress.ai staff only. Customers log in at
-          <a href="/login" class="font-bold text-zinc-200 underline-offset-2 hover:underline">seoexpress.ai/login</a>.
+          For PostingExpress.ai staff only. Customers log in at
+          <a href="/login" class="font-bold text-zinc-200 underline-offset-2 hover:underline">postingexpress.ai/login</a>.
         </slot>
       </p>
     </div>

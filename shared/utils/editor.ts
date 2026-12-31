@@ -1,7 +1,7 @@
 import { slugify, wordCount } from './articleText'
 
 /**
- * Editor articles: SEOExpress.ai's own guides on the Learn hub, managed by staff in the admin area.
+ * Editor articles: PostingExpress.ai's own guides on the Learn hub, managed by staff in the admin area.
  * (The "AI articles" are something else: the articles written for paying customers' websites.)
  * Everything here is plain logic with no database or AI in it, so it can be tested on its own.
  */

@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'X-Robots-Tag', 'noindex')
   rateLimit(event, 'report-stop', 30, 10 * 60_000)
   const lang = requestUiLanguage(event)
-  const page = (body: string) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEOExpress.ai</title></head>
+  const page = (body: string) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostingExpress.ai</title></head>
 <body style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:48px auto;padding:0 24px;color:#1f2430">${body}</body></html>`
 
   const parsed = query.safeParse(getQuery(event))
@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
 
   if (event.method !== 'POST') {
     return page(`<h1 style="font-size:20px">${escapeHtml(stIn(lang, 'Stop these emails'))}</h1>
-<p style="line-height:1.6">${escapeHtml(stIn(lang, 'Stop sending SEOExpress.ai reports to {email}?', { email }))}</p>
+<p style="line-height:1.6">${escapeHtml(stIn(lang, 'Stop sending PostingExpress.ai reports to {email}?', { email }))}</p>
 <form method="post"><button type="submit" style="background:#6c47ff;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:bold;font-size:15px;cursor:pointer">${escapeHtml(stIn(lang, 'Stop the emails'))}</button></form>`)
   }
 

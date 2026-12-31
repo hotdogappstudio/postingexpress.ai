@@ -26,8 +26,8 @@ makes that number wrong. There are two purses and they are never mixed:
    - `npm run check:inbox-translate`
    - `node scripts/test-openrouter.mjs`
 3. **Never start a paid job on the website to test it**: no scan, no AI article, no AI button, no Publish that
-   translates. Not on localhost either: local and live share one key and one database. Test with unit tests,
-   stand-ins, or by reading the code.
+   translates. Not on localhost either: a key in `.env` is a real key that costs real money. Test with unit
+   tests, stand-ins, or by reading the code.
 4. **Translating the website's text is building work.** The agent writes the translations itself into
    `i18n/phrases/<language>.json` and `i18n/glossary/<language>.json`, following the wording rules in
    `shared/utils/uiTranslate.ts`, then runs `npm run test:i18n` (free), which checks every translation.

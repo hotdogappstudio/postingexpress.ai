@@ -50,7 +50,7 @@ export function publicPagePath(path: string): string | null {
 
 /**
  * The address the share buttons hand over for the page being shown, in the reader's language:
- * "https://www.seoexpress.ai/jp/pricing". Anything after a "?" is left out, and a page that is not public gives the
+ * "https://www.postingexpress.ai/jp/pricing". Anything after a "?" is left out, and a page that is not public gives the
  * home page.
  */
 export const shareAddress = (site: string, path: string, language: UiLanguageCode): string =>

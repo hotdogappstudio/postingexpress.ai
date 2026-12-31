@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib'
 import { Agent, fetch as undiciFetch } from 'undici'
 import { decodePage } from './page-text'
 
-export const CRAWLER_UA = 'Mozilla/5.0 (compatible; SEOExpressBot/1.0; +https://seoexpress.ai/bot)'
+export const CRAWLER_UA = 'Mozilla/5.0 (compatible; PostingExpressBot/1.0; +https://postingexpress.ai/bot)'
 
 function isPrivateIp(ip: string) {
   ip = ip.toLowerCase()

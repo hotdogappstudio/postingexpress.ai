@@ -28,7 +28,7 @@ const modules = useModuleSales()
         <p v-else class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{{ body ?? tx('Paste your website link and start your 7-day free trial: a health check, article plan and AI visibility score. $0 today, cancel anytime.') }}</p>
         <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
           <NuxtLinkLocale :to="ctaTo" class="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-extrabold text-primary shadow-soft transition hover:-translate-y-0.5">
-            {{ ctaLabel ?? tx('Try SEOExpress.ai free') }}
+            {{ ctaLabel ?? tx('Try PostingExpress.ai free') }}
             <AppIcon name="arrow" class="h-4 w-4" />
           </NuxtLinkLocale>
           <NuxtLinkLocale to="/pricing" class="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-sm font-bold text-white transition hover:bg-white/10">

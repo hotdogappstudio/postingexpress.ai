@@ -24,9 +24,9 @@ faq:
     a: "Carian web Yahoo! Japan sudah bertahun-tahun menggunakan teknologi carian Google, jadi SEO Google yang baik dalam bahasa Jepun turut berkesan di sana, walaupun Yahoo! Japan juga mempunyai perkhidmatan dan ciri tempatannya sendiri."
 related: ["what-is-geo", "how-ai-assistants-choose-who-to-recommend", "schema-markup-guide", "measure-ai-visibility"]
 cta:
-  text: "SEOExpress.ai menulis dalam 12+ bahasa Asia. Lihat bagaimana laman web anda kelihatan kepada Google dan pembantu AI di pasaran anda."
+  text: "PostingExpress.ai menulis dalam 12+ bahasa Asia. Lihat bagaimana laman web anda kelihatan kepada Google dan pembantu AI di pasaran anda."
   button: "Semak laman web saya percuma"
-translatedFrom: "92068581cf61470b"
+translatedFrom: "cad86838d200c935"
 ---
 
 Jika pelanggan anda berada di Hong Kong, Taiwan, Jepun, Korea, Thailand, Vietnam, Singapura atau tanah besar China, satu laman web berbahasa Inggeris sahaja tidak akan sampai kepada kebanyakan mereka. Orang mencari dan bertanya kepada pembantu AI dalam bahasa mereka sendiri, dengan perkataan mereka sendiri, di platform yang berbeza dari satu pasaran ke pasaran yang lain. Panduan ini menerangkan apa yang berubah dan apa yang perlu anda lakukan.
@@ -164,7 +164,7 @@ Anda tidak perlukan kesemuanya sekali gus. Mulakan di tempat pelanggan anda suda
 | **Draf mesin dengan suntingan penutur asli** | Baik jika penyunting mengenali pasaran itu | Rendah hingga sederhana | Cepat | Kebanyakan halaman perniagaan kecil |
 | **Ditulis oleh penutur asli berdasarkan kajian tempatan** | Terbaik | Paling tinggi | Paling lambat | Halaman utama, produk teratas, panduan utama |
 
-Gabungan yang munasabah bagi perniagaan kecil ialah tulisan penutur asli untuk lima halaman yang paling banyak menjana hasil, dan draf mesin dengan suntingan penutur asli untuk yang selebihnya. SEOExpress.ai menulis setiap artikel terus dalam bahasa itu sendiri, bukan sebagai terjemahan daripada draf bahasa Inggeris: baca [contoh artikel dalam setiap bahasa](/languages) dan nilailah sendiri.
+Gabungan yang munasabah bagi perniagaan kecil ialah tulisan penutur asli untuk lima halaman yang paling banyak menjana hasil, dan draf mesin dengan suntingan penutur asli untuk yang selebihnya. PostingExpress.ai menulis setiap artikel terus dalam bahasa itu sendiri, bukan sebagai terjemahan daripada draf bahasa Inggeris: baca [contoh artikel dalam setiap bahasa](/languages) dan nilailah sendiri.
 
 ## Tajuk dalam bahasa Cina, Jepun dan Korea
 

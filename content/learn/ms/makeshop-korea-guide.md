@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai menyemak kedai MakeShop berdasarkan alamatnya dan menunjukkan tempat setiap pembaikan perlu dimasukkan di admin MakeShop anda."
+  - "PostingExpress.ai menyemak kedai MakeShop berdasarkan alamatnya dan menunjukkan tempat setiap pembaikan perlu dimasukkan di admin MakeShop anda."
   - "Kedai MakeShop tiada blog, jadi artikel diletakkan dalam papan buletin kedai anda. Anda tampal sendiri setiap artikel yang siap."
   - "Tajuk dan perihalan laman utama, robots.txt dan peta laman semuanya ada di satu skrin: Pengoptimuman enjin carian."
   - "Tandakan Papan buletin apabila anda menghidupkan peta laman. Jika tidak, artikel anda tidak akan disertakan di dalamnya."
 faq:
   - q: "Adakah panduan ini untuk MakeShop di Korea atau di Jepun?"
     a: "Korea: kedai yang dibina dengan makeshop.co.kr. MakeShop di Jepun (makeshop.jp) ialah sistem syarikat lain, dan ada panduannya sendiri."
-  - q: "Bolehkah SEOExpress.ai menerbitkan artikel ke kedai MakeShop bagi pihak saya?"
+  - q: "Bolehkah PostingExpress.ai menerbitkan artikel ke kedai MakeShop bagi pihak saya?"
     a: "Buat masa ini belum. Anda salin setiap artikel yang siap dan tampal ke dalam papan buletin kedai anda. Semakan dan pembaikan berfungsi sepenuhnya."
   - q: "Papan buletin mana yang patut saya gunakan untuk artikel?"
     a: "Papan buletin yang boleh dibaca oleh semua orang tanpa log masuk, dan hanya anda yang boleh menulis di situ, seperti papan buletin berita atau majalah."
@@ -24,10 +24,10 @@ related: ["makeshop-japan-guide", "cafe24-guide", "any-website-guide", "asian-la
 cta:
   text: "Semak kedai MakeShop anda secara percuma dan lihat apa yang perlu dibaiki dahulu."
   button: "Semak laman web saya percuma"
-translatedFrom: "79c06daab4d1614e"
+translatedFrom: "1731de958ad75179"
 ---
 
-MakeShop ialah salah satu pembina kedai yang sudah lama bertapak di Korea. Panduan ini adalah untuk kedai yang dibina dengan makeshop.co.kr. Ia menunjukkan cara menggunakan SEOExpress.ai dengan kedai anda: semakan, artikel, yang anda tampal ke dalam papan buletin, dan pembaikan, setiap satu dengan tempatnya di admin MakeShop anda. Untuk kedai di Jepun, baca [panduan MakeShop Japan](/learn/makeshop-japan-guide).
+MakeShop ialah salah satu pembina kedai yang sudah lama bertapak di Korea. Panduan ini adalah untuk kedai yang dibina dengan makeshop.co.kr. Ia menunjukkan cara menggunakan PostingExpress.ai dengan kedai anda: semakan, artikel, yang anda tampal ke dalam papan buletin, dan pembaikan, setiap satu dengan tempatnya di admin MakeShop anda. Untuk kedai di Jepun, baca [panduan MakeShop Japan](/learn/makeshop-japan-guide).
 
 ## Apa yang berfungsi di MakeShop Korea hari ini
 
@@ -78,11 +78,11 @@ items:
 Papan buletin yang tiada pautan untuk diklik tidak akan ditemui oleh pelawat atau enjin carian. Semak bahawa menu kedai anda mempunyai pautan ke papan buletin itu.
 ::
 
-Kembali ke SEOExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda.
+Kembali ke PostingExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda.
 
 ## Langkah 4: Terapkan pembaikan SEO
 
-SEOExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam admin MakeShop anda. Setiap satu disertakan langkah-langkah yang menunjukkan tempat untuk menampalnya.
+PostingExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam admin MakeShop anda. Setiap satu disertakan langkah-langkah yang menunjukkan tempat untuk menampalnya.
 
 Kebanyakannya dimasukkan di satu skrin: Tetapan (설정), kemudian Tetapan asas (기본 설정), kemudian Pengoptimuman enjin carian (검색엔진 최적화).
 
@@ -109,9 +109,9 @@ Pembantu AI menjawab soalan seperti “di mana nak beli peralatan bakeri di Kore
 ---
 title: "Senarai semak MakeShop yang sedia untuk AI"
 items:
-  - "MakeShop menulis llms.txt umum untuk kedai anda. Jika panel admin anda memaparkan tetapan llms.txt, gantikannya dengan teks yang ditulis oleh SEOExpress.ai berdasarkan halaman anda sendiri."
+  - "MakeShop menulis llms.txt umum untuk kedai anda. Jika panel admin anda memaparkan tetapan llms.txt, gantikannya dengan teks yang ditulis oleh PostingExpress.ai berdasarkan halaman anda sendiri."
   - "Semak bahawa perangkak AI tidak disekat dengan penyemak perangkak AI percuma."
-  - "Tampal data berstruktur yang ditulis oleh SEOExpress.ai untuk kedai anda. MakeShop sendiri menambah data produk."
+  - "Tampal data berstruktur yang ditulis oleh PostingExpress.ai untuk kedai anda. MakeShop sendiri menambah data produk."
   - "Paparkan harga, penghantaran dan peraturan pemulangan dalam teks biasa, bukan dalam imej sahaja."
   - "Terbitkan artikel yang setiap satunya menjawab satu soalan sebenar pelanggan."
 ---
@@ -119,7 +119,7 @@ items:
 
 ## Soalan lazim
 
-**Bolehkah SEOExpress.ai menerbitkan artikel ke kedai MakeShop bagi pihak saya?** Buat masa ini belum. Anda salin setiap artikel yang siap dan tampal ke dalam papan buletin kedai anda. Semakan dan pembaikan berfungsi sepenuhnya.
+**Bolehkah PostingExpress.ai menerbitkan artikel ke kedai MakeShop bagi pihak saya?** Buat masa ini belum. Anda salin setiap artikel yang siap dan tampal ke dalam papan buletin kedai anda. Semakan dan pembaikan berfungsi sepenuhnya.
 
 **Papan buletin mana yang patut saya gunakan untuk artikel?** Papan buletin yang boleh dibaca oleh semua orang tanpa log masuk, dan hanya anda yang boleh menulis di situ, seperti papan buletin berita atau majalah.
 

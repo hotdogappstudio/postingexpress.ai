@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "Lihat posisi Anda di keduanya: tempel tautan Anda dan dapatkan pemeriksaan gratis untuk SEO dan visibilitas AI Anda."
   button: "Periksa SEO dan GEO saya gratis"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO dan GEO adalah dua cara agar Anda ditemukan. **SEO (search engine optimization, optimasi mesin pencari)** membuat halaman Anda mendapat peringkat di hasil pencarian seperti Google dan Bing. **GEO (generative engine optimization, optimasi mesin generatif)** membuat bisnis Anda disebut dan dikutip di dalam jawaban yang ditulis asisten AI seperti ChatGPT, Gemini dan AI Overviews milik Google, Perplexity, Microsoft Copilot, dan Claude.
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "Khusus GEO (jawaban yang mudah dikutip, schema, akses perayap AI, pemantauan)"
     value: 20
-source: "Saran redaksi SEOExpress.ai, bukan data hasil pengukuran."
+source: "Saran redaksi PostingExpress.ai, bukan data hasil pengukuran."
 ---
 ::
 

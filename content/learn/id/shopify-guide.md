@@ -1,6 +1,6 @@
 ---
 title: "Panduan SEO dan GEO Shopify: tampil di Google, ditemukan AI"
-description: "SEO Shopify langkah demi langkah: hubungkan blog toko Anda ke SEOExpress.ai, sempurnakan halaman produk, atur penerbitan, dan bersiap untuk asisten AI."
+description: "SEO Shopify langkah demi langkah: hubungkan blog toko Anda ke PostingExpress.ai, sempurnakan halaman produk, atur penerbitan, dan bersiap untuk asisten AI."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,15 +11,15 @@ takeaways:
   - "Shopify sudah menangani dasar-dasar teknis, yaitu peta situs (sitemap), checkout yang aman, dan tema ramah seluler, sehingga sebagian besar kemajuan datang dari teks produk, halaman koleksi, data terstruktur, dan konten."
   - "Judul, deskripsi meta, dan teks alt gambar yang unik untuk setiap produk dan koleksi adalah perbaikan yang paling bernilai."
   - "Informasi pengiriman, pengembalian, dan ukuran yang jelas dalam bentuk teks biasa membantu pembeli sekaligus asisten AI."
-  - "SEOExpress.ai menerbitkan artikel langsung ke blog Shopify Anda setelah Anda menghubungkannya dengan kunci akses, dan memberikan perbaikan lainnya dalam bentuk siap ditempel."
+  - "PostingExpress.ai menerbitkan artikel langsung ke blog Shopify Anda setelah Anda menghubungkannya dengan kunci akses, dan memberikan perbaikan lainnya dalam bentuk siap ditempel."
 faq:
   - q: "Apakah ini akan memperlambat toko saya?"
-    a: "Tidak. SEOExpress.ai tidak menambahkan skrip ke etalase toko Anda. SEOExpress.ai hanya menerbitkan postingan blog, dan perbaikan lainnya Anda tempelkan sendiri."
+    a: "Tidak. PostingExpress.ai tidak menambahkan skrip ke etalase toko Anda. PostingExpress.ai hanya menerbitkan postingan blog, dan perbaikan lainnya Anda tempelkan sendiri."
   - q: "Bisakah saya membatalkan artikel atau perbaikan?"
     a: "Ya. Artikel yang sudah terbit adalah postingan blog Shopify biasa yang bisa Anda edit, sembunyikan, atau hapus di admin Shopify Anda. Perbaikan adalah teks yang Anda tempelkan sendiri, jadi Anda bisa mengembalikannya dengan cara yang sama."
   - q: "Apakah bisa dipakai dengan tema saya?"
     a: "Ya. Artikel diterbitkan sebagai postingan blog biasa, jadi tampilannya mengikuti tema apa pun yang Anda pakai."
-  - q: "Apa saja yang bisa diakses SEOExpress.ai?"
+  - q: "Apa saja yang bisa diakses PostingExpress.ai?"
     a: "Hanya konten toko Anda: postingan blog, halaman, komentar, dan pengalihan. Akses ini tidak bisa menjangkau pesanan, pelanggan, atau produk, dan kami hanya memakainya untuk menerbitkan postingan blog."
   - q: "Apa yang saya perlukan untuk menghubungkan?"
     a: "Toko Shopify yang memiliki blog, dan akun Shopify pemilik toko tersebut. Aplikasi kecil yang menghubungkan blog Anda harus berada di akun Shopify yang sama dengan toko itu."
@@ -27,10 +27,10 @@ related: ["wix-guide", "wordpress-guide", "schema-markup-guide", "link-building-
 cta:
   text: "Periksa toko Shopify Anda secara gratis dan lihat apa yang perlu diperbaiki lebih dulu."
   button: "Periksa situs saya gratis"
-translatedFrom: "02d734529c6702f4"
+translatedFrom: "dd7b25bab6de5649"
 ---
 
-Shopify memberi Anda fondasi teknis yang kokoh sejak awal. Perbedaan antara toko yang ditemukan dan yang tidak sebagian besar terletak pada konten dan detail yang Anda tambahkan. Panduan ini membahas prioritas umum SEO Shopify sekaligus cara menghubungkan toko Anda ke SEOExpress.ai.
+Shopify memberi Anda fondasi teknis yang kokoh sejak awal. Perbedaan antara toko yang ditemukan dan yang tidak sebagian besar terletak pada konten dan detail yang Anda tambahkan. Panduan ini membahas prioritas umum SEO Shopify sekaligus cara menghubungkan toko Anda ke PostingExpress.ai.
 
 ## Apa yang dikerjakan Shopify untuk Anda, dan apa yang tidak
 
@@ -52,20 +52,20 @@ Anda memerlukan toko Shopify yang memiliki blog, dan akun Shopify pemilik toko t
 
 ## Langkah 1: Hubungkan blog toko Anda
 
-[Pemeriksaan gratis untuk toko Shopify Anda](/free-check) hanya memerlukan alamatnya. Menghubungkan adalah langkah yang membuat SEOExpress.ai bisa menerbitkan artikel ke blog Shopify Anda. Anda melakukannya satu kali, dari Integrasi di dasbor Anda, dengan menempelkan kunci akses dari aplikasi kecil yang Anda buat di Shopify. [Halaman Integrasi](/integrations) membandingkan apa yang Anda dapatkan di setiap platform.
+[Pemeriksaan gratis untuk toko Shopify Anda](/free-check) hanya memerlukan alamatnya. Menghubungkan adalah langkah yang membuat PostingExpress.ai bisa menerbitkan artikel ke blog Shopify Anda. Anda melakukannya satu kali, dari Integrasi di dasbor Anda, dengan menempelkan kunci akses dari aplikasi kecil yang Anda buat di Shopify. [Halaman Integrasi](/integrations) membandingkan apa yang Anda dapatkan di setiap platform.
 
 ::process-steps
 ---
 items:
   - title: "Buat aplikasi"
-    body: "Buka Shopify Dev Dashboard dengan akun pemilik toko Anda, buat aplikasi, lalu beri nama SEOExpress."
+    body: "Buka Shopify Dev Dashboard dengan akun pemilik toko Anda, buat aplikasi, lalu beri nama PostingExpress."
   - title: "Beri satu izin"
     body: "Di pengaturan akses aplikasi, tambahkan izin write_content, lalu rilis versinya."
   - title: "Pasang di toko Anda"
     body: "Pasang aplikasi itu di toko Anda. Aplikasi harus berada di akun Shopify yang sama dengan toko tersebut."
   - title: "Salin kunci aksesnya"
     body: "Buka “Settings” aplikasi tersebut, lalu salin Client ID dan Client secret."
-  - title: "Tempelkan ke SEOExpress.ai"
+  - title: "Tempelkan ke PostingExpress.ai"
     body: "Di dasbor Anda, buka Integrasi, pilih Shopify, lalu tempelkan keduanya bersama alamat toko Anda yang berakhiran .myshopify.com."
 ---
 ::
@@ -76,7 +76,7 @@ Izin write_content hanya mencakup konten toko Anda: postingan blog, halaman, kom
 
 ## Langkah 2: Pilih tempat artikel diterbitkan
 
-Toko Shopify bisa memiliki beberapa blog. Jika toko Anda memiliki lebih dari satu, SEOExpress.ai akan menanyakan blog mana yang dipakai untuk menerbitkan saat Anda menghubungkan. Kebanyakan toko memakai blog bawaan “News”, atau membuat blog baru bernama “Panduan” atau “Jurnal”.
+Toko Shopify bisa memiliki beberapa blog. Jika toko Anda memiliki lebih dari satu, PostingExpress.ai akan menanyakan blog mana yang dipakai untuk menerbitkan saat Anda menghubungkan. Kebanyakan toko memakai blog bawaan “News”, atau membuat blog baru bernama “Panduan” atau “Jurnal”.
 
 - Setiap artikel mendapat tanggal di kalender Anda. Di Pengaturan, pilih apakah artikel baru menunggu persetujuan Anda atau terbit sendiri pada tanggalnya.
 - Anda bisa mengedit artikel mana pun sebelum diterbitkan.
@@ -85,7 +85,7 @@ Toko Shopify bisa memiliki beberapa blog. Jika toko Anda memiliki lebih dari sat
 
 ## Langkah 3: Sempurnakan halaman produk dan koleksi
 
-SEOExpress.ai memeriksa halaman-halaman toko Anda dan menuliskan judul, deskripsi meta, dan teks alt gambar yang lebih baik untuk Anda. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke Shopify. Setiap perbaikan disertai langkah-langkah yang menunjukkan di mana harus menempelkannya. Untuk melihat seperti apa daftar itu, buka [contoh laporan SEO dan GEO](/results).
+PostingExpress.ai memeriksa halaman-halaman toko Anda dan menuliskan judul, deskripsi meta, dan teks alt gambar yang lebih baik untuk Anda. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke Shopify. Setiap perbaikan disertai langkah-langkah yang menunjukkan di mana harus menempelkannya. Untuk melihat seperti apa daftar itu, buka [contoh laporan SEO dan GEO](/results).
 
 | Elemen halaman | Contoh yang lemah | Contoh yang lebih baik |
 |---|---|---|
@@ -111,7 +111,7 @@ title: "Daftar periksa Shopify siap AI"
 items:
   - "Tambahkan blok FAQ pada produk-produk unggulan Anda yang menjawab pertanyaan seputar pengiriman, ukuran, dan perawatan."
   - "Jadikan kebijakan pengiriman dan pengembalian Anda halaman publik yang jelas."
-  - "Tempelkan data terstruktur yang ditulis SEOExpress.ai untuk nama toko, lokasi, dan detail kontak Anda."
+  - "Tempelkan data terstruktur yang ditulis PostingExpress.ai untuk nama toko, lokasi, dan detail kontak Anda."
   - "Tulis fakta utama (ukuran, bahan, harga, waktu pengiriman) dalam teks biasa, bukan hanya di dalam gambar."
   - "Jaga agar nama, alamat, dan nomor telepon Anda sama persis di situs Anda dan di Google Business Profile."
   - "Pastikan perayap AI tidak diblokir. Gunakan pemeriksa bot AI gratis."
@@ -215,7 +215,7 @@ Menghapus halaman berarti kehilangan peringkat dan tautan yang sudah diraihnya. 
 
 ## Pertanyaan umum
 
-**Apakah ini akan memperlambat toko saya?** Tidak. SEOExpress.ai tidak menambahkan skrip ke etalase toko Anda. SEOExpress.ai hanya menerbitkan postingan blog, dan perbaikan lainnya Anda tempelkan sendiri.
+**Apakah ini akan memperlambat toko saya?** Tidak. PostingExpress.ai tidak menambahkan skrip ke etalase toko Anda. PostingExpress.ai hanya menerbitkan postingan blog, dan perbaikan lainnya Anda tempelkan sendiri.
 
 **Bisakah saya membatalkan artikel atau perbaikan?** Ya. Artikel yang sudah terbit adalah postingan blog Shopify biasa yang bisa Anda edit, sembunyikan, atau hapus di admin Shopify Anda. Perbaikan adalah teks yang Anda tempelkan sendiri, jadi Anda bisa mengembalikannya dengan cara yang sama.
 

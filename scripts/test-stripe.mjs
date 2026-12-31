@@ -110,7 +110,7 @@ const mailOut = join(mkdtempSync(join(tmpdir(), 'stripe-mail-')), 'bundle.mjs')
 await build({ stdin: { contents: "export { sendTrialStartedEmail } from './server/services/email.service.ts'", resolveDir: process.cwd(), loader: 'ts' }, bundle: true, format: 'esm', platform: 'node', outfile: mailOut, logLevel: 'error' })
 const { sendTrialStartedEmail } = await import(pathToFileURL(mailOut).href)
 const sent = []
-globalThis.useRuntimeConfig = () => ({ resend: { apiKey: 'test-key', from: 'SEOExpress.ai <hello@seoexpress.ai>' }, billingEmail: 'billing@seoexpress.ai' })
+globalThis.useRuntimeConfig = () => ({ resend: { apiKey: 'test-key', from: 'PostingExpress.ai <hello@postingexpress.ai>' }, billingEmail: 'billing@postingexpress.ai' })
 globalThis.debugLog = () => {}
 globalThis.$fetch = async (url, options) => { sent.push({ url, ...options.body }) }
 // The email's sentences go through stIn(language, '…') (server/utils/phrases.ts). Here it knows two sentences of a
@@ -119,23 +119,23 @@ const madeUp = { 'Your 7-day free trial has started': 'Trial <begun>', 'Hi {name
 globalThis.stIn = (language, english, values) => translatePhrase(language === 'xx' ? madeUp : undefined, english, values)
 const trial = {
   to: 'ann@example.com', name: 'Ann <b>', planName: 'Growth', cycle: 'monthly', amount: '$99.00', trialEnds: 'Dec 16, 2026',
-  card: 'Visa ending 4242', dashboardUrl: 'https://www.seoexpress.ai/app', billingUrl: 'https://www.seoexpress.ai/app/billing'
+  card: 'Visa ending 4242', dashboardUrl: 'https://www.postingexpress.ai/app', billingUrl: 'https://www.postingexpress.ai/app/billing'
 }
 
 await sendTrialStartedEmail(undefined, trial)
 let mail = sent.pop()
 assert.equal(mail.url, 'https://api.resend.com/emails')
 assert.deepEqual(mail.to, ['ann@example.com'])
-assert.equal(mail.from, 'SEOExpress.ai Billing <billing@seoexpress.ai>')
-assert.equal(mail.reply_to, 'billing@seoexpress.ai')
+assert.equal(mail.from, 'PostingExpress.ai Billing <billing@postingexpress.ai>')
+assert.equal(mail.reply_to, 'billing@postingexpress.ai')
 assert.equal(mail.subject, 'Your 7-day free trial has started')
 // Both the plain and the HTML version say: signed up, nothing charged, and what is charged by itself when the trial ends.
 for (const body of [mail.text, mail.html]) {
-  assert.match(body, /successfully signed up for the 7-day free trial of the SEOExpress\.ai Growth plan/)
+  assert.match(body, /successfully signed up for the 7-day free trial of the PostingExpress\.ai Growth plan/)
   assert.match(body, /Nothing was charged today/)
   assert.match(body, /When your trial ends on Dec 16, 2026, your card \(Visa ending 4242\) is charged \$99\.00 automatically for the Growth plan, and then every month until you cancel/)
   assert.match(body, /Cancel before Dec 16, 2026/)
-  assert.match(body, /https:\/\/www\.seoexpress\.ai\/app\/billing/)
+  assert.match(body, /https:\/\/www\.postingexpress\.ai\/app\/billing/)
 }
 assert.match(mail.text, /Plan: Growth \(monthly\)/)
 assert.match(mail.text, /First payment: \$99\.00 on Dec 16, 2026/)

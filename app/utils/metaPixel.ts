@@ -29,7 +29,7 @@ function fbqTrack (eventName: string, params: Record<string, unknown>, eventID: 
  * holds when it is sold the separate plans, or for its one plan. A developer's computer never reports a sale.
  */
 export function trackMetaSubscribeNow(account: Account) {
-  if (import.meta.server || import.meta.dev || !once(`seoexpress:meta:subscribe-now:${account.id}`)) return
+  if (import.meta.server || import.meta.dev || !once(`postingexpress:meta:subscribe-now:${account.id}`)) return
   const value = chargeCentsWith(accountFullCents(account), account.billingCycle, account.discount, account.trialEnd) / 100
   const held = account.billingModel === 'modules' ? pickOf(account.modules) : null
   const subscriptionId = held

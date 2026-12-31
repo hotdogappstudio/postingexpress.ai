@@ -1,6 +1,6 @@
 ---
 title: "Wix SEO and GEO guide: set up your blog and SEO on autopilot"
-description: "How to improve Wix SEO and AI visibility: connect your Wix Blog to SEOExpress.ai, set up publishing, and fix titles and descriptions."
+description: "How to improve Wix SEO and AI visibility: connect your Wix Blog to PostingExpress.ai, set up publishing, and fix titles and descriptions."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,12 +11,12 @@ takeaways:
   - "Wix gives you SEO settings for every page. Most gains come from using them: unique titles, descriptions, image alt text and a real blog."
   - "Turn off the default site-name suffix in titles if it wastes space in Google results."
   - "Add your business information and an FAQ section so AI assistants can read your facts."
-  - "SEOExpress.ai publishes articles straight to your Wix Blog once you connect it with an API key, and does not change your design."
+  - "PostingExpress.ai publishes articles straight to your Wix Blog once you connect it with an API key, and does not change your design."
 faq:
   - q: "Does it work with Wix Studio?"
     a: "Yes, as long as the site has the Wix Blog app. Articles are published through Wix's own blog, whichever editor you built the site with."
   - q: "Will my design change?"
-    a: "No. SEOExpress.ai only adds blog posts, with their cover picture. Everything else on your site changes only when you paste a fix in yourself."
+    a: "No. PostingExpress.ai only adds blog posts, with their cover picture. Everything else on your site changes only when you paste a fix in yourself."
   - q: "Can I disconnect?"
     a: "Yes, any time from Integrations in your dashboard, and you can delete the API key in your Wix account. Published articles stay on your site."
   - q: "What do I need before connecting?"
@@ -27,7 +27,7 @@ cta:
   button: "Check my site free"
 ---
 
-Wix has built-in SEO tools for every page. The difference between a Wix site that gets found and one that does not is usually whether those fields are filled in properly and whether the site publishes useful content. This guide covers both the general priorities and how to connect SEOExpress.ai.
+Wix has built-in SEO tools for every page. The difference between a Wix site that gets found and one that does not is usually whether those fields are filled in properly and whether the site publishes useful content. This guide covers both the general priorities and how to connect PostingExpress.ai.
 
 ## Wix SEO at a glance
 
@@ -48,7 +48,7 @@ You need the free Wix Blog app on your site, with at least one post in it (a dra
 
 ## Step 1: Connect your Wix Blog
 
-A [free check of your Wix site](/free-check) needs only its address. Connecting is what lets SEOExpress.ai publish articles to your Wix Blog. You do it once, from Integrations in your dashboard, with an API key from your Wix account. The [Integrations page](/integrations) compares what you get on each platform.
+A [free check of your Wix site](/free-check) needs only its address. Connecting is what lets PostingExpress.ai publish articles to your Wix Blog. You do it once, from Integrations in your dashboard, with an API key from your Wix account. The [Integrations page](/integrations) compares what you get on each platform.
 
 ::process-steps
 ---
@@ -56,12 +56,12 @@ items:
   - title: "Open the API Keys Manager"
     body: "In your Wix account, open the API Keys Manager. Only the account owner can."
   - title: "Generate a key"
-    body: "Generate a key named SEOExpress and give it permission for your site's blog and media."
+    body: "Generate a key named PostingExpress and give it permission for your site's blog and media."
   - title: "Copy the key"
     body: "Copy the key straight away. Wix shows it only once."
   - title: "Find your site ID"
     body: "Open your site's dashboard. The site ID is the long code in the address, right after /dashboard/."
-  - title: "Paste both into SEOExpress.ai"
+  - title: "Paste both into PostingExpress.ai"
     body: "In your dashboard, open Integrations, choose Wix and paste the API key and the site ID."
 ---
 ::
@@ -79,7 +79,7 @@ You can delete the key at any time in the API Keys Manager, and we store it encr
 
 ## Step 3: Apply SEO fixes
 
-SEOExpress.ai checks your pages and writes better titles, descriptions and image alt text for you. Open your to-do list, copy each fix and paste it into your Wix SEO settings. Each one comes with the steps for where to paste it. To see what that list looks like, open the [sample SEO and GEO report](/results).
+PostingExpress.ai checks your pages and writes better titles, descriptions and image alt text for you. Open your to-do list, copy each fix and paste it into your Wix SEO settings. Each one comes with the steps for where to paste it. To see what that list looks like, open the [sample SEO and GEO report](/results).
 
 ::callout{type="tip"}
 Turn off the default "Wix Site" title suffix in SEO settings. It wastes valuable characters in Google results.
@@ -102,7 +102,7 @@ title: "AI-ready Wix checklist"
 items:
   - "Fill in your business info in the Wix dashboard: address, hours and contact details."
   - "Add an FAQ section to your homepage or service pages."
-  - "Paste in the LocalBusiness structured data SEOExpress.ai writes for your site."
+  - "Paste in the LocalBusiness structured data PostingExpress.ai writes for your site."
   - "Show opening hours, prices and services in plain text, not only in images."
   - "Keep your name, address and phone number identical on your site and Google Business Profile."
   - "Check that AI crawlers are not blocked with the free AI crawler checker."
@@ -191,7 +191,7 @@ Wix pages can use readable addresses. A few habits help in any language.
 
 **Does it work with Wix Studio?** Yes, as long as the site has the Wix Blog app. Articles are published through Wix's own blog, whichever editor you built the site with.
 
-**Will my design change?** No. SEOExpress.ai only adds blog posts, with their cover picture. Everything else on your site changes only when you paste a fix in yourself.
+**Will my design change?** No. PostingExpress.ai only adds blog posts, with their cover picture. Everything else on your site changes only when you paste a fix in yourself.
 
 **Can I disconnect?** Yes, any time from Integrations in your dashboard, and you can delete the API key in your Wix account. Published articles stay on your site.
 

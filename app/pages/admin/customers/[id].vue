@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Customer — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Customer — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const route = useRoute()
 const { staff, can } = useStaff()

@@ -24,7 +24,7 @@ export async function generateImage(prompt: string, feature: UsageFeature = 'pic
     // ("512" was refused on every request), so the picture is shrunk to 320 pixels afterwards.
     const ask = (sized: boolean) => loggedFetch('openrouter', 'https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
-      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'HTTP-Referer': 'https://seoexpress.ai', 'X-Title': 'SEOExpress.ai' },
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'HTTP-Referer': 'https://postingexpress.ai', 'X-Title': 'PostingExpress.ai' },
       body: JSON.stringify({
         model: MODELS.articleImage,
         messages: [{ role: 'user', content: prompt }],

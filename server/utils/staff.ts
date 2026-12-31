@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 
-/** A logged-in SEOExpress.ai employee and what their role allows in the admin area. */
+/** A logged-in PostingExpress.ai employee and what their role allows in the admin area. */
 export interface Staff {
   /** The staff account. It is not a customer account, also when the email is the same. */
   id: string

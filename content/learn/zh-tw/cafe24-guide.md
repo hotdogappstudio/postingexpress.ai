@@ -1,33 +1,33 @@
 ---
 title: "Cafe24 SEO 與 GEO 教學：把文章發布到您的商店"
-description: "提升 Cafe24 商店的 SEO 和 AI 能見度：把商店連結到 SEOExpress.ai、選擇要放文章的討論區，並在 Cafe24 找到每一項 SEO 設定。"
+description: "提升 Cafe24 商店的 SEO 和 AI 能見度：把商店連結到 PostingExpress.ai、選擇要放文章的討論區，並在 Cafe24 找到每一項 SEO 設定。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 6
 takeaways:
-  - "Cafe24 商店沒有部落格，因此 SEOExpress.ai 會把每篇文章連同圖片，以貼文的形式發布在您商店的其中一個討論區。"
-  - "不需要貼上任何金鑰。您在 Cafe24 自己的畫面上核准 SEOExpress，然後選擇討論區即可。"
+  - "Cafe24 商店沒有部落格，因此 PostingExpress.ai 會把每篇文章連同圖片，以貼文的形式發布在您商店的其中一個討論區。"
+  - "不需要貼上任何金鑰。您在 Cafe24 自己的畫面上核准 PostingExpress，然後選擇討論區即可。"
   - "Cafe24 把 SEO 設定集中在同一個畫面：標題、描述、robots.txt、llms.txt、Sitemap（網站地圖），以及加到每個頁面的程式碼。"
   - "Cafe24 的 Sitemap 在您開啟之前都是關閉的。請先開啟，再提交給 Google 和 Naver。"
 faq:
-  - q: "SEOExpress.ai 在我的 Cafe24 商店裡看得到什麼？"
+  - q: "PostingExpress.ai 在我的 Cafe24 商店裡看得到什麼？"
     a: "只有商店的基本資料和討論區。它看不到您的訂單、顧客或商品。"
   - q: "我該選哪一個討論區？"
     a: "選一個訪客不必登入就能閱讀的討論區，例如最新消息或雜誌討論區。商品評價、商品問答和私人提問用的討論區不會出現在選項中。之後您可以到主控台的「整合服務」更換討論區。"
   - q: "我的設計會被改掉嗎？"
-    a: "不會。SEOExpress.ai 只會在您選擇的討論區新增貼文。商店裡的其他內容，只有在您自己貼上修正時才會改變。"
+    a: "不會。PostingExpress.ai 只會在您選擇的討論區新增貼文。商店裡的其他內容，只有在您自己貼上修正時才會改變。"
   - q: "可以中斷連結嗎？"
     a: "可以，隨時都可以到主控台的「整合服務」中斷連結，您也可以在 Cafe24 管理後台移除這個應用程式。已發布的貼文會保留在您的商店裡。"
 related: ["shopify-guide", "wordpress-guide", "asian-language-seo", "ai-crawlers-robots-txt"]
 cta:
   text: "免費檢查您的 Cafe24 商店，了解應優先修正的項目。"
   button: "免費檢查我的網站"
-translatedFrom: "38e2abd213a084ed"
+translatedFrom: "2459ccd37deaa3b2"
 ---
 
-韓國許多網路商店都是用 Cafe24 這個開店平台架設的，搜尋引擎和 AI 助理會看的項目，它的管理後台幾乎都有對應的設定。大部分的成效來自兩件事：把 Cafe24 已經提供的 SEO 設定填好，以及在商店裡發布實用的文章。本教學會說明這兩件事，以及如何連結 SEOExpress.ai。
+韓國許多網路商店都是用 Cafe24 這個開店平台架設的，搜尋引擎和 AI 助理會看的項目，它的管理後台幾乎都有對應的設定。大部分的成效來自兩件事：把 Cafe24 已經提供的 SEO 設定填好，以及在商店裡發布實用的文章。本教學會說明這兩件事，以及如何連結 PostingExpress.ai。
 
 ## Cafe24 SEO 一覽
 
@@ -44,28 +44,28 @@ translatedFrom: "38e2abd213a084ed"
 
 ## 開始之前
 
-您需要商店 Cafe24 管理後台的登入帳號，因為 Cafe24 會請您在那裡核准 SEOExpress。您還需要一個放文章的討論區：它必須已啟用、會顯示在商店裡，而且開放所有人閱讀，例如最新消息或雜誌討論區。連結只需要幾分鐘，而且只要做一次。
+您需要商店 Cafe24 管理後台的登入帳號，因為 Cafe24 會請您在那裡核准 PostingExpress。您還需要一個放文章的討論區：它必須已啟用、會顯示在商店裡，而且開放所有人閱讀，例如最新消息或雜誌討論區。連結只需要幾分鐘，而且只要做一次。
 
 ## 步驟 1：連結您的 Cafe24 商店
 
-[免費檢查您的 Cafe24 商店](/free-check)只需要它的網址。連結之後，SEOExpress.ai 才能把文章發布到您的商店。您只要做一次：到主控台的「整合服務」進行連結。[整合服務頁面](/integrations)比較了您在各個平台上能得到的功能。
+[免費檢查您的 Cafe24 商店](/free-check)只需要它的網址。連結之後，PostingExpress.ai 才能把文章發布到您的商店。您只要做一次：到主控台的「整合服務」進行連結。[整合服務頁面](/integrations)比較了您在各個平台上能得到的功能。
 
 ::process-steps
 ---
 items:
   - title: "開啟「整合服務」"
-    body: "在您的 SEOExpress.ai 主控台開啟「整合服務」，選擇 Cafe24。"
+    body: "在您的 PostingExpress.ai 主控台開啟「整合服務」，選擇 Cafe24。"
   - title: "輸入您的商店 ID"
     body: "也就是商店 Cafe24 網址最前面的部分：yourshop.cafe24.com 裡的 yourshop。這裡不能使用您自己的網域。"
   - title: "前往 Cafe24"
-    body: "按下「前往 Cafe24」。Cafe24 會請您登入商店的管理後台，並核准 SEOExpress。"
+    body: "按下「前往 Cafe24」。Cafe24 會請您登入商店的管理後台，並核准 PostingExpress。"
   - title: "選擇討論區"
-    body: "Cafe24 會把您帶回 SEOExpress.ai。選擇要放文章的討論區，然後儲存。"
+    body: "Cafe24 會把您帶回 PostingExpress.ai。選擇要放文章的討論區，然後儲存。"
 ---
 ::
 
 ::callout{type="tip"}
-不需要貼上任何金鑰，而且我們會以加密方式儲存 Cafe24 給我們的金鑰。SEOExpress 只能讀取您商店的基本資料，以及讀寫商店的討論區。
+不需要貼上任何金鑰，而且我們會以加密方式儲存 Cafe24 給我們的金鑰。PostingExpress 只能讀取您商店的基本資料，以及讀寫商店的討論區。
 ::
 
 ## 步驟 2：設定發布方式
@@ -100,7 +100,7 @@ items:
 
 ## 步驟 4：套用 SEO 修正
 
-SEOExpress.ai 會檢查您的頁面，並幫您寫出更好的標題、描述和圖片替代文字。打開您的待辦清單，複製每一項修正，再貼到您的 Cafe24 管理後台。每一項都附有步驟，告訴您該貼在哪裡。想知道這份清單是什麼樣子，請開啟 [SEO 與 GEO 範例報告](/results)。
+PostingExpress.ai 會檢查您的頁面，並幫您寫出更好的標題、描述和圖片替代文字。打開您的待辦清單，複製每一項修正，再貼到您的 Cafe24 管理後台。每一項都附有步驟，告訴您該貼在哪裡。想知道這份清單是什麼樣子，請開啟 [SEO 與 GEO 範例報告](/results)。
 
 大部分的修正都貼在同一個畫面：先到「商店設定 (쇼핑몰 설정)」，再到「基本設定 (기본 설정)」，然後是「搜尋引擎最佳化 (검색엔진 최적화(SEO))」。
 
@@ -126,9 +126,9 @@ AI 助理會回答像「首爾哪裡買手工皂」這樣的問題。它們需�
 ---
 title: "Cafe24 商店的 AI 準備清單"
 items:
-  - "把 SEOExpress.ai 為您的商店寫好的 llms.txt 內容，貼到 Cafe24 自己的 llms.txt 欄位。"
+  - "把 PostingExpress.ai 為您的商店寫好的 llms.txt 內容，貼到 Cafe24 自己的 llms.txt 欄位。"
   - "用免費的 AI 爬蟲檢查工具，確認 AI 爬蟲沒有被封鎖。"
-  - "把 SEOExpress.ai 為您的商店寫好的結構化資料貼上去。"
+  - "把 PostingExpress.ai 為您的商店寫好的結構化資料貼上去。"
   - "價格、運送和退貨規定要用純文字呈現，不要只放在圖片裡。"
   - "商品名稱和描述，要用顧客搜尋時會用的說法來寫。"
   - "發布文章時，每一篇都回答一個顧客真正會問的問題。"
@@ -148,9 +148,9 @@ items:
 
 ## 常見問題
 
-**SEOExpress.ai 在我的 Cafe24 商店裡看得到什麼**？只有商店的基本資料和討論區。它看不到您的訂單、顧客或商品。
+**PostingExpress.ai 在我的 Cafe24 商店裡看得到什麼**？只有商店的基本資料和討論區。它看不到您的訂單、顧客或商品。
 
-**我的設計會被改掉嗎**？不會。SEOExpress.ai 只會在您選擇的討論區新增貼文。商店裡的其他內容，只有在您自己貼上修正時才會改變。
+**我的設計會被改掉嗎**？不會。PostingExpress.ai 只會在您選擇的討論區新增貼文。商店裡的其他內容，只有在您自己貼上修正時才會改變。
 
 **可以中斷連結嗎**？可以，隨時都可以到主控台的「整合服務」中斷連結，您也可以在 Cafe24 管理後台移除這個應用程式。已發布的貼文會保留在您的商店裡。
 

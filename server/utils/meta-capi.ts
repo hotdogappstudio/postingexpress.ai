@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
 import type { H3Event } from 'h3'
-import { META_PIXEL_ID } from '../../shared/utils/meta'
 
 /**
  * Meta Conversions API (server-side events). Complements the browser Pixel so ad blockers and ITP
  * do not drop every conversion. When the same event_id is also sent from fbq(), Meta keeps one.
- * No access token configured: does nothing (local / until the owner adds NUXT_META_CAPI_ACCESS_TOKEN).
+ * No access token or no Pixel configured: does nothing (local / until the owner adds NUXT_META_CAPI_ACCESS_TOKEN and
+ * NUXT_PUBLIC_TRACKING_META_PIXEL_ID).
  */
 
 const GRAPH_VERSION = 'v21.0'
@@ -60,7 +60,8 @@ export async function sendMetaConversion (
   // Every event here is a payment. One made with Stripe's test key (a rehearsal) is not a sale: Meta is told nothing.
   if (stripeEnabled() && !stripeLivemode()) return
 
-  const pixelId = String(config.metaCapi?.pixelId || META_PIXEL_ID)
+  const pixelId = String(config.metaCapi?.pixelId || config.public.tracking.metaPixelId || '')
+  if (!pixelId) return
   const testCode = String(config.metaCapi?.testEventCode || '')
   const em = hashEmail(opts.email)
   const external_id = opts.externalId ? [sha256(opts.externalId)] : undefined

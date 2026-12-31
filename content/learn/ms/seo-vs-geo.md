@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "Lihat tahap anda dalam kedua-duanya: tampal pautan anda dan dapatkan semakan percuma untuk SEO dan keterlihatan AI anda."
   button: "Semak SEO dan GEO saya percuma"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO dan GEO ialah dua cara untuk ditemui. **SEO (pengoptimuman enjin carian)** membantu halaman anda mendapat kedudukan dalam hasil carian seperti Google dan Bing. **GEO (pengoptimuman enjin generatif)** membantu perniagaan anda disebut dan dipetik dalam jawapan yang ditulis oleh pembantu AI seperti ChatGPT, Gemini dan AI Overviews daripada Google, Perplexity, Microsoft Copilot dan Claude.
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "Khusus GEO (jawapan yang mudah dipetik, schema, akses perangkak AI, penjejakan)"
     value: 20
-source: "Cadangan editorial SEOExpress.ai, bukan data yang diukur."
+source: "Cadangan editorial PostingExpress.ai, bukan data yang diukur."
 ---
 ::
 

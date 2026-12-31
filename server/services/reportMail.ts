@@ -103,12 +103,12 @@ const settingsLink = () => {
 export function reportFooter(reader: ReportReader): { text: string; html: string } {
   const lang = reader.language
   if (reader.addedBy && reader.stopUrl) {
-    const line = stIn(lang, 'You get these emails because {email} added your address to the reports of their SEOExpress.ai account.', { email: reader.addedBy })
+    const line = stIn(lang, 'You get these emails because {email} added your address to the reports of their PostingExpress.ai account.', { email: reader.addedBy })
     const stop = stIn(lang, 'Stop these emails')
     return { text: `${line} ${stop}: ${reader.stopUrl}`, html: `${escapeHtml(line)} <a href="${escapeHtml(reader.stopUrl)}" style="color:#6c47ff">${escapeHtml(stop)}</a>` }
   }
   if (reader.addedBy) {
-    const line = stIn(lang, 'You get these emails because {email} added your address to the reports of their SEOExpress.ai account. To stop them, ask {email} to remove it.', { email: reader.addedBy })
+    const line = stIn(lang, 'You get these emails because {email} added your address to the reports of their PostingExpress.ai account. To stop them, ask {email} to remove it.', { email: reader.addedBy })
     return { text: line, html: escapeHtml(line) }
   }
   const link = settingsLink()

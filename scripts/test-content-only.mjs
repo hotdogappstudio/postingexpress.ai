@@ -166,7 +166,7 @@ test('the Content page works from the reading, and asks for no scan while there 
 })
 
 test('Home says where the reading stands, and opens the setup guide for a trial with AI Content alone', () => {
-  const home = 'app/pages/app/index.vue'
+  const home = 'app/components/dash/SeoHome.vue'
   must(home, 'const reading = computed(() => contentReading.stateOf(articleMonth.value?.reading))')
   must(home, `<DashContentReading v-if="reading && reading.status !== 'ready'" class="mt-4" :reading="reading" :can-edit="can('content.publish')" />`)
   must(home, "const firstContentSetup = computed(() => account.value?.status === 'trialing' && noScan.value && !noContent.value && !!selected.value")
@@ -281,7 +281,7 @@ test('the locked Google Search page asks Google for nothing', () => {
   must('app/pages/app/seo.vue', 'useSiteScan({ full: true, off: !!lock.value })')
   must('app/composables/useSearchTraffic.ts', '...(opts.off ? { immediate: false, watch: false as const } : {}),')
   // Every other page asks as before: only the locked page hands `off` over.
-  for (const file of ['app/pages/app/index.vue', 'app/pages/app/reports.vue', 'app/pages/app/apps.vue', 'app/pages/app/traffic.vue', 'app/components/dash/setup/GoogleStep.vue']) {
+  for (const file of ['app/components/dash/SeoHome.vue', 'app/pages/app/reports.vue', 'app/pages/app/apps.vue', 'app/pages/app/traffic.vue', 'app/components/dash/setup/GoogleStep.vue']) {
     assert.ok(!/useSearchTraffic\([^)]*off/.test(read(file)), file)
   }
 })

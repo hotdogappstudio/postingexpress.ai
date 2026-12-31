@@ -6,7 +6,7 @@
 // Nothing is removed before the owner of the account was emailed, 14 days ahead: the page says so, and shows for
 // each account when that email went out. The emails are sent by the job, never from this page.
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Data removal — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Data removal — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { data, status: state, error } = useLazyFetch<{ board: AdminDataRemovalBoard }>('/api/admin/subscriptions/data-removal')
 const board = computed(() => data.value?.board ?? null)
@@ -23,7 +23,7 @@ const warningNote = (r: AdminDataRemovalRow, on: boolean, warningDays: number) =
   !r.warn ? `goes out ${warningDays} days before` : on ? 'goes out with the next run of the job' : 'would go out now: not sent while switched off'
 
 const LEVELS: Record<AdminDataRemovalBoard['level'], string> = {
-  work: 'Websites, reports, articles with their pictures, content readings, Brand DNA and keywords, social posts, every connection with its keys, and the team. The login stays, so the person can sign in and start again. The plan, the billing history and everything the books need stay.',
+  work: 'Websites, reports, articles with their pictures, content readings, Brand DNA and keywords, brands, social posts, every connection with its keys, and the team. The login stays, so the person can sign in and start again. The plan, the billing history and everything the books need stay.',
   all: 'Everything the account made, and what says who the person is: the name, the email address and password of the login, the business name, the account picture. The plan, the billing history and everything the books need stay, tied to a login that names nobody.'
 }
 const HELD: Record<string, { label: string; says: string }> = {

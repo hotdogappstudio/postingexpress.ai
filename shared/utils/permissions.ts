@@ -1,4 +1,5 @@
 import { phrase } from './phrases'
+import { SEO_FEATURES_LIVE } from './seoFeatures'
 
 /**
  * What a team member may do. Everyone on the account can look at the dashboard, reports and scans.
@@ -55,6 +56,7 @@ const EVERY_PERMISSION_GROUP = [
   {
     id: 'settings', label: phrase('Settings'), blurb: phrase('Account-wide choices'),
     items: [
+      { id: 'brands.edit', label: phrase('Add, edit and archive brands') },
       { id: 'settings.edit', label: phrase('Edit business profile and preferences') },
       { id: 'autopilot.toggle', label: phrase('Turn Autopilot on or off') },
       { id: 'activity.view', label: phrase('See the activity log') }
@@ -71,7 +73,13 @@ export type Permission = (typeof EVERY_PERMISSION_GROUP)[number]['items'][number
  * the type, in the role presets and in what is saved for a member.
  * Take an entry out of this list when its feature is released: its tick box then comes back by itself.
  */
-export const UNUSED_PERMISSIONS: readonly Permission[] = ['ads.launch', 'pr.send', 'reports.export', 'reports.schedule']
+export const UNUSED_PERMISSIONS: readonly Permission[] = [
+  'ads.launch', 'pr.send', 'reports.export', 'reports.schedule',
+  // Powers over the switched-off SEO parts (see seoFeatures.ts). What a member already has saved is kept.
+  ...(SEO_FEATURES_LIVE
+    ? []
+    : ['sites.add', 'sites.remove', 'sites.scan', 'fixes.mark', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'local.reply', 'autopilot.toggle'] as const)
+]
 export const permissionInUse = (p: Permission): boolean => !UNUSED_PERMISSIONS.includes(p)
 
 const shownItems = (items: readonly { id: Permission; label: string }[]) =>
@@ -99,7 +107,7 @@ export const ROLES: Record<RoleId, { label: string; blurb: string; permissions: 
   manager: {
     label: phrase('Manager'), blurb: phrase('Runs the marketing day to day. No payment or plan changes.'),
     permissions: [
-      'billing.view', 'sites.add', 'sites.scan', 'fixes.mark', 'integrations.connect', 'integrations.disconnect',
+      'billing.view', 'brands.edit', 'sites.add', 'sites.scan', 'fixes.mark', 'integrations.connect', 'integrations.disconnect',
       'content.publish', 'social.post', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'autopilot.toggle', 'activity.view'
     ]
   },

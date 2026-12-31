@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: tx('Reset your password — SEOExpress.ai'),
-  description: tx('Forgot your SEOExpress.ai password? Enter your email and we will send you a link to set a new one.')
+  title: tx('Reset your password — PostingExpress.ai'),
+  description: tx('Forgot your PostingExpress.ai password? Enter your email and we will send you a link to set a new one.')
 })
 
 const email = ref('')

@@ -5,9 +5,10 @@ alwaysApply: true
 
 # Locked: third-party login (Google, Facebook, LINE)
 
-These three logins work on localhost and on https://www.seoexpress.ai. Changing them forces the owner to
-re-configure Google Cloud, Facebook, LINE and Vercel again. **Do not edit, rename, move, refactor or "clean up"
-these files**, even for unrelated tasks, unless the user clearly says they want the login changed:
+This login code came finished from SEOExpress.ai, where it works. In this project its keys are not filled in yet
+(31 December 2026), so the buttons do not work here until this product has login apps of its own. Never use
+SEOExpress's. **Do not edit, rename, move, refactor or "clean up" these files**, even for unrelated tasks, unless the
+user clearly says they want the login changed:
 
 - `server/utils/social-login.ts` (Facebook, LINE, Naver and LinkedIn OAuth; LinkedIn is built but its button is hidden)
 - `server/utils/google-login.ts`
@@ -15,8 +16,9 @@ these files**, even for unrelated tasks, unless the user clearly says they want 
 - `server/api/auth/google/callback.get.ts` and `server/api/auth/[provider]/callback.get.ts` (callback routes)
 - `app/utils/auth.ts` (provider list and messages)
 
-The callback addresses are registered with each provider, so they must never change:
-`https://www.seoexpress.ai/api/auth/<google|facebook|line|naver|linkedin>/callback`
+The callback addresses are registered with each provider, so the path must never change. The code puts this website's
+own address in front of it:
+`https://<this website>/api/auth/<google|facebook|line|naver|linkedin>/callback`
 
 ## Also
 - Do not rename or remove the `*LoginClient*` settings in `nuxt.config.ts` or the `NUXT_*_LOGIN_CLIENT_*` variables.

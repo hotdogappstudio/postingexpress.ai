@@ -24,9 +24,9 @@ faq:
     a: "Pencarian web Yahoo! Japan sudah bertahun-tahun memakai teknologi pencarian Google, jadi SEO Google yang baik dalam bahasa Jepang juga berlaku di sana, meskipun Yahoo! Japan punya layanan dan fitur lokalnya sendiri."
 related: ["what-is-geo", "how-ai-assistants-choose-who-to-recommend", "schema-markup-guide", "measure-ai-visibility"]
 cta:
-  text: "SEOExpress.ai menulis dalam 12+ bahasa Asia. Lihat bagaimana situs Anda tampil di mata Google dan asisten AI di pasar Anda."
+  text: "PostingExpress.ai menulis dalam 12+ bahasa Asia. Lihat bagaimana situs Anda tampil di mata Google dan asisten AI di pasar Anda."
   button: "Periksa situs saya gratis"
-translatedFrom: "92068581cf61470b"
+translatedFrom: "cad86838d200c935"
 ---
 
 Jika pelanggan Anda berada di Hong Kong, Taiwan, Jepang, Korea, Thailand, Vietnam, Singapura, atau Tiongkok daratan, satu situs web berbahasa Inggris saja tidak akan menjangkau sebagian besar dari mereka. Orang mencari dan bertanya kepada asisten AI dalam bahasa mereka sendiri, dengan kata-kata mereka sendiri, di platform yang berbeda dari satu pasar ke pasar lain. Panduan ini membahas apa saja yang berubah dan apa yang perlu Anda lakukan.
@@ -164,7 +164,7 @@ Anda tidak perlu semuanya sekaligus. Mulailah dari tempat pelanggan Anda sudah b
 | **Draf mesin plus suntingan penutur asli** | Bagus jika editornya mengenal pasar | Rendah hingga sedang | Cepat | Sebagian besar halaman usaha kecil |
 | **Ditulis penutur asli berdasarkan riset lokal** | Terbaik | Paling tinggi | Paling lambat | Beranda, produk unggulan, panduan andalan |
 
-Perpaduan yang masuk akal untuk usaha kecil: tulisan penutur asli untuk lima halaman yang paling menghasilkan, dan draf mesin plus suntingan penutur asli untuk sisanya. SEOExpress.ai menulis setiap artikel langsung dalam bahasa itu sendiri, bukan sebagai terjemahan dari draf bahasa Inggris: baca [contoh artikel dalam setiap bahasa](/languages) dan nilailah sendiri.
+Perpaduan yang masuk akal untuk usaha kecil: tulisan penutur asli untuk lima halaman yang paling menghasilkan, dan draf mesin plus suntingan penutur asli untuk sisanya. PostingExpress.ai menulis setiap artikel langsung dalam bahasa itu sendiri, bukan sebagai terjemahan dari draf bahasa Inggris: baca [contoh artikel dalam setiap bahasa](/languages) dan nilailah sendiri.
 
 ## Judul dalam bahasa Tionghoa, Jepang, dan Korea
 

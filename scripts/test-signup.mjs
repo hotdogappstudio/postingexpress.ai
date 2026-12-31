@@ -180,15 +180,15 @@ const UA = {
 for (const name of ['instagramAndroid', 'instagramIphone', 'instagramOldIphone', 'facebookIpad', 'kakaoIphone', 'naverIphone']) assert.equal(isInAppBrowser(UA[name]), true, name)
 for (const name of ['chromeAndroid', 'safariIphone', 'chromeDesktop']) assert.equal(isInAppBrowser(UA[name]), false, name)
 
-const resume = `https://www.seoexpress.ai/scan?site=shop.example&utm_source=ig&${CONTINUE_LOGIN_PARAM}=google`
+const resume = `https://www.postingexpress.ai/scan?site=shop.example&utm_source=ig&${CONTINUE_LOGIN_PARAM}=google`
 // Android: Chrome is asked to open the page; when Chrome is missing the in-app browser loads the page itself.
 assert.equal(
   externalBrowserLink(resume, UA.instagramAndroid),
-  `intent://www.seoexpress.ai/scan?site=shop.example&utm_source=ig&continue=google#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(resume)};end`
+  `intent://www.postingexpress.ai/scan?site=shop.example&utm_source=ig&continue=google#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(resume)};end`
 )
 // iPhone and iPad with iOS 17 or newer: Safari is asked to open the page.
-assert.equal(externalBrowserLink(resume, UA.instagramIphone), 'x-safari-https://www.seoexpress.ai/scan?site=shop.example&utm_source=ig&continue=google')
-assert.match(externalBrowserLink(resume, UA.facebookIpad), /^x-safari-https:\/\/www\.seoexpress\.ai\/scan\?/)
+assert.equal(externalBrowserLink(resume, UA.instagramIphone), 'x-safari-https://www.postingexpress.ai/scan?site=shop.example&utm_source=ig&continue=google')
+assert.match(externalBrowserLink(resume, UA.facebookIpad), /^x-safari-https:\/\/www\.postingexpress\.ai\/scan\?/)
 // An older iPhone has no such address, and neither has a page that is not https: the note says how to do it by hand.
 assert.equal(externalBrowserLink(resume, UA.instagramOldIphone), null)
 assert.equal(externalBrowserLink('http://localhost:3000/scan?site=shop.example', UA.instagramAndroid), null)
@@ -230,7 +230,7 @@ assert.deepEqual(domainProblem('MyShop2026'), { reason: 'ending', example: 'mysh
 assert.deepEqual(domainProblem('담담몰'), { reason: 'ending', example: '담담몰.com' })
 // Not a plain name: the form falls back on its usual example.
 assert.deepEqual(domainProblem('my_shop!'), { reason: 'ending', example: '' })
-for (const page of ['app/pages/index.vue', 'app/pages/free-check.vue', 'app/pages/results.vue']) {
+for (const page of ['app/pages/free-check.vue', 'app/pages/results.vue']) {
   const source = readFileSync(page, 'utf8')
   assert.match(source, /error\.value = websiteFormError\(domain\.value\)/, page)
   // Every website box: no capital first letter and no autocorrect from the phone.

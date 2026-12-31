@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai 凭网址就能检查 MakeShop 店铺，并告诉你每项修复该放在 MakeShop 后台的哪个位置。"
+  - "PostingExpress.ai 凭网址就能检查 MakeShop 店铺，并告诉你每项修复该放在 MakeShop 后台的哪个位置。"
   - "MakeShop 没有博客。店铺的公告很适合用来放文章：每篇都有自己的网页和网址。"
   - "MakeShop 没有向其他服务开放代你发布文章的方式，所以需要你自己把每篇写好的文章粘贴进去。"
   - "站点地图在后台有开关。robots.txt 和 llms.txt 没有，但你可以为它们各建一个页面。"
 faq:
   - q: "这份指南讲的是日本的 MakeShop，还是韩国的 MakeShop？"
     a: "日本的：用 makeshop.jp 搭建的店铺。韩国 MakeShop（makeshop.co.kr）是另一家公司的系统，有单独的指南。"
-  - q: "为什么 SEOExpress.ai 不能替我发布到 MakeShop？"
+  - q: "为什么 PostingExpress.ai 不能替我发布到 MakeShop？"
     a: "MakeShop 没有向其他服务开放往店铺里添加文章的方式。其他功能都可以正常使用：检查、修复和文章，文章由你自己粘贴进去。"
   - q: "我的店铺还在用基础模式。这份指南适用吗？"
     a: "检查、文章和 SEO 设置页面都适用。改动设计的步骤只适用于创作者模式。MakeShop 将于 2027 年 3 月 31 日停用基础模式，所以请先安排好迁移。"
@@ -24,10 +24,10 @@ related: ["makeshop-korea-guide", "any-website-guide", "asian-language-seo", "ai
 cta:
   text: "免费检查你的 MakeShop 店铺，看看该先修复什么。"
   button: "免费检查我的网站"
-translatedFrom: "846f56a033e30af3"
+translatedFrom: "063a43d8ff5ef8eb"
 ---
 
-MakeShop 是日本许多网店使用的开店平台。本指南适用于用 makeshop.jp 搭建的店铺，讲的是怎样把 SEOExpress.ai 用在你的店铺上：检查、文章（需要你自己粘贴到店铺的公告里）和修复，每项修复都会告诉你它在 MakeShop 后台的位置。如果你的店铺在韩国，请阅读[韩国 MakeShop 指南](/learn/makeshop-korea-guide)。
+MakeShop 是日本许多网店使用的开店平台。本指南适用于用 makeshop.jp 搭建的店铺，讲的是怎样把 PostingExpress.ai 用在你的店铺上：检查、文章（需要你自己粘贴到店铺的公告里）和修复，每项修复都会告诉你它在 MakeShop 后台的位置。如果你的店铺在韩国，请阅读[韩国 MakeShop 指南](/learn/makeshop-korea-guide)。
 
 ## 日本 MakeShop 上现在能用的功能
 
@@ -78,11 +78,11 @@ items:
 在创作者模式下，你的所有公告都列在 `/view/news/list`。请在店铺的菜单或页脚中添加指向这个网页的链接，让访客和搜索引擎都能找到你的文章。
 ::
 
-回到 SEOExpress.ai，在这篇文章的页面上打开“我已粘贴到我的网站”开关。之后这篇文章在你的列表里就会标记为已发布。
+回到 PostingExpress.ai，在这篇文章的页面上打开“我已粘贴到我的网站”开关。之后这篇文章在你的列表里就会标记为已发布。
 
 ## 第 4 步：应用 SEO 修复
 
-SEOExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本，还有 robots.txt 规则、llms.txt 和结构化数据。打开待办清单，把每项修复内容复制下来，粘贴到你的 MakeShop 后台。每一项都附有步骤，告诉你该粘贴到哪里。
+PostingExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本，还有 robots.txt 规则、llms.txt 和结构化数据。打开待办清单，把每项修复内容复制下来，粘贴到你的 MakeShop 后台。每一项都附有步骤，告诉你该粘贴到哪里。
 
 大多数修复都从同一个菜单开始：先进入“店铺搭建”（ショップ構築），再进入“设置”（設定），然后进入“SEO、社交媒体与营销”（SEO・SNS・マーケティング）。
 
@@ -119,7 +119,7 @@ items:
 
 ## 常见问题
 
-**为什么 SEOExpress.ai 不能替我发布到 MakeShop**？MakeShop 没有向其他服务开放往店铺里添加文章的方式。其他功能都可以正常使用：检查、修复和文章，文章由你自己粘贴进去。
+**为什么 PostingExpress.ai 不能替我发布到 MakeShop**？MakeShop 没有向其他服务开放往店铺里添加文章的方式。其他功能都可以正常使用：检查、修复和文章，文章由你自己粘贴进去。
 
 **我的店铺还在用基础模式。这份指南适用吗**？检查、文章和 SEO 设置页面都适用。改动设计的步骤只适用于创作者模式。MakeShop 将于 2027 年 3 月 31 日停用基础模式，所以请先安排好迁移。
 

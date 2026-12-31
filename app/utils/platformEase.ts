@@ -43,7 +43,7 @@ export const platformEase: PlatformEase[] = [
       { store: phrase('Turn on automatic discounts'), ours: phrase('Turn on autopilot, and it keeps running'), time: phrase('1 click') }
     ],
     firstSteps: [
-      { title: phrase('Connect your blog'), body: phrase('In Shopify, create a small app for SEOExpress.ai and paste its client ID and secret into your dashboard. We show you every step.'), like: phrase('Like setting up a Shopify app') },
+      { title: phrase('Connect your blog'), body: phrase('In Shopify, create a small app for PostingExpress.ai and paste its client ID and secret into your dashboard. We show you every step.'), like: phrase('Like setting up a Shopify app') },
       { title: phrase('Review your plan'), body: phrase('See the articles and fixes we suggest for your store, in plain words.'), like: phrase('Like checking a new order') },
       { title: phrase('Approve your first article'), body: phrase('Read it, change anything you like, then publish to your Shopify blog.'), like: phrase('Like adding a product') },
       { title: phrase('Switch on autopilot'), body: phrase('New articles and fixes keep coming every week. You just read the morning report.'), like: phrase('Like turning on a discount') }
@@ -95,7 +95,7 @@ export const platformEase: PlatformEase[] = [
     menuLike: { Overview: phrase('Dashboard'), Articles: phrase('Posts'), 'Google ranking': phrase('Site stats'), 'AI mentions': phrase('Site stats'), Backlinks: phrase('Links'), 'To-do list': phrase('Yoast checks'), Settings: phrase('Settings') }
   },
   // Cafe24 (Korea) is not like the others: a Cafe24 shop has no blog and there is no key to paste. The owner approves
-  // SEOExpress on Cafe24's own screen, then chooses the board of the shop that articles are published to
+  // PostingExpress on Cafe24's own screen, then chooses the board of the shop that articles are published to
   // (content/learn/cafe24-guide.md). Cafe24's admin is in Korean: Home is 홈, Boards is 게시판, Statistics is 통계,
   // Promotions is 프로모션.
   {
@@ -106,14 +106,14 @@ export const platformEase: PlatformEase[] = [
     soon: !BLOG_PLATFORM_LIVE.cafe24,
     beta: isBeta('cafe24'),
     tasks: [
-      { store: phrase('Add an app from the Cafe24 Store'), ours: phrase('Approve SEOExpress on Cafe24\'s own screen, with no key to paste'), time: phrase('5 min') },
+      { store: phrase('Add an app from the Cafe24 Store'), ours: phrase('Approve PostingExpress on Cafe24\'s own screen, with no key to paste'), time: phrase('5 min') },
       { store: phrase('Add a product and write its description'), ours: phrase('Approve or edit the AI-generated article and sync it to your website'), time: phrase('2 min') },
       { store: phrase('Fill in your shop\'s SEO settings'), ours: phrase('Tick off your to-do list, many fixes are ready to paste'), time: phrase('5 min') },
       { store: phrase('Check today\'s orders and sales'), ours: phrase('Check today\'s visitors from Google and AI'), time: phrase('30 sec') },
       { store: phrase('Schedule a promotion'), ours: phrase('Turn on autopilot, and it keeps running'), time: phrase('1 click') }
     ],
     firstSteps: [
-      { title: phrase('Connect your shop'), body: phrase('In your dashboard, type your Cafe24 shop ID and approve SEOExpress on Cafe24\'s own screen. There is no key to paste. Then choose the board your articles go in.'), like: phrase('Like adding an app from the Cafe24 Store') },
+      { title: phrase('Connect your shop'), body: phrase('In your dashboard, type your Cafe24 shop ID and approve PostingExpress on Cafe24\'s own screen. There is no key to paste. Then choose the board your articles go in.'), like: phrase('Like adding an app from the Cafe24 Store') },
       { title: phrase('Review your plan'), body: phrase('See the articles and fixes we suggest for your store, in plain words.'), like: phrase('Like checking a new order') },
       { title: phrase('Approve your first article'), body: phrase('Read it, change anything you like, then publish it to a board in your Cafe24 shop.'), like: phrase('Like adding a product') },
       { title: phrase('Switch on autopilot'), body: phrase('New articles and fixes keep coming every week. You just read the morning report.'), like: phrase('Like scheduling a promotion') }

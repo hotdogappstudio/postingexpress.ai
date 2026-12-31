@@ -16,7 +16,7 @@ import { UI_LANGUAGE_DEFAULT, liveUiLanguages, pathInLanguage, uiLanguage, type 
 /** What is needed of a language here: its code in the address and its name for search engines. */
 type LinkLanguage = Pick<UiLanguage, 'code' | 'tag'>
 
-/** The full address of a public page in a language: "https://www.seoexpress.ai/jp/pricing". The home page has no slash at the end. */
+/** The full address of a public page in a language: "https://www.postingexpress.ai/jp/pricing". The home page has no slash at the end. */
 export function pageAddress(site: string, path: string, code: UiLanguageCode = UI_LANGUAGE_DEFAULT): string {
   const local = pathInLanguage(path, code)
   return `${site}${local === '/' ? '' : local}`

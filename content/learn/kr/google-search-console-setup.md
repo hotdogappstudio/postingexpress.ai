@@ -11,7 +11,7 @@ takeaways:
   - "Google Search Console은 사람들이 어떤 검색을 통해 내 웹사이트에 들어오는지 보여 주는 Google의 무료 도구입니다. 설정하는 데는 15분 정도 걸립니다."
   - "총 4단계입니다. 웹사이트를 추가하고, 웹사이트가 내 것임을 증명하고, 사이트맵을 제출하고, 가장 중요한 페이지의 색인 생성을 Google에 요청합니다."
   - "Shopify와 Wix에서는 사이트맵이 /sitemap.xml에 있습니다. WordPress에서는 /wp-sitemap.xml에 있고, SEO 플러그인이 사이트맵을 만드는 경우에는 /sitemap_index.xml에 있습니다."
-  - "Search Console을 SEOExpress.ai에 연결하기 전에 이 설정을 먼저 마치고, 연결할 때는 같은 Google 계정으로 로그인하세요. 그래야 저희가 실제 Google 수치를 읽을 수 있습니다."
+  - "Search Console을 PostingExpress.ai에 연결하기 전에 이 설정을 먼저 마치고, 연결할 때는 같은 Google 계정으로 로그인하세요. 그래야 저희가 실제 Google 수치를 읽을 수 있습니다."
 faq:
   - q: "Google Search Console은 무료인가요?"
     a: "네. 어떤 웹사이트든 무료로 쓸 수 있으며, Google 계정만 있으면 됩니다."
@@ -20,19 +20,19 @@ faq:
   - q: "수치는 언제부터 볼 수 있나요?"
     a: "Google에 따르면 웹사이트를 추가하고 며칠이 지나면 데이터가 나타나기 시작합니다. 방문자가 적은 새 웹사이트는 처음에는 수치가 거의 보이지 않을 수 있습니다."
   - q: "도메인 속성과 URL 접두어 속성 중 어떤 것을 골라야 하나요?"
-    a: "어느 쪽이든 SEOExpress.ai에서 쓸 수 있습니다. Shopify, Wix, WordPress에서는 URL 접두어 속성이 소유권을 확인하기 더 쉽습니다. 도메인 속성은 주소의 모든 버전을 포함하지만, 도메인을 구입한 업체에서 레코드를 추가해야 합니다."
+    a: "어느 쪽이든 PostingExpress.ai에서 쓸 수 있습니다. Shopify, Wix, WordPress에서는 URL 접두어 속성이 소유권을 확인하기 더 쉽습니다. 도메인 속성은 주소의 모든 버전을 포함하지만, 도메인을 구입한 업체에서 레코드를 추가해야 합니다."
   - q: "내 사이트맵은 어디에 있나요?"
     a: "Shopify와 Wix에서는 웹사이트 주소 끝에 /sitemap.xml을 붙이세요. WordPress에서는 /wp-sitemap.xml을 열어 보고, Yoast SEO나 Rank Math를 쓴다면 /sitemap_index.xml을 열어 보세요."
-  - q: "SEOExpress.ai는 내 Search Console로 무엇을 하나요?"
+  - q: "PostingExpress.ai는 내 Search Console로 무엇을 하나요?"
     a: "수치를 읽기만 합니다. 클릭수와 노출수, 그리고 그 바탕이 된 검색어와 페이지를 읽습니다. Search Console에서 아무것도 바꾸지 않습니다."
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
   text: "지금 Google이 내 웹사이트에서 무엇을 보고 있는지 궁금하신가요? 링크를 붙여 넣고 무료 점검을 받아 보세요."
   button: "내 사이트 무료 점검"
-translatedFrom: "2b8a56e948aa3b98"
+translatedFrom: "3d81ed17df11b69b"
 ---
 
-**Google Search Console**은 웹사이트 소유자를 위한 Google의 무료 도구입니다. 사람들이 어떤 검색을 통해 내 웹사이트에 들어오는지, 내 페이지가 Google에 얼마나 자주 나타나는지, Google이 읽는 데 문제가 있는 페이지는 없는지 보여 줍니다. 이 가이드는 아무것도 없는 상태에서 시작해 4단계 만에 설정을 마치도록 안내하고, 이어서 SEOExpress.ai에 연결하는 방법을 알려 드립니다.
+**Google Search Console**은 웹사이트 소유자를 위한 Google의 무료 도구입니다. 사람들이 어떤 검색을 통해 내 웹사이트에 들어오는지, 내 페이지가 Google에 얼마나 자주 나타나는지, Google이 읽는 데 문제가 있는 페이지는 없는지 보여 줍니다. 이 가이드는 아무것도 없는 상태에서 시작해 4단계 만에 설정을 마치도록 안내하고, 이어서 PostingExpress.ai에 연결하는 방법을 알려 드립니다.
 
 대시보드에서 “Google Search Console을 이미 설정하셨나요?”라는 질문을 보셨다면 이 페이지를 따라 하시면 됩니다. 마지막 단계까지 오면 대시보드로 돌아가 ‘연결’을 누르세요.
 
@@ -76,7 +76,7 @@ items:
 | **소유권 확인 방법** | 웹사이트에 코드 한 줄을 넣는 방법을 비롯해 여러 가지 | 도메인을 구입한 업체에 레코드를 추가하는 방법뿐 |
 | **이런 분께 적합** | 빠른 방법을 원하는 Shopify, Wix, WordPress 사용자 | 도메인 설정을 바꿀 수 있는 소유자 |
 
-두 유형 모두 SEOExpress.ai에서 쓸 수 있습니다. 잘 모르겠다면 ‘URL 접두어’를 선택하고, 홈페이지를 열었을 때 브라우저에 보이는 주소를 그대로 입력하세요.
+두 유형 모두 PostingExpress.ai에서 쓸 수 있습니다. 잘 모르겠다면 ‘URL 접두어’를 선택하고, 홈페이지를 열었을 때 브라우저에 보이는 주소를 그대로 입력하세요.
 
 ## 2단계: 웹사이트가 내 것임을 증명하기
 
@@ -174,17 +174,17 @@ items:
 
 중요한 페이지를 새로 게시하거나 페이지를 크게 바꿀 때마다 같은 과정을 반복하세요.
 
-## 5단계: Search Console을 SEOExpress.ai에 연결하기
+## 5단계: Search Console을 PostingExpress.ai에 연결하기
 
 이제 대시보드가 읽을 수 있는 데이터가 생겼습니다.
 
-1. SEOExpress.ai 대시보드의 설정 단계에서 **Search Console 연결**을 누르거나, 연동 페이지에서 **연결**을 누르세요.
+1. PostingExpress.ai 대시보드의 설정 단계에서 **Search Console 연결**을 누르거나, 연동 페이지에서 **연결**을 누르세요.
 2. 1단계에서 사용한 것과 같은 Google 계정을 선택하세요.
 3. Google의 권한 화면에서 Search Console 체크박스를 선택된 상태로 두고 **계속**을 누르세요.
 
 저희는 수치를 읽기만 합니다. Search Console에서 아무것도 바꾸지 않습니다. 저희가 어떤 정보를 수집하는지 알고 싶으시면 [여기를 클릭하세요](/privacy).
 
-**속성이 다른 Google 계정에 있나요?** 속성을 소유한 계정으로 Search Console을 열고 **설정**, **사용자 및 권한** 순으로 이동한 다음 **사용자 추가**를 누르고 SEOExpress.ai에 연결하는 Google 계정의 이메일 주소를 입력하세요. 저희는 읽기만 하므로 ‘제한’ 권한이면 충분합니다.
+**속성이 다른 Google 계정에 있나요?** 속성을 소유한 계정으로 Search Console을 열고 **설정**, **사용자 및 권한** 순으로 이동한 다음 **사용자 추가**를 누르고 PostingExpress.ai에 연결하는 Google 계정의 이메일 주소를 입력하세요. 저희는 읽기만 하므로 ‘제한’ 권한이면 충분합니다.
 
 ## 설정한 뒤 기대할 수 있는 것
 
@@ -193,7 +193,7 @@ items:
 | 당일 | 속성이 만들어지고 소유권이 확인됩니다. 리포트는 아직 비어 있습니다. |
 | 며칠 뒤 | Search Console의 실적 리포트에 첫 클릭수와 노출수가 나타납니다. |
 | 그 뒤로 매일 | Search Console의 수치는 보통 2일 정도 늦게 반영되므로, 오늘의 방문은 모레에 표시됩니다. |
-| SEOExpress.ai에서 | ‘홈’ 페이지와 ‘트래픽 및 경쟁사’ 페이지에 최근 28일의 클릭수, 노출수, 인기 검색어, 인기 페이지가 표시됩니다. |
+| PostingExpress.ai에서 | ‘홈’ 페이지와 ‘트래픽 및 경쟁사’ 페이지에 최근 28일의 클릭수, 노출수, 인기 검색어, 인기 페이지가 표시됩니다. |
 
 ## 문제가 생겼을 때
 
@@ -202,7 +202,7 @@ items:
 | 소유권 확인에 실패함 | 태그가 아직 실제 홈페이지에 없거나, 웹사이트가 비밀번호 뒤에 가려져 있음 | 웹사이트를 게시하고 15분 기다린 뒤 ‘확인’을 다시 누르기 |
 | 사이트맵에 ‘가져올 수 없음’이 표시됨 | 주소가 틀렸거나, 웹사이트가 Google을 차단하고 있음 | 브라우저에서 사이트맵 주소 열어 보기. 열리면 며칠 기다리기: Google이 알아서 다시 시도함 |
 | Sitemaps 페이지에서 제출이 되지 않음 | 내가 속성의 소유자가 아니라 사용자임 | 소유자에게 제출해 달라고 하거나, 나를 소유자로 지정해 달라고 요청하기 |
-| SEOExpress.ai에서 내 웹사이트가 Search Console에 없다고 나옴 | 속성을 소유한 계정이 아닌 다른 Google 계정을 연결함 | 맞는 계정으로 다시 연결하거나, ‘사용자 및 권한’에서 내 계정을 추가하기 |
+| PostingExpress.ai에서 내 웹사이트가 Search Console에 없다고 나옴 | 속성을 소유한 계정이 아닌 다른 Google 계정을 연결함 | 맞는 계정으로 다시 연결하거나, ‘사용자 및 권한’에서 내 계정을 추가하기 |
 | 설정은 다 했는데 수치가 0임 | 웹사이트가 새로 만들어졌거나, Google이 아직 어떤 검색에도 보여 주지 않음 | 몇 주 기다리면서 도움이 되는 페이지를 계속 게시하기 |
 
 ## 설정 체크리스트
@@ -215,10 +215,10 @@ items:
   - "소유권 확인용 태그나 레코드가 그대로 있습니다."
   - "사이트맵을 제출했고 상태가 ‘성공’입니다."
   - "홈페이지와 가장 중요한 페이지의 색인 생성을 Google에 요청했습니다."
-  - "같은 Google 계정으로 Search Console을 SEOExpress.ai에 연결했습니다."
+  - "같은 Google 계정으로 Search Console을 PostingExpress.ai에 연결했습니다."
 ---
 ::
 
 ## 다음 단계
 
-Search Console은 Google을 통해 들어온 방문을 보여 줍니다. AI 어시스턴트가 보내 주는 방문까지 모든 방문을 보려면 [Google Analytics 4도 설정](/learn/google-analytics-4-setup)하세요. 수치가 무엇을 뜻하는지 알고 싶다면 [SEO란 무엇인가요?](/learn/what-is-seo) 가이드를 읽어 보세요. 아직 SEOExpress.ai를 사용하지 않으시나요? [무료 웹사이트 점검](/free-check)을 하면 지금 Google과 AI 어시스턴트가 내 사이트를 어떻게 보는지 알 수 있습니다.
+Search Console은 Google을 통해 들어온 방문을 보여 줍니다. AI 어시스턴트가 보내 주는 방문까지 모든 방문을 보려면 [Google Analytics 4도 설정](/learn/google-analytics-4-setup)하세요. 수치가 무엇을 뜻하는지 알고 싶다면 [SEO란 무엇인가요?](/learn/what-is-seo) 가이드를 읽어 보세요. 아직 PostingExpress.ai를 사용하지 않으시나요? [무료 웹사이트 점검](/free-check)을 하면 지금 Google과 AI 어시스턴트가 내 사이트를 어떻게 보는지 알 수 있습니다.

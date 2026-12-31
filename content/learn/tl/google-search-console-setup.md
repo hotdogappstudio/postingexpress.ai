@@ -11,7 +11,7 @@ takeaways:
   - "Ang Google Search Console ay libreng tool ng Google na nagpapakita kung aling mga search ang nagdadala ng mga tao sa website mo. Mga 15 minuto lang ang pag-set up nito."
   - "May apat na hakbang: idagdag ang website mo, patunayang ikaw ang may-ari nito, i-submit ang sitemap mo, at hilingin sa Google na i-index ang pinakamahahalaga mong page."
   - "Sa Shopify at Wix, nasa /sitemap.xml ang sitemap. Sa WordPress, nasa /wp-sitemap.xml ito, o nasa /sitemap_index.xml kapag SEO plugin ang gumagawa nito."
-  - "Gawin ito bago mo i-connect ang Search Console sa SEOExpress.ai, at mag-sign in gamit ang parehong Google account, para mabasa namin ang totoo mong mga numero sa Google."
+  - "Gawin ito bago mo i-connect ang Search Console sa PostingExpress.ai, at mag-sign in gamit ang parehong Google account, para mabasa namin ang totoo mong mga numero sa Google."
 faq:
   - q: "Libre ba ang Google Search Console?"
     a: "Oo. Libre ito para sa kahit anong website, at Google account lang ang kailangan mo."
@@ -20,19 +20,19 @@ faq:
   - q: "Gaano katagal bago ako makakita ng mga numero?"
     a: "Ayon sa Google, nagsisimulang lumabas ang data ilang araw pagkatapos mong magdagdag ng website. Sa bagong website na kaunti pa ang bisita, baka kakaunti lang ang makita mo sa simula."
   - q: "Domain property ba o URL prefix property ang dapat kong piliin?"
-    a: "Parehong gumagana sa SEOExpress.ai. Mas madaling i-verify ang URL prefix property sa Shopify, Wix at WordPress. Sakop naman ng Domain property ang lahat ng bersyon ng address mo, pero kailangan mong magdagdag ng record sa kumpanyang binilhan mo ng domain."
+    a: "Parehong gumagana sa PostingExpress.ai. Mas madaling i-verify ang URL prefix property sa Shopify, Wix at WordPress. Sakop naman ng Domain property ang lahat ng bersyon ng address mo, pero kailangan mong magdagdag ng record sa kumpanyang binilhan mo ng domain."
   - q: "Nasaan ang sitemap ko?"
     a: "Sa Shopify at Wix, idagdag ang /sitemap.xml sa dulo ng address ng website mo. Sa WordPress, subukan ang /wp-sitemap.xml, o ang /sitemap_index.xml kung gumagamit ka ng Yoast SEO o Rank Math."
-  - q: "Ano ang ginagawa ng SEOExpress.ai sa Search Console ko?"
+  - q: "Ano ang ginagawa ng PostingExpress.ai sa Search Console ko?"
     a: "Binabasa lang nito ang mga numero mo: mga click, kung gaano ka kadalas ipinakita, at ang mga search at page na pinanggalingan ng mga iyon. Wala itong binabago kahit kailan sa Search Console mo."
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
   text: "Hindi sigurado kung ano ang nakikita ng Google sa website mo ngayon? I-paste ang link mo at kumuha ng libreng check."
   button: "I-check ang site ko nang libre"
-translatedFrom: "2b8a56e948aa3b98"
+translatedFrom: "3d81ed17df11b69b"
 ---
 
-Ang **Google Search Console** ay libreng tool ng Google para sa mga may-ari ng website. Ipinapakita nito kung aling mga search ang nagdadala ng mga tao sa website mo, kung gaano kadalas lumalabas ang mga page mo sa Google, at kung may page na nahihirapang basahin ng Google. Sasamahan ka ng gabay na ito mula sa wala hanggang sa gumaganang setup sa apat na hakbang, at pagkatapos ay ipapakita nito kung paano ito i-connect sa SEOExpress.ai.
+Ang **Google Search Console** ay libreng tool ng Google para sa mga may-ari ng website. Ipinapakita nito kung aling mga search ang nagdadala ng mga tao sa website mo, kung gaano kadalas lumalabas ang mga page mo sa Google, at kung may page na nahihirapang basahin ng Google. Sasamahan ka ng gabay na ito mula sa wala hanggang sa gumaganang setup sa apat na hakbang, at pagkatapos ay ipapakita nito kung paano ito i-connect sa PostingExpress.ai.
 
 Kung tinanong ka ng dashboard mo ng “na-set up mo na ba ang Google Search Console?”, ito ang page na dapat mong sundan. Bumalik at pindutin ang I-connect kapag nasa huling hakbang ka na.
 
@@ -76,7 +76,7 @@ items:
 | **Paano mag-verify** | Maraming paraan, kasama ang isang linya ng code sa website mo | Record lang sa kumpanyang binilhan mo ng domain |
 | **Pinakabagay para sa** | Mga may-ari ng Shopify, Wix at WordPress site na gusto ng mabilis na paraan | Mga may-aring kayang baguhin ang settings ng domain nila |
 
-Parehong gumagana ang dalawang uri sa SEOExpress.ai. Kung hindi ka sigurado, piliin ang URL prefix at i-type ang address nang eksakto kung paano ito ipinapakita ng browser mo kapag binuksan mo ang home page mo.
+Parehong gumagana ang dalawang uri sa PostingExpress.ai. Kung hindi ka sigurado, piliin ang URL prefix at i-type ang address nang eksakto kung paano ito ipinapakita ng browser mo kapag binuksan mo ang home page mo.
 
 ## Hakbang 2: Patunayang sa iyo ang website
 
@@ -174,17 +174,17 @@ items:
 
 Ulitin ito tuwing magpa-publish ka ng mahalagang bagong page o kapag malaki ang binago mo sa isang page.
 
-## Hakbang 5: I-connect ang Search Console sa SEOExpress.ai
+## Hakbang 5: I-connect ang Search Console sa PostingExpress.ai
 
 Ngayon, may mababasa na ang dashboard.
 
-1. Sa SEOExpress.ai dashboard mo, pindutin ang **I-connect ang Search Console** sa mga hakbang sa pag-set up, o ang **I-connect** sa page na Mga integration.
+1. Sa PostingExpress.ai dashboard mo, pindutin ang **I-connect ang Search Console** sa mga hakbang sa pag-set up, o ang **I-connect** sa page na Mga integration.
 2. Piliin ang parehong Google account na ginamit mo sa hakbang 1.
 3. Sa permission screen ng Google, panatilihing naka-check ang box na Search Console at pindutin ang **Continue**.
 
 Binabasa lang namin ang mga numero mo. Wala kaming binabago kahit kailan sa Search Console mo. Kung gusto mong malaman kung anong impormasyon ang kinokolekta namin mula sa iyo, [i-click dito](/privacy).
 
-**Nasa ibang Google account ba ang property?** Buksan ang Search Console gamit ang account na may-ari nito, pumunta sa **Settings**, tapos sa **Users and permissions**, pindutin ang **Add user** at i-type ang email address ng Google account na ikino-connect mo sa SEOExpress.ai. Sapat na ang permission na Restricted, dahil nagbabasa lang kami.
+**Nasa ibang Google account ba ang property?** Buksan ang Search Console gamit ang account na may-ari nito, pumunta sa **Settings**, tapos sa **Users and permissions**, pindutin ang **Add user** at i-type ang email address ng Google account na ikino-connect mo sa PostingExpress.ai. Sapat na ang permission na Restricted, dahil nagbabasa lang kami.
 
 ## Ano ang aasahan pagkatapos
 
@@ -193,7 +193,7 @@ Binabasa lang namin ang mga numero mo. Wala kaming binabago kahit kailan sa Sear
 | Sa araw ding iyon | May property na at verified na ito. Wala pang laman ang mga report. |
 | Pagkalipas ng ilang araw | Lalabas ang mga unang click at impressions sa Performance report ng Search Console. |
 | Araw-araw pagkatapos noon | Karaniwang mga 2 araw na huli ang mga numero ng Search Console, kaya sa makalawa pa lalabas ang mga pagbisita ngayong araw. |
-| Sa SEOExpress.ai | Ipinapakita ng page na Home at ng page na Traffic at mga kakumpitensya ang huling 28 araw: mga click, impressions, mga top search at mga top page. |
+| Sa PostingExpress.ai | Ipinapakita ng page na Home at ng page na Traffic at mga kakumpitensya ang huling 28 araw: mga click, impressions, mga top search at mga top page. |
 
 ## Kapag may nagkaproblema
 
@@ -202,7 +202,7 @@ Binabasa lang namin ang mga numero mo. Wala kaming binabago kahit kailan sa Sear
 | Hindi pumapasa ang verification | Wala pa ang tag sa live na home page, o nakatago ang website sa likod ng password | I-publish ang website, maghintay ng 15 minuto, pindutin ulit ang Verify |
 | “Couldn't fetch” ang sinasabi ng sitemap | Mali ang address, o bina-block ng website ang Google | Buksan ang address ng sitemap sa browser mo. Kung bumukas ito, maghintay ng ilang araw: kusang susubok ulit ang Google |
 | Ayaw kang payagan ng page na Sitemaps na mag-submit | User ka lang ng property, hindi may-ari | Hilingin sa isang may-ari na i-submit ito, o na gawin kang may-ari |
-| Sinasabi ng SEOExpress.ai na wala sa Search Console ang website mo | Ibang Google account ang na-connect mo, hindi ang may-ari ng property | Mag-connect ulit gamit ang tamang account, o idagdag ang account mo sa Users and permissions |
+| Sinasabi ng PostingExpress.ai na wala sa Search Console ang website mo | Ibang Google account ang na-connect mo, hindi ang may-ari ng property | Mag-connect ulit gamit ang tamang account, o idagdag ang account mo sa Users and permissions |
 | Naka-set up na ang lahat pero zero ang mga numero | Bago pa ang website, o hindi pa ito ipinapakita ng Google sa kahit anong search | Bigyan ito ng ilang linggo, at ituloy ang pag-publish ng mga kapaki-pakinabang na page |
 
 ## Ang checklist mo sa pag-set up
@@ -215,10 +215,10 @@ items:
   - "Nandoon pa rin ang verification tag o record."
   - "Na-submit na ang sitemap ko at Success ang status nito."
   - "Hiniling ko na sa Google na i-index ang home page ko at ang pinakamahahalaga kong page."
-  - "Naka-connect na ang Search Console sa SEOExpress.ai gamit ang parehong Google account."
+  - "Naka-connect na ang Search Console sa PostingExpress.ai gamit ang parehong Google account."
 ---
 ::
 
 ## Mga susunod na hakbang
 
-Ipinapakita ng Search Console ang mga pagbisitang galing sa Google. Para makita ang bawat pagbisita, kasama ang mga ipinapadala sa iyo ng mga AI assistant, [i-set up din ang Google Analytics 4](/learn/google-analytics-4-setup). Para maintindihan ang ibig sabihin ng mga numero, basahin ang [Ano ang SEO?](/learn/what-is-seo). Hindi ka pa gumagamit ng SEOExpress.ai? Ipinapakita ng [libreng website check](/free-check) kung paano nakikita ng Google at ng mga AI assistant ang site mo ngayon.
+Ipinapakita ng Search Console ang mga pagbisitang galing sa Google. Para makita ang bawat pagbisita, kasama ang mga ipinapadala sa iyo ng mga AI assistant, [i-set up din ang Google Analytics 4](/learn/google-analytics-4-setup). Para maintindihan ang ibig sabihin ng mga numero, basahin ang [Ano ang SEO?](/learn/what-is-seo). Hindi ka pa gumagamit ng PostingExpress.ai? Ipinapakita ng [libreng website check](/free-check) kung paano nakikita ng Google at ng mga AI assistant ang site mo ngayon.

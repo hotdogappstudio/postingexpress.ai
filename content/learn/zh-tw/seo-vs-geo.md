@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "貼上網站網址，即可免費檢查 SEO 表現和 AI 能見度。"
   button: "免費檢查我的 SEO 和 GEO"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO 和 GEO 是兩種讓人找到您的方法。**SEO**（搜尋引擎最佳化）讓您的網頁在 Google、Bing 等搜尋結果中取得排名。**GEO**（生成式引擎最佳化）則讓您的商家在 AI 助理寫出的答案中被提及、被引用，例如 ChatGPT、Google 的 Gemini 和 AI Overviews、Perplexity、Microsoft Copilot 和 Claude。
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "GEO 專屬（方便引用的答案、schema、AI 爬蟲的存取、追蹤）"
     value: 20
-source: "SEOExpress.ai 編輯部的建議，並非實測資料。"
+source: "PostingExpress.ai 編輯部的建議，並非實測資料。"
 ---
 ::
 

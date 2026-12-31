@@ -53,7 +53,7 @@ const shareImageUrl = (site: string, image?: string) => {
 const safeJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
 
 export function useSiteUrl() {
-  return String(useRuntimeConfig().public.siteUrl || 'https://www.seoexpress.ai').replace(/\/$/, '')
+  return String(useRuntimeConfig().public.siteUrl || 'https://www.postingexpress.ai').replace(/\/$/, '')
 }
 
 /**
@@ -114,7 +114,7 @@ export function useSeoPage(opts: SeoPageOptions) {
   const addressLanguage = useAddressLanguage()
   // The language search engines are told this page is in: the one its address names.
   const language = computed<UiLanguageCode>(() => (opts.englishOnly ? UI_LANGUAGE_DEFAULT : addressLanguage.value))
-  // The page's own address in that language: https://www.seoexpress.ai/zh-tw/pricing.
+  // The page's own address in that language: https://www.postingexpress.ai/zh-tw/pricing.
   const url = computed(() => pageAddress(site, opts.path, language.value))
   const saved = useSitePageSaved(opts.path)
   const original = sitePage(opts.path)
@@ -155,7 +155,7 @@ export function useSeoPage(opts: SeoPageOptions) {
     // The language of the page for link previews ("zh_TW"). English pages do not say it, as before.
     ogLocale: () => previewLocale(language.value),
     ogType: opts.type ?? 'website',
-    ogSiteName: 'SEOExpress.ai',
+    ogSiteName: 'PostingExpress.ai',
     twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: description,

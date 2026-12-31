@@ -7,13 +7,13 @@ import { phrase } from './phrases'
  * The help bubble shows each label in the reader's language; the admin Inbox shows the English.
  */
 export const supportTopics = [
-  { id: 'sales', label: phrase('Sales, plans or pricing'), email: 'hello@seoexpress.ai' },
-  { id: 'support', label: phrase('Help with my account or website'), email: 'support@seoexpress.ai' },
-  { id: 'billing', label: phrase('Billing or payment'), email: 'billing@seoexpress.ai' },
-  { id: 'partnership', label: phrase('Partnership or press'), email: 'partners@seoexpress.ai' },
-  { id: 'careers', label: phrase('Jobs and careers'), email: 'careers@seoexpress.ai' },
-  { id: 'privacy', label: phrase('Privacy, legal or data deletion'), email: 'support@seoexpress.ai' },
-  { id: 'other', label: phrase('Something else'), email: 'support@seoexpress.ai' }
+  { id: 'sales', label: phrase('Sales, plans or pricing'), email: 'hello@postingexpress.ai' },
+  { id: 'support', label: phrase('Help with my account or website'), email: 'support@postingexpress.ai' },
+  { id: 'billing', label: phrase('Billing or payment'), email: 'billing@postingexpress.ai' },
+  { id: 'partnership', label: phrase('Partnership or press'), email: 'partners@postingexpress.ai' },
+  { id: 'careers', label: phrase('Jobs and careers'), email: 'careers@postingexpress.ai' },
+  { id: 'privacy', label: phrase('Privacy, legal or data deletion'), email: 'support@postingexpress.ai' },
+  { id: 'other', label: phrase('Something else'), email: 'support@postingexpress.ai' }
 ] as const
 
 export type SupportTopicId = (typeof supportTopics)[number]['id']

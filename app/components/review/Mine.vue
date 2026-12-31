@@ -63,7 +63,7 @@ async function remove() {
 </script>
 
 <template>
-  <DashCard id="review" :title="tx('Leave a review')" :subtitle="tx('Tell other business owners how SEOExpress.ai works for you. It takes about two minutes.')">
+  <DashCard id="review" :title="tx('Leave a review')" :subtitle="tx('Tell other business owners how PostingExpress.ai works for you. It takes about two minutes.')">
     <p v-if="notice" role="status" class="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ notice }}</p>
     <p v-if="error" role="alert" class="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">{{ error }}</p>
 

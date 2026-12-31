@@ -164,7 +164,7 @@ const dismissFromCustomer = () => router.replace({ query: { ...route.query, from
       </p>
 
       <div v-if="fromCustomer" role="status" class="flex items-start justify-center gap-3 border-b border-sky-200 bg-sky-50 px-4 py-2.5 text-sm text-sky-900 sm:px-6">
-        <p><span class="font-bold">You are logged in as staff.</span> To use a customer account, log out here first, then log in at seoexpress.ai/login.</p>
+        <p><span class="font-bold">You are logged in as staff.</span> To use a customer account, log out here first, then log in at postingexpress.ai/login.</p>
         <button type="button" class="grid h-6 w-6 shrink-0 place-items-center rounded-full hover:bg-sky-100" aria-label="Close this message" @click="dismissFromCustomer"><AppIcon name="x" class="h-3.5 w-3.5" /></button>
       </div>
 

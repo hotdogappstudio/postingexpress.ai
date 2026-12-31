@@ -21,7 +21,7 @@ const integrations: { name: string; badge: string; color: string; desc: string; 
   // Cafe24 (Korea) has no key to paste: the shop's owner approves our app on Cafe24's own screen. A Cafe24 shop has no
   // blog either, so articles go in one of its boards.
   BLOG_PLATFORM_LIVE.cafe24
-    ? { name: 'Cafe24', badge: BLOG_PLATFORM_BETA.includes('cafe24') ? beta : phrase('Approve in Cafe24'), color: '#1f3fd6', logo: 'cafe24', desc: phrase('Publish articles, with their picture, straight to a board in your Cafe24 shop. You approve SEOExpress on Cafe24\'s own screen. There is no key to paste.'), guide: '/learn/cafe24-guide' }
+    ? { name: 'Cafe24', badge: BLOG_PLATFORM_BETA.includes('cafe24') ? beta : phrase('Approve in Cafe24'), color: '#1f3fd6', logo: 'cafe24', desc: phrase('Publish articles, with their picture, straight to a board in your Cafe24 shop. You approve PostingExpress on Cafe24\'s own screen. There is no key to paste.'), guide: '/learn/cafe24-guide' }
     : { name: 'Cafe24', badge: soon, color: '#1f3fd6', logo: 'cafe24', desc: phrase('Publishing straight to a board in your Cafe24 shop is on the way. Until then, you copy each article into your shop yourself. We already check Cafe24 shops and show you where each fix goes in your Cafe24 admin.'), guide: '/learn/cafe24-guide' },
   // Both MakeShops and every other website: nothing to connect, articles are pasted in by hand. The dashboard's
   // Integrations page shows the same list (app/utils/pastePlatforms.ts).
@@ -51,7 +51,7 @@ const platformRows: PlatformRow[] = [
   {
     name: 'Cafe24', color: '#1f3fd6', logo: 'cafe24', badge: !BLOG_PLATFORM_LIVE.cafe24 ? soon : BLOG_PLATFORM_BETA.includes('cafe24') ? beta : undefined,
     scan: ownSteps('Cafe24'), articles: BLOG_PLATFORM_LIVE.cafe24 ? toBoard : byHand,
-    connect: BLOG_PLATFORM_LIVE.cafe24 ? { text: phrase('You approve SEOExpress on Cafe24\'s own screen. There is no key to paste.') } : { text: soon }
+    connect: BLOG_PLATFORM_LIVE.cafe24 ? { text: phrase('You approve PostingExpress on Cafe24\'s own screen. There is no key to paste.') } : { text: soon }
   },
   // SHOPLINE has no fix steps of its own yet: its shops get the steps that work anywhere.
   {
@@ -69,7 +69,7 @@ const platformRows: PlatformRow[] = [
 
 const faqs = [
   { q: phrase('Who are integrations for?'), a: phrase('Shopify, Wix and WordPress shop owners who want articles published to their blog without copying by hand, and anyone else who can paste HTML or Markdown into their site.') },
-  { q: phrase('Do I need to move my store?'), a: phrase('No. Keep your current website. SEOExpress.ai connects to the blog you already have, or you copy each article in yourself.') },
+  { q: phrase('Do I need to move my store?'), a: phrase('No. Keep your current website. PostingExpress.ai connects to the blog you already have, or you copy each article in yourself.') },
   { q: phrase('Is there a plugin to install?'), a: phrase('No plugin. For Shopify, Wix and WordPress you paste a key from your store admin once. We show where to find it.') },
   { q: phrase('Can you check a site that is not on this list?'), a: phrase('Yes. We can scan any website. Direct publishing is for Shopify, Wix, WordPress and Cafe24 today; other platforms use copy and paste.') }
 ]

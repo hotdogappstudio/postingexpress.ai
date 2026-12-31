@@ -6,7 +6,7 @@
 import type { PreparedUpload } from '~/utils/siteUpload'
 
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Website files — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Website files — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const route = useRoute()
 const { can } = useStaff()

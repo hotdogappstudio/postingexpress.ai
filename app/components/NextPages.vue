@@ -22,11 +22,11 @@ const current = computed(() => cleanPagePath(pathWithoutLanguage(route.path)))
 // Once the product is sold in modules (SEO & GEO Scan, AI Content), the Pricing card says so instead of "Three plans".
 const modules = useModuleSales()
 const MODULE_ABOUT: Record<string, string> = { '/pricing': phrase('Pick SEO & GEO Scan, AI Content or both. Start with a 7-day free trial.') }
-const shown = computed(() => pages.filter(p => p.to !== current.value).slice(0, 4).map(p => (modules.value && MODULE_ABOUT[p.to] ? { ...p, about: MODULE_ABOUT[p.to]! } : p)))
+const shown = computed(() => pages.filter(p => p.to !== current.value && !seoPageClosed(p.to)).slice(0, 4).map(p => (modules.value && MODULE_ABOUT[p.to] ? { ...p, about: MODULE_ABOUT[p.to]! } : p)))
 </script>
 
 <template>
-  <section class="border-t border-border/70 bg-cream px-4 py-12 sm:py-14" aria-labelledby="next-pages-title">
+  <section class="border-t border-border/70 bg-white px-4 py-12 sm:py-14" aria-labelledby="next-pages-title">
     <div class="mx-auto max-w-6xl">
       <h2 id="next-pages-title" class="text-center text-xl font-extrabold tracking-tight sm:text-2xl">{{ tx('People often visit these pages next') }}</h2>
       <!-- A phone shows four rows (icon, then words); a wide screen four cards side by side. -->

@@ -9,7 +9,7 @@ const cards = [
   {
     to: '/how-it-works',
     icon: 'play',
-    title: phrase('See how SEOExpress.ai works'),
+    title: phrase('See how PostingExpress.ai works'),
     text: phrase('Three simple steps, from your first check to articles on autopilot.'),
     look: 'bg-primary text-white shadow-pop',
     textLook: 'text-white/85',
@@ -24,7 +24,7 @@ const cards = [
     textLook: 'text-zinc-800',
     iconLook: 'bg-white/60 text-zinc-900'
   }
-]
+].filter(c => !seoPageClosed(c.to))
 </script>
 
 <template>

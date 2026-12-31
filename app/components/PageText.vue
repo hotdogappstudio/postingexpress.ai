@@ -36,6 +36,8 @@ export default defineComponent({
       if (n.type === 'break') return h('br')
       const inside = draw(n.nodes)
       if (n.type === 'link') {
+        // A page that is switched off (shared/utils/seoFeatures.ts): the words stay, the link does not.
+        if (n.href.startsWith('/') && seoPageClosed(n.href)) return inside
         // A page of our own opens without a full reload; another website opens in a new tab.
         if (n.href.startsWith('/')) return h(NuxtLink, { to: localePath(n.href) || n.href, class: props.link }, () => inside)
         if (/^https?:/i.test(n.href)) return h('a', { href: n.href, class: props.link, target: '_blank', rel: 'noopener' }, inside)

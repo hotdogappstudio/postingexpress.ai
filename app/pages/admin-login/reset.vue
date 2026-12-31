@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Where the link in a staff password email lands: for someone who was just added, and after "Forgot password?".
 definePageMeta({ layout: false })
-useSeoMeta({ title: 'Choose your staff password — SEOExpress.ai Admin', robots: 'noindex, nofollow', referrer: 'no-referrer' })
+useSeoMeta({ title: 'Choose your staff password — PostingExpress.ai Admin', robots: 'noindex, nofollow', referrer: 'no-referrer' })
 
 const route = useRoute()
 const token = typeof route.query.token === 'string' ? route.query.token : ''

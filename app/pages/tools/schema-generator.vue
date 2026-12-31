@@ -139,7 +139,7 @@ const input = 'h-11 w-full rounded-xl border border-border bg-white px-3.5 text-
     <section class="px-4 pb-12">
       <div class="mx-auto max-w-3xl">
         <PageText tag="p" class="text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('Learn more: [the schema markup guide](/learn/schema-markup-guide).')" />
-        <PageText tag="p" class="mt-2 text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('Rather not write it yourself? A SEOExpress.ai scan writes the structured data for your own pages, ready to paste: see the [sample SEO and GEO report](/results) and [plans and pricing](/pricing).')" />
+        <PageText tag="p" class="mt-2 text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('Rather not write it yourself? A PostingExpress.ai scan writes the structured data for your own pages, ready to paste: see the [sample SEO and GEO report](/results) and [plans and pricing](/pricing).')" />
         <h2 class="mt-6 text-2xl font-extrabold">{{ tx('Frequently asked questions') }}</h2>
         <div class="mt-4 space-y-3">
           <details v-for="q in faq" :key="q.q" class="group rounded-2xl border border-border bg-white p-5">

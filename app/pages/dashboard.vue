@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: tx('Dashboard — SEOExpress.ai'),
+  title: tx('Dashboard — PostingExpress.ai'),
   description: tx('A calm, plain-English dashboard showing your Google visitors, AI mentions, published articles, backlinks, and ready-to-paste fixes.')
 })
 
@@ -8,7 +8,7 @@ useSeoMeta({
 const activeTab = ref('Overview')
 const tabs = [
   { label: phrase('Overview'), icon: 'home', desc: phrase('See Google visitors, AI recommendations, and weekly growth at a glance.') },
-  { label: phrase('Articles'), icon: 'pen', desc: phrase('Review upcoming drafts, edit tone, or let SEOExpress.ai auto-publish every week.') },
+  { label: phrase('Articles'), icon: 'pen', desc: phrase('Review upcoming drafts, edit tone, or let PostingExpress.ai auto-publish every week.') },
   { label: phrase('AI mentions'), icon: 'sparkle', desc: phrase('Track how often ChatGPT, Gemini, Perplexity, and DeepSeek recommend your business.') },
   { label: phrase('Backlinks'), icon: 'link', desc: phrase('See how many sites link to you, and which ones matter most.') },
   { label: phrase('To-do list'), icon: 'list', desc: phrase('Simple, jargon-free fixes. Meta tags and image alt text come written for you, ready to paste.') }
@@ -27,7 +27,7 @@ const stats = [
     <section class="dots border-b border-border/70 px-4 py-16 sm:py-20">
       <div class="mx-auto max-w-4xl text-center">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary">
-          <AppIcon name="chart" class="h-3.5 w-3.5" /> {{ tx('The SEOExpress.ai Dashboard') }}
+          <AppIcon name="chart" class="h-3.5 w-3.5" /> {{ tx('The PostingExpress.ai Dashboard') }}
         </span>
         <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('Everything you need, {mark}')"><template #mark><span class="squiggle">{{ tx('zero jargon') }}</span></template></TextParts>
         <p class="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
@@ -43,7 +43,7 @@ const stats = [
             <span class="h-3 w-3 rounded-full bg-rose-400" />
             <span class="h-3 w-3 rounded-full bg-amber-400" />
             <span class="h-3 w-3 rounded-full bg-emerald-400" />
-            <span class="ml-2 text-xs font-bold text-muted-foreground">app.seoexpress.ai · bloomandco.hk</span>
+            <span class="ml-2 text-xs font-bold text-muted-foreground">app.postingexpress.ai · bloomandco.hk</span>
           </div>
           <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">{{ tx('Autopilot ON') }}</span>
         </div>

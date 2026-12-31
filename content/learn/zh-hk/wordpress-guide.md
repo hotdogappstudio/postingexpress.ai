@@ -1,6 +1,6 @@
 ---
 title: "WordPress 與 WooCommerce 的 SEO 及 GEO 教學"
-description: "如何提升 WordPress 的 SEO 和 AI 能見度：不用外掛程式就能把網誌連接到 SEOExpress.ai、配合 Yoast 或 Rank Math 使用，並設定發佈方式。"
+description: "如何提升 WordPress 的 SEO 和 AI 能見度：不用外掛程式就能把網誌連接到 PostingExpress.ai、配合 Yoast 或 Rank Math 使用，並設定發佈方式。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress 給你最大的掌控權，但 SEO 的成效取決於你自己選擇和維護的設定、外掛程式和網頁寄存。"
   - "使用一個 SEO 外掛程式（Yoast SEO、Rank Math 或 All in One SEO）、一個速度快的主題和優質的網頁寄存，並保持所有東西更新。"
   - "WooCommerce 網上商店需要獨一無二的產品描述、產品 schema、替代文字（alt text）和選購指南。"
-  - "SEOExpress.ai 不用安裝外掛程式：你用 WordPress 應用程式密碼連接網誌，再把我們寫好的標題和描述貼到你自己的 SEO 外掛程式。"
+  - "PostingExpress.ai 不用安裝外掛程式：你用 WordPress 應用程式密碼連接網誌，再把我們寫好的標題和描述貼到你自己的 SEO 外掛程式。"
 faq:
   - q: "它支援頁面快取嗎？"
     a: "支援。文章會以普通 WordPress 文章的形式發佈，所以快取外掛程式會把它們當作你自己寫的文章一樣處理。"
@@ -30,7 +30,7 @@ cta:
 translatedFrom: "66a123ab969d6e6c"
 ---
 
-網上有很大比例的網站都是用 WordPress 建立的，它讓你全面掌控 SEO。但掌控權也意味着責任：你在主題、外掛程式和網頁寄存方面所作的選擇，決定了網站的表現。本教學會介紹 WordPress SEO 的一般優先事項，以及如何連接 SEOExpress.ai。
+網上有很大比例的網站都是用 WordPress 建立的，它讓你全面掌控 SEO。但掌控權也意味着責任：你在主題、外掛程式和網頁寄存方面所作的選擇，決定了網站的表現。本教學會介紹 WordPress SEO 的一般優先事項，以及如何連接 PostingExpress.ai。
 
 ## WordPress SEO 一覽
 
@@ -52,7 +52,7 @@ translatedFrom: "66a123ab969d6e6c"
 
 ## 第 1 步：連接你的網誌
 
-檢查網站只需要它的網址。連接的作用，是讓 SEOExpress.ai 可以把文章發佈到你的 WordPress 網誌。不用安裝外掛程式：連接只需做一次，在你控制台的「整合服務」，使用應用程式密碼完成。
+檢查網站只需要它的網址。連接的作用，是讓 PostingExpress.ai 可以把文章發佈到你的 WordPress 網誌。不用安裝外掛程式：連接只需做一次，在你控制台的「整合服務」，使用應用程式密碼完成。
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "開啟你的個人資料"
     body: "登入你的 WordPress 管理後台，前往「用戶」，再選「個人資料」。如要以另一位用戶的名義發佈，請前往「用戶」，再為該用戶選「編輯」。"
   - title: "建立應用程式密碼"
-    body: "向下捲動至「應用程式密碼」，輸入名稱 SEOExpress，然後按「新增應用程式密碼」。"
+    body: "向下捲動至「應用程式密碼」，輸入名稱 PostingExpress，然後按「新增應用程式密碼」。"
   - title: "複製密碼"
     body: "複製 WordPress 顯示的密碼。它並不是你的登入密碼。"
-  - title: "貼到 SEOExpress.ai"
+  - title: "貼到 PostingExpress.ai"
     body: "在你的控制台開啟「整合服務」，選擇 WordPress，然後輸入網誌網址、WordPress 用戶名稱和應用程式密碼。"
 ---
 ::
@@ -74,7 +74,7 @@ items:
 
 ## 第 2 步：與你的 SEO 外掛程式配合使用
 
-已經在用 Yoast SEO、Rank Math 或 All in One SEO？繼續用就可以。SEOExpress.ai 不會在你的網站加入任何可能與它衝突的東西：由你把我們寫好的標題和描述，貼到 SEO 外掛程式本身的欄位。
+已經在用 Yoast SEO、Rank Math 或 All in One SEO？繼續用就可以。PostingExpress.ai 不會在你的網站加入任何可能與它衝突的東西：由你把我們寫好的標題和描述，貼到 SEO 外掛程式本身的欄位。
 
 | SEO 外掛程式 | 負責甚麼 | 備註 |
 |---|---|---|
@@ -188,7 +188,7 @@ rows:
 | **1** | 檢查爬蟲設定；選定一個 SEO 外掛程式；為最重要的五個頁面設定標題和描述 | 能被看見，而且清楚易明 |
 | **2** | 速度：快取、圖片壓縮、檢視主題、清理外掛程式 | 更快的網站 |
 | **3** | 永久連結、內容單薄的頁面、schema、常見問題部分、作者和聯絡資料 | 結構和信任 |
-| **4** | 連接 SEOExpress.ai；開始發佈；把網站加入 Search Console；檢查 AI 爬蟲能否存取 | 為持續增長做好準備 |
+| **4** | 連接 PostingExpress.ai；開始發佈；把網站加入 Search Console；檢查 AI 爬蟲能否存取 | 為持續增長做好準備 |
 
 ## 常見的 WordPress SEO 問題
 

@@ -55,7 +55,7 @@ const mistake = computed(() => tx('Tell us through the {link} or the help bubble
 
         <h2 class="mt-12 text-2xl font-extrabold">{{ tx('Who writes the guides') }}</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {{ tx('Guides are edited by the SEOExpress research team. We use AI tools to research and draft, and a person on the team checks each guide before it is published. Our commercial interest is clear: we sell an SEO and AI-visibility product. Guides explain how to do things yourself, and we mention our product only where it is relevant.') }}
+          {{ tx('Guides are edited by the PostingExpress research team. We use AI tools to research and draft, and a person on the team checks each guide before it is published. Our commercial interest is clear: we sell an SEO and AI-visibility product. Guides explain how to do things yourself, and we mention our product only where it is relevant.') }}
         </p>
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           <NuxtLinkLocale to="/about" class="font-semibold text-primary underline">{{ tx('About the research team') }}</NuxtLinkLocale>

@@ -1,13 +1,13 @@
 ---
 title: "SEO và GEO cho SHOPLINE: thêm bài viết và các bản sửa lỗi SEO"
-description: "Cải thiện SEO và độ hiển thị trên AI cho cửa hàng SHOPLINE với SEOExpress.ai: kiểm tra cửa hàng, dán từng bài viết hoàn chỉnh vào blog của bạn và áp dụng các bản sửa lỗi."
+description: "Cải thiện SEO và độ hiển thị trên AI cho cửa hàng SHOPLINE với PostingExpress.ai: kiểm tra cửa hàng, dán từng bài viết hoàn chỉnh vào blog của bạn và áp dụng các bản sửa lỗi."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai kiểm tra cửa hàng SHOPLINE chỉ từ địa chỉ của cửa hàng. Không cần cài đặt gì."
+  - "PostingExpress.ai kiểm tra cửa hàng SHOPLINE chỉ từ địa chỉ của cửa hàng. Không cần cài đặt gì."
   - "Tính năng đăng thẳng lên blog SHOPLINE của bạn sắp ra mắt. Trong lúc chờ, bạn tự dán từng bài viết hoàn chỉnh vào blog của mình."
   - "Trình soạn thảo blog của SHOPLINE có nút “Source”. Hãy dán bài viết vào đó ở dạng HTML, và các đề mục, danh sách, bảng của bài sẽ được giữ nguyên."
   - "Điền tiêu đề SEO, mô tả và ảnh xem trước cho mọi bài đăng, và thêm blog vào menu của cửa hàng."
@@ -24,10 +24,10 @@ related: ["any-website-guide", "shopify-guide", "asian-language-seo", "schema-ma
 cta:
   text: "Kiểm tra miễn phí cửa hàng SHOPLINE của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "7c96e2b994ecc5b9"
+translatedFrom: "96caecbb8cb4382e"
 ---
 
-SHOPLINE vận hành rất nhiều cửa hàng trực tuyến ở Hồng Kông, Đài Loan và Đông Nam Á, và cửa hàng SHOPLINE nào cũng có sẵn một blog. Hướng dẫn này chỉ cách dùng SEOExpress.ai với cửa hàng SHOPLINE ngay hôm nay: việc kiểm tra, các bài viết (hiện tại bạn tự dán vào blog) và các bản sửa lỗi.
+SHOPLINE vận hành rất nhiều cửa hàng trực tuyến ở Hồng Kông, Đài Loan và Đông Nam Á, và cửa hàng SHOPLINE nào cũng có sẵn một blog. Hướng dẫn này chỉ cách dùng PostingExpress.ai với cửa hàng SHOPLINE ngay hôm nay: việc kiểm tra, các bài viết (hiện tại bạn tự dán vào blog) và các bản sửa lỗi.
 
 ## Những gì dùng được trên SHOPLINE hôm nay
 
@@ -85,7 +85,7 @@ items:
 SHOPLINE nhận tối đa 80 ký tự cho tiêu đề bài đăng, 55 ký tự cho tiêu đề SEO và 230 ký tự cho mô tả. Hãy rút ngắn nếu nội dung của bạn không vừa.
 ::
 
-Quay lại SEOExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn.
+Quay lại PostingExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn.
 
 ## Bước 4: Đưa blog vào menu của cửa hàng
 
@@ -107,7 +107,7 @@ items:
 
 ## Bước 5: Áp dụng các bản sửa lỗi SEO
 
-SEOExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm và sao chép từng bản sửa lỗi. Trên SHOPLINE, mỗi bản sửa lỗi đều kèm các bước áp dụng được cho mọi trang web: mở trang, sản phẩm hoặc danh mục trong trang quản trị SHOPLINE, tìm phần cài đặt SEO của nó rồi dán bản sửa lỗi vào đó.
+PostingExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm và sao chép từng bản sửa lỗi. Trên SHOPLINE, mỗi bản sửa lỗi đều kèm các bước áp dụng được cho mọi trang web: mở trang, sản phẩm hoặc danh mục trong trang quản trị SHOPLINE, tìm phần cài đặt SEO của nó rồi dán bản sửa lỗi vào đó.
 
 ::callout{type="tip"}
 Nếu cửa hàng không cho bạn cách nào để thêm tệp vào thư mục chính, hãy đặt nội dung llms.txt lên một trang rồi liên kết đến trang đó từ chân trang.
@@ -124,7 +124,7 @@ items:
   - "Hiển thị giá, quy định giao hàng và đổi trả bằng văn bản thường, không chỉ trong hình ảnh."
   - "Thêm một mục FAQ vào các trang quan trọng của bạn."
   - "Giữ tên, địa chỉ và số điện thoại của cửa hàng giống nhau ở mọi nơi."
-  - "Dán dữ liệu có cấu trúc mà SEOExpress.ai viết cho cửa hàng của bạn."
+  - "Dán dữ liệu có cấu trúc mà PostingExpress.ai viết cho cửa hàng của bạn."
   - "Đăng những bài viết mà mỗi bài trả lời một câu hỏi có thật của khách hàng."
   - "Dùng công cụ kiểm tra trình thu thập dữ liệu AI miễn phí để chắc rằng các trình thu thập dữ liệu AI không bị chặn."
 ---

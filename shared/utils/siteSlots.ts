@@ -24,12 +24,11 @@ const section = (id: string, name: string, file: string, fileName: string, alt: 
   ({ id, name: `Section photo: ${name}`, pages: ['/'], original: { file }, fileName, alt })
 
 export const SITE_SLOTS: readonly SiteSlot[] = [
-  section('home-photo-cafe', 'the café with no customers', '/images/cafe-owner-waiting-for-customers.jpg', 'cafe-owner-waiting-for-customers', 'Café owner polishing a cup behind the counter of his empty coffee shop'),
-  section('home-photo-helper', 'the helper at her laptop', '/images/marketing-helper-at-her-laptop.jpg', 'marketing-helper-at-her-laptop', 'Smiling woman working on a laptop in a bright office, with a chart of rising visitors on the screen behind her'),
-  section('home-photo-city', 'two people looking at their phones', '/images/customers-searching-on-their-phones.jpg', 'customers-searching-on-their-phones', 'A woman and a man walking down a city street, smiling at their phones'),
-  // The cover photo of the sample article in step 4 of "How our AI articles work". It has no words on it, like the
-  // cover photos the product makes, so it suits every language.
-  section('home-photo-article-cover', 'the cover photo of the sample article', '/images/first-date-bouquet-on-a-cafe-table.jpg', 'first-date-bouquet-on-a-cafe-table', 'Bouquet of pink and peach flowers wrapped in brown paper on a café table, next to a cup of coffee')
+  section('home-photo-cafe', 'the café example, one idea and its posts', '/images/cafe-owner-waiting-for-customers.jpg', 'cafe-owner-waiting-for-customers', 'Café owner polishing a cup behind the counter of his empty coffee shop'),
+  section('home-photo-helper', 'behind the dark box at the bottom', '/images/marketing-helper-at-her-laptop.jpg', 'marketing-helper-at-her-laptop', 'Smiling woman working on a laptop in a bright office, with a chart of rising visitors on the screen behind her'),
+  section('home-photo-city', 'the city tours example, one idea and its posts', '/images/customers-searching-on-their-phones.jpg', 'customers-searching-on-their-phones', 'A woman and a man walking down a city street, smiling at their phones'),
+  // The id is from the page before this one, where it was the cover of a sample article. An id never changes.
+  section('home-photo-article-cover', 'the flower shop example, one idea and its posts', '/images/first-date-bouquet-on-a-cafe-table.jpg', 'first-date-bouquet-on-a-cafe-table', 'Bouquet of pink and peach flowers wrapped in brown paper on a café table, next to a cup of coffee')
   // The faces next to customer reviews are not spots: each review carries its writer's own picture (Website → Reviews).
 ]
 

@@ -326,9 +326,9 @@ export function broadcastAudienceSplit(counts: readonly { lang: string; people: 
 // ---------- What the AI is given ----------
 
 const WHERE: Record<keyof BroadcastText, string> = {
-  subject: 'the subject line of a greeting email from SEOExpress.ai to its customers: short, warm, no full stop',
-  body: 'the text of a greeting email from SEOExpress.ai to its customers. A blank line starts a new paragraph',
-  footer: 'the small print at the bottom of an email from SEOExpress.ai to its customers (company name, address)'
+  subject: 'the subject line of a greeting email from PostingExpress.ai to its customers: short, warm, no full stop',
+  body: 'the text of a greeting email from PostingExpress.ai to its customers. A blank line starts a new paragraph',
+  footer: 'the small print at the bottom of an email from PostingExpress.ai to its customers (company name, address)'
 }
 
 /** The parts of the English that have words in them, as the AI is given them (see TranslateItem in uiTranslate.ts). */
@@ -1031,7 +1031,7 @@ export const fillBroadcastName = <T extends { subject: string; html: string; tex
  * left out when the footer of that language has its own link to the unsubscribe or the email preferences page:
  * staff have then said it their own way.
  */
-export const BROADCAST_WHY = phrase('You are getting this email because you have a SEOExpress.ai account.')
+export const BROADCAST_WHY = phrase('You are getting this email because you have a PostingExpress.ai account.')
 export const BROADCAST_UNSUBSCRIBE = phrase('Unsubscribe from these emails')
 
 export interface BroadcastEmail {
@@ -1041,7 +1041,7 @@ export interface BroadcastEmail {
   body: string
   footer: string
   cover: { url: string; alt: string } | null
-  /** The public address of the website, for links to our own pages: https://www.seoexpress.ai */
+  /** The public address of the website, for links to our own pages: https://www.postingexpress.ai */
   site: string
   /** Where this reader's unsubscribe link leads. */
   unsubscribeUrl: string
@@ -1069,7 +1069,7 @@ export function renderBroadcastEmail(mail: BroadcastEmail): { html: string; text
   // Staff wrote their own unsubscribe line: ours is not put under it a second time.
   const ownLines = broadcastHasPersonalLink(mail.footer)
   const fixedLines = ownLines ? '' : `<p style="margin:0 0 4px">${escapeHtml(why)}</p>
-<p style="margin:0"><a href="${escapeHtml(mail.unsubscribeUrl)}" style="${SMALL_LINK_STYLE}">${escapeHtml(unsubscribe)}</a> · <a href="${escapeHtml(site)}" style="${SMALL_LINK_STYLE}">SEOExpress.ai</a></p>
+<p style="margin:0"><a href="${escapeHtml(mail.unsubscribeUrl)}" style="${SMALL_LINK_STYLE}">${escapeHtml(unsubscribe)}</a> · <a href="${escapeHtml(site)}" style="${SMALL_LINK_STYLE}">PostingExpress.ai</a></p>
 `
   // What a mail app shows next to the subject in its list, before the email is opened.
   const preview = plainBody.replace(/\s+/g, ' ').trim().slice(0, 140)

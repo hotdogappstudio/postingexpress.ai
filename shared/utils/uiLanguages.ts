@@ -5,7 +5,7 @@
  * This is the one list everything else is built from: the page addresses (nuxt.config.ts), the language picker, the
  * sitemap, the links between the language versions of a page, emails and the translation scripts.
  *
- * `code` is what the page address shows (seoexpress.ai/jp/pricing) and what is saved for a customer.
+ * `code` is what the page address shows (postingexpress.ai/jp/pricing) and what is saved for a customer.
  * `tag` is the same language as browsers, search engines and date formats name it. The two can differ: Japanese is
  * `jp` in the address and `ja` for browsers and search engines, Korean is `kr` and `ko`.
  * `status`:

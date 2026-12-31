@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Discount codes — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Discount codes — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 /**
  * Discount codes for plans. Staff make a code here; a customer types it when they start a plan (the sign-up box and

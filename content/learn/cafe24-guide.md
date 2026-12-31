@@ -1,23 +1,23 @@
 ---
 title: "Cafe24 SEO and GEO guide: publish articles to your shop"
-description: "Improve a Cafe24 shop's SEO and AI visibility: connect it to SEOExpress.ai, choose the board for your articles, and find each SEO setting in Cafe24."
+description: "Improve a Cafe24 shop's SEO and AI visibility: connect it to PostingExpress.ai, choose the board for your articles, and find each SEO setting in Cafe24."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 6
 takeaways:
-  - "A Cafe24 shop has no blog, so SEOExpress.ai publishes each article, with its picture, as a post in one of your shop's boards."
-  - "There is no key to paste. You approve SEOExpress on Cafe24's own screen, then choose the board."
+  - "A Cafe24 shop has no blog, so PostingExpress.ai publishes each article, with its picture, as a post in one of your shop's boards."
+  - "There is no key to paste. You approve PostingExpress on Cafe24's own screen, then choose the board."
   - "Cafe24 keeps its SEO settings on one screen: titles, descriptions, robots.txt, llms.txt, the sitemap and code for every page."
   - "Cafe24's sitemap is switched off until you turn it on. Turn it on, then submit it to Google and Naver."
 faq:
-  - q: "What can SEOExpress.ai see in my Cafe24 shop?"
+  - q: "What can PostingExpress.ai see in my Cafe24 shop?"
     a: "Only your shop's basic details and its boards. It cannot see your orders, customers or products."
   - q: "Which board should I choose?"
     a: "One that visitors can read without logging in, such as a news or magazine board. Boards for product reviews, product questions and private questions are not offered. You can change the board later from Integrations in your dashboard."
   - q: "Will my design change?"
-    a: "No. SEOExpress.ai only adds posts to the board you chose. Everything else in your shop changes only when you paste a fix in yourself."
+    a: "No. PostingExpress.ai only adds posts to the board you chose. Everything else in your shop changes only when you paste a fix in yourself."
   - q: "Can I disconnect?"
     a: "Yes, any time from Integrations in your dashboard, and you can remove the app in your Cafe24 admin. Published posts stay in your shop."
 related: ["shopify-guide", "wordpress-guide", "asian-language-seo", "ai-crawlers-robots-txt"]
@@ -26,7 +26,7 @@ cta:
   button: "Check my site free"
 ---
 
-Cafe24 is the shop builder behind many of Korea's online shops, and its admin has a setting for almost everything search engines and AI assistants look at. Most gains come from two things: filling in the SEO settings Cafe24 already gives you, and publishing useful articles in your shop. This guide covers both, and how to connect SEOExpress.ai.
+Cafe24 is the shop builder behind many of Korea's online shops, and its admin has a setting for almost everything search engines and AI assistants look at. Most gains come from two things: filling in the SEO settings Cafe24 already gives you, and publishing useful articles in your shop. This guide covers both, and how to connect PostingExpress.ai.
 
 ## Cafe24 SEO at a glance
 
@@ -43,28 +43,28 @@ Cafe24's admin is in Korean for most shops, so each screen is named here in Engl
 
 ## Before you start
 
-You need the login of your shop's Cafe24 admin, because Cafe24 asks you to approve SEOExpress there. You also need a board for your articles: one that is switched on, shown in your shop and open for everyone to read, for example a news or magazine board. Connecting takes a few minutes, and you only do it once.
+You need the login of your shop's Cafe24 admin, because Cafe24 asks you to approve PostingExpress there. You also need a board for your articles: one that is switched on, shown in your shop and open for everyone to read, for example a news or magazine board. Connecting takes a few minutes, and you only do it once.
 
 ## Step 1: Connect your Cafe24 shop
 
-A [free check of your Cafe24 shop](/free-check) needs only its address. Connecting is what lets SEOExpress.ai publish articles to your shop. You do it once, from Integrations in your dashboard. The [Integrations page](/integrations) compares what you get on each platform.
+A [free check of your Cafe24 shop](/free-check) needs only its address. Connecting is what lets PostingExpress.ai publish articles to your shop. You do it once, from Integrations in your dashboard. The [Integrations page](/integrations) compares what you get on each platform.
 
 ::process-steps
 ---
 items:
   - title: "Open Integrations"
-    body: "In your SEOExpress.ai dashboard, open Integrations and choose Cafe24."
+    body: "In your PostingExpress.ai dashboard, open Integrations and choose Cafe24."
   - title: "Type your shop ID"
     body: "It is the first part of your shop's Cafe24 address: yourshop in yourshop.cafe24.com. Your own domain does not work here."
   - title: "Continue to Cafe24"
-    body: "Press Continue to Cafe24. Cafe24 asks you to log in to your shop's admin and approve SEOExpress."
+    body: "Press Continue to Cafe24. Cafe24 asks you to log in to your shop's admin and approve PostingExpress."
   - title: "Choose a board"
-    body: "Cafe24 brings you back to SEOExpress.ai. Choose the board your articles go in and save."
+    body: "Cafe24 brings you back to PostingExpress.ai. Choose the board your articles go in and save."
 ---
 ::
 
 ::callout{type="tip"}
-There is no key to paste, and we store the keys Cafe24 gives us encrypted. SEOExpress can only read your shop's basic details and read and write its boards.
+There is no key to paste, and we store the keys Cafe24 gives us encrypted. PostingExpress can only read your shop's basic details and read and write its boards.
 ::
 
 ## Step 2: Set up publishing
@@ -99,7 +99,7 @@ items:
 
 ## Step 4: Apply SEO fixes
 
-SEOExpress.ai checks your pages and writes better titles, descriptions and image alt text for you. Open your to-do list, copy each fix and paste it into your Cafe24 admin. Each one comes with the steps for where to paste it. To see what that list looks like, open the [sample SEO and GEO report](/results).
+PostingExpress.ai checks your pages and writes better titles, descriptions and image alt text for you. Open your to-do list, copy each fix and paste it into your Cafe24 admin. Each one comes with the steps for where to paste it. To see what that list looks like, open the [sample SEO and GEO report](/results).
 
 Most of them go on one screen: Store settings (쇼핑몰 설정), then Basic settings (기본 설정), then Search engine optimization (검색엔진 최적화(SEO)).
 
@@ -125,9 +125,9 @@ AI assistants answer questions like "where to buy handmade soap in Seoul". They 
 ---
 title: "AI-ready Cafe24 checklist"
 items:
-  - "Paste the llms.txt text SEOExpress.ai writes for your shop into Cafe24's own llms.txt box."
+  - "Paste the llms.txt text PostingExpress.ai writes for your shop into Cafe24's own llms.txt box."
   - "Check that AI crawlers are not blocked with the free AI crawler checker."
-  - "Paste in the structured data SEOExpress.ai writes for your shop."
+  - "Paste in the structured data PostingExpress.ai writes for your shop."
   - "Show prices, delivery and return rules in plain text, not only in images."
   - "Write product names and descriptions the way your customers search for them."
   - "Publish articles that each answer one real customer question."
@@ -147,9 +147,9 @@ items:
 
 ## Common questions
 
-**What can SEOExpress.ai see in my Cafe24 shop?** Only your shop's basic details and its boards. It cannot see your orders, customers or products.
+**What can PostingExpress.ai see in my Cafe24 shop?** Only your shop's basic details and its boards. It cannot see your orders, customers or products.
 
-**Will my design change?** No. SEOExpress.ai only adds posts to the board you chose. Everything else in your shop changes only when you paste a fix in yourself.
+**Will my design change?** No. PostingExpress.ai only adds posts to the board you chose. Everything else in your shop changes only when you paste a fix in yourself.
 
 **Can I disconnect?** Yes, any time from Integrations in your dashboard, and you can remove the app in your Cafe24 admin. Published posts stay in your shop.
 

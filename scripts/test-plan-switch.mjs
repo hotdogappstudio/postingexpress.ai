@@ -279,7 +279,7 @@ test('the switch page: the amounts come from the shared rules, the button waits 
   assert.ok(!/tx\('Beta'\)/.test(billing), 'no "Beta" on Plan & billing either')
   // The only way to the switch page is the button in the emails (the owner, 30 December 2026): no page and no menu
   // of the dashboard links to it.
-  for (const file of ['app/pages/app/billing.vue', 'app/pages/app/index.vue', 'app/layouts/app.vue', 'app/utils/dashboard.ts']) {
+  for (const file of ['app/pages/app/billing.vue', 'app/pages/app/index.vue', 'app/components/dash/SeoHome.vue', 'app/layouts/app.vue', 'app/utils/dashboard.ts']) {
     assert.ok(!/to="\/app\/switch"|to: '\/app\/switch'|navigateTo\('\/app\/switch'/.test(read(file)), `${file}: no link to the switch page`)
   }
   // The page lists what each size picked includes, so the customer reads what they get before agreeing.

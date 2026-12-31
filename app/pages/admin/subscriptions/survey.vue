@@ -4,7 +4,7 @@
 // survey is kept with what it suggested; when that visitor starts a plan, what they took is written next to it.
 // A customer who takes what was suggested was helped. One who takes something else decided by themselves.
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Plan survey — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Plan survey — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const version = ref('')
 const tests = ref(false)

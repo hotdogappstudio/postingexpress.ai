@@ -1,13 +1,13 @@
 ---
 title: "SEO dan GEO di situs web apa pun: tambahkan artikel dengan salin-tempel"
-description: "Gunakan SEOExpress.ai dengan situs web di platform apa pun: periksa dari alamatnya, salin setiap artikel sebagai HTML atau Markdown, atau sematkan artikelnya, lalu tempelkan perbaikannya."
+description: "Gunakan PostingExpress.ai dengan situs web di platform apa pun: periksa dari alamatnya, salin setiap artikel sebagai HTML atau Markdown, atau sematkan artikelnya, lalu tempelkan perbaikannya."
 level: beginner
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai memeriksa situs web apa pun dari alamatnya. Tidak ada yang dipasang dan tidak ada yang harus dihubungkan."
+  - "PostingExpress.ai memeriksa situs web apa pun dari alamatnya. Tidak ada yang dipasang dan tidak ada yang harus dihubungkan."
   - "Setiap artikel bisa disalin sebagai HTML atau Markdown, atau diunduh sebagai file, lalu ditempelkan ke situs Anda."
   - "Penerbitan sematan menampilkan artikel Anda di sebuah halaman situs Anda dengan satu potong kode, dan memberi Anda feed RSS."
   - "Setiap perbaikan sudah dituliskan untuk Anda, disertai langkah-langkah yang menunjukkan di mana harus menempelkannya."
@@ -18,16 +18,16 @@ faq:
     a: "HTML, jika editor Anda punya tampilan HTML atau kode sumber: judul bagian, daftar, tabel, dan tautan sampai seperti aslinya. Markdown, jika situs Anda ditulis dalam Markdown."
   - q: "Apakah saya harus menempelkan setiap artikel secara manual?"
     a: "Tidak. Dengan penerbitan sematan, Anda cukup menempelkan satu potong kode satu kali, dan setiap artikel yang Anda aktifkan akan tampil di sana."
-  - q: "Bagaimana SEOExpress.ai tahu bahwa sebuah artikel sudah ada di situs saya?"
+  - q: "Bagaimana PostingExpress.ai tahu bahwa sebuah artikel sudah ada di situs saya?"
     a: "Anda yang memberi tahu: nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu. Artikel itu lalu ditandai sebagai diterbitkan di daftar Anda."
 related: ["shopline-guide", "cafe24-guide", "wordpress-guide", "shopify-guide"]
 cta:
   text: "Periksa situs web Anda secara gratis dan lihat apa yang perlu diperbaiki lebih dulu."
   button: "Periksa situs saya gratis"
-translatedFrom: "0b49fb1b538779f4"
+translatedFrom: "626ec83841542ec1"
 ---
 
-SEOExpress.ai bisa dipakai dengan situs web di platform apa pun, termasuk platform yang tidak kami layani dengan penerbitan langsung. Pemeriksaan hanya memerlukan alamat situs web Anda. Artikel dan perbaikannya dituliskan untuk Anda, lalu Anda sendiri yang memasukkannya ke situs Anda. Panduan ini menunjukkan caranya.
+PostingExpress.ai bisa dipakai dengan situs web di platform apa pun, termasuk platform yang tidak kami layani dengan penerbitan langsung. Pemeriksaan hanya memerlukan alamat situs web Anda. Artikel dan perbaikannya dituliskan untuk Anda, lalu Anda sendiri yang memasukkannya ke situs Anda. Panduan ini menunjukkan caranya.
 
 ## Yang Anda dapatkan di situs web apa pun
 
@@ -75,7 +75,7 @@ items:
   - title: "Atur gambar sampul"
     body: "Gambar artikel ikut tersalin, di bagian atas. Jika postingan Anda punya gambar sampul, simpan gambar itu dari halaman artikel lalu unggah di sana."
   - title: "Terbitkan, lalu tandai"
-    body: "Terbitkan postingannya. Kembali ke SEOExpress.ai, nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu, supaya artikel itu ditandai sebagai diterbitkan di daftar Anda."
+    body: "Terbitkan postingannya. Kembali ke PostingExpress.ai, nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu, supaya artikel itu ditandai sebagai diterbitkan di daftar Anda."
 ---
 ::
 
@@ -107,7 +107,7 @@ Postingan tersendiri adalah pilihan yang lebih kuat untuk mesin pencari, karena 
 
 ## Langkah 4: Terapkan perbaikan SEO
 
-SEOExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda, beserta baris robots.txt, llms.txt, dan data terstruktur. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke situs Anda.
+PostingExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda, beserta baris robots.txt, llms.txt, dan data terstruktur. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke situs Anda.
 
 | Perbaikan | Tempatnya biasanya |
 |---|---|
@@ -129,7 +129,7 @@ title: "Daftar periksa siap AI untuk situs web apa pun"
 items:
   - "Tampilkan alamat, jam buka, harga, dan layanan Anda dalam teks biasa, bukan hanya di dalam gambar."
   - "Tambahkan FAQ ke beranda atau halaman layanan Anda."
-  - "Tempelkan data terstruktur yang ditulis SEOExpress.ai untuk situs Anda."
+  - "Tempelkan data terstruktur yang ditulis PostingExpress.ai untuk situs Anda."
   - "Jaga agar nama, alamat, dan nomor telepon Anda sama di situs Anda dan di Google Business Profile Anda."
   - "Terbitkan artikel yang masing-masing menjawab satu pertanyaan nyata dari pelanggan."
   - "Pastikan perayap AI tidak diblokir dengan pemeriksa bot AI gratis."

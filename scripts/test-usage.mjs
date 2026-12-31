@@ -855,7 +855,7 @@ Object.assign(globalThis, {
   accessFor, isPlanId: shared.isPlanId, normalizeUiLanguage: languages.normalizeUiLanguage, UI_LANGUAGE_DEFAULT: languages.UI_LANGUAGE_DEFAULT,
   stIn: (language, english, values) => translatePhrase(language === 'zh-tw' ? zhTw : undefined, english, values),
   useAdminSupabase: () => scanDb,
-  useRuntimeConfig: () => ({ siteUrl: 'https://www.seoexpress.ai/', supportEmail: 'help@seoexpress.ai', resend: { apiKey: 'test-key', from: 'SEOExpress.ai <noreply@seoexpress.ai>' } }),
+  useRuntimeConfig: () => ({ siteUrl: 'https://www.postingexpress.ai/', supportEmail: 'help@postingexpress.ai', resend: { apiKey: 'test-key', from: 'PostingExpress.ai <noreply@postingexpress.ai>' } }),
   debugLog: () => {}, debugError: () => {}, createError: e => Object.assign(new Error(e.message), e),
   $fetch: async (url, init) => {
     assert.equal(url, 'https://api.resend.com/emails')
@@ -888,9 +888,9 @@ assert.deepEqual([mail.sent, mail.dryRun, mail.to, mail.language, mail.subject],
 assert.deepEqual(mail.text.split('\n\n'), [
   'Hi,', TRIAL_WORDS,
   'We have fixed the problem. Open your dashboard and run the full scan again whenever you are ready.',
-  'Open my dashboard: https://www.seoexpress.ai/app',
+  'Open my dashboard: https://www.postingexpress.ai/app',
   'Questions? Reply to this email and we will help you.',
-  '— SEOExpress.ai'
+  '— PostingExpress.ai'
 ], 'a trial is told it can run the scan again during the trial')
 assert.deepEqual([resendCalls.length, back.given_back_emailed_at ?? null], [0, null], 'a trial run sends nothing and marks nothing')
 // A mail service that is away: not marked as sent, so it can be tried again.
@@ -902,8 +902,8 @@ resendDown = false
 mail = await sendGivenBackEmail('scan-1')
 assert.deepEqual([mail.sent, resendCalls.length], [true, 1])
 assert.deepEqual([resendCalls[0].from, resendCalls[0].to, resendCalls[0].reply_to, resendCalls[0].subject, resendCalls[0].text],
-  ['SEOExpress.ai <noreply@seoexpress.ai>', ['owner@shop.example'], 'help@seoexpress.ai', mail.subject, mail.text])
-assert.ok(resendCalls[0].html.includes(TRIAL_WORDS) && resendCalls[0].html.includes('href="https://www.seoexpress.ai/app"'), 'the page says the same and has the button')
+  ['PostingExpress.ai <noreply@postingexpress.ai>', ['owner@shop.example'], 'help@postingexpress.ai', mail.subject, mail.text])
+assert.ok(resendCalls[0].html.includes(TRIAL_WORDS) && resendCalls[0].html.includes('href="https://www.postingexpress.ai/app"'), 'the page says the same and has the button')
 assert.ok(back.given_back_emailed_at, 'marked as sent')
 assert.match((await sendGivenBackEmail('scan-1')).skipped, /already emailed/)
 assert.equal(resendCalls.length, 1, 'never a second time')
@@ -924,7 +924,7 @@ assert.deepEqual([mail.language, mail.subject], ['zh-tw', zhTw['We have given ba
 assert.ok(mail.text.includes(zhTw['Hi {name},'].replace('{name}', 'Mei')) && mail.text.includes(zhTw[PAID_WORDS.replace(/shop\.example/g, '{site}')].replace('{site}', 'shop.example')), 'in their language, with the paid wording')
 assert.equal(resendCalls.length, 1)
 // Whatever a customer typed as their name is text, never a piece of the page.
-const page = givenBackEmail({ name: '<b>Mei</b> & co', domain: 'shop.example', trial: false, dashboardUrl: 'https://www.seoexpress.ai/app' }).html
+const page = givenBackEmail({ name: '<b>Mei</b> & co', domain: 'shop.example', trial: false, dashboardUrl: 'https://www.postingexpress.ai/app' }).html
 assert.ok(page.includes('Hi &lt;b&gt;Mei&lt;/b&gt; &amp; co,') && page.includes(PAID_WORDS) && !page.includes('<b>Mei'))
 assert.match(readFileSync('server/tasks/scans/givenBack.ts', 'utf8'), /sendGivenBackEmail\(scan, \{ dryRun: !send \}\)/, 'the task only sends when asked to in so many words')
 console.log('✓ the email about a scan we gave back: once, to the owner, in their language')

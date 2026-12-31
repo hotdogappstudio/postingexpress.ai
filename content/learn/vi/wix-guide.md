@@ -1,6 +1,6 @@
 ---
 title: "SEO và GEO cho Wix: thiết lập blog và SEO ở chế độ tự động"
-description: "Cải thiện SEO và độ hiển thị trên AI cho Wix: kết nối Wix Blog của bạn với SEOExpress.ai, thiết lập việc đăng bài, sửa tiêu đề và mô tả."
+description: "Cải thiện SEO và độ hiển thị trên AI cho Wix: kết nối Wix Blog của bạn với PostingExpress.ai, thiết lập việc đăng bài, sửa tiêu đề và mô tả."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,12 +11,12 @@ takeaways:
   - "Wix cho bạn phần cài đặt SEO cho từng trang. Phần lớn kết quả đến từ việc dùng chúng: tiêu đề riêng cho từng trang, mô tả, văn bản thay thế (alt text) cho hình ảnh và một blog thực thụ."
   - "Hãy tắt hậu tố tên trang web mặc định trong tiêu đề nếu nó làm phí chỗ trong kết quả Google."
   - "Hãy thêm thông tin doanh nghiệp và một mục câu hỏi thường gặp (FAQ) để trợ lý AI đọc được thông tin của bạn."
-  - "SEOExpress.ai đăng bài viết thẳng lên Wix Blog của bạn sau khi bạn kết nối bằng một khóa API, và không thay đổi thiết kế của bạn."
+  - "PostingExpress.ai đăng bài viết thẳng lên Wix Blog của bạn sau khi bạn kết nối bằng một khóa API, và không thay đổi thiết kế của bạn."
 faq:
   - q: "Có dùng được với Wix Studio không?"
     a: "Có, miễn là trang web có ứng dụng Wix Blog. Bài viết được đăng qua chính blog của Wix, dù bạn dựng trang web bằng trình chỉnh sửa nào."
   - q: "Thiết kế của tôi có bị thay đổi không?"
-    a: "Không. SEOExpress.ai chỉ thêm bài blog, kèm ảnh bìa của bài. Mọi thứ khác trên trang web chỉ thay đổi khi chính bạn dán một bản sửa lỗi vào."
+    a: "Không. PostingExpress.ai chỉ thêm bài blog, kèm ảnh bìa của bài. Mọi thứ khác trên trang web chỉ thay đổi khi chính bạn dán một bản sửa lỗi vào."
   - q: "Tôi có thể ngắt kết nối không?"
     a: "Có, bất cứ lúc nào từ mục Tích hợp trong bảng điều khiển của bạn, và bạn có thể xóa khóa API trong tài khoản Wix. Các bài viết đã đăng vẫn ở lại trên trang web của bạn."
   - q: "Tôi cần gì trước khi kết nối?"
@@ -25,10 +25,10 @@ related: ["shopify-guide", "wordpress-guide", "schema-markup-guide", "eeat-expla
 cta:
   text: "Kiểm tra miễn phí trang web Wix của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "486f86c833108c57"
+translatedFrom: "fc0de652e4357f57"
 ---
 
-Wix có sẵn công cụ SEO cho từng trang. Khác biệt giữa một trang web Wix được tìm thấy và một trang không được tìm thấy thường nằm ở chỗ các trường đó có được điền đúng cách hay không và trang web có đăng nội dung hữu ích hay không. Hướng dẫn này nói về cả những ưu tiên chung lẫn cách kết nối SEOExpress.ai.
+Wix có sẵn công cụ SEO cho từng trang. Khác biệt giữa một trang web Wix được tìm thấy và một trang không được tìm thấy thường nằm ở chỗ các trường đó có được điền đúng cách hay không và trang web có đăng nội dung hữu ích hay không. Hướng dẫn này nói về cả những ưu tiên chung lẫn cách kết nối PostingExpress.ai.
 
 ## Tổng quan nhanh về SEO cho Wix
 
@@ -49,7 +49,7 @@ Bạn cần ứng dụng Wix Blog miễn phí trên trang web, trong đó có í
 
 ## Bước 1: Kết nối Wix Blog của bạn
 
-Một lần [kiểm tra miễn phí cho trang web Wix của bạn](/free-check) chỉ cần địa chỉ của trang web. Việc kết nối là để SEOExpress.ai có thể đăng bài viết lên Wix Blog của bạn. Bạn chỉ làm một lần, từ mục Tích hợp trong bảng điều khiển, bằng một khóa API lấy từ tài khoản Wix của bạn. [Trang Tích hợp](/integrations) so sánh những gì bạn nhận được trên từng nền tảng.
+Một lần [kiểm tra miễn phí cho trang web Wix của bạn](/free-check) chỉ cần địa chỉ của trang web. Việc kết nối là để PostingExpress.ai có thể đăng bài viết lên Wix Blog của bạn. Bạn chỉ làm một lần, từ mục Tích hợp trong bảng điều khiển, bằng một khóa API lấy từ tài khoản Wix của bạn. [Trang Tích hợp](/integrations) so sánh những gì bạn nhận được trên từng nền tảng.
 
 ::process-steps
 ---
@@ -57,12 +57,12 @@ items:
   - title: "Mở API Keys Manager"
     body: "Trong tài khoản Wix của bạn, mở “API Keys Manager”. Chỉ chủ tài khoản mới mở được."
   - title: "Tạo khóa"
-    body: "Tạo một khóa tên SEOExpress và cấp cho khóa quyền đối với blog và tệp phương tiện (media) của trang web."
+    body: "Tạo một khóa tên PostingExpress và cấp cho khóa quyền đối với blog và tệp phương tiện (media) của trang web."
   - title: "Sao chép khóa"
     body: "Sao chép khóa ngay. Wix chỉ hiển thị khóa một lần."
   - title: "Tìm ID trang web"
     body: "Mở bảng điều khiển của trang web trên Wix. ID trang web là đoạn mã dài trong địa chỉ, ngay sau /dashboard/."
-  - title: "Dán cả hai vào SEOExpress.ai"
+  - title: "Dán cả hai vào PostingExpress.ai"
     body: "Trong bảng điều khiển của bạn, mở mục Tích hợp, chọn Wix rồi dán khóa API và ID trang web."
 ---
 ::
@@ -80,7 +80,7 @@ Bạn có thể xóa khóa bất cứ lúc nào trong “API Keys Manager”, v�
 
 ## Bước 3: Áp dụng các bản sửa lỗi SEO
 
-SEOExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào cài đặt SEO trên Wix của bạn. Mỗi bản sửa lỗi đều kèm các bước chỉ rõ cần dán vào đâu. Để xem danh sách đó trông như thế nào, hãy mở [báo cáo SEO và GEO mẫu](/results).
+PostingExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào cài đặt SEO trên Wix của bạn. Mỗi bản sửa lỗi đều kèm các bước chỉ rõ cần dán vào đâu. Để xem danh sách đó trông như thế nào, hãy mở [báo cáo SEO và GEO mẫu](/results).
 
 ::callout{type="tip"}
 Hãy tắt hậu tố tiêu đề mặc định “Wix Site” trong cài đặt SEO. Nó làm phí những ký tự quý giá trong kết quả Google.
@@ -103,7 +103,7 @@ title: "Danh sách kiểm tra: Wix sẵn sàng cho AI"
 items:
   - "Điền thông tin doanh nghiệp trong bảng điều khiển Wix: địa chỉ, giờ mở cửa và thông tin liên hệ."
   - "Thêm một mục FAQ vào trang chủ hoặc các trang dịch vụ."
-  - "Dán dữ liệu có cấu trúc LocalBusiness mà SEOExpress.ai viết cho trang web của bạn."
+  - "Dán dữ liệu có cấu trúc LocalBusiness mà PostingExpress.ai viết cho trang web của bạn."
   - "Hiển thị giờ mở cửa, giá và dịch vụ bằng văn bản thường, không chỉ trong hình ảnh."
   - "Giữ tên, địa chỉ và số điện thoại giống hệt nhau trên trang web và Google Business Profile."
   - "Dùng công cụ kiểm tra trình thu thập dữ liệu AI miễn phí để chắc rằng các trình thu thập dữ liệu AI không bị chặn."
@@ -192,7 +192,7 @@ Các trang Wix có thể dùng địa chỉ dễ đọc. Vài thói quen sau đ�
 
 **Có dùng được với Wix Studio không?** Có, miễn là trang web có ứng dụng Wix Blog. Bài viết được đăng qua chính blog của Wix, dù bạn dựng trang web bằng trình chỉnh sửa nào.
 
-**Thiết kế của tôi có bị thay đổi không?** Không. SEOExpress.ai chỉ thêm bài blog, kèm ảnh bìa của bài. Mọi thứ khác trên trang web chỉ thay đổi khi chính bạn dán một bản sửa lỗi vào.
+**Thiết kế của tôi có bị thay đổi không?** Không. PostingExpress.ai chỉ thêm bài blog, kèm ảnh bìa của bài. Mọi thứ khác trên trang web chỉ thay đổi khi chính bạn dán một bản sửa lỗi vào.
 
 **Tôi có thể ngắt kết nối không?** Có, bất cứ lúc nào từ mục Tích hợp trong bảng điều khiển của bạn, và bạn có thể xóa khóa API trong tài khoản Wix. Các bài viết đã đăng vẫn ở lại trên trang web của bạn.
 

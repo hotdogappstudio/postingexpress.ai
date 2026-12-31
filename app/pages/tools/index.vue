@@ -58,7 +58,7 @@ useSeoPage({
       <PageText tag="p" class="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('New to this? Read [which AI crawlers to allow](/learn/ai-crawlers-robots-txt), [the schema markup guide](/learn/schema-markup-guide) and [what llms.txt does](/learn/llms-txt-explained) first.')" />
       <PageText tag="p" class="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('Want these fixes written for your own pages? The [sample SEO and GEO report](/results) shows what a full scan gives you, and [plans and pricing](/pricing) shows what each plan includes.')" />
     </section>
-    <PageCta :eyebrow="tx('Want the full picture?')" :title="tx('These tools check one thing each')" :body="tx('A free SEOExpress.ai check scans your whole site for SEO and AI-visibility problems and shows you what to fix first.')" :ctaLabel="tx('Run the full free check')">
+    <PageCta :eyebrow="tx('Want the full picture?')" :title="tx('These tools check one thing each')" :body="tx('A free PostingExpress.ai check scans your whole site for SEO and AI-visibility problems and shows you what to fix first.')" :ctaLabel="tx('Run the full free check')">
       <template #above>
         <!-- Extended empty space with a still mega upper-body mascot wearing a vintage one-eye monocle (almost half the box width, centered), showing down past the chest badge and magnifying glass. -->
         <div class="mascot-mega pointer-events-none relative mx-auto mt-10 aspect-[654/894] w-[48%] select-none [clip-path:inset(-40px_-40px_0_-40px)] sm:mt-16 sm:w-[46%] print:hidden" aria-hidden="true">

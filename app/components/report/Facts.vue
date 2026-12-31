@@ -255,7 +255,7 @@ const biggerChecks = computed(() => (aiLimits.value ? biggerAiChecks(aiLimits.va
             { ok: !!r.facts.lang, text: r.facts.lang ? tx('Page language: {language}', { language: r.facts.lang }) : tx('Page language not set') }
           ]" :key="f.text" class="flex items-center gap-2" :class="lb(i, 6)">
             <!-- A missing optional file is not a fault, so it gets a grey dash and not a red cross. -->
-            <span v-if="f.optional && !f.ok" class="w-4 shrink-0 text-center font-bold leading-4 text-zinc-400" aria-hidden="true">–</span>
+            <span v-if="'optional' in f && !f.ok" class="w-4 shrink-0 text-center font-bold leading-4 text-zinc-400" aria-hidden="true">–</span>
             <AppIcon v-else :name="f.ok ? 'check' : 'x'" class="h-4 w-4 shrink-0" :class="f.ok ? 'text-emerald-600' : 'text-rose-500'" />{{ f.text }}
           </li>
         </ul>

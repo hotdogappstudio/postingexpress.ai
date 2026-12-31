@@ -25,7 +25,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "eeat-explained", "which-
 cta:
   text: "Alamin kung aling mga site ang bumabanggit na sa mga kakumpitensya mo pero hindi sa iyo, gamit ang libreng check ng site at visibility mo."
   button: "I-check ang site ko nang libre"
-translatedFrom: "66e64d538d70a0fd"
+translatedFrom: "ab22396b2e971191"
 ---
 
 Ang **backlink** ay link mula sa ibang website papunta sa website mo. Sa loob ng maraming taon, ang mga link ay isa sa pinakamalalakas na batayan ng mga search engine para husgahan kung mapagkakatiwalaan ang isang page. Sa panahon ng mga sagot ng AI, lalo pang mahalaga ang ideya sa likod nito: ang pagbanggit sa iyo ng mga independent at mapagkakatiwalaang site ang ebidensiyang nagbibigay ng kumpiyansa sa mga search engine at sa mga assistant.
@@ -33,7 +33,7 @@ Ang **backlink** ay link mula sa ibang website papunta sa website mo. Sa loob ng
 Nira-rank ng gabay na ito ang mga taktika ayon sa kung ano ang makatotohanan para sa maliit na negosyo.
 
 ::callout{type="warning" title="Paano basahin ang ranking"}
-Ang mga score sa ibaba ay **pagtatasa ng editor ng SEOExpress.ai**, batay sa karaniwang resulta ng maliliit na negosyo at sa guidelines ng mga search engine. Hindi sinukat na data ang mga ito, at mag-iiba ang resulta mo depende sa industriya at market. Ang epekto ay kung gaano kalaki ang malamang na maitulong ng magandang resulta, na in-adjust ayon sa effort at panganib.
+Ang mga score sa ibaba ay **pagtatasa ng editor ng PostingExpress.ai**, batay sa karaniwang resulta ng maliliit na negosyo at sa guidelines ng mga search engine. Hindi sinukat na data ang mga ito, at mag-iiba ang resulta mo depende sa industriya at market. Ang epekto ay kung gaano kalaki ang malamang na maitulong ng magandang resulta, na in-adjust ayon sa effort at panganib.
 ::
 
 ## Ranking: 14 taktika

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Settings — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Settings — PostingExpress.ai'), robots: 'noindex' })
 
 const auth = useAuth()
 // The languages the dashboard can be read in. "Your profile" offers them once there is more than one.
@@ -28,7 +28,7 @@ async function run(key: string, fn: () => Promise<unknown>, done: string) {
 }
 
 const roleLabel = computed(() => tx(ROLES[member.value?.role ?? 'viewer'].label))
-const languageHint = computed(() => tx('The dashboard and the emails we send you use this language. New scan reports are written in the language of the account owner. The language your articles are written in is set under "Business & preferences".'))
+const languageHint = computed(() => !SEO_FEATURES_LIVE ? tx('The dashboard and the emails we send you use this language.') : tx('The dashboard and the emails we send you use this language. New scan reports are written in the language of the account owner. The language your articles are written in is set under "Business & preferences".'))
 
 // ---------- Profile ----------
 const name = ref(account.value?.name ?? '')
@@ -43,7 +43,7 @@ const myPermissions = computed(() => PERMISSION_ITEMS.filter(i => can(i.id)))
 // The person's own switches for the daily, weekly and monthly report (see shared/utils/progressReport.ts). They
 // belong to their seat: each team member has their own, whatever their role. Loaded with the page's other requests
 // (see `await Promise.all` under Preferences). A link in every report opens the page here (#reports).
-const reportsLoad = useFetch<ReportSwitches>('/api/account/reports', { default: () => ({ ...ALL_REPORTS }) })
+const reportsLoad = useFetch<ReportSwitches>('/api/account/reports', { immediate: SEO_FEATURES_LIVE, default: () => ({ ...ALL_REPORTS }) })
 const { data: reports } = reportsLoad
 const reportChoices: { id: ReportKind; label: string; about: string }[] = [
   { id: 'daily', label: phrase('Daily report'), about: phrase('Every morning at 8:00: the article work of the last 24 hours. Only sent when something was done.') },
@@ -67,7 +67,7 @@ const setSite = (s: Site, patch: { autopilot?: boolean, autoPublish?: boolean })
 // shared/utils/scanRoutine.ts). The server says whether it can be chosen here (`scanRoutineOpen`), and only an
 // account that holds SEO & GEO Scan has it.
 const scanSize = computed(() => account.value?.modules.scan ?? null)
-const routineOpen = computed(() => !!auth.me.value?.scanRoutineOpen && !!scanSize.value)
+const routineOpen = computed(() => SEO_FEATURES_LIVE && !!auth.me.value?.scanRoutineOpen && !!scanSize.value)
 const planPaid = computed(() => !!account.value && isPaidPlan(account.value.status, account.value.access))
 /** The line under the box: what a run costs the customer, and, for a routine that is on, what still keeps it from running. */
 function routineHint(s: Site) {
@@ -180,7 +180,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
 
 <template>
   <div v-if="account && member">
-    <DashPageHeader hub="settings" :description="tx('Manage your profile, team, websites and preferences. Your plan and payment are in Plan & billing.')" />
+    <DashPageHeader hub="settings" :description="SEO_FEATURES_LIVE ? tx('Manage your profile, team, websites and preferences. Your plan and payment are in Plan & billing.') : tx('Manage your profile, team and preferences. Your plan and payment are in Plan & billing.')" />
 
     <p v-if="notice" role="status" class="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ notice }}</p>
     <p v-if="error" role="alert" class="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">{{ error }}</p>
@@ -205,7 +205,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
           <span class="mt-1.5 block text-xs text-muted-foreground">{{ languageHint }}</span>
         </label>
         <!-- The reports this person gets by email. Theirs alone: each team member has their own switches. -->
-        <div id="reports" class="mt-5 max-w-md scroll-mt-24">
+        <div v-if="SEO_FEATURES_LIVE" id="reports" class="mt-5 max-w-md scroll-mt-24">
           <p class="text-xs font-bold text-muted-foreground">{{ tx('Email reports') }}</p>
           <ul class="mt-1.5 divide-y divide-border rounded-xl border border-border">
             <li v-for="r in reportChoices" :key="r.id" class="flex items-center justify-between gap-4 px-3.5 py-3">
@@ -240,7 +240,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
       </DashCard>
 
       <!-- Websites -->
-      <DashCard id="websites" :title="tx('Websites')" :subtitle="tx('{count} of {limit} websites on your {plan} plan.', { count: sites.length, limit: account.siteLimit, plan: account.planName })">
+      <DashCard v-if="SEO_FEATURES_LIVE" id="websites" :title="tx('Websites')" :subtitle="tx('{count} of {limit} websites on your {plan} plan.', { count: sites.length, limit: account.siteLimit, plan: account.planName })">
         <ul class="divide-y divide-border">
           <li v-for="s in sites" :key="s.id" class="flex flex-wrap items-center justify-between gap-3 py-2.5">
             <span class="flex min-w-0 flex-1 items-center gap-2.5 text-sm font-semibold">
@@ -284,7 +284,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
       </DashCard>
 
       <!-- Preferences -->
-      <DashCard id="preferences" :title="tx('Business & preferences')" :subtitle="tx('Used for your reports and content.')">
+      <DashCard id="preferences" :title="tx('Business & preferences')" :subtitle="SEO_FEATURES_LIVE ? tx('Used for your reports and content.') : tx('About your business as a whole. Each brand has its own page under Brands.')">
         <form novalidate @submit.prevent="savePrefs">
           <fieldset :disabled="!canEditPrefs" class="space-y-5 disabled:opacity-70">
             <div class="grid gap-3 sm:grid-cols-2">
@@ -294,7 +294,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
                 <input v-model="prefs.industry" type="text" :placeholder="tx('e.g. Florist')" class="mt-1.5 h-11 w-full rounded-xl border border-border bg-cream/50 px-3.5 text-sm outline-none focus:border-primary" /></label>
               <label class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Country your business serves') }}</span>
                 <CountrySelect v-model="prefs.country" class="mt-1.5" :label="tx('Country your business serves')" /></label>
-              <label class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Language for new content') }}</span>
+              <label v-if="SEO_FEATURES_LIVE" class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Language for new content') }}</span>
                 <select v-model="prefs.language" class="mt-1.5 h-11 w-full rounded-xl border border-border bg-cream/50 px-3 text-sm outline-none focus:border-primary">
                   <option v-for="l in languages" :key="l.code" :value="l.code">{{ l.native }}<template v-if="tx(l.english) !== l.native"> ({{ tx(l.english) }})</template></option>
                 </select></label>
@@ -302,13 +302,14 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
                 <select v-model="prefs.timezone" class="mt-1.5 h-11 w-full rounded-xl border border-border bg-cream/50 px-3 text-sm outline-none focus:border-primary">
                   <option v-for="t in timezones" :key="t" :value="t">{{ t }}</option>
                 </select></label>
-              <label class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Send reports to (comma separated)') }}</span>
+              <label v-if="SEO_FEATURES_LIVE" class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Send reports to (comma separated)') }}</span>
                 <input v-model="recipients" type="text" placeholder="you@example.com, boss@example.com" class="mt-1.5 h-11 w-full rounded-xl border border-border bg-cream/50 px-3.5 text-sm outline-none focus:border-primary" /></label>
             </div>
-            <label class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Brand voice for AI writing') }}</span>
+            <!-- The voice belongs to each brand now (Brands → Voice). -->
+            <label v-if="SEO_FEATURES_LIVE" class="block"><span class="text-xs font-bold text-muted-foreground">{{ tx('Brand voice for AI writing') }}</span>
               <textarea v-model="prefs.brandVoice" rows="3" maxlength="600" :placeholder="tx('Friendly and simple. Never use the word cheap.')" class="mt-1.5 w-full rounded-xl border border-border bg-cream/50 px-3.5 py-2.5 text-sm outline-none focus:border-primary" /></label>
 
-            <div class="max-w-xl">
+            <div v-if="SEO_FEATURES_LIVE" class="max-w-xl">
               <p class="text-sm font-extrabold">{{ tx('Autopilot') }}</p>
               <label class="mt-2.5 flex cursor-pointer items-center gap-2.5 text-sm"><input v-model="prefs.autopilotDefault" type="checkbox" class="h-4 w-4 rounded accent-[#6c47ff]" />{{ tx('Start Autopilot on for new websites') }}</label>
               <p class="mt-2.5 text-xs text-muted-foreground">{{ tx('Articles for a new website wait for your approval before they are published.') }}</p>

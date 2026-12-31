@@ -21,7 +21,7 @@ const clean = (text: string) => text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' 
 function call(token: string, handle: string, path: string, body?: unknown): Promise<Response> {
   return blogFetch('shopline', `${API}${path}`, {
     method: body ? 'POST' : 'GET',
-    headers: { authorization: `Bearer ${token}`, 'user-agent': handle || 'SEOExpress' },
+    headers: { authorization: `Bearer ${token}`, 'user-agent': handle || 'PostingExpress' },
     body: body ? JSON.stringify(body) : undefined
   })
 }

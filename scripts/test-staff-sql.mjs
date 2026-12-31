@@ -161,11 +161,11 @@ try {
     assert.deepEqual([replyTable.rls, replyTable.policies], [true, 0], 'replies are server-only')
     const ticket = async () => (await tx`
       insert into public.support_tickets (email, message, topic, routed_to)
-      values ('staff-test-asker@example.invalid', 'How do I change my card?', 'billing', 'billing@seoexpress.ai') returning id`)[0].id
+      values ('staff-test-asker@example.invalid', 'How do I change my card?', 'billing', 'billing@postingexpress.ai') returning id`)[0].id
     const [asked, other] = [await ticket(), await ticket()]
     const reply = (body, to = asked) => tx`
       insert into public.support_ticket_replies (ticket_id, body, sent_from, staff_id, staff_email, staff_role)
-      values (${to}, ${body}, 'billing@seoexpress.ai', ${sam}, 'staff-test-sam@example.invalid', 'support') returning id`
+      values (${to}, ${body}, 'billing@postingexpress.ai', ${sam}, 'staff-test-sam@example.invalid', 'support') returning id`
     await reply('Go to Plan & billing and choose "Change card".')
     await reply('x'.repeat(5000))
     await reply('For the other question.', other)
@@ -183,9 +183,9 @@ try {
     assert.deepEqual([web.source, web.subject, web.sender_unverified, web.last_staff_at, web.same], ['web', null, false, null, true], 'a question from the site is as before')
     const emailed = (id) => tx`
       insert into public.support_tickets (email, message, topic, routed_to, source, subject, email_id, message_id)
-      values ('staff-test-writer@example.invalid', 'Do you have an agency plan?', 'sales', 'hello@seoexpress.ai', 'email', 'Agency plan', ${id}, '<staff-test-1@mail.example.invalid>') returning id`
+      values ('staff-test-writer@example.invalid', 'Do you have an agency plan?', 'sales', 'hello@postingexpress.ai', 'email', 'Agency plan', ${id}, '<staff-test-1@mail.example.invalid>') returning id`
     const [{ id: mailed }] = await emailed('staff-test-email-1')
-    await assert.rejects(tx.savepoint(s => s`insert into public.support_tickets (email, message, topic, routed_to, source, email_id) values ('a@example.invalid', 'again', 'sales', 'hello@seoexpress.ai', 'email', 'staff-test-email-1')`), /duplicate key/, 'the same email is not stored twice')
+    await assert.rejects(tx.savepoint(s => s`insert into public.support_tickets (email, message, topic, routed_to, source, email_id) values ('a@example.invalid', 'again', 'sales', 'hello@postingexpress.ai', 'email', 'staff-test-email-1')`), /duplicate key/, 'the same email is not stored twice')
     await assert.rejects(tx.savepoint(s => s`insert into public.support_tickets (email, message, topic, source) values ('a@example.invalid', 'x', 'sales', 'fax')`), /check constraint/, 'a question comes from the site or by email')
     const answer = (id, body = 'Yes please, send me the details.') => tx`
       insert into public.support_ticket_replies (ticket_id, body, sent_from, from_customer, email_id, message_id)
@@ -195,7 +195,7 @@ try {
     await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_replies (ticket_id, body, sent_from, from_customer, email_id) values (${mailed}, 'again', 'a@example.invalid', true, 'staff-test-email-2')`), /duplicate key/, 'the same answer is not stored twice')
     await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_replies (ticket_id, body, sent_from, from_customer) values (${mailed}, ${'x'.repeat(20001)}, 'a@example.invalid', true)`), /check constraint/, 'an emailed answer has a longest length')
     await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_replies (ticket_id, body, sent_from, from_customer, staff_email) values (${mailed}, 'who wrote this?', 'a@example.invalid', true, 'a@example.invalid')`), /check constraint/, 'a customer\'s answer has no staff member')
-    await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_replies (ticket_id, body, sent_from) values (${mailed}, 'who wrote this?', 'hello@seoexpress.ai')`), /check constraint/, 'a staff reply names who wrote it')
+    await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_replies (ticket_id, body, sent_from) values (${mailed}, 'who wrote this?', 'hello@postingexpress.ai')`), /check constraint/, 'a staff reply names who wrote it')
     assert.equal((await tx`select 1 from public.support_ticket_replies where ticket_id = ${mailed} and from_customer`).length, 2)
     console.log('✓ email that arrives at our addresses')
 
@@ -205,19 +205,19 @@ try {
     assert.equal(arrived.unread, true, 'a new question is unread')
     await tx`update public.support_tickets set unread = false where id = ${mailed}`
     const unreadIn = async box => (await tx`select count(*)::int as n from public.support_tickets where routed_to = ${box} and unread and email like 'staff-test-%'`)[0].n
-    assert.deepEqual([await unreadIn('hello@seoexpress.ai'), await unreadIn('billing@seoexpress.ai')], [0, 1], 'read in one mailbox, still unread in another')
+    assert.deepEqual([await unreadIn('hello@postingexpress.ai'), await unreadIn('billing@postingexpress.ai')], [0, 1], 'read in one mailbox, still unread in another')
     const [forwardTable] = await tx`
       select c.relrowsecurity as rls, (select count(*)::int from pg_policy p where p.polrelid = c.oid) as policies
       from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname = 'support_ticket_forwards'`
     assert.deepEqual([forwardTable?.rls, forwardTable?.policies], [true, 0], 'forwards are server-only')
     const forward = (to, note = '') => tx`
       insert into public.support_ticket_forwards (ticket_id, sent_to, note, sent_from, staff_id, staff_email, staff_role)
-      values (${mailed}, ${to}, ${note}, 'hello@seoexpress.ai', ${sam}, 'staff-test-sam@example.invalid', 'support')`
+      values (${mailed}, ${to}, ${note}, 'hello@postingexpress.ai', ${sam}, 'staff-test-sam@example.invalid', 'support')`
     await forward('teammate@example.invalid')
     await forward('lawyer@example.invalid', 'x'.repeat(2000))
     await assert.rejects(tx.savepoint(() => forward('a')), /check constraint/, 'a forward goes to an address')
     await assert.rejects(tx.savepoint(() => forward('b@example.invalid', 'x'.repeat(2001))), /check constraint/, 'a note has a longest length')
-    await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_forwards (ticket_id, sent_to, sent_from, staff_email) values (gen_random_uuid(), 'a@example.invalid', 'hello@seoexpress.ai', 'a@example.invalid')`), /foreign key/, 'a forward belongs to a real question')
+    await assert.rejects(tx.savepoint(s => s`insert into public.support_ticket_forwards (ticket_id, sent_to, sent_from, staff_email) values (gen_random_uuid(), 'a@example.invalid', 'hello@postingexpress.ai', 'a@example.invalid')`), /foreign key/, 'a forward belongs to a real question')
     assert.equal((await tx`select 1 from public.support_ticket_forwards where ticket_id = ${mailed}`).length, 2)
     console.log('✓ unread questions, and forwarding a conversation')
 

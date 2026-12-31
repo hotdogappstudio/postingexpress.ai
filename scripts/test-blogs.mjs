@@ -21,7 +21,7 @@ export { phrase } from '${here('shared/utils/phrases.ts')}'
 export const isPublicHost = async () => true
 export const loggedFetch = (service, url, init) => globalThis.__platform(service, url, init)
 export const publicFetch = (url, init) => globalThis.fetch(url, init)
-export const CRAWLER_UA = 'SEOExpressBot-test'
+export const CRAWLER_UA = 'PostingExpressBot-test'
 `)
 await build({
   stdin: {
@@ -376,7 +376,7 @@ p.done()
 assert.deepEqual(p.calls.map(c => c.url), ['https://open.shopline.io/v1/token/info', 'https://open.shopline.io/v1/posts?per_page=1', 'https://open.shopline.io/v1/merchants/m1'])
 assert.ok(p.calls.every(c => c.headers.authorization === 'Bearer sl-token' && c.method === 'GET'))
 // SHOPLINE wants the shop's handle as the User-Agent, once we know it.
-assert.deepEqual(p.calls.map(c => c.headers['user-agent']), ['SEOExpress', 'bloomco', 'bloomco'])
+assert.deepEqual(p.calls.map(c => c.headers['user-agent']), ['PostingExpress', 'bloomco', 'bloomco'])
 assert.deepEqual(sl, { shopName: 'Bloom & Co.', settings: { handle: 'bloomco', shopUrl: 'https://www.bloomco.hk', locales: ['zh-hant', 'en'], defaultLocale: 'zh-hant' } })
 
 // A token that may not read the shop's details still connects, on the shop's SHOPLINE address.
@@ -532,7 +532,7 @@ console.log('✓ Wix: an article is converted, given its cover and published, an
 
 // ---------- Cafe24 ----------
 const cafe24App = { clientId: 'app-id', clientSecret: 'app-secret' }
-const callback = 'https://www.seoexpress.ai/api/connections/cafe24/callback'
+const callback = 'https://www.postingexpress.ai/api/connections/cafe24/callback'
 const approve = new URL(cafe24ApproveUrl('bloomco', cafe24App, callback, 'state-1'))
 assert.equal(approve.origin + approve.pathname, 'https://bloomco.cafe24api.com/api/v2/oauth/authorize')
 assert.deepEqual(Object.fromEntries(approve.searchParams), {

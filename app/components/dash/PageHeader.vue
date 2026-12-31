@@ -32,9 +32,9 @@ const showScanBar = computed(() => SCAN_HUBS.includes(props.hub) && account.valu
       <div class="flex min-w-0 items-start gap-3.5">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" :class="h.tone"><AppIcon :name="h.icon" class="h-6 w-6" /></span>
         <div class="min-w-0">
-          <p class="text-xs font-bold text-muted-foreground">{{ selected }}</p>
+          <p v-if="SEO_FEATURES_LIVE" class="text-xs font-bold text-muted-foreground">{{ selected }}</p>
           <!-- A tab that was just released (`beta` in utils/dashboard.ts) says "Beta" beside its title, as in the left menu. -->
-          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ title || tx(h.label) }} <span v-if="h.beta && !h.soon" class="ml-1 inline-block rounded-full bg-emerald-100 px-2 py-0.5 align-middle text-[11px] font-bold tracking-normal text-emerald-700">{{ tx('Beta') }}</span></h1>
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ title || tx(h.label) }} <span v-if="h.beta && !h.soon" class="ml-1 inline-block rounded-full bg-emerald-100 px-2 py-0.5 align-middle text-[11px] font-bold leading-4 tracking-normal text-emerald-700">{{ tx('Beta') }}</span></h1>
           <p class="mt-1 max-w-2xl text-sm text-muted-foreground">{{ description }}</p>
         </div>
       </div>

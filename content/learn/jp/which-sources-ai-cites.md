@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "まずは無料で、AIアシスタントが今あなたのビジネスをどう語っているかを見てみましょう。"
   button: "AIでの露出度をチェック"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 AIアシスタントがあなたの市場についての質問に答えるとき、そこで引用される情報源は貴重な贈り物です。AIがどのページを信頼したのかを、直接のぞけるからです。**引用監査**では、あなたにとって重要な質問についてその情報源を集め、アシスタントがどこを見ているのか、そしてどこに自社が欠けているのかを確かめます。
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "掲示板・その他"
     value: 8.5
-source: "方法を説明するためにSEOExpress.aiが作成した例です。実測データではありません。"
+source: "方法を説明するためにPostingExpress.aiが作成した例です。実測データではありません。"
 ---
 ::
 

@@ -5,6 +5,8 @@ const route = useRoute()
 const trialBar = useTrialBar()
 // Signing up, logging in and paying: no links to other pages are offered there.
 const busyPage = computed(() => isSignupPath(route.path))
+// The home page ends with its own dark box, so the four cards are left out there.
+const homePage = computed(() => cleanPagePath(pathWithoutLanguage(route.path)) === '/')
 </script>
 
 <template>
@@ -12,7 +14,7 @@ const busyPage = computed(() => isSignupPath(route.path))
     <LazyBillingBanner v-if="account?.access === 'grace'" />
     <AppHeader />
     <slot />
-    <NextPages v-if="!busyPage" />
+    <NextPages v-if="!busyPage && !homePage" />
     <AppFooter />
     <TrialBar v-if="trialBar.show.value" :to="trialBar.link.value" />
     <!-- Only shown to a member of staff who is looking at a draft of the page's text. -->

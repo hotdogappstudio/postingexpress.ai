@@ -8,6 +8,8 @@ const NO_SCANS: ScanListItem[] = []
  *
  * The answer is kept together with the website it was asked for. While another website's list is on its way,
  * `data` is empty and `loaded` is false, so a page never shows the last website's scans under the new one.
+ *
+ * While scans are switched off (shared/utils/seoFeatures.ts) nothing is asked for and the list stays empty.
  */
 export const useScanList = () => {
   const { selected } = useCurrentSite()
@@ -16,7 +18,7 @@ export const useScanList = () => {
     'scan-list',
     async () => {
       const domain = selected.value
-      return { domain, scans: domain ? await request<ScanListItem[]>('/api/scans', { query: { domain } }) : [] }
+      return { domain, scans: SEO_FEATURES_LIVE && domain ? await request<ScanListItem[]>('/api/scans', { query: { domain } }) : [] }
     },
     { watch: [selected], default: () => ({ domain: null, scans: [] }) }
   )

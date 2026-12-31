@@ -12,7 +12,7 @@ const props = defineProps<{ connection: BlogConnection; domain: string }>()
 
 // The steps and labels come back in the reader's language, because tx() is handed over to put them into words.
 const help = computed(() => blogMenuHelp(props.connection.platform, props.connection.blogName, tx))
-const hiddenKey = computed(() => `seoexpress:blog-menu-note-hidden:${props.domain}`)
+const hiddenKey = computed(() => `postingexpress:blog-menu-note-hidden:${props.domain}`)
 
 /** undefined: not looked yet. null: we could not tell. */
 const linked = ref<boolean | null>()

@@ -1,6 +1,6 @@
 ---
 title: "Hướng dẫn SEO và GEO cho WordPress và WooCommerce"
-description: "Cải thiện SEO và độ hiển thị trên AI cho WordPress: kết nối blog với SEOExpress.ai không cần plugin, dùng cùng Yoast hoặc Rank Math và thiết lập đăng bài."
+description: "Cải thiện SEO và độ hiển thị trên AI cho WordPress: kết nối blog với PostingExpress.ai không cần plugin, dùng cùng Yoast hoặc Rank Math và thiết lập đăng bài."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress cho bạn nhiều quyền kiểm soát nhất, nhưng SEO phụ thuộc vào các cài đặt, plugin và hosting do chính bạn chọn và duy trì."
   - "Hãy dùng một plugin SEO (Yoast SEO, Rank Math hoặc All in One SEO), một giao diện (theme) nhanh và hosting tốt, đồng thời luôn cập nhật mọi thứ."
   - "Cửa hàng WooCommerce cần mô tả sản phẩm riêng biệt, schema sản phẩm, văn bản thay thế (alt text) và các bài hướng dẫn mua hàng."
-  - "SEOExpress.ai không cần plugin: bạn kết nối blog bằng một mật khẩu ứng dụng của WordPress, rồi dán tiêu đề và mô tả chúng tôi viết vào plugin SEO của riêng bạn."
+  - "PostingExpress.ai không cần plugin: bạn kết nối blog bằng một mật khẩu ứng dụng của WordPress, rồi dán tiêu đề và mô tả chúng tôi viết vào plugin SEO của riêng bạn."
 faq:
   - q: "Có hoạt động với bộ nhớ đệm trang không?"
     a: "Có. Bài viết được đăng dưới dạng bài viết WordPress bình thường, nên plugin tạo bộ nhớ đệm của bạn xử lý chúng như mọi bài bạn tự viết."
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "Kiểm tra miễn phí trang web WordPress của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-Một phần lớn các trang web trên thế giới chạy bằng WordPress, và nền tảng này cho bạn toàn quyền kiểm soát SEO. Quyền kiểm soát đó đi kèm trách nhiệm: những lựa chọn của bạn về giao diện, plugin và hosting quyết định trang web hoạt động tốt đến đâu. Hướng dẫn này nói về các ưu tiên SEO chung cho WordPress và cách kết nối SEOExpress.ai.
+Một phần lớn các trang web trên thế giới chạy bằng WordPress, và nền tảng này cho bạn toàn quyền kiểm soát SEO. Quyền kiểm soát đó đi kèm trách nhiệm: những lựa chọn của bạn về giao diện, plugin và hosting quyết định trang web hoạt động tốt đến đâu. Hướng dẫn này nói về các ưu tiên SEO chung cho WordPress và cách kết nối PostingExpress.ai.
 
 ## Tổng quan nhanh về SEO cho WordPress
 
@@ -52,7 +52,7 @@ Bạn sẽ cần một trang web WordPress tự cài trên hosting riêng, dùng
 
 ## Bước 1: Kết nối blog của bạn
 
-Một lần [kiểm tra miễn phí cho trang web WordPress của bạn](/free-check) chỉ cần địa chỉ của trang web. Việc kết nối là để SEOExpress.ai có thể đăng bài viết lên blog WordPress của bạn. Không cần cài plugin nào: bạn chỉ làm một lần, từ mục Tích hợp trong bảng điều khiển, bằng một mật khẩu ứng dụng. [Trang Tích hợp](/integrations) so sánh những gì bạn nhận được trên từng nền tảng.
+Một lần [kiểm tra miễn phí cho trang web WordPress của bạn](/free-check) chỉ cần địa chỉ của trang web. Việc kết nối là để PostingExpress.ai có thể đăng bài viết lên blog WordPress của bạn. Không cần cài plugin nào: bạn chỉ làm một lần, từ mục Tích hợp trong bảng điều khiển, bằng một mật khẩu ứng dụng. [Trang Tích hợp](/integrations) so sánh những gì bạn nhận được trên từng nền tảng.
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "Mở hồ sơ của bạn"
     body: "Đăng nhập vào trang quản trị WordPress rồi vào “Users”, sau đó “Profile”. Để đăng bài dưới tên một người dùng khác, vào “Users”, rồi “Edit” của người dùng đó."
   - title: "Tạo mật khẩu ứng dụng"
-    body: "Cuộn xuống “Application Passwords”, nhập tên SEOExpress rồi nhấn “Add New Application Password”."
+    body: "Cuộn xuống “Application Passwords”, nhập tên PostingExpress rồi nhấn “Add New Application Password”."
   - title: "Sao chép mật khẩu"
     body: "Sao chép mật khẩu WordPress hiển thị. Đây không phải mật khẩu đăng nhập của bạn."
-  - title: "Dán vào SEOExpress.ai"
+  - title: "Dán vào PostingExpress.ai"
     body: "Trong bảng điều khiển của bạn, mở mục Tích hợp, chọn WordPress rồi nhập địa chỉ blog, tên đăng nhập WordPress và mật khẩu ứng dụng."
 ---
 ::
@@ -74,7 +74,7 @@ Mật khẩu ứng dụng chỉ có thể đăng bài qua giao diện riêng c�
 
 ## Bước 2: Hoạt động cùng plugin SEO của bạn
 
-Bạn đang dùng Yoast SEO, Rank Math hay All in One SEO? Cứ giữ nguyên. SEOExpress.ai không thêm gì vào trang web của bạn có thể gây xung đột với plugin đó: bạn dán tiêu đề và mô tả chúng tôi viết vào các trường của chính plugin SEO của bạn. Để xem các gợi ý đó trông như thế nào, hãy mở [báo cáo SEO và GEO mẫu](/results).
+Bạn đang dùng Yoast SEO, Rank Math hay All in One SEO? Cứ giữ nguyên. PostingExpress.ai không thêm gì vào trang web của bạn có thể gây xung đột với plugin đó: bạn dán tiêu đề và mô tả chúng tôi viết vào các trường của chính plugin SEO của bạn. Để xem các gợi ý đó trông như thế nào, hãy mở [báo cáo SEO và GEO mẫu](/results).
 
 | Plugin SEO | Phụ trách những gì | Ghi chú |
 |---|---|---|
@@ -189,7 +189,7 @@ Mỗi plugin đều thêm mã, thêm rủi ro và đôi khi cả thẻ trùng l�
 | **1** | Kiểm tra cài đặt cho trình thu thập dữ liệu; chọn một plugin SEO; đặt tiêu đề và mô tả cho năm trang quan trọng nhất | Được tìm thấy và rõ ràng |
 | **2** | Tốc độ: bộ nhớ đệm, nén hình ảnh, rà soát giao diện, dọn dẹp plugin | Một trang web nhanh hơn |
 | **3** | Đường dẫn tĩnh, trang nội dung mỏng, schema, các phần câu hỏi thường gặp, thông tin tác giả và liên hệ | Cấu trúc và sự tin cậy |
-| **4** | Kết nối SEOExpress.ai; bắt đầu đăng bài; thêm trang web vào Search Console; kiểm tra quyền truy cập của trình thu thập dữ liệu AI | Đã đặt nền cho tăng trưởng lâu dài |
+| **4** | Kết nối PostingExpress.ai; bắt đầu đăng bài; thêm trang web vào Search Console; kiểm tra quyền truy cập của trình thu thập dữ liệu AI | Đã đặt nền cho tăng trưởng lâu dài |
 
 ## Các vấn đề SEO thường gặp trên WordPress
 

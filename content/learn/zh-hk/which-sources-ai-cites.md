@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "討論區及其他"
     value: 8.5
-source: "由 SEOExpress.ai 為示範方法而編製的說明例子，並非實測數據。"
+source: "由 PostingExpress.ai 為示範方法而編製的說明例子，並非實測數據。"
 ---
 ::
 

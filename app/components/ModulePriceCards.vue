@@ -4,7 +4,7 @@
 // includes (moduleFeatures), and beside it what the 7-day free trial of the pick includes, with the button that
 // starts it.
 //
-// The pick is kept in the browser ('seoexpress-module-pick'), so the sign-up box (app/pages/scan.vue) opens with
+// The pick is kept in the browser ('postingexpress-module-pick'), so the sign-up box (app/pages/scan.vue) opens with
 // what was chosen here, and the cards of the home page and of /pricing show the same pick.
 //
 // `fold` is for the home page, which is long on a phone: under 640px a module's list is closed until the visitor
@@ -14,7 +14,7 @@ const props = defineProps<{ billing: BillingCycle, fold?: boolean }>()
 // is the page's own (v-model:billing), so the compare chart under the cards follows it.
 const emit = defineEmits<{ 'update:billing': [cycle: BillingCycle] }>()
 
-const PICK_KEY = 'seoexpress-module-pick'
+const PICK_KEY = 'postingexpress-module-pick'
 // They open with the size most customers take, for both (POPULAR_SIZE).
 const pick = ref<ModulePick>({ scan: POPULAR_SIZE, content: POPULAR_SIZE, social: false })
 

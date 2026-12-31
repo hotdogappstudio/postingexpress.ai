@@ -1,6 +1,6 @@
 ---
 title: "Panduan SEO dan GEO untuk WordPress dan WooCommerce"
-description: "Tingkatkan SEO WordPress dan visibilitas AI: hubungkan blog Anda ke SEOExpress.ai tanpa plugin, gunakan bersama Yoast atau Rank Math, dan atur penerbitan."
+description: "Tingkatkan SEO WordPress dan visibilitas AI: hubungkan blog Anda ke PostingExpress.ai tanpa plugin, gunakan bersama Yoast atau Rank Math, dan atur penerbitan."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress memberi Anda kendali paling besar, tetapi SEO-nya bergantung pada pengaturan, plugin, dan hosting yang Anda pilih dan rawat sendiri."
   - "Gunakan satu plugin SEO (Yoast SEO, Rank Math, atau All in One SEO), tema yang cepat, dan hosting yang bagus, serta jaga agar semuanya selalu diperbarui."
   - "Toko WooCommerce memerlukan deskripsi produk yang unik, schema produk, teks alt, dan panduan membeli."
-  - "SEOExpress.ai tidak memerlukan plugin: Anda menghubungkan blog dengan kata sandi aplikasi WordPress, lalu menempelkan judul dan deskripsi yang kami tulis ke plugin SEO Anda sendiri."
+  - "PostingExpress.ai tidak memerlukan plugin: Anda menghubungkan blog dengan kata sandi aplikasi WordPress, lalu menempelkan judul dan deskripsi yang kami tulis ke plugin SEO Anda sendiri."
 faq:
   - q: "Apakah bisa dipakai bersama caching halaman?"
     a: "Ya. Artikel diterbitkan sebagai postingan WordPress biasa, jadi plugin caching Anda memperlakukannya seperti postingan yang Anda tulis sendiri."
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "Periksa situs WordPress Anda secara gratis dan lihat apa yang perlu diperbaiki lebih dulu."
   button: "Periksa situs saya gratis"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-Banyak sekali situs di web dibangun dengan WordPress, dan WordPress memberi Anda kendali penuh atas SEO. Kendali itu datang bersama tanggung jawab: pilihan Anda soal tema, plugin, dan hosting menentukan seberapa baik kinerja situs Anda. Panduan ini membahas prioritas umum SEO WordPress dan cara menghubungkan SEOExpress.ai.
+Banyak sekali situs di web dibangun dengan WordPress, dan WordPress memberi Anda kendali penuh atas SEO. Kendali itu datang bersama tanggung jawab: pilihan Anda soal tema, plugin, dan hosting menentukan seberapa baik kinerja situs Anda. Panduan ini membahas prioritas umum SEO WordPress dan cara menghubungkan PostingExpress.ai.
 
 ## Sekilas tentang SEO WordPress
 
@@ -52,7 +52,7 @@ Anda memerlukan situs WordPress yang di-hosting sendiri dengan alamat https yang
 
 ## Langkah 1: Hubungkan blog Anda
 
-[Pemeriksaan gratis untuk situs WordPress Anda](/free-check) hanya memerlukan alamatnya. Menghubungkan adalah langkah yang membuat SEOExpress.ai bisa menerbitkan artikel ke blog WordPress Anda. Tidak ada plugin yang perlu dipasang: Anda melakukannya satu kali, dari Integrasi di dasbor Anda, dengan kata sandi aplikasi. [Halaman Integrasi](/integrations) membandingkan apa yang Anda dapatkan di setiap platform.
+[Pemeriksaan gratis untuk situs WordPress Anda](/free-check) hanya memerlukan alamatnya. Menghubungkan adalah langkah yang membuat PostingExpress.ai bisa menerbitkan artikel ke blog WordPress Anda. Tidak ada plugin yang perlu dipasang: Anda melakukannya satu kali, dari Integrasi di dasbor Anda, dengan kata sandi aplikasi. [Halaman Integrasi](/integrations) membandingkan apa yang Anda dapatkan di setiap platform.
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "Buka profil Anda"
     body: "Masuk ke admin WordPress Anda, lalu buka “Users”, kemudian “Profile”. Untuk menerbitkan sebagai pengguna lain, buka “Users”, lalu “Edit” untuk pengguna tersebut."
   - title: "Buat kata sandi aplikasi"
-    body: "Gulir ke “Application Passwords”, ketik nama SEOExpress, lalu tekan “Add New Application Password”."
+    body: "Gulir ke “Application Passwords”, ketik nama PostingExpress, lalu tekan “Add New Application Password”."
   - title: "Salin kata sandinya"
     body: "Salin kata sandi yang ditampilkan WordPress. Ini bukan kata sandi untuk masuk ke akun Anda."
-  - title: "Tempelkan ke SEOExpress.ai"
+  - title: "Tempelkan ke PostingExpress.ai"
     body: "Di dasbor Anda, buka Integrasi, pilih WordPress, lalu masukkan alamat blog Anda, nama pengguna WordPress Anda, dan kata sandi aplikasi."
 ---
 ::
@@ -74,7 +74,7 @@ Kata sandi aplikasi hanya bisa dipakai untuk menerbitkan lewat antarmuka WordPre
 
 ## Langkah 2: Bekerja bersama plugin SEO Anda
 
-Sudah memakai Yoast SEO, Rank Math, atau All in One SEO? Pertahankan. SEOExpress.ai tidak menambahkan apa pun ke situs Anda yang bisa bentrok dengannya: Anda menempelkan judul dan deskripsi yang kami tulis ke kolom-kolom plugin SEO Anda sendiri. Untuk melihat seperti apa saran-saran itu, buka [contoh laporan SEO dan GEO](/results).
+Sudah memakai Yoast SEO, Rank Math, atau All in One SEO? Pertahankan. PostingExpress.ai tidak menambahkan apa pun ke situs Anda yang bisa bentrok dengannya: Anda menempelkan judul dan deskripsi yang kami tulis ke kolom-kolom plugin SEO Anda sendiri. Untuk melihat seperti apa saran-saran itu, buka [contoh laporan SEO dan GEO](/results).
 
 | Plugin SEO | Yang ditanganinya | Catatan |
 |---|---|---|
@@ -189,7 +189,7 @@ Setiap plugin menambah kode, risiko, dan kadang tag ganda. Tinjau plugin Anda du
 | **1** | Periksa pengaturan perayap; pilih satu plugin SEO; atur judul dan deskripsi untuk lima halaman teratas | Terlihat dan jelas |
 | **2** | Kecepatan: caching, kompresi gambar, tinjauan tema, pembersihan plugin | Situs yang lebih cepat |
 | **3** | Permalink, halaman tipis, schema, bagian FAQ, detail penulis dan kontak | Struktur dan kepercayaan |
-| **4** | Hubungkan SEOExpress.ai; mulai menerbitkan; tambahkan situs ke Search Console; periksa akses perayap AI | Pertumbuhan berkelanjutan siap berjalan |
+| **4** | Hubungkan PostingExpress.ai; mulai menerbitkan; tambahkan situs ke Search Console; periksa akses perayap AI | Pertumbuhan berkelanjutan siap berjalan |
 
 ## Masalah umum SEO WordPress
 

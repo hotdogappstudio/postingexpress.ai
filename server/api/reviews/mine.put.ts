@@ -8,6 +8,6 @@ export default defineEventHandler(async (event): Promise<MyReview> => {
   await accountLimit(ws.user.id, 'review-save', 20)
   const input = await validateBody(event, customerReviewSchema)
   const row = await saveReview(event, { userId: ws.user.id, accountId: ws.accountId }, input)
-  await logActivity(event, ws, 'review.save', `Sent a review of SEOExpress.ai (${row.rating} ${row.rating === 1 ? 'star' : 'stars'})`)
+  await logActivity(event, ws, 'review.save', `Sent a review of PostingExpress.ai (${row.rating} ${row.rating === 1 ? 'star' : 'stars'})`)
   return toMyReview(row, reviewsBase(event))
 })

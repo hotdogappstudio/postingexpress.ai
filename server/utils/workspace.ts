@@ -21,7 +21,7 @@ declare module 'h3' {
 }
 
 const OFF = phrase('Your access to this account has been turned off. Ask the account owner.')
-const SUSPENDED = phrase('This account has been suspended. Please contact help@seoexpress.ai.')
+const SUSPENDED = phrase('This account has been suspended. Please contact help@postingexpress.ai.')
 
 /** The person's seat, checked against the database on every request so a turned-off seat stops working at once. */
 export async function requireWorkspace(event: H3Event, user: User): Promise<Workspace> {

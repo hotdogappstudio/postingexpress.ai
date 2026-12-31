@@ -1,0 +1,69 @@
+---
+description: Core product and engineering rules for the Asia AI Marketing SaaS
+alwaysApply: true
+---
+
+# Product context
+- Build an AI social media marketing manager for small businesses and marketing teams across Asia.
+- Core differentiator: brand-consistent, market-localised content workflows.
+- The product has three instruction layers: Brand Brain, Market Profile and Platform Profile.
+- Treat the PRD and architecture docs in `/docs` as the source of truth.
+- The code started as a copy of SEOExpress.ai, a separate live product with its own repository, database and keys. Never
+  point this project at SEOExpress's database, keys, tracking or social apps. Where another rule or a code comment says
+  "SEOExpress" or `seoexpress.ai`, it describes where the code came from, not this product.
+- Keep the existing stack: Nuxt 4, Vue, Supabase PostgreSQL with SQL migrations, Vercel (see "Decisions" in
+  `docs/TECHNICAL_ARCHITECTURE.md`). SEO features are hidden, not deleted.
+
+# Same look as SEOExpress
+Set by the owner on 31 December 2026: people should see that PostingExpress and SEOExpress are related.
+- Admin area: keep the copied layout, menu, tables and page style very close to SEOExpress. New admin pages use the same
+  style.
+- Customer dashboard: keep the same side menu, top bar, cards, buttons, colours and font. The tabs and the content of
+  the pages may differ, because the product does.
+- Background: white, not SEOExpress's cream (set by the owner on 31 December 2026). It comes from `--background` in
+  `app/assets/css/main.css`; no cream or yellow page backgrounds.
+- Home page: short and centred, with the layout of abondy.com as the example (asked for by the owner on 31 December
+  2026): headline, moving row, two boxes, one idea with its posts, four steps, questions, dark box. Our own words,
+  photos and purple; never their text, pictures, logo or colours.
+- Public website: same visual style. The layout of a page may differ where its content does.
+- Header and footer (`app/components/AppHeader.vue`, `app/components/AppFooter.vue`): same structure and look as
+  SEOExpress, with PostingExpress's own name, logo word, slogan and links.
+- Reuse the existing components before making new ones. Do not redesign the shared look unless the owner asks.
+
+# Engineering rules
+- Use TypeScript and strict typing.
+- Prefer a modular monolith before microservices.
+- Keep provider integrations behind interfaces/adapters.
+- Keep secrets and OAuth tokens on the server; never expose them to client code.
+- Enforce workspace/tenant ownership in every data access path.
+- Use migrations for schema changes.
+- Add tests for business logic, permissions, billing and publishing.
+- Use asynchronous jobs for long-running work.
+- Add idempotency to billing and publishing operations.
+- Record useful audit events for approvals and external publishing actions.
+- Do not silently swallow errors; return actionable, user-safe error states.
+
+# AI and localization rules
+- Never invent product facts, ingredients, features, benefits, certifications, testimonials or performance claims.
+- Distinguish sourced facts from generated suggestions.
+- Preserve source URLs and publication dates for research.
+- Localisation means transcreation, not literal translation.
+- Do not stereotype a country or audience; use configured Market Profiles.
+- Preserve glossary-locked terms and brand constraints.
+- Surface uncertainty and request human review for high-impact or regulated claims.
+- Human approval is required before publishing by default.
+
+# Social platform rules
+- Never claim an integration supports publishing until the specific API capability and permissions are verified.
+- Implement platform-specific adapters and validation.
+- Respect rate limits, token expiry, account types and API review requirements.
+- Provide a manual/export fallback when direct publishing is unsupported.
+
+# Cursor workflow
+- Before coding a milestone, inspect the existing repository and summarise its structure.
+- Propose a small implementation plan and list files to create/change.
+- Implement one vertical slice at a time.
+- Run relevant tests, lint and typecheck after changes.
+- Report what changed, commands run, test results, known gaps and next step.
+- Do not fabricate successful test results.
+- Ask before introducing major dependencies, changing architecture or deleting existing data.

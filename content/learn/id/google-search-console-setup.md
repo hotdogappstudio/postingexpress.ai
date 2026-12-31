@@ -11,7 +11,7 @@ takeaways:
   - "Google Search Console adalah alat gratis dari Google yang menunjukkan pencarian apa saja yang membawa orang ke situs web Anda. Menyiapkannya hanya butuh sekitar 15 menit."
   - "Ada empat langkah: tambahkan situs web Anda, buktikan bahwa Anda pemiliknya, kirimkan peta situs (sitemap), dan minta Google mengindeks halaman-halaman terpenting Anda."
   - "Di Shopify dan Wix, peta situs berada di /sitemap.xml. Di WordPress, alamatnya /wp-sitemap.xml, atau /sitemap_index.xml jika peta situsnya dibuat oleh plugin SEO."
-  - "Lakukan ini sebelum menghubungkan Search Console ke SEOExpress.ai, dan masuklah dengan akun Google yang sama, supaya kami bisa membaca angka Google Anda yang sebenarnya."
+  - "Lakukan ini sebelum menghubungkan Search Console ke PostingExpress.ai, dan masuklah dengan akun Google yang sama, supaya kami bisa membaca angka Google Anda yang sebenarnya."
 faq:
   - q: "Apakah Google Search Console gratis?"
     a: "Ya. Gratis untuk situs web apa pun, dan Anda hanya memerlukan akun Google."
@@ -20,19 +20,19 @@ faq:
   - q: "Berapa lama sampai angkanya muncul?"
     a: "Menurut Google, data mulai muncul beberapa hari setelah Anda menambahkan situs web. Situs web baru yang pengunjungnya masih sedikit mungkin hanya menampilkan sangat sedikit data pada awalnya."
   - q: "Sebaiknya saya memilih properti “Domain” atau properti “URL prefix” (Awalan URL)?"
-    a: "Keduanya bisa dipakai dengan SEOExpress.ai. Properti “URL prefix” lebih mudah diverifikasi di Shopify, Wix, dan WordPress. Properti “Domain” mencakup semua versi alamat Anda, tetapi Anda harus menambahkan sebuah record DNS di perusahaan tempat Anda membeli domain."
+    a: "Keduanya bisa dipakai dengan PostingExpress.ai. Properti “URL prefix” lebih mudah diverifikasi di Shopify, Wix, dan WordPress. Properti “Domain” mencakup semua versi alamat Anda, tetapi Anda harus menambahkan sebuah record DNS di perusahaan tempat Anda membeli domain."
   - q: "Di mana peta situs saya?"
     a: "Di Shopify dan Wix, tambahkan /sitemap.xml di akhir alamat situs web Anda. Di WordPress, coba /wp-sitemap.xml, atau /sitemap_index.xml jika Anda memakai Yoast SEO atau Rank Math."
-  - q: "Apa yang dilakukan SEOExpress.ai dengan Search Console saya?"
-    a: "Hanya membaca angka Anda: klik, seberapa sering Anda ditampilkan, serta pencarian dan halaman di baliknya. SEOExpress.ai tidak pernah mengubah apa pun di Search Console Anda."
+  - q: "Apa yang dilakukan PostingExpress.ai dengan Search Console saya?"
+    a: "Hanya membaca angka Anda: klik, seberapa sering Anda ditampilkan, serta pencarian dan halaman di baliknya. PostingExpress.ai tidak pernah mengubah apa pun di Search Console Anda."
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
   text: "Belum yakin apa yang dilihat Google di situs web Anda hari ini? Tempel tautan Anda dan dapatkan pemeriksaan gratis."
   button: "Periksa situs saya gratis"
-translatedFrom: "2b8a56e948aa3b98"
+translatedFrom: "3d81ed17df11b69b"
 ---
 
-**Google Search Console** adalah alat gratis dari Google untuk pemilik situs web. Alat ini menunjukkan pencarian apa saja yang membawa orang ke situs web Anda, seberapa sering halaman Anda muncul di Google, dan apakah Google kesulitan membaca salah satu halaman itu. Panduan ini menuntun Anda dari nol sampai semuanya siap dipakai dalam empat langkah, lalu menunjukkan cara menghubungkannya ke SEOExpress.ai.
+**Google Search Console** adalah alat gratis dari Google untuk pemilik situs web. Alat ini menunjukkan pencarian apa saja yang membawa orang ke situs web Anda, seberapa sering halaman Anda muncul di Google, dan apakah Google kesulitan membaca salah satu halaman itu. Panduan ini menuntun Anda dari nol sampai semuanya siap dipakai dalam empat langkah, lalu menunjukkan cara menghubungkannya ke PostingExpress.ai.
 
 Jika dasbor Anda bertanya “sudah menyiapkan Google Search Console?”, inilah halaman yang perlu Anda ikuti. Setelah sampai di langkah terakhir, kembalilah ke dasbor dan tekan Hubungkan.
 
@@ -76,7 +76,7 @@ items:
 | **Cara verifikasi** | Beberapa cara, termasuk satu baris kode di situs web Anda | Hanya lewat sebuah record DNS di perusahaan tempat Anda membeli domain |
 | **Paling cocok untuk** | Pemilik situs Shopify, Wix, dan WordPress yang ingin cara cepat | Pemilik yang bisa mengubah pengaturan domainnya |
 
-Kedua jenis bisa dipakai dengan SEOExpress.ai. Jika ragu, pilih “URL prefix” dan ketik alamatnya persis seperti yang ditampilkan browser saat Anda membuka beranda situs Anda.
+Kedua jenis bisa dipakai dengan PostingExpress.ai. Jika ragu, pilih “URL prefix” dan ketik alamatnya persis seperti yang ditampilkan browser saat Anda membuka beranda situs Anda.
 
 ## Langkah 2: Buktikan bahwa situs web itu milik Anda
 
@@ -174,17 +174,17 @@ items:
 
 Ulangi langkah yang sama setiap kali Anda menerbitkan halaman baru yang penting atau mengubah sebuah halaman secara besar-besaran.
 
-## Langkah 5: Hubungkan Search Console ke SEOExpress.ai
+## Langkah 5: Hubungkan Search Console ke PostingExpress.ai
 
 Sekarang sudah ada data yang bisa dibaca dasbor Anda.
 
-1. Di dasbor SEOExpress.ai Anda, tekan **Hubungkan Search Console** di langkah-langkah penyiapan, atau **Hubungkan** di halaman Integrasi.
+1. Di dasbor PostingExpress.ai Anda, tekan **Hubungkan Search Console** di langkah-langkah penyiapan, atau **Hubungkan** di halaman Integrasi.
 2. Pilih akun Google yang sama dengan yang Anda pakai di langkah 1.
 3. Di layar izin Google, biarkan kotak Search Console tetap dicentang dan tekan **“Continue”**.
 
 Kami hanya membaca angka Anda. Kami tidak pernah mengubah apa pun di Search Console Anda. Jika Anda ingin tahu informasi apa yang kami kumpulkan dari Anda, [klik di sini](/privacy).
 
-**Propertinya ada di akun Google lain?** Buka Search Console dengan akun pemiliknya, pilih **“Settings”** (Setelan), lalu **“Users and permissions”** (Pengguna dan izin), tekan **“Add user”** (Tambahkan pengguna), dan ketik alamat email akun Google yang Anda hubungkan ke SEOExpress.ai. Izin “Restricted” sudah cukup, karena kami hanya membaca.
+**Propertinya ada di akun Google lain?** Buka Search Console dengan akun pemiliknya, pilih **“Settings”** (Setelan), lalu **“Users and permissions”** (Pengguna dan izin), tekan **“Add user”** (Tambahkan pengguna), dan ketik alamat email akun Google yang Anda hubungkan ke PostingExpress.ai. Izin “Restricted” sudah cukup, karena kami hanya membaca.
 
 ## Apa yang bisa diharapkan setelahnya
 
@@ -193,7 +193,7 @@ Kami hanya membaca angka Anda. Kami tidak pernah mengubah apa pun di Search Cons
 | Hari yang sama | Properti sudah ada dan terverifikasi. Laporan masih kosong. |
 | Setelah beberapa hari | Klik dan tayangan pertama muncul di laporan Performance (Performa) di Search Console. |
 | Setiap hari setelah itu | Angka Search Console biasanya tertinggal sekitar 2 hari, jadi kunjungan hari ini baru muncul lusa. |
-| Di SEOExpress.ai | Halaman Beranda dan halaman Trafik & Pesaing Anda menampilkan 28 hari terakhir: klik, tayangan, pencarian teratas, dan halaman teratas. |
+| Di PostingExpress.ai | Halaman Beranda dan halaman Trafik & Pesaing Anda menampilkan 28 hari terakhir: klik, tayangan, pencarian teratas, dan halaman teratas. |
 
 ## Jika ada yang tidak beres
 
@@ -202,7 +202,7 @@ Kami hanya membaca angka Anda. Kami tidak pernah mengubah apa pun di Search Cons
 | Verifikasi gagal | Tag belum ada di beranda yang sudah tayang, atau situs web tersembunyi di balik kata sandi | Publikasikan situs web, tunggu 15 menit, tekan “Verify” lagi |
 | Peta situs bertuliskan “Couldn't fetch” (Tidak dapat mengambil) | Alamatnya salah, atau situs web memblokir Google | Buka alamat peta situs di browser Anda. Jika terbuka, tunggu beberapa hari: Google akan mencoba lagi dengan sendirinya |
 | Halaman “Sitemaps” tidak mengizinkan Anda mengirim | Anda adalah pengguna properti itu, bukan pemilik | Minta pemilik untuk mengirimkannya, atau menjadikan Anda pemilik |
-| SEOExpress.ai mengatakan situs web Anda tidak ada di Search Console | Anda menghubungkan akun Google yang berbeda dari akun pemilik properti | Hubungkan lagi dengan akun yang benar, atau tambahkan akun Anda di “Users and permissions” |
+| PostingExpress.ai mengatakan situs web Anda tidak ada di Search Console | Anda menghubungkan akun Google yang berbeda dari akun pemilik properti | Hubungkan lagi dengan akun yang benar, atau tambahkan akun Anda di “Users and permissions” |
 | Semua sudah disiapkan tetapi angkanya nol | Situs webnya masih baru, atau Google belum menampilkannya di pencarian mana pun | Beri waktu beberapa minggu, dan teruslah menerbitkan halaman yang bermanfaat |
 
 ## Daftar periksa penyiapan Anda
@@ -215,10 +215,10 @@ items:
   - "Tag atau record verifikasi masih ada di tempatnya."
   - "Peta situs saya sudah dikirim dan statusnya “Success”."
   - "Saya sudah meminta Google mengindeks beranda dan halaman-halaman terpenting saya."
-  - "Search Console sudah terhubung ke SEOExpress.ai dengan akun Google yang sama."
+  - "Search Console sudah terhubung ke PostingExpress.ai dengan akun Google yang sama."
 ---
 ::
 
 ## Langkah selanjutnya
 
-Search Console menampilkan kunjungan yang datang dari Google. Untuk melihat semua kunjungan, termasuk yang dikirim asisten AI kepada Anda, [siapkan juga Google Analytics 4](/learn/google-analytics-4-setup). Untuk memahami arti angka-angkanya, baca [Apa itu SEO?](/learn/what-is-seo). Belum memakai SEOExpress.ai? [Pemeriksaan situs web gratis](/free-check) menunjukkan bagaimana Google dan asisten AI melihat situs Anda saat ini.
+Search Console menampilkan kunjungan yang datang dari Google. Untuk melihat semua kunjungan, termasuk yang dikirim asisten AI kepada Anda, [siapkan juga Google Analytics 4](/learn/google-analytics-4-setup). Untuk memahami arti angka-angkanya, baca [Apa itu SEO?](/learn/what-is-seo). Belum memakai PostingExpress.ai? [Pemeriksaan situs web gratis](/free-check) menunjukkan bagaimana Google dan asisten AI melihat situs Anda saat ini.

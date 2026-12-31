@@ -56,7 +56,7 @@ export function translateStyleOf(file: string): TranslateStyle {
 
 /** Names that are the same in every language. */
 export const TRANSLATE_KEEP: readonly string[] = [
-  'SEOExpress.ai', ...Object.values(PLANS).map(p => p.name),
+  'PostingExpress.ai', ...Object.values(PLANS).map(p => p.name),
   // The modules are sold under one name in every language, like the plan sizes.
   ...Object.values(MODULES).map(m => m.name),
   'SEO', 'GEO', 'Google', 'Google Search Console', 'Google Analytics 4', 'Google Business Profile', 'Google AI Overviews',
@@ -91,7 +91,7 @@ export const GLOSSARY_TERMS: readonly { term: string, about: string }[] = [
   { term: 'team member', about: 'a person invited to share an account' },
   { term: 'discount code', about: 'a code typed at checkout for a lower price' },
   { term: 'guide', about: 'an educational article in our Learn section' },
-  { term: 'review', about: 'what a customer writes about SEOExpress.ai, with stars' },
+  { term: 'review', about: 'what a customer writes about PostingExpress.ai, with stars' },
   { term: 'small business', about: 'who the product is for: shops, cafes, one-person online stores' },
   { term: 'Log in', about: 'the button and page to enter an account' },
   { term: 'Sign up', about: 'creating a new account' }
@@ -125,8 +125,8 @@ export function translateSystemPrompt(code: string, glossary: Record<string, str
   const language = uiLanguage(code)
   const words = glossaryLines(glossary)
   return [
-    `You translate the user interface of SEOExpress.ai from English into ${language?.name ?? code} (${language?.tag ?? code}).`,
-    'SEOExpress.ai is a website for small business owners in Asia (shops, cafes, online stores). It gets their website found on Google and recommended by AI assistants such as ChatGPT, on autopilot. The readers are not technical: write the way a helpful local person would explain it, in plain words.',
+    `You translate the user interface of PostingExpress.ai from English into ${language?.name ?? code} (${language?.tag ?? code}).`,
+    'PostingExpress.ai is a website for small business owners in Asia (shops, cafes, online stores). It gets their website found on Google and recommended by AI assistants such as ChatGPT, on autopilot. The readers are not technical: write the way a helpful local person would explain it, in plain words.',
     '',
     `How ${language?.name ?? 'this language'} should sound: ${LANGUAGE_NOTES[code] ?? 'Natural, friendly and clear.'}`,
     '',
@@ -166,7 +166,7 @@ export function glossaryPrompt(code: string, terms: readonly { term: string, abo
   const language = uiLanguage(code)
   return {
     system: [
-      `You choose the ${language?.name ?? code} (${language?.tag ?? code}) words for the fixed terms of SEOExpress.ai, a website that gets small businesses found on Google and recommended by AI assistants. Small business owners who are not technical read them, so pick the word such a person knows and local software products really use. A term that people in that market normally say in English may stay in English.`,
+      `You choose the ${language?.name ?? code} (${language?.tag ?? code}) words for the fixed terms of PostingExpress.ai, a website that gets small businesses found on Google and recommended by AI assistants. Small business owners who are not technical read them, so pick the word such a person knows and local software products really use. A term that people in that market normally say in English may stay in English.`,
       `How ${language?.name ?? 'this language'} should sound: ${LANGUAGE_NOTES[code] ?? 'Natural, friendly and clear.'}`,
       'Give the plain dictionary form, as it would stand alone as a label. Answer with JSON only: an object with each English term as a key and the chosen word as its value.'
     ].join('\n'),

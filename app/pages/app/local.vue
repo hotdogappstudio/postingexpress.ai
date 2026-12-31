@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Local — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Local — PostingExpress.ai'), robots: 'noindex' })
 
 // Everything on this page comes from the owner's Google Business Profile (see useBusinessProfile). Until it is
 // connected the page explains how to connect it; it never shows example numbers.
@@ -186,7 +186,7 @@ watch(selected, () => {
         <li class="flex items-start gap-2"><AppIcon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /><PageText tag="span" bold="" :text="tx('**Your reviews, with replies drafted by AI.** You read and approve each one before it is posted.')" /></li>
       </ul>
       <p class="mt-4 rounded-xl bg-secondary/60 p-3 text-xs text-muted-foreground">
-        {{ tx('Google will ask to let SEOExpress manage your business listing, because Google has no "read only" choice for this. We only read your profile, and the one thing we ever send to Google is a review reply you approved.') }}
+        {{ tx('Google will ask to let PostingExpress manage your business listing, because Google has no "read only" choice for this. We only read your profile, and the one thing we ever send to Google is a review reply you approved.') }}
         <TextParts v-if="state === 'needs-permission' && email" :text="tx('On Google\'s screen, choose {email}: picking another Google account would replace the one that reads your Search Console and Analytics.')"><template #email><b class="text-foreground">{{ email }}</b></template></TextParts>
       </p>
       <button v-if="can('integrations.connect')" type="button" :disabled="connecting" class="mt-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-bold text-white shadow-pop hover:brightness-110 disabled:opacity-60" @click="connect">
@@ -196,14 +196,14 @@ watch(selected, () => {
     </DashCard>
 
     <DashCard v-else-if="state === 'awaiting-approval'" :title="tx('Waiting for Google to switch this on')" :subtitle="email ? tx('Connected as {email}.', { email }) : ''">
-      <p class="text-sm">{{ tx('Google has to approve SEOExpress before it lets us read Business Profiles, and that review is still open. You do not need to do anything: your profile, numbers and reviews will show here once Google says yes.') }}</p>
+      <p class="text-sm">{{ tx('Google has to approve PostingExpress before it lets us read Business Profiles, and that review is still open. You do not need to do anything: your profile, numbers and reviews will show here once Google says yes.') }}</p>
       <p class="mt-2 text-xs text-muted-foreground">{{ tx('If this worked before, Google is only busy for a moment. Check again in a minute.') }}</p>
       <button type="button" class="mt-4 inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-xs font-bold hover:bg-muted" @click="refresh()"><AppIcon name="refresh" class="h-3.5 w-3.5" />{{ tx('Check again') }}</button>
     </DashCard>
 
     <DashCard v-else-if="state === 'error'" :title="tx('We could not read your Google Business Profile')" :subtitle="message || tx('Google did not answer just now.')">
       <template v-if="enableApis.length">
-        <PageText tag="p" class="text-xs text-muted-foreground" bold="" :text="tx('A one-time setup in the Google Cloud project that runs SEOExpress sign-in: open each link, press **Enable**, wait a minute, then check again. Some of these only show in Google Cloud after Google has approved Business Profile access.')" />
+        <PageText tag="p" class="text-xs text-muted-foreground" bold="" :text="tx('A one-time setup in the Google Cloud project that runs PostingExpress sign-in: open each link, press **Enable**, wait a minute, then check again. Some of these only show in Google Cloud after Google has approved Business Profile access.')" />
         <ul class="mt-3 grid gap-1.5 sm:grid-cols-2">
           <li v-for="api in enableApis" :key="api.url">
             <a :href="api.url" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold hover:border-primary hover:text-primary">{{ api.name }}<AppIcon name="arrow" class="h-3.5 w-3.5 shrink-0" /></a>

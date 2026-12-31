@@ -2,7 +2,7 @@
 const props = withDefaults(defineProps<{ domain?: string }>(), { domain: 'bloomandco.hk' })
 
 const r = sampleReport
-const toolkit = dashHubs.filter(h => h.id !== 'home' && !h.soon).slice(0, 5)
+const toolkit = dashHubs.filter(h => h.id !== 'home' && h.id !== 'brands' && !h.soon).slice(0, 5)
 const range = ref<'6M' | '12M'>('12M')
 const chartSeries = computed(() => {
   const n = range.value === '6M' ? 6 : 12
@@ -25,10 +25,10 @@ const trialLine = computed(() => moduleSales.value
   <div class="overflow-hidden rounded-[2rem] border border-border bg-white shadow-pop">
     <div class="flex items-center gap-2 border-b border-border bg-muted/60 px-5 py-3">
       <span class="h-3 w-3 rounded-full bg-rose-300" /><span class="h-3 w-3 rounded-full bg-amber-300" /><span class="h-3 w-3 rounded-full bg-emerald-300" />
-      <span class="ml-4 hidden flex-1 truncate rounded-full bg-white px-4 py-1 text-xs text-muted-foreground sm:block">app.seoexpress.ai/app</span>
+      <span class="ml-4 hidden flex-1 truncate rounded-full bg-white px-4 py-1 text-xs text-muted-foreground sm:block">app.postingexpress.ai/app</span>
     </div>
 
-    <div class="grid grid-cols-1 bg-background lg:grid-cols-[220px_1fr]" :aria-label="tx('Sample SEOExpress.ai dashboard')">
+    <div class="grid grid-cols-1 bg-background lg:grid-cols-[220px_1fr]" :aria-label="tx('Sample PostingExpress.ai dashboard')">
       <!-- Sidebar -->
       <aside class="hidden flex-col border-r border-border bg-white lg:flex">
         <div class="flex items-center gap-2 px-4 pb-3 pt-4">

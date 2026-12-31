@@ -81,7 +81,7 @@ assert.equal(typeof checkTotp(secret, totpNow(secret, at - 30e3), null, at), 'nu
 assert.equal(checkTotp(secret, totpNow(secret, at - 90e3), null, at), null, 'an old code does not')
 assert.equal(checkTotp(secret, totpNow(secret, at + 90e3), null, at), null, 'nor a code from the future')
 for (const bad of ['', '12345', '1234567', 'abcdef', ' 12345']) assert.equal(checkTotp(secret, bad, null, at), null)
-assert.match(totpLink(secret, 'sam@example.com'), new RegExp(`^otpauth://totp/SEOExpress\\.ai%20Admin%3Asam%40example\\.com\\?secret=${secret}&issuer=`))
+assert.match(totpLink(secret, 'sam@example.com'), new RegExp(`^otpauth://totp/PostingExpress\\.ai%20Admin%3Asam%40example\\.com\\?secret=${secret}&issuer=`))
 console.log('✓ app codes: the standard values, used once, a little clock drift')
 
 const { staffLoginSchema, staffForgotSchema, staffResetSchema, staffCodeSchema } = await load('./shared/utils/schemas.ts', 'schemas')

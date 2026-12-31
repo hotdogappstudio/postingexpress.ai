@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai checks a MakeShop shop from its address and shows where each fix goes in your MakeShop admin."
+  - "PostingExpress.ai checks a MakeShop shop from its address and shows where each fix goes in your MakeShop admin."
   - "MakeShop has no blog. The shop's notices work well for articles: each one gets a page and an address of its own."
   - "MakeShop gives other services no way to publish an article for you, so you paste each finished article in yourself."
   - "The sitemap has a switch in your admin. robots.txt and llms.txt have none, but you can make a page for each."
 faq:
   - q: "Is this guide for MakeShop in Japan or in Korea?"
     a: "Japan: shops made with makeshop.jp. MakeShop in Korea (makeshop.co.kr) is a different company's system, with a guide of its own."
-  - q: "Why can SEOExpress.ai not publish to MakeShop for me?"
+  - q: "Why can PostingExpress.ai not publish to MakeShop for me?"
     a: "MakeShop gives other services no way to add an article to a shop. Everything else works: the check, the fixes and the articles, which you paste in yourself."
   - q: "My shop still uses Basic mode. Does this guide work?"
     a: "The check, the articles and the SEO settings screens do. The steps that change your design are for Creator mode. MakeShop ends Basic mode on 31 March 2027, so plan your move first."
@@ -26,7 +26,7 @@ cta:
   button: "Check my site free"
 ---
 
-MakeShop is a shop builder used by many online shops in Japan. This guide is for shops made with makeshop.jp. It shows how to use SEOExpress.ai with your shop: the check, the articles, which you paste into your shop's notices, and the fixes, each with its place in your MakeShop admin. For a shop in Korea, read the [MakeShop Korea guide](/learn/makeshop-korea-guide).
+MakeShop is a shop builder used by many online shops in Japan. This guide is for shops made with makeshop.jp. It shows how to use PostingExpress.ai with your shop: the check, the articles, which you paste into your shop's notices, and the fixes, each with its place in your MakeShop admin. For a shop in Korea, read the [MakeShop Korea guide](/learn/makeshop-korea-guide).
 
 ## What works on MakeShop Japan today
 
@@ -77,11 +77,11 @@ items:
 In Creator mode, all your notices are listed at `/view/news/list`. Link to that page from your shop's menu or footer, so that visitors and search engines find your articles.
 ::
 
-Back in SEOExpress.ai, switch on "I pasted it on my website" on the article's page. The article is then marked as published in your list.
+Back in PostingExpress.ai, switch on "I pasted it on my website" on the article's page. The article is then marked as published in your list.
 
 ## Step 4: Apply SEO fixes
 
-SEOExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list, copy each fix and paste it into your MakeShop admin. Each one comes with the steps for where to paste it.
+PostingExpress.ai checks your pages and writes better titles, descriptions and image alt text for you, along with robots.txt lines, llms.txt and structured data. Open your to-do list, copy each fix and paste it into your MakeShop admin. Each one comes with the steps for where to paste it.
 
 Most of them start in the same menu: Shop building (ショップ構築), then Settings (設定), then SEO, social and marketing (SEO・SNS・マーケティング).
 
@@ -118,7 +118,7 @@ items:
 
 ## Common questions
 
-**Why can SEOExpress.ai not publish to MakeShop for me?** MakeShop gives other services no way to add an article to a shop. Everything else works: the check, the fixes and the articles, which you paste in yourself.
+**Why can PostingExpress.ai not publish to MakeShop for me?** MakeShop gives other services no way to add an article to a shop. Everything else works: the check, the fixes and the articles, which you paste in yourself.
 
 **My shop still uses Basic mode. Does this guide work?** The check, the articles and the SEO settings screens do. The steps that change your design are for Creator mode. MakeShop ends Basic mode on 31 March 2027, so plan your move first.
 

@@ -332,7 +332,8 @@ test('a plan removed, kept after all and then moved up a size: the unused days o
 test('Plan & billing and the switch page open for an account that has no website yet', () => {
   const layout = readFileSync('app/layouts/app.vue', 'utf8')
   assert.match(layout, /const planPage = computed\(\(\) => path\.value === '\/app\/billing' \|\| path\.value === '\/app\/switch'\)/)
-  assert.match(layout, /<template v-if="!sites\.length && !locked && !planPage">/)
+  assert.match(layout, /const opensWithoutSite = computed\(\(\) => planPage\.value \|\| /)
+  assert.match(layout, /<template v-if="!sites\.length && !locked && !opensWithoutSite">/)
 })
 
 test('the pages sell modules only where the server says so, and with the one picker', () => {

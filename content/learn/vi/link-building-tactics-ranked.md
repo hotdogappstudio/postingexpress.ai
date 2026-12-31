@@ -25,7 +25,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "eeat-explained", "which-
 cta:
   text: "Xem những trang nào đã nhắc đến đối thủ của bạn mà chưa nhắc đến bạn, qua một lượt kiểm tra miễn phí trang web và độ hiển thị của bạn."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "66e64d538d70a0fd"
+translatedFrom: "ab22396b2e971191"
 ---
 
 **Backlink** là một liên kết từ trang web khác trỏ đến trang web của bạn. Nhiều năm nay, liên kết là một trong những căn cứ mạnh nhất để công cụ tìm kiếm đánh giá một trang có đáng tin hay không. Trong thời đại câu trả lời bằng AI, ý tưởng cốt lõi ấy càng quan trọng hơn: việc các trang độc lập, uy tín nhắc đến bạn chính là bằng chứng khiến cả công cụ tìm kiếm lẫn trợ lý AI tự tin.
@@ -33,7 +33,7 @@ translatedFrom: "66e64d538d70a0fd"
 Hướng dẫn này xếp hạng các chiến thuật theo mức độ khả thi đối với một doanh nghiệp nhỏ.
 
 ::callout{type="warning" title="Cách đọc bảng xếp hạng"}
-Các điểm số dưới đây là **đánh giá của ban biên tập SEOExpress.ai**, dựa trên kết quả thường thấy ở doanh nghiệp nhỏ và trên nguyên tắc của các công cụ tìm kiếm. Đây không phải dữ liệu đo lường, và kết quả của bạn sẽ khác nhau tùy ngành và thị trường. Tác động là mức độ mà một kết quả tốt có khả năng giúp ích, đã điều chỉnh theo công sức và rủi ro.
+Các điểm số dưới đây là **đánh giá của ban biên tập PostingExpress.ai**, dựa trên kết quả thường thấy ở doanh nghiệp nhỏ và trên nguyên tắc của các công cụ tìm kiếm. Đây không phải dữ liệu đo lường, và kết quả của bạn sẽ khác nhau tùy ngành và thị trường. Tác động là mức độ mà một kết quả tốt có khả năng giúp ích, đã điều chỉnh theo công sức và rủi ro.
 ::
 
 ## Bảng xếp hạng: 14 chiến thuật

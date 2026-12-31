@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "看看你在这两方面的表现：粘贴你的网站链接，免费检查你的 SEO 和 AI 可见度。"
   button: "免费检查我的 SEO 和 GEO"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO 和 GEO 是让别人找到你的两种方式。**SEO**（搜索引擎优化）让你的网页在 Google、Bing 等搜索引擎的搜索结果中获得排名。**GEO**（生成式引擎优化）让你的企业在 AI 助手写出的回答中被提及和引用，这些 AI 助手包括 ChatGPT、Google 的 Gemini 和 AI Overviews、Perplexity、Microsoft Copilot 以及 Claude。
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "GEO 专属（便于引用的回答、Schema 标记、AI 爬虫访问权限、跟踪）"
     value: 20
-source: "SEOExpress.ai 编辑建议，并非实测数据。"
+source: "PostingExpress.ai 编辑建议，并非实测数据。"
 ---
 ::
 

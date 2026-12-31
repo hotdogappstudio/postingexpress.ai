@@ -38,7 +38,7 @@ const sectionsBefore: ArticleSection[] = [
     title: phrase('How to cancel'),
     bullets: [
       phrase('Log in and go to Settings → Billing → Cancel subscription'),
-      phrase('Or email support@seoexpress.ai from the email on your account, and we will cancel it for you within 1 business day')
+      phrase('Or email support@postingexpress.ai from the email on your account, and we will cancel it for you within 1 business day')
     ]
   },
   {
@@ -49,7 +49,7 @@ const sectionsBefore: ArticleSection[] = [
   {
     id: 'questions',
     title: phrase('Questions'),
-    paragraphs: [phrase('Need help or think you were charged by mistake? Email billing@seoexpress.ai and our local support team will reply in your language.')]
+    paragraphs: [phrase('Need help or think you were charged by mistake? Email billing@postingexpress.ai and our local support team will reply in your language.')]
   }
 ]
 
@@ -86,7 +86,7 @@ const sectionsModules: ArticleSection[] = [
     paragraphs: [phrase('You do not have to cancel everything.')],
     bullets: [
       phrase('To stop one plan and keep the other, open Plan & billing and choose "Change my plans". The plan you remove runs until your next renewal and ends on that day. Nothing is refunded'),
-      phrase('To move a plan down a size, write to support@seoexpress.ai before your renewal day. Our team sets the smaller size to start at your next renewal. Until then you keep the size you have, and nothing is refunded'),
+      phrase('To move a plan down a size, write to support@postingexpress.ai before your renewal day. Our team sets the smaller size to start at your next renewal. Until then you keep the size you have, and nothing is refunded'),
       phrase('If you stop SEO & GEO Scan and keep AI Content, every report made so far stays readable in your dashboard'),
       phrase('If you stop AI Content and keep SEO & GEO Scan, every article already written stays in your dashboard, where you can read and copy it')
     ]
@@ -104,7 +104,7 @@ const sectionsModules: ArticleSection[] = [
       phrase('A discount code for your first payment stays for the first payment of your new plans. Any other code ends with your old plan'),
       phrase('You keep only what your new plans include. A plan you do not pick is locked from that day. Your reports stay readable, and every article already written stays in your dashboard to read and copy'),
       phrase('Extra credits you already bought stay usable until they are spent. New extra credits are not sold with the new plans'),
-      phrase('After the last day the switch page closes. To move to the new plans after that, write to support@seoexpress.ai')
+      phrase('After the last day the switch page closes. To move to the new plans after that, write to support@postingexpress.ai')
     ]
   },
   {
@@ -113,7 +113,7 @@ const sectionsModules: ArticleSection[] = [
     bullets: [
       phrase('Log in, open Plan & billing and choose "Cancel plan"'),
       phrase('To stop only one of your plans, choose "Change my plans" on the same page'),
-      phrase('Or email support@seoexpress.ai from the email on your account, and we will cancel it for you within 1 business day')
+      phrase('Or email support@postingexpress.ai from the email on your account, and we will cancel it for you within 1 business day')
     ]
   },
   {

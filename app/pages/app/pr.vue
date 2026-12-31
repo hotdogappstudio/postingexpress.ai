@@ -3,10 +3,10 @@ import type { AiPrOpportunity, AiPrState } from '~~/shared/types/aiPr'
 import { AI_PR_LIVE, AI_PR_SOURCE_LABEL, AI_PR_STATUSES, AI_PR_STATUS_LABEL, mailtoHref, type AiPrSourceType, type AiPrStatus } from '~~/shared/utils/aiPr'
 
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('AI PR — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('AI PR — PostingExpress.ai'), robots: 'noindex' })
 
 // Citation gaps from the website's AI visibility checks, drafts the customer copies, and weekly mention checks.
-// Nothing is emailed or posted from SEOExpress.ai: every send is the customer's own.
+// Nothing is emailed or posted from PostingExpress.ai: every send is the customer's own.
 const { selected } = useCurrentSite()
 const { can } = useCan()
 const { scan, mode } = useSiteScan({ full: true })
@@ -200,7 +200,7 @@ const statusLabel = (s: AiPrStatus) => tx(AI_PR_STATUS_LABEL[s])
           drafts: `${data.quotas.drafts.used}/${data.quotas.drafts.limit}`,
           tracked: `${data.quotas.tracked.used}/${data.quotas.tracked.limit}`
         }) }}
-        {{ tx('You copy every draft and send or post it yourself. SEOExpress.ai never emails a site or posts to a forum for you.') }}
+        {{ tx('You copy every draft and send or post it yourself. PostingExpress.ai never emails a site or posts to a forum for you.') }}
       </p>
 
       <DashCard id="opportunities" :title="tx('Opportunities')" :subtitle="tx('Pages AI assistants cited where your brand is not mentioned yet, highest priority first.')">

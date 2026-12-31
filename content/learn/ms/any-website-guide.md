@@ -1,13 +1,13 @@
 ---
 title: "SEO dan GEO pada mana-mana laman web: tambah artikel dengan salin dan tampal"
-description: "Gunakan SEOExpress.ai dengan laman web di mana-mana platform: semak laman web itu berdasarkan alamatnya, salin setiap artikel sebagai HTML atau Markdown, atau benamkannya, dan tampal pembaikan."
+description: "Gunakan PostingExpress.ai dengan laman web di mana-mana platform: semak laman web itu berdasarkan alamatnya, salin setiap artikel sebagai HTML atau Markdown, atau benamkannya, dan tampal pembaikan."
 level: beginner
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai menyemak mana-mana laman web berdasarkan alamatnya. Tiada apa-apa yang dipasang dan tiada apa-apa yang perlu disambungkan."
+  - "PostingExpress.ai menyemak mana-mana laman web berdasarkan alamatnya. Tiada apa-apa yang dipasang dan tiada apa-apa yang perlu disambungkan."
   - "Setiap artikel boleh disalin sebagai HTML atau Markdown, atau dimuat turun sebagai fail, dan ditampal ke dalam laman anda."
   - "Penerbitan benam memaparkan artikel anda pada satu halaman laman anda dengan satu keratan kod sahaja, dan memberi anda suapan RSS."
   - "Setiap pembaikan ditulis siap untuk anda, berserta langkah-langkah yang menunjukkan tempat untuk menampalnya."
@@ -18,16 +18,16 @@ faq:
     a: "HTML, jika editor anda mempunyai paparan HTML atau paparan sumber: tajuk kecil, senarai, jadual dan pautan sampai seperti asal. Markdown, jika laman anda ditulis dalam Markdown."
   - q: "Adakah saya perlu menampal setiap artikel secara manual?"
     a: "Tidak. Dengan penerbitan benam, anda menampal satu keratan kod sekali sahaja, dan setiap artikel yang anda hidupkan akan dipaparkan di situ."
-  - q: "Bagaimana SEOExpress.ai tahu sesuatu artikel sudah ada di laman saya?"
+  - q: "Bagaimana PostingExpress.ai tahu sesuatu artikel sudah ada di laman saya?"
     a: "Anda yang memberitahunya: hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu. Artikel itu kemudian ditanda sebagai diterbitkan dalam senarai anda."
 related: ["shopline-guide", "cafe24-guide", "wordpress-guide", "shopify-guide"]
 cta:
   text: "Semak laman web anda secara percuma dan lihat apa yang perlu dibaiki dahulu."
   button: "Semak laman web saya percuma"
-translatedFrom: "0b49fb1b538779f4"
+translatedFrom: "626ec83841542ec1"
 ---
 
-SEOExpress.ai berfungsi dengan laman web di mana-mana platform, termasuk platform yang tiada penerbitan terus daripada kami. Semakan hanya memerlukan alamat laman web anda. Artikel dan pembaikan ditulis untuk anda, dan anda sendiri memasukkannya ke dalam laman anda. Panduan ini menunjukkan caranya.
+PostingExpress.ai berfungsi dengan laman web di mana-mana platform, termasuk platform yang tiada penerbitan terus daripada kami. Semakan hanya memerlukan alamat laman web anda. Artikel dan pembaikan ditulis untuk anda, dan anda sendiri memasukkannya ke dalam laman anda. Panduan ini menunjukkan caranya.
 
 ## Apa yang anda dapat pada mana-mana laman web
 
@@ -75,7 +75,7 @@ items:
   - title: "Tetapkan gambar muka depan"
     body: "Gambar artikel disertakan bersamanya, di bahagian atas. Jika hantaran anda mempunyai gambar muka depan, simpan gambar itu dari halaman artikel dan muat naik di situ."
   - title: "Terbitkan, kemudian tandakan"
-    body: "Terbitkan hantaran itu. Kembali ke SEOExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu, supaya ia ditanda sebagai diterbitkan dalam senarai anda."
+    body: "Terbitkan hantaran itu. Kembali ke PostingExpress.ai, hidupkan “Saya sudah menampalnya di laman web saya” pada halaman artikel itu, supaya ia ditanda sebagai diterbitkan dalam senarai anda."
 ---
 ::
 
@@ -107,7 +107,7 @@ Hantaran tersendiri ialah pilihan yang lebih kuat untuk enjin carian, kerana set
 
 ## Langkah 4: Terapkan pembaikan SEO
 
-SEOExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam laman anda.
+PostingExpress.ai menyemak halaman anda dan menulis tajuk, perihalan dan teks alt imej yang lebih baik untuk anda, berserta baris robots.txt, llms.txt dan data berstruktur. Buka senarai tugasan anda, salin setiap pembaikan dan tampal ke dalam laman anda.
 
 | Pembaikan | Tempat biasanya dimasukkan |
 |---|---|
@@ -129,7 +129,7 @@ title: "Senarai semak sedia untuk AI bagi mana-mana laman web"
 items:
   - "Paparkan alamat, waktu operasi, harga dan perkhidmatan anda dalam teks biasa, bukan dalam imej sahaja."
   - "Tambah FAQ pada laman utama atau halaman perkhidmatan anda."
-  - "Tampal data berstruktur yang ditulis oleh SEOExpress.ai untuk laman anda."
+  - "Tampal data berstruktur yang ditulis oleh PostingExpress.ai untuk laman anda."
   - "Pastikan nama, alamat dan nombor telefon anda sama di laman anda dan Google Business Profile anda."
   - "Terbitkan artikel yang setiap satunya menjawab satu soalan sebenar pelanggan."
   - "Semak bahawa perangkak AI tidak disekat dengan penyemak perangkak AI percuma."

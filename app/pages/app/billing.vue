@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Plan & billing — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Plan & billing — PostingExpress.ai'), robots: 'noindex' })
 
 const auth = useAuth()
 const { can } = useCan()

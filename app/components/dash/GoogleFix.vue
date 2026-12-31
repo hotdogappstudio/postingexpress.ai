@@ -68,7 +68,7 @@ const reconnect = () => { open.value = false; emit('reconnect') }
         </div>
 
         <template v-if="kind === 'enable-api'">
-          <p class="mt-1 text-xs text-muted-foreground">{{ tx('A one-time setup in the Google Cloud project that runs SEOExpress sign-in. If you don\'t manage that project, send these steps to whoever does.') }}</p>
+          <p class="mt-1 text-xs text-muted-foreground">{{ tx('A one-time setup in the Google Cloud project that runs PostingExpress sign-in. If you don\'t manage that project, send these steps to whoever does.') }}</p>
           <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-xs">
             <li>{{ tx('Sign in to Google Cloud with the account that owns the project.') }}</li>
             <PageText tag="li" bold="" :text="tx('Open each link below and press **Enable**.')" />

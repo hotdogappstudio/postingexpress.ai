@@ -24,7 +24,7 @@ faq:
     a: "Yahoo! Japan 的網頁搜尋多年來一直採用 Google 的搜尋技術，所以做好日文的 Google SEO，成效同樣會帶到 Yahoo! Japan，不過它也有自己的服務和本地功能。"
 related: ["what-is-geo", "how-ai-assistants-choose-who-to-recommend", "schema-markup-guide", "measure-ai-visibility"]
 cta:
-  text: "SEOExpress.ai 能以 12+ 種亞洲語言撰寫內容。看看在你的市場，Google 和 AI 助手怎樣看你的網站。"
+  text: "PostingExpress.ai 能以 12+ 種亞洲語言撰寫內容。看看在你的市場，Google 和 AI 助手怎樣看你的網站。"
   button: "免費檢查我嘅網站"
 translatedFrom: "0eb80ab22422abaf"
 ---

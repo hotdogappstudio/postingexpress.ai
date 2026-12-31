@@ -374,7 +374,7 @@ const spinner = 'h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary/3
 
             <div class="mt-4 space-y-4">
               <label :class="label">Subject
-                <input v-model="text.subject" type="text" :class="field" :disabled="!!busy" :placeholder="lang === EN ? 'e.g. Season’s greetings from SEOExpress.ai' : ''" />
+                <input v-model="text.subject" type="text" :class="field" :disabled="!!busy" :placeholder="lang === EN ? 'e.g. Season’s greetings from PostingExpress.ai' : ''" />
                 <span class="mt-1 flex justify-between gap-3 font-normal">
                   <span>What people see in their inbox before they open the email. Type {{ BROADCAST_NAME_SIGN }} where the reader's first name goes.</span>
                   <span class="shrink-0 tabular-nums" :class="text.subject.length > BROADCAST_LIMITS.subject ? 'font-bold text-rose-700' : ''">{{ n(text.subject.length) }} / {{ n(BROADCAST_LIMITS.subject) }}</span>
@@ -389,7 +389,7 @@ const spinner = 'h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary/3
                 </span>
               </div>
               <div :class="label">Footer
-                <AdminBroadcastTextEditor :key="`footer-${lang}`" v-model="text.footer" label="Footer" footer :broadcast-id="id" :disabled="!!busy" :placeholder="lang === EN ? 'e.g. The SEOExpress.ai team' : ''" />
+                <AdminBroadcastTextEditor :key="`footer-${lang}`" v-model="text.footer" label="Footer" footer :broadcast-id="id" :disabled="!!busy" :placeholder="lang === EN ? 'e.g. The PostingExpress.ai team' : ''" />
                 <span class="mt-1 flex justify-between gap-3 font-normal">
                   <span>Small print under a line: who the email is from, your logo (“Picture”), the reader's own unsubscribe and email preferences links (“Put in…”). A footer without such a link gets two lines under it for you, in the reader's language: why the person gets the email, and the unsubscribe link.</span>
                   <span class="shrink-0 tabular-nums" :class="text.footer.length > BROADCAST_LIMITS.footer ? 'font-bold text-rose-700' : ''">{{ n(text.footer.length) }} / {{ n(BROADCAST_LIMITS.footer) }}</span>

@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4（GA4）是 Google 的免费工具，它统计你网站的每一次访问，并告诉你每次访问来自哪里。"
   - "一共 4 步：创建媒体资源、把你的网站添加为网站数据流、安装 Google 代码，再查看“实时”报告。"
   - "Analytics 只从安装代码的那一天开始统计访问，之前的数据一概看不到，所以越早设置越好。"
-  - "创建数据流时，网址一定要输入得分毫不差：SEOExpress.ai 就是靠这个网址找到你的媒体资源的。"
+  - "创建数据流时，网址一定要输入得分毫不差：PostingExpress.ai 就是靠这个网址找到你的媒体资源的。"
 faq:
   - q: "Google Analytics 4 是免费的吗？"
     a: "是的。标准版是免费的，对小型企业来说完全够用。"
@@ -23,22 +23,22 @@ faq:
     a: "Google 表示，数据收集最长可能需要 30 分钟才开始。“实时”报告几分钟内就会显示访问，完整的报告则可能需要 24 到 48 小时。"
   - q: "能看到安装代码之前的访问吗？"
     a: "不能。Analytics 从安装代码的那一天才开始统计。"
-  - q: "SEOExpress.ai 会用我的 Analytics 做什么？"
+  - q: "PostingExpress.ai 会用我的 Analytics 做什么？"
     a: "它只读取你的数据：访问量、访问来源，以及有多少访问来自 ChatGPT、Perplexity 等 AI 助手。它绝不会改动你 Analytics 里的任何东西。"
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
   text: "想知道 Google 和 AI 助手现在是怎么看你的网站的？粘贴你的链接，免费检查一次。"
   button: "免费检查我的网站"
-translatedFrom: "cd7663492bbd5e02"
+translatedFrom: "d16e692037b40dd3"
 ---
 
-**Google Analytics 4**（简称 GA4）是 Google 的免费工具，它统计你网站的访问，并告诉你每次访问来自哪里：Google、社交媒体、电子邮件，还是 ChatGPT 这样的 AI 助手。本指南带你用 4 个步骤从零完成设置，然后教你把它连接到 SEOExpress.ai。
+**Google Analytics 4**（简称 GA4）是 Google 的免费工具，它统计你网站的访问，并告诉你每次访问来自哪里：Google、社交媒体、电子邮件，还是 ChatGPT 这样的 AI 助手。本指南带你用 4 个步骤从零完成设置，然后教你把它连接到 PostingExpress.ai。
 
 如果控制台问你“您的网站已经设置好 Google Analytics 4 了吗？”，照着这一页做就行。做到最后一步时，再回来点击“连接”。
 
 ## Search Console 还是 Analytics：我需要哪一个？
 
-两个都需要。它们回答的是不同的问题，而且登录一次 Google，就能把两者都连接到 SEOExpress.ai。
+两个都需要。它们回答的是不同的问题，而且登录一次 Google，就能把两者都连接到 PostingExpress.ai。
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-仔细检查数据流里的网址有没有输错。SEOExpress.ai 会在你的 Analytics 媒体资源中，找出网站数据流的网址与你网站一致的那一个。如果网址不一样，我们就找不到它。
+仔细检查数据流里的网址有没有输错。PostingExpress.ai 会在你的 Analytics 媒体资源中，找出网站数据流的网址与你网站一致的那一个。如果网址不一样，我们就找不到它。
 ::
 
 以后想再找到衡量 ID，打开**管理**，进入**数据流**（Data streams），再点击你的数据流。
@@ -161,15 +161,15 @@ Google 表示，安装代码后，数据收集最长可能需要 30 分钟才开
 如果你的网站会弹出 Cookie 提示，没有点接受的访客通常不会被统计。这样一来，Analytics 显示的访问量会比实际少。这是正常的。
 ::
 
-## 第 5 步：把 Analytics 连接到 SEOExpress.ai
+## 第 5 步：把 Analytics 连接到 PostingExpress.ai
 
-1. 在 SEOExpress.ai 控制台的设置步骤中点击**连接 Analytics**，或者在“集成”页面点击**连接**。
+1. 在 PostingExpress.ai 控制台的设置步骤中点击**连接 Analytics**，或者在“集成”页面点击**连接**。
 2. 选择你在第 1 步用的那个 Google 账号。
 3. 在 Google 的授权页面上，保持勾选 Analytics 选项，然后点击**继续**。
 
 这和 Search Console 用的是同一个 Google 登录，所以只要两个选项都保持勾选，登录一次就能连接两者。我们只读取你的数据，绝不会改动你 Analytics 里的任何东西。
 
-**媒体资源在另一个 Google 账号名下**？用拥有该媒体资源的账号打开 Analytics，前往**管理**，进入**媒体资源访问权限管理**（Property access management），添加你用来连接 SEOExpress.ai 的那个 Google 账号的邮箱地址，并把角色设为**查看者**（Viewer）。“查看者”就够了，因为我们只读取数据。
+**媒体资源在另一个 Google 账号名下**？用拥有该媒体资源的账号打开 Analytics，前往**管理**，进入**媒体资源访问权限管理**（Property access management），添加你用来连接 PostingExpress.ai 的那个 Google 账号的邮箱地址，并把角色设为**查看者**（Viewer）。“查看者”就够了，因为我们只读取数据。
 
 ## 之后会看到什么
 
@@ -177,7 +177,7 @@ Google 表示，安装代码后，数据收集最长可能需要 30 分钟才开
 |---|---|
 | 30 分钟内 | “实时”报告里出现你自己的访问。 |
 | 24 到 48 小时后 | Analytics 的标准报告里出现第一整天的数据。 |
-| 在 SEOExpress.ai 中 | 控制台的“流量与竞争对手”页面会显示过去 28 天的数据：每一次访问、访问来源，以及有多少来自 AI 助手。 |
+| 在 PostingExpress.ai 中 | 控制台的“流量与竞争对手”页面会显示过去 28 天的数据：每一次访问、访问来源，以及有多少来自 AI 助手。 |
 | 永远看不到 | 安装代码之前的访问。 |
 
 ## 如果遇到问题
@@ -186,7 +186,7 @@ Google 表示，安装代码后，数据收集最长可能需要 30 分钟才开
 |---|---|---|
 | “实时”报告里一个人也没有 | 代码没有装到已上线的网站上，或者你拒绝了 Cookie 提示 | 重新检查第 3 步，自己访问时接受 Cookie，再等 30 分钟 |
 | 每次访问都被算了两次 | 代码被加在了两个地方 | 保留一个，删掉另一个 |
-| SEOExpress.ai 找不到你网站的媒体资源 | 数据流里的网址不一样，或者媒体资源在另一个 Google 账号名下 | 在“管理”下的“数据流”中改正网址，或者把你的账号添加为“查看者” |
+| PostingExpress.ai 找不到你网站的媒体资源 | 数据流里的网址不一样，或者媒体资源在另一个 Google 账号名下 | 在“管理”下的“数据流”中改正网址，或者把你的账号添加为“查看者” |
 | 数字比你预想的低很多 | 拒绝 Cookie 的访客不会被统计 | 不用处理：拿这个月和上个月比，不要和其他工具比 |
 
 ## 你的设置清单
@@ -199,10 +199,10 @@ items:
   - "网站数据流里的网址和我的网站完全一致。"
   - "Google 代码只安装了一次，而且每个网页上都有。"
   - "我在“实时”报告里看到了自己的访问。"
-  - "Analytics 已用同一个 Google 账号连接到 SEOExpress.ai。"
+  - "Analytics 已用同一个 Google 账号连接到 PostingExpress.ai。"
 ---
 ::
 
 ## 下一步
 
-两个工具都连接好之后，控制台就能告诉你人们在搜什么，以及他们来到网站后做了什么。至于 AI 助手提到你的生意有多频繁，Analytics 是看不到的。想跟踪这一点，请阅读[如何衡量你的 AI 可见度](/learn/measure-ai-visibility)。还没用 SEOExpress.ai？在 [SEO 与 GEO 示例报告](/results)里看看控制台和报告是什么样子。
+两个工具都连接好之后，控制台就能告诉你人们在搜什么，以及他们来到网站后做了什么。至于 AI 助手提到你的生意有多频繁，Analytics 是看不到的。想跟踪这一点，请阅读[如何衡量你的 AI 可见度](/learn/measure-ai-visibility)。还没用 PostingExpress.ai？在 [SEO 与 GEO 示例报告](/results)里看看控制台和报告是什么样子。

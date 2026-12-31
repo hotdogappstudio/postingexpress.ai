@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "ดูว่าตอนนี้คุณอยู่ตรงไหนทั้งสองด้าน วางลิงก์ของคุณ แล้วรับการตรวจ SEO และการมองเห็นบน AI ฟรี"
   button: "ตรวจ SEO และ GEO ของฉันฟรี"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO และ GEO คือสองวิธีที่ทำให้ลูกค้าหาคุณเจอ **SEO (search engine optimization หรือการปรับแต่งให้เหมาะกับเสิร์ชเอนจิน)** ทำให้หน้าเว็บของคุณติดอันดับในผลการค้นหา เช่น Google และ Bing ส่วน **GEO (generative engine optimization หรือการปรับแต่งเพื่อระบบ Generative AI)** ทำให้ธุรกิจของคุณถูกกล่าวถึงและอ้างอิงในคำตอบที่เขียนโดยผู้ช่วย AI เช่น ChatGPT, Gemini และ AI Overviews ของ Google, Perplexity, Microsoft Copilot และ Claude
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "เฉพาะ GEO (คำตอบที่หยิบไปอ้างได้ schema การเปิดให้ครอว์เลอร์ AI เข้าถึง การติดตามผล)"
     value: 20
-source: "ข้อเสนอแนะจากกองบรรณาธิการ SEOExpress.ai ไม่ใช่ข้อมูลที่วัดผลจริง"
+source: "ข้อเสนอแนะจากกองบรรณาธิการ PostingExpress.ai ไม่ใช่ข้อมูลที่วัดผลจริง"
 ---
 ::
 

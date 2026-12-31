@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Where the link in the password reset email lands.
-useSeoMeta({ title: tx('Set a new password — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Set a new password — PostingExpress.ai'), robots: 'noindex' })
 
 const route = useRoute()
 const auth = useAuth()

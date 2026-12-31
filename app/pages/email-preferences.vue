@@ -2,7 +2,7 @@
 // Where the "Email preferences" link of a broadcast email (a seasonal greeting, an announcement) leads: the
 // person chooses whether they get such emails, and sees which other emails we send and where those are set.
 // The secret in the link says who it is, so there is no login (server/api/email/preferences.get.ts).
-useSeoPage({ title: 'Email preferences — SEOExpress.ai', description: 'Choose which emails you get from SEOExpress.ai.', path: '/email-preferences', noindex: true })
+useSeoPage({ title: 'Email preferences — PostingExpress.ai', description: 'Choose which emails you get from PostingExpress.ai.', path: '/email-preferences', noindex: true })
 
 const route = useRoute()
 // The secret from the person's own email. Without it there is nobody to show preferences for.
@@ -16,7 +16,7 @@ const loading = ref(!test && !!token.value)
 const busy = ref(false)
 const problem = ref('')
 const saved = ref('')
-const HELP_EMAIL = 'hello@seoexpress.ai'
+const HELP_EMAIL = 'hello@postingexpress.ai'
 
 onMounted(async () => {
   if (test || !token.value) return
@@ -60,7 +60,7 @@ const card = 'flex items-start justify-between gap-4 rounded-2xl border border-b
       <template v-else>
         <h1 class="text-center text-3xl font-extrabold tracking-tight">{{ tx('Email preferences') }}</h1>
         <p class="mt-3 text-center text-muted-foreground">
-          {{ prefs?.email ? tx('Choose which emails SEOExpress.ai sends to {email}.', { email: prefs.email }) : tx('Choose which emails SEOExpress.ai sends you.') }}
+          {{ prefs?.email ? tx('Choose which emails PostingExpress.ai sends to {email}.', { email: prefs.email }) : tx('Choose which emails PostingExpress.ai sends you.') }}
         </p>
         <p v-if="test" role="status" class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
           {{ tx('The links in a test email change nothing. In the real email, this page shows the reader their own email preferences.') }}

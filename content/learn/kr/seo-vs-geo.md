@@ -25,7 +25,7 @@ related: ["what-is-seo", "what-is-geo", "how-ai-assistants-choose-who-to-recomme
 cta:
   text: "두 가지 모두에서 지금 어디쯤 있는지 확인해 보세요. 링크를 붙여 넣으면 SEO와 AI 노출도를 무료로 점검해 드립니다."
   button: "내 SEO·GEO 무료 점검"
-translatedFrom: "f3479bfcf841811e"
+translatedFrom: "81084de3a0230c98"
 ---
 
 SEO와 GEO는 고객에게 발견되는 두 가지 방법입니다. **SEO**(검색 엔진 최적화)는 내 페이지가 Google, Bing 등의 검색 결과에서 순위에 오르게 합니다. **GEO**(생성형 엔진 최적화)는 ChatGPT, Google의 Gemini와 AI Overviews, Perplexity, Microsoft Copilot, Claude 같은 AI 어시스턴트가 작성하는 답변 안에서 내 사업체가 언급되고 인용되게 합니다.
@@ -147,7 +147,7 @@ items:
     value: 20
   - label: "GEO 전용(인용하기 좋은 답변, 스키마, AI 크롤러 접근 허용, 추적)"
     value: 20
-source: "SEOExpress.ai 편집팀의 제안이며, 측정된 데이터가 아닙니다."
+source: "PostingExpress.ai 편집팀의 제안이며, 측정된 데이터가 아닙니다."
 ---
 ::
 

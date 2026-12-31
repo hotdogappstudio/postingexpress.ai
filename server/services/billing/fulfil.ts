@@ -333,7 +333,7 @@ function describeInvoice(invoice: Stripe.Invoice, on: Billed | null, language?: 
     const name = creditName(kind, qty)
     return { text: stIn(language, '{credits} (extra credits)', { credits: creditName(kind, qty, sayIn(language)) }), detail: name, credit: { kind, qty } }
   }
-  if (!on) return { text: 'SEOExpress.ai', detail: null, credit: null }
+  if (!on) return { text: 'PostingExpress.ai', detail: null, credit: null }
   // Modules are named one by one ("SEO & GEO Scan Growth + AI Content Explore"): their names are not translated.
   const named = { plan: billedName(on) }
   // An account that holds the separate plans has no one plan to name: "SEO & GEO Scan Growth + AI Content Explore

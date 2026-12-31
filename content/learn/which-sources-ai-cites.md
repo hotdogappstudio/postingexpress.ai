@@ -156,7 +156,7 @@ items:
     value: 7.5
   - label: "Forums and other"
     value: 8.5
-source: "Illustrative example created by SEOExpress.ai to show the method. Not measured data."
+source: "Illustrative example created by PostingExpress.ai to show the method. Not measured data."
 ---
 ::
 

@@ -42,7 +42,7 @@ const today = computed(() => new Date().toLocaleDateString(uiTag(), { day: 'nume
   <div class="overflow-hidden rounded-[2rem] border border-border bg-white shadow-pop">
     <div class="flex items-center gap-2 border-b border-border bg-muted/60 px-5 py-3">
       <span class="h-3 w-3 rounded-full bg-rose-300" /><span class="h-3 w-3 rounded-full bg-amber-300" /><span class="h-3 w-3 rounded-full bg-emerald-300" />
-      <span class="ml-4 hidden flex-1 truncate rounded-full bg-white px-4 py-1 text-xs text-muted-foreground sm:block">app.seoexpress.ai/app/report</span>
+      <span class="ml-4 hidden flex-1 truncate rounded-full bg-white px-4 py-1 text-xs text-muted-foreground sm:block">app.postingexpress.ai/app/report</span>
     </div>
 
     <div class="bg-background p-4 sm:p-6">

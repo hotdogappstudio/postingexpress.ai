@@ -222,7 +222,7 @@ for (const file of readdirSync('content/learn').filter(f => f.endsWith('.md'))) 
 const sampleValues = { fromPrice: '$39', guides: 36 }
 assert.equal(new Set(SITE_PAGES.map(p => p.title)).size, SITE_PAGES.length, 'every public page has a unique title')
 for (const p of SITE_PAGES) {
-  assert.ok(!p.title.includes(' | '), `${p.path}: the title ends with " — SEOExpress.ai", not with " | SEOExpress.ai"`)
+  assert.ok(!p.title.includes(' | '), `${p.path}: the title ends with " — PostingExpress.ai", not with " | PostingExpress.ai"`)
   const filledTitle = fillPageText(p.title, sampleValues)
   const filledDesc = fillPageText(p.description, sampleValues)
   assert.ok(filledTitle.length >= SEO_TITLE.min && filledTitle.length <= SEO_TITLE.good, `${p.path}: title is ${filledTitle.length} chars (keep ${SEO_TITLE.min}–${SEO_TITLE.good})`)
@@ -239,7 +239,7 @@ assert.deepEqual(pageTextValues('{guides} of {guides} and {total}'), ['guides', 
 const learn = sitePage('/learn')
 assert.ok(pageTextValues(learn.description).includes('guides'))
 
-const okTitle = 'Pricing for small businesses — SEOExpress.ai'
+const okTitle = 'Pricing for small businesses — PostingExpress.ai'
 const okDescription = 'Simple, transparent pricing for small businesses. Start getting found on Google from $39 a month.'
 assert.equal(pageTextProblem('title', okTitle), null)
 assert.equal(pageTextProblem('description', okDescription), null)
@@ -284,8 +284,8 @@ for (const s of SITE_SLOTS) {
 // The pages that have spots show them through SitePicture and no longer name a photo themselves.
 for (const p of new Set(SITE_SLOTS.flatMap(s => s.pages))) {
   assert.ok(source(p).includes('<SitePicture '), `${p} uses SitePicture`)
-  // Decorative mascots live under /images/seoexpress-mascot*; photo spots must go through SitePicture only.
-  assert.ok(!/images\.unsplash\.com|src="\/images\/(?!seoexpress-mascot)/.test(source(p)), `${p} names no photo of its own`)
+  // Decorative mascots live under /images/postingexpress-mascot*; photo spots must go through SitePicture only.
+  assert.ok(!/images\.unsplash\.com|src="\/images\/(?!postingexpress-mascot)/.test(source(p)), `${p} names no photo of its own`)
   // Every spot a page shows is on the list, and listed for that page.
   for (const [, id] of source(p).matchAll(/['"]((?:person|home-photo)-[a-z0-9-]+)['"]/g)) assert.ok(siteSlot(id)?.pages.includes(p), `${id} is listed for ${p}`)
 }
@@ -474,10 +474,10 @@ assert.equal(plainPageText('More customers from {Google} & {{AI}}', { marks: tru
 // The rich originals of the home page come out as the page had them written.
 const home = pageTextDef('/')
 const homeOriginal = id => pageTextItems(home).find(i => i.id === id).original
-assert.equal(plainPageText(homeOriginal('heroTitle')), 'SEO and AI visibility software for small businesses')
-assert.equal(plainPageText(homeOriginal('heroBenefit'), { marks: true }), 'More customers from Google & AI, while you sleep.')
-assert.deepEqual(parseRichText(homeOriginal('heroRating')).map(n => n.type), ['bold', 'text'])
-assert.deepEqual(parseRichText(homeOriginal('geoAnswer'), { marks: true }).map(n => n.type), ['text', 'mark', 'text'])
+assert.equal(plainPageText(homeOriginal('heroTitle'), { marks: true }), 'One idea. Posts for every market in Asia')
+assert.deepEqual(parseRichText(homeOriginal('heroTitle'), { marks: true }).map(n => n.type), ['text', 'mark2'])
+assert.deepEqual(parseRichText(homeOriginal('reviewsScore')).map(n => n.type), ['bold', 'text'])
+assert.deepEqual(parseRichText(homeOriginal('showTitle'), { marks: true }).map(n => n.type), ['text', 'mark2'])
 console.log('✓ page text')
 
 // ---------- The number bubbles: work that waits ----------
@@ -531,7 +531,7 @@ console.log('✓ the number bubbles')
       pageList('faqs', 'Questions', 'question', [pageColumn('q', 'Question'), pageColumn('a', 'Answer', 'text', { optional: true })], [{ q: 'Why?', a: 'Because.' }, { q: 'How?', a: '' }])
     ] }]
   }
-  const seo = { title: 'Home — SEOExpress.ai', description: 'What the page is about.', originalTitle: 'Home — SEOExpress.ai', originalDescription: 'What the page is about.' }
+  const seo = { title: 'Home — PostingExpress.ai', description: 'What the page is about.', originalTitle: 'Home — PostingExpress.ai', originalDescription: 'What the page is about.' }
   const boxes = (text, over = {}) => sitePageBoxes({ ...seo, def, text, ...over })
 
   // The boxes of a page, in the order of the form. An empty box shows nothing, so it has no translation.
@@ -558,7 +558,7 @@ console.log('✓ the number bubbles')
   assert.equal(SITE_TRANSLATE.originalsToo, false)
 
   // "Needs a look": the box had another English before, and that one had a translation corrected by hand.
-  assert.deepEqual([...previousEnglish(original, edited)], [['A new title for the page', ['Home — SEOExpress.ai']], ['Hello you.', ['Hello there.']], ['Go', ['Start', 'Start']]])
+  assert.deepEqual([...previousEnglish(original, edited)], [['A new title for the page', ['Home — PostingExpress.ai']], ['Hello you.', ['Hello there.']], ['Go', ['Start', 'Start']]])
   assert.equal(previousEnglish(original, original).size, 0)
   assert.equal(previousEnglish(original, moved).size, 0, 'a text that moved to another box took its translation along')
   const added = boxes({ faqs: [{ q: 'Who?', a: 'We.' }, { q: 'Why?', a: 'Because.' }, { q: 'How?', a: '' }] })
@@ -588,7 +588,7 @@ console.log('✓ the number bubbles')
   assert.equal(siteTranslateStyle('/'), 'marketing')
   for (const legal of ['/privacy', '/terms', '/cancellation-policy', '/data-deletion']) assert.equal(siteTranslateStyle(legal), 'legal')
   assert.deepEqual(toTranslateItem(heading, '/'), { english: 'Rated {rating} by {Google}', style: 'marketing', where: 'the page /: Top, Heading', marks: true, values: ['rating'] })
-  assert.deepEqual(toTranslateItem(original[0], '/terms'), { english: 'Home — SEOExpress.ai', style: 'legal', where: 'the title of the page /terms, as shown in search results' })
+  assert.deepEqual(toTranslateItem(original[0], '/terms'), { english: 'Home — PostingExpress.ai', style: 'legal', where: 'the title of the page /terms, as shown in search results' })
   assert.equal(toTranslateItem(original.find(b => b.id === 'score'), '/').marks, undefined, 'without marks, a word in curly braces is a value')
 
   // A translation a person typed: the same limits as the English box, and the checks an automatic one has to pass.
@@ -603,7 +603,7 @@ console.log('✓ the number bubbles')
   assert.match(siteTranslationProblem(score, ''), /^Write the translation first/)
   assert.match(siteTranslationProblem(intro, '你'.repeat(PAGE_TEXT_LIMITS.text + 1)), /too long/)
   assert.match(siteTranslationProblem(original[0], '首頁'.repeat(SEO_TITLE.max)), /too long/)
-  assert.equal(siteTranslationProblem(original[0], '首頁 — SEOExpress.ai'), null, 'a title in Chinese may be shorter than an English one must be')
+  assert.equal(siteTranslationProblem(original[0], '首頁 — PostingExpress.ai'), null, 'a title in Chinese may be shorter than an English one must be')
   assert.equal(siteTranslationProblem(original[0], '<b>首頁</b>'), 'The translation cannot contain < or >.')
   assert.equal(siteTranslationProblem(original[1], '這個頁面在講什麼。'), null)
   assert.equal(siteTranslationProblem(heading, '{Google} 給了 {rating} 分'), null)
@@ -669,11 +669,11 @@ console.log('✓ pages in other languages')
 
 // ---------- The company, as search engines are told about it ----------
 {
-  const site = 'https://www.seoexpress.ai'
+  const site = 'https://www.postingexpress.ai'
   const org = organizationLd(site)
-  assert.equal(org['@id'], 'https://www.seoexpress.ai/#organization')
+  assert.equal(org['@id'], 'https://www.postingexpress.ai/#organization')
   assert.equal(organizationId(site), org['@id'])
-  assert.equal(org.name, 'SEOExpress.ai', 'always with ".ai": "SEO Express" alone is another company')
+  assert.equal(org.name, 'PostingExpress.ai', 'always with ".ai": "SEO Express" alone is another company')
   assert.ok(!('alternateName' in org), 'no second name')
   assert.equal(org.url, site)
   // The logo is a real file in /public, of the size it says, and big enough for Google (112 × 112 or more).
@@ -703,7 +703,7 @@ console.log('✓ pages in other languages')
   assert.match(read('app/app.vue'), /organizationLd\(site\),/, 'every page says who the company is')
   // The company's pages elsewhere: only full https addresses, each once, none of them our own website. None yet: nothing is said.
   assert.equal(new Set(COMPANY.profiles).size, COMPANY.profiles.length, 'each profile once')
-  for (const p of COMPANY.profiles) assert.ok(/^https:\/\/[^\s/]+\/\S+$/.test(p) && !p.includes('seoexpress.ai'), `${p} is a page on another website`)
+  for (const p of COMPANY.profiles) assert.ok(/^https:\/\/[^\s/]+\/\S+$/.test(p) && !p.includes('postingexpress.ai'), `${p} is a page on another website`)
   assert.deepEqual(org.sameAs, COMPANY.profiles.length ? COMPANY.profiles : undefined, 'left out while there are none')
   // The About and Contact pages point at the same company, never at a second one.
   const about = companyPageLd(site, 'AboutPage', `${site}/jp/about`, { title: 'About us', description: 'Who we are.' })

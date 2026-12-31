@@ -14,7 +14,8 @@ const locked = computed(() => !!account.value && !hasFullAccess(account.value.ac
 // new tabs on (see useEarlyTabs): there it opens, and keeps its "Coming soon" bubble so it is plain that customers
 // do not have it yet.
 const earlyTabs = useEarlyTabs()
-const closed = (h: DashHub) => !!h.soon && !earlyTabs.value
+// A tab whose page is switched off (shared/utils/seoFeatures.ts) opens for nobody.
+const closed = (h: DashHub) => (!!h.soon && !earlyTabs.value) || seoPageClosed(h.to)
 // A tab of a module the account does not hold stays in the menu with a lock, and can be opened: its page shows what
 // the tab does, the price and an "Add" button (see tabLock in shared/utils/moduleTabs.ts). The answer is the module
 // to offer, or null. An account on one of the plans sold before the modules holds every module: never locked.
@@ -82,7 +83,7 @@ const timeZoneFilled = useState<string | null>('timeZoneFilled', () => null)
 onMounted(async () => {
   const me = auth.me.value
   if (!me?.member.isOwner) return
-  const sentKey = `seoexpress:timezone-sent:${me.account.id}`
+  const sentKey = `postingexpress:timezone-sent:${me.account.id}`
   try {
     if (localStorage.getItem(sentKey)) return
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -114,6 +115,9 @@ const path = computed(() => route.path.replace(/\/$/, '') || '/')
 // that has a running plan and no website yet must still be able to change its plan, update its card or cancel there
 // (found in the Stripe rehearsal of 30 December 2026: every tab showed the setup guide, so it could not).
 const planPage = computed(() => path.value === '/app/billing' || path.value === '/app/switch')
+// Brands open without a website too: a business that only sells on social media may have none.
+// While the SEO parts are switched off no page is about a website, so every page opens without one.
+const opensWithoutSite = computed(() => planPage.value || !SEO_FEATURES_LIVE || path.value === '/app/brands' || path.value.startsWith('/app/brands/'))
 // The notice at the top of every page while a website's first scan is running: its pages have nothing to show
 // until that scan is done (they never show example numbers), so this says when the report will be ready. Once a
 // scan of the website has finished it does not show again. Until that website's scan list has loaded we can't tell,
@@ -152,7 +156,7 @@ const query = ref('')
 const searchInput = ref<HTMLInputElement>()
 const results = computed(() => {
   const q = query.value.trim().toLowerCase()
-  const all = dashHubs.filter(h => !closed(h)).flatMap(h => [
+  const all = shownHubs.filter(h => !closed(h)).flatMap(h => [
     { label: tx(h.label), sub: tx(h.blurb), to: h.to, icon: h.icon, tone: h.tone, locked: !!shutOf(h) },
     ...hubSections(h).map(s => ({ label: tx(s.label), sub: tx(h.label), to: `${h.to}#${s.id}`, icon: h.icon, tone: h.tone, locked: false }))
   ])
@@ -190,7 +194,7 @@ watch(() => route.fullPath, () => {
 // person opens the tab, however they get there, and that is remembered in this browser. On another device it shows
 // again, until the website has what the tab makes: a written article (see useFirstArticle).
 const { hasArticle } = useFirstArticle()
-const openedKey = (hub: string) => `seoexpress:tab-opened:${hub}:${account.value?.id ?? ''}`
+const openedKey = (hub: string) => `postingexpress:tab-opened:${hub}:${account.value?.id ?? ''}`
 /** Which of those tabs this person has opened. Null until the browser has been asked, so the bubble never shows for a moment to someone who has. */
 const openedTabs = ref<Record<string, boolean> | null>(null)
 onMounted(() => {
@@ -214,7 +218,7 @@ onMounted(() => {
 const tryMe = (h: DashHub) => !!h.tryMe && !locked.value && !shutOf(h) && !!openedTabs.value
   && !openedTabs.value[h.id] && !(h.id === 'content' && hasArticle.value)
 /** On a phone the left menu is closed, so the menu button carries a dot while a bubble is waiting inside. */
-const tryMeWaiting = computed(() => dashHubs.some(tryMe))
+const tryMeWaiting = computed(() => shownHubs.some(tryMe))
 
 // ---------- The bell: the welcome guide ----------
 // Three steps to a complete analysis and a fourth to the first article, each ticked from what is really so for this
@@ -223,7 +227,7 @@ const tryMeWaiting = computed(() => dashHubs.some(tryMe))
 // while one is open. (Notices of real events, such as a finished scan, can be added to this menu later.)
 // Released on 25 December 2026, so it carries the "Beta" label (see .cursor/rules/beta-before-new.mdc).
 const { data: google, status: googleLoad, refresh: refreshGoogle } = useFetch<GoogleStatus>('/api/google/status', {
-  key: 'welcome-google', server: false, lazy: true, immediate: !locked.value,
+  key: 'welcome-google', server: false, lazy: true, immediate: SEO_FEATURES_LIVE && !locked.value,
   default: () => ({ configured: false, connected: false, email: null, searchConsole: false, analytics: false, business: false })
 })
 // Google's last answer. It stays while the same question is asked again (each time the bell opens), so a finished
@@ -233,12 +237,26 @@ watch([googleLoad, google], () => {
   if (googleLoad.value === 'success') googleSeen.value = google.value
   else if (googleLoad.value === 'error') googleSeen.value = null
 }, { immediate: true })
+interface WelcomeStep { id: 'site' | 'scan' | 'google' | 'article' | 'brand' | 'brain'; done: boolean | null; text: string; to?: string; action?: string }
+// While the SEO parts are switched off, the guide is about the brand: add one, then say what it sells and how it speaks.
+const brandList = useBrandList({ lazy: true, server: false, immediate: !SEO_FEATURES_LIVE && !locked.value })
+const brandsReady = ref(false)
+onMounted(() => { brandsReady.value = true })
+const brandSteps = computed<WelcomeStep[]>(() => {
+  // Only once the page is in the browser: the page itself may bring the list with it, and this bar is drawn before it.
+  const list = brandsReady.value ? brandList.data.value?.brands.filter(b => !b.archivedAt) : undefined
+  const next = list && nextBrand(list)
+  return [
+    { id: 'brand', done: list ? list.length > 0 : null, text: tx('Add your brand: a business, shop or product line you post for.'), to: '/app/brands', action: tx('Open Brands') },
+    { id: 'brain', done: list ? list.length > 0 && !next : null, text: tx('Fill in its Brand Brain: what it sells, how it speaks and what it never says.'), to: next ? `/app/brands/${next.id}` : '/app/brands', action: tx('Open the Brand Brain') }
+  ]
+})
 /**
  * `done` is null while we do not know yet (Google has not answered): the step is then neither ticked nor asked for.
  * A step of a module the account does not hold is left out: no scan without SEO & GEO Scan, no article without AI
  * Content.
  */
-const welcomeSteps = computed(() => ([
+const welcomeSteps = computed(() => !SEO_FEATURES_LIVE ? brandSteps.value : ([
   { id: 'site', done: sites.value.length > 0, text: tx('Add your website, so we can read its pages.') },
   { id: 'scan', done: hasReport.value, text: tx('Run your first full scan to get your scores and your fix list.'), to: '/app', action: tx('Go to Home') },
   {
@@ -259,10 +277,11 @@ const welcomeSteps = computed(() => ([
     to: '/app/content#write',
     action: tx('Open Content')
   }
-] as { id: 'site' | 'scan' | 'google' | 'article'; done: boolean | null; text: string; to?: string; action?: string }[])
+] as WelcomeStep[])
   .filter(s => !(s.id === 'scan' && noScan.value) && !(s.id === 'article' && noContent.value)))
 /** What the steps are for, said above them: it names only what this account's steps lead to. */
-const welcomeIntro = computed(() => noScan.value ? tx('Three steps get your website ready, and your first article written.')
+const welcomeIntro = computed(() => !SEO_FEATURES_LIVE ? tx('Two steps, so every post sounds like your brand and says only what is true.')
+  : noScan.value ? tx('Three steps get your website ready, and your first article written.')
   : noContent.value ? tx('Three steps give you the most accurate SEO and GEO analysis.')
     : tx('Four steps give you the most accurate SEO and GEO analysis, and your first article.'))
 /**
@@ -283,7 +302,9 @@ const welcomeDone = computed(() => welcomeSteps.value.every(s => s.done === true
 function openBell() {
   toggle('bell')
   // Google may have been connected or disconnected on another page since this was last asked.
-  if (menu.value === 'bell') refreshGoogle()
+  if (menu.value !== 'bell') return
+  if (SEO_FEATURES_LIVE) refreshGoogle()
+  else brandList.refresh()
 }
 </script>
 
@@ -303,7 +324,7 @@ function openBell() {
       </div>
 
       <!-- Site switcher -->
-      <div v-if="!locked" class="relative px-3">
+      <div v-if="SEO_FEATURES_LIVE && !locked" class="relative px-3">
         <button type="button" class="flex w-full items-center gap-2.5 rounded-2xl border border-border bg-cream/60 p-2.5 text-left transition hover:border-primary/40" :aria-expanded="menu === 'site'" @click="toggle('site')">
           <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500 text-sm font-extrabold uppercase text-white">{{ selected.slice(0, 1) || '+' }}</span>
           <span class="min-w-0 flex-1">
@@ -333,7 +354,7 @@ function openBell() {
       </div>
 
       <nav class="mt-3 flex-1 overflow-y-auto px-3 pb-4" :aria-label="tx('Dashboard')">
-        <div v-for="g in dashGroups" :key="g.label" class="mt-3 first:mt-1">
+        <div v-for="g in shownGroups" :key="g.label" class="mt-3 first:mt-1">
           <p class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">{{ tx(g.label) }}</p>
           <div v-for="h in g.hubs" :key="h.id">
             <div
@@ -410,7 +431,7 @@ function openBell() {
             <span class="rounded-full bg-primary px-2 py-0.5 text-[10px] text-white">{{ account.planName }}</span>
             <span :class="account.status === 'active' && !account.cancelAtPeriodEnd ? 'text-emerald-600' : 'text-rose-600'">{{ account.status === 'active' ? (account.cancelAtPeriodEnd ? tx('Canceling') : tx('Active')) : account.status === 'past_due' ? tx('Payment failed') : tx('Canceled') }}</span>
           </p>
-          <p class="mt-2 text-xs text-muted-foreground">{{ account.status === 'active' && !account.cancelAtPeriodEnd ? tx('{count} of {limit} websites · renews {date}', { count: sites.length, limit: account.siteLimit, date: periodEndLabel }) : tx('{count} of {limit} websites · ends {date}', { count: sites.length, limit: account.siteLimit, date: periodEndLabel }) }}</p>
+          <p class="mt-2 text-xs text-muted-foreground">{{ !SEO_FEATURES_LIVE ? (account.status === 'active' && !account.cancelAtPeriodEnd ? tx('Renews on {date}', { date: periodEndLabel }) : tx('Ends on {date}', { date: periodEndLabel })) : account.status === 'active' && !account.cancelAtPeriodEnd ? tx('{count} of {limit} websites · renews {date}', { count: sites.length, limit: account.siteLimit, date: periodEndLabel }) : tx('{count} of {limit} websites · ends {date}', { count: sites.length, limit: account.siteLimit, date: periodEndLabel }) }}</p>
           <NuxtLink v-if="can('billing.view')" to="/app/billing" class="mt-2 inline-flex text-xs font-bold text-primary hover:underline">{{ tx('Manage plan') }}</NuxtLink>
         </div>
       </div>
@@ -448,7 +469,7 @@ function openBell() {
           </div>
 
           <div class="ml-auto flex items-center gap-2">
-            <div v-if="currentSite && !locked" class="relative hidden sm:block">
+            <div v-if="SEO_FEATURES_LIVE && currentSite && !locked" class="relative hidden sm:block">
               <button
                 type="button"
                 class="inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
@@ -471,7 +492,7 @@ function openBell() {
               <Transition name="fade">
                 <div v-if="menu === 'bell'" class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-white p-2 shadow-soft">
                   <p class="flex items-center gap-2 px-2.5 pb-1 pt-1 text-sm font-extrabold">
-                    {{ welcomeDone ? tx('Notifications') : tx('Welcome to SEOExpress.ai') }}
+                    {{ welcomeDone ? tx('Notifications') : tx('Welcome to PostingExpress.ai') }}
                     <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">{{ tx('Beta') }}</span>
                   </p>
                   <p v-if="welcomeDone" class="px-2.5 pb-2 text-sm text-muted-foreground">{{ tx('You\'re all set. Nothing new right now.') }}</p>
@@ -520,8 +541,8 @@ function openBell() {
 
       <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <!-- No website yet (a new account, or the last website was removed): the setup guide, step by step.
-             Not on the pages about the plan itself (`planPage`): those open without a website. -->
-        <template v-if="!sites.length && !locked && !planPage">
+             Not on the pages that open without a website (`opensWithoutSite`): the plan, and Brands. -->
+        <template v-if="!sites.length && !locked && !opensWithoutSite">
           <DashTrialWelcome />
           <DashSetupGuide />
         </template>
@@ -549,15 +570,16 @@ function openBell() {
       </main>
     </div>
 
-    <DashFixPackPanel v-if="sites.length && !locked" />
-    <!-- The first-login tour. Plan & billing is where a new account starts its trial, so the tour waits for the next page. -->
-    <DashTour v-model:sidebar="sidebarOpen" :ready="!locked && path !== '/app/billing'" />
+    <DashFixPackPanel v-if="SEO_FEATURES_LIVE && sites.length && !locked" />
+    <!-- The first-login tour. Plan & billing is where a new account starts its trial, so the tour waits for the next page.
+         Its steps explain the SEO tabs, so it waits until there is a social dashboard to walk through. -->
+    <DashTour v-model:sidebar="sidebarOpen" :ready="SEO_FEATURES_LIVE && !locked && path !== '/app/billing'" />
     <!-- Every "Subscribe" button of a free trial opens this box. Nothing is charged before its own button is pressed. -->
     <DashSubscribeDialog />
 
     <!-- Add a website: the same form as step 1 of the setup guide, so every website is asked where its business is. -->
     <Transition name="fade">
-      <div v-if="addSiteOpen && !locked" class="fixed inset-0 z-[60] overflow-y-auto bg-zinc-900/30 p-4" role="dialog" aria-modal="true" aria-labelledby="add-site-title" @click.self="addSiteOpen = false">
+      <div v-if="SEO_FEATURES_LIVE && addSiteOpen && !locked" class="fixed inset-0 z-[60] overflow-y-auto bg-zinc-900/30 p-4" role="dialog" aria-modal="true" aria-labelledby="add-site-title" @click.self="addSiteOpen = false">
         <div class="mx-auto my-6 w-full max-w-md rounded-3xl bg-white p-6 shadow-pop sm:p-7">
           <div class="flex items-start justify-between">
             <span class="grid h-11 w-11 place-items-center rounded-2xl bg-secondary text-primary"><AppIcon name="globe" class="h-5 w-5" /></span>

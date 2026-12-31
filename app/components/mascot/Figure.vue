@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The picture of the SEOExpress.ai mascot, with its blink and the two small stars that twinkle by its head.
+ * The picture of the PostingExpress.ai mascot, with its blink and the two small stars that twinkle by its head.
  * It is as wide as the box it is put in. Pages do not use it directly: they use <MascotPeek> (looking out from
  * behind a box) or <MascotScene> (standing or playing in a space of its own), which also decide when it moves:
  * the blink and the stars run while a parent has the class `is-awake`.
@@ -21,8 +21,8 @@ const { on: xmas } = useXmas()
   <span class="mascot-figure">
     <MascotPicture class="mascot-figure__img" :sizes="sizes" />
     <!-- The same eyes, closed. Shown for a moment now and then: a blink. -->
-    <img v-if="xmas" class="mascot-figure__blink" src="/images/seoexpress-mascot-xmas-blink.webp" width="184" height="60" alt="" loading="lazy" decoding="async" draggable="false">
-    <img v-else class="mascot-figure__blink" src="/images/seoexpress-mascot-blink.webp" width="160" height="52" alt="" loading="lazy" decoding="async" draggable="false">
+    <img v-if="xmas" class="mascot-figure__blink" src="/images/postingexpress-mascot-xmas-blink.webp" width="184" height="60" alt="" loading="lazy" decoding="async" draggable="false">
+    <img v-else class="mascot-figure__blink" src="/images/postingexpress-mascot-blink.webp" width="160" height="52" alt="" loading="lazy" decoding="async" draggable="false">
     <svg v-for="n in 2" :key="n" class="mascot-figure__spark" :class="`mascot-figure__spark--${n}`" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" /></svg>
   </span>
 </template>

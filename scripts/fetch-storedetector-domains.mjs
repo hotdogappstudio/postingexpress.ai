@@ -32,7 +32,7 @@ const SKIP = /^(storedetector\.com|shopify\.com|myshopify\.com|google\.|facebook
 async function fetchText(url) {
   const res = await undiciFetch(url, {
     headers: {
-      'user-agent': 'Mozilla/5.0 (compatible; SEOExpressResearch/1.0; +https://www.seoexpress.ai)',
+      'user-agent': 'Mozilla/5.0 (compatible; PostingExpressResearch/1.0; +https://www.postingexpress.ai)',
       accept: 'text/html'
     },
     redirect: 'follow',

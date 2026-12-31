@@ -2,7 +2,7 @@
 import type { ShareBarRow } from '~/components/admin/ShareBars.vue'
 
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Subscription analysis — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Subscription analysis — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 /**
  * How people behave on their plans over a period: do trials turn into subscribers, do subscribers stay, do they move

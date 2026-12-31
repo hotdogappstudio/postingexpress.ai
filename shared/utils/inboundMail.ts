@@ -91,9 +91,9 @@ export function isAutomaticMail(mail: ReceivedMail): boolean {
   return /^(mailer-daemon|postmaster|no-?reply|do-?not-?reply|bounces?)([+@.-]|$)/i.test(bareAddress(mail.from))
 }
 
-/** The ticket number in a subject: 'Re: Your question (ticket SX-1042)' -> 1042. */
+/** The ticket number in a subject: 'Re: Your question (ticket PX-1042)' -> 1042. */
 export function ticketNoIn(subject: string | null | undefined): number | null {
-  const found = (subject ?? '').match(/\bSX-(\d{1,12})\b/i)
+  const found = (subject ?? '').match(/\bPX-(\d{1,12})\b/i)
   return found ? Number(found[1]) : null
 }
 
@@ -125,7 +125,7 @@ export function mailText(mail: ReceivedMail): string {
  * "Sam <sam@example.com> schrieb:" above it, in the writer's own language.
  */
 const QUOTE_STARTS = [
-  // "On Mon, 8 Dec 2026 at 22:58, SEOExpress.ai Support <support@seoexpress.ai> wrote:" (may wrap onto a second line).
+  // "On Mon, 8 Dec 2026 at 22:58, PostingExpress.ai Support <support@postingexpress.ai> wrote:" (may wrap onto a second line).
   /^On\b[^\n]{0,300}(?:\n[^\n]{0,200})?\bwrote:[ \t]*$/m,
   // Any language: a line that names an address in <...> and ends with a colon.
   /^[^\n]{0,300}<[^\s<>@]+@[^\s<>]+>[^\n<>]{0,30}:[ \t]*$/m,
@@ -224,13 +224,13 @@ const bareSubject = (subject: string | null | undefined) => (subject ?? '').repl
  */
 export function replySubject(subject: string | null | undefined, ticketRef: string, say: Say = fillPhrase): string {
   const theirs = bareSubject(subject)
-  if (!theirs) return say(phrase('Re: Your question to SEOExpress.ai (ticket {ticket})'), { ticket: ticketRef })
+  if (!theirs) return say(phrase('Re: Your question to PostingExpress.ai (ticket {ticket})'), { ticket: ticketRef })
   return ticketNoIn(theirs) !== null ? `Re: ${theirs}` : `Re: ${theirs.slice(0, 200)} (ticket ${ticketRef})`
 }
 
 /** The subject of a conversation forwarded to a teammate or to someone outside: theirs with "Fwd:" and the ticket number. */
 export function forwardSubject(subject: string | null | undefined, ticketRef: string): string {
   const theirs = bareSubject(subject)
-  if (!theirs) return `Fwd: A question to SEOExpress.ai (ticket ${ticketRef})`
+  if (!theirs) return `Fwd: A question to PostingExpress.ai (ticket ${ticketRef})`
   return ticketNoIn(theirs) !== null ? `Fwd: ${theirs}` : `Fwd: ${theirs.slice(0, 200)} (ticket ${ticketRef})`
 }

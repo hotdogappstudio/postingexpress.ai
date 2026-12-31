@@ -1,6 +1,6 @@
 ---
 title: "Wix SEO at GEO: i-set up ang blog at SEO nang naka-autopilot"
-description: "Paano pagandahin ang Wix SEO at AI visibility: i-connect ang Wix Blog sa SEOExpress.ai, i-set up ang pag-publish, at ayusin ang mga title at description."
+description: "Paano pagandahin ang Wix SEO at AI visibility: i-connect ang Wix Blog sa PostingExpress.ai, i-set up ang pag-publish, at ayusin ang mga title at description."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,12 +11,12 @@ takeaways:
   - "Binibigyan ka ng Wix ng SEO settings para sa bawat page. Karamihan ng pakinabang ay galing sa paggamit sa mga ito: unique na title, description, alt text ng larawan at totoong blog."
   - "I-off ang default na pangalan ng site na idinudugtong sa dulo ng mga title kung nagsasayang lang ito ng espasyo sa mga resulta ng Google."
   - "Idagdag ang impormasyon ng negosyo mo at isang FAQ section para mabasa ng mga AI assistant ang mga detalye mo."
-  - "Direktang nagpa-publish ang SEOExpress.ai ng mga article sa Wix Blog mo kapag na-connect mo na ito gamit ang API key, at hindi nito binabago ang design mo."
+  - "Direktang nagpa-publish ang PostingExpress.ai ng mga article sa Wix Blog mo kapag na-connect mo na ito gamit ang API key, at hindi nito binabago ang design mo."
 faq:
   - q: "Gumagana ba ito sa Wix Studio?"
     a: "Oo, basta may Wix Blog app ang site. Pina-publish ang mga article sa mismong blog ng Wix, kahit anong editor pa ang ginamit mo sa paggawa ng site."
   - q: "Magbabago ba ang design ko?"
-    a: "Hindi. Mga blog post lang ang idinadagdag ng SEOExpress.ai, kasama ang cover picture ng mga ito. Ang lahat ng iba pa sa site mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix."
+    a: "Hindi. Mga blog post lang ang idinadagdag ng PostingExpress.ai, kasama ang cover picture ng mga ito. Ang lahat ng iba pa sa site mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix."
   - q: "Puwede ba akong mag-disconnect?"
     a: "Oo, kahit kailan mula sa page na Mga integration sa dashboard mo, at puwede mong i-delete ang API key sa Wix account mo. Mananatili sa site mo ang mga article na na-publish na."
   - q: "Ano ang kailangan ko bago mag-connect?"
@@ -25,10 +25,10 @@ related: ["shopify-guide", "wordpress-guide", "schema-markup-guide", "eeat-expla
 cta:
   text: "I-check nang libre ang Wix site mo at alamin kung ano ang unang dapat ayusin."
   button: "I-check ang site ko nang libre"
-translatedFrom: "486f86c833108c57"
+translatedFrom: "fc0de652e4357f57"
 ---
 
-May built-in na SEO tools ang Wix para sa bawat page. Ang pagkakaiba ng Wix site na nahahanap at ng hindi ay kadalasang nasa kung napunan nang maayos ang mga field na iyon at kung nagpa-publish ang site ng kapaki-pakinabang na content. Tinatalakay ng gabay na ito ang mga pangkalahatang prayoridad at kung paano i-connect ang SEOExpress.ai.
+May built-in na SEO tools ang Wix para sa bawat page. Ang pagkakaiba ng Wix site na nahahanap at ng hindi ay kadalasang nasa kung napunan nang maayos ang mga field na iyon at kung nagpa-publish ang site ng kapaki-pakinabang na content. Tinatalakay ng gabay na ito ang mga pangkalahatang prayoridad at kung paano i-connect ang PostingExpress.ai.
 
 ## Wix SEO sa isang tingin
 
@@ -49,7 +49,7 @@ Kailangan mo ng libreng Wix Blog app sa site mo, na may kahit isang post man lan
 
 ## Hakbang 1: I-connect ang Wix Blog mo
 
-Para sa [libreng check ng Wix site mo](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa SEOExpress.ai na mag-publish ng mga article sa Wix Blog mo. Isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo, gamit ang API key mula sa Wix account mo. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
+Para sa [libreng check ng Wix site mo](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa PostingExpress.ai na mag-publish ng mga article sa Wix Blog mo. Isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo, gamit ang API key mula sa Wix account mo. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
 
 ::process-steps
 ---
@@ -57,12 +57,12 @@ items:
   - title: "Buksan ang API Keys Manager"
     body: "Sa Wix account mo, buksan ang API Keys Manager. Ang may-ari lang ng account ang makakagawa nito."
   - title: "Gumawa ng key"
-    body: "Gumawa ng key na may pangalang SEOExpress at bigyan ito ng permission para sa blog at media ng site mo."
+    body: "Gumawa ng key na may pangalang PostingExpress at bigyan ito ng permission para sa blog at media ng site mo."
   - title: "Kopyahin ang key"
     body: "Kopyahin agad ang key. Isang beses lang ito ipinapakita ng Wix."
   - title: "Hanapin ang Site ID mo"
     body: "Buksan ang dashboard ng site mo. Ang Site ID ay ang mahabang code sa address, kasunod mismo ng /dashboard/."
-  - title: "I-paste ang dalawa sa SEOExpress.ai"
+  - title: "I-paste ang dalawa sa PostingExpress.ai"
     body: "Sa dashboard mo, buksan ang Mga integration, piliin ang Wix at i-paste ang API key at ang Site ID."
 ---
 ::
@@ -80,7 +80,7 @@ Puwede mong i-delete ang key kahit kailan sa API Keys Manager, at itinatago nami
 
 ## Hakbang 3: I-apply ang mga SEO fix
 
-Chine-check ng SEOExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa Wix SEO settings mo. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste. Para makita kung ano ang itsura ng listahang iyon, buksan ang [sample na SEO at GEO report](/results).
+Chine-check ng PostingExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa Wix SEO settings mo. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste. Para makita kung ano ang itsura ng listahang iyon, buksan ang [sample na SEO at GEO report](/results).
 
 ::callout{type="tip"}
 I-off ang default na “Wix Site” na idinudugtong sa dulo ng title sa SEO settings. Nagsasayang ito ng mahahalagang character sa mga resulta ng Google.
@@ -103,7 +103,7 @@ title: "Checklist ng Wix site na handa sa AI"
 items:
   - "Punan ang business info mo sa Wix dashboard: address, oras at contact details."
   - "Magdagdag ng FAQ section sa homepage o sa mga service page mo."
-  - "I-paste ang LocalBusiness structured data na isinusulat ng SEOExpress.ai para sa site mo."
+  - "I-paste ang LocalBusiness structured data na isinusulat ng PostingExpress.ai para sa site mo."
   - "Ipakita ang oras ng pagbubukas, mga presyo at serbisyo bilang plain text, hindi lang sa mga larawan."
   - "Panatilihing magkakapareho ang pangalan, address at phone number mo sa site mo at sa Google Business Profile."
   - "Tiyaking hindi naka-block ang mga AI crawler gamit ang libreng robots.txt checker para sa AI crawler."
@@ -192,7 +192,7 @@ Puwedeng gumamit ang mga Wix page ng mga address na madaling basahin. May ilang 
 
 **Gumagana ba ito sa Wix Studio?** Oo, basta may Wix Blog app ang site. Pina-publish ang mga article sa mismong blog ng Wix, kahit anong editor pa ang ginamit mo sa paggawa ng site.
 
-**Magbabago ba ang design ko?** Hindi. Mga blog post lang ang idinadagdag ng SEOExpress.ai, kasama ang cover picture ng mga ito. Ang lahat ng iba pa sa site mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix.
+**Magbabago ba ang design ko?** Hindi. Mga blog post lang ang idinadagdag ng PostingExpress.ai, kasama ang cover picture ng mga ito. Ang lahat ng iba pa sa site mo ay magbabago lang kapag ikaw mismo ang nag-paste ng fix.
 
 **Puwede ba akong mag-disconnect?** Oo, kahit kailan mula sa page na Mga integration sa dashboard mo, at puwede mong i-delete ang API key sa Wix account mo. Mananatili sa site mo ang mga article na na-publish na.
 

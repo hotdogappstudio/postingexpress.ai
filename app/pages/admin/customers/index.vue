@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Customers — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Customers — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { can } = useStaff()
 const billing = computed(() => can('billing.view'))

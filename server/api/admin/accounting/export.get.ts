@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   await logAdmin(event, staff, 'export.accounting', null, { what, from: q.from, to: q.to })
   setResponseHeaders(event, {
     'Content-Type': 'text/csv; charset=utf-8',
-    'Content-Disposition': `attachment; filename="seoexpress-${what}-${q.from}-to-${q.to}.csv"`
+    'Content-Disposition': `attachment; filename="postingexpress-${what}-${q.from}-to-${q.to}.csv"`
   })
   return csv
 })

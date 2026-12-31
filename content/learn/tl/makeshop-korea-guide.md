@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "Chine-check ng SEOExpress.ai ang MakeShop shop mula sa address nito at ipinapakita kung saan ilalagay ang bawat fix sa MakeShop admin mo."
+  - "Chine-check ng PostingExpress.ai ang MakeShop shop mula sa address nito at ipinapakita kung saan ilalagay ang bawat fix sa MakeShop admin mo."
   - "Walang blog ang MakeShop shop, kaya sa isang board ng shop mo inilalagay ang mga article. Ikaw mismo ang magpe-paste ng bawat tapos nang article."
   - "Nasa iisang screen ang title at description ng homepage, robots.txt at sitemap: ang Search engine optimization."
   - "Lagyan ng check ang Boards kapag ini-on mo ang sitemap, kung hindi ay hindi makakasama rito ang mga article mo."
 faq:
   - q: "Para ba sa MakeShop sa Korea o sa Japan ang gabay na ito?"
     a: "Sa Korea: mga shop na gawa sa makeshop.co.kr. Sistema ng ibang kumpanya ang MakeShop sa Japan (makeshop.jp), at may sarili itong gabay."
-  - q: "Kaya bang mag-publish ng SEOExpress.ai sa MakeShop shop ko para sa akin?"
+  - q: "Kaya bang mag-publish ng PostingExpress.ai sa MakeShop shop ko para sa akin?"
     a: "Hindi pa sa ngayon. Kokopyahin mo ang bawat tapos nang article at ipe-paste ito sa isang board ng shop mo. Buong gumagana ang check at ang mga fix."
   - q: "Aling board ang dapat kong gamitin para sa mga article?"
     a: "Isang board na nababasa ng lahat nang hindi nagla-log in, at kung saan ikaw lang ang puwedeng magsulat, gaya ng news o magazine board."
@@ -24,10 +24,10 @@ related: ["makeshop-japan-guide", "cafe24-guide", "any-website-guide", "asian-la
 cta:
   text: "I-check nang libre ang MakeShop shop mo at alamin kung ano ang unang dapat ayusin."
   button: "I-check ang site ko nang libre"
-translatedFrom: "79c06daab4d1614e"
+translatedFrom: "1731de958ad75179"
 ---
 
-Ang MakeShop ay isa sa mga matagal nang shop builder sa Korea. Para sa mga shop na gawa sa makeshop.co.kr ang gabay na ito. Ipinapakita nito kung paano gamitin ang SEOExpress.ai sa shop mo: ang check, ang mga article, na ipe-paste mo sa isang board, at ang mga fix, na bawat isa ay may kasamang lugar nito sa MakeShop admin mo. Para sa shop sa Japan, basahin ang [gabay sa MakeShop Japan](/learn/makeshop-japan-guide).
+Ang MakeShop ay isa sa mga matagal nang shop builder sa Korea. Para sa mga shop na gawa sa makeshop.co.kr ang gabay na ito. Ipinapakita nito kung paano gamitin ang PostingExpress.ai sa shop mo: ang check, ang mga article, na ipe-paste mo sa isang board, at ang mga fix, na bawat isa ay may kasamang lugar nito sa MakeShop admin mo. Para sa shop sa Japan, basahin ang [gabay sa MakeShop Japan](/learn/makeshop-japan-guide).
 
 ## Ano ang gumagana sa MakeShop Korea ngayon
 
@@ -78,11 +78,11 @@ items:
 Hindi mahahanap ng mga bisita o ng mga search engine ang board na walang link na maki-click papunta rito. Tiyaking may link papunta sa board ang menu ng shop mo.
 ::
 
-Pagbalik mo sa SEOExpress.ai, i-on ang “Na-paste ko na ito sa website ko” sa page ng article. Mamarkahan na ang article bilang na-publish sa listahan mo.
+Pagbalik mo sa PostingExpress.ai, i-on ang “Na-paste ko na ito sa website ko” sa page ng article. Mamarkahan na ang article bilang na-publish sa listahan mo.
 
 ## Hakbang 4: I-apply ang mga SEO fix
 
-Chine-check ng SEOExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan, pati ang mga linya ng robots.txt, llms.txt at structured data. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa MakeShop admin mo. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste.
+Chine-check ng PostingExpress.ai ang mga page mo at isinusulat nito para sa iyo ang mas magagandang title, description at alt text ng larawan, pati ang mga linya ng robots.txt, llms.txt at structured data. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa MakeShop admin mo. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste.
 
 Sa iisang screen inilalagay ang karamihan sa mga ito: Settings (설정), tapos Basic settings (기본 설정), tapos Search engine optimization (검색엔진 최적화).
 
@@ -109,9 +109,9 @@ Sumasagot ang mga AI assistant sa mga tanong gaya ng “saan makakabili ng mga g
 ---
 title: "Checklist ng MakeShop shop na handa sa AI"
 items:
-  - "Gumagawa ang MakeShop ng pangkalahatang llms.txt para sa shop mo. Kung ipinapakita sa admin mo ang setting para sa llms.txt, palitan ito ng text na isinusulat ng SEOExpress.ai mula sa sarili mong mga page."
+  - "Gumagawa ang MakeShop ng pangkalahatang llms.txt para sa shop mo. Kung ipinapakita sa admin mo ang setting para sa llms.txt, palitan ito ng text na isinusulat ng PostingExpress.ai mula sa sarili mong mga page."
   - "Tiyaking hindi naka-block ang mga AI crawler gamit ang libreng robots.txt checker para sa AI crawler."
-  - "I-paste ang structured data na isinusulat ng SEOExpress.ai para sa shop mo. Ang MakeShop na ang nagdadagdag ng product data."
+  - "I-paste ang structured data na isinusulat ng PostingExpress.ai para sa shop mo. Ang MakeShop na ang nagdadagdag ng product data."
   - "Ipakita ang mga presyo at ang mga patakaran sa delivery at pagbabalik ng produkto bilang plain text, hindi lang sa mga larawan."
   - "Mag-publish ng mga article na bawat isa ay sumasagot sa isang totoong tanong ng customer."
 ---
@@ -119,7 +119,7 @@ items:
 
 ## Mga karaniwang tanong
 
-**Kaya bang mag-publish ng SEOExpress.ai sa MakeShop shop ko para sa akin?** Hindi pa sa ngayon. Kokopyahin mo ang bawat tapos nang article at ipe-paste ito sa isang board ng shop mo. Buong gumagana ang check at ang mga fix.
+**Kaya bang mag-publish ng PostingExpress.ai sa MakeShop shop ko para sa akin?** Hindi pa sa ngayon. Kokopyahin mo ang bawat tapos nang article at ipe-paste ito sa isang board ng shop mo. Buong gumagana ang check at ang mga fix.
 
 **Aling board ang dapat kong gamitin para sa mga article?** Isang board na nababasa ng lahat nang hindi nagla-log in, at kung saan ikaw lang ang puwedeng magsulat, gaya ng news o magazine board.
 

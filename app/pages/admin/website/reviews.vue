@@ -8,7 +8,7 @@
  * profile picture, the photos and video (take one off and keep the words), and an English translation.
  */
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Website reviews — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Website reviews — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { can } = useStaff()
 const { say } = useAdminNotice()

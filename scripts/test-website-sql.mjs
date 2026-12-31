@@ -255,7 +255,7 @@ await build({
 })
 const s = await import(`${pathToFileURL(join(work, 'bundle.mjs')).href}?${stamp}`)
 const event = {}
-const staff = { id: '00000000-0000-0000-0000-000000000000', email: 'automatic-test@seoexpress.ai', role: 'super_admin' }
+const staff = { id: '00000000-0000-0000-0000-000000000000', email: 'automatic-test@postingexpress.ai', role: 'super_admin' }
 const check = (schema, input) => schema.parse(input)
 /** The message and status code of a request the server must refuse. */
 async function refusedBy(run) {
@@ -500,7 +500,7 @@ try {
   assert.deepEqual((await s.getSitePageText(event, GUIDE)).live, { title: 'Kept' })
 
   // Only the last 20 versions of a page are kept.
-  await db.from('site_page_history').insert(Array.from({ length: 24 }, (_, i) => ({ path: GUIDE, content: { text: { title: `Old ${i}` } }, saved_by: 'automatic-test@seoexpress.ai' })))
+  await db.from('site_page_history').insert(Array.from({ length: 24 }, (_, i) => ({ path: GUIDE, content: { text: { title: `Old ${i}` } }, saved_by: 'automatic-test@postingexpress.ai' })))
   const reverted = await s.publishSiteText(event, staff, publish({}))
   assert.deepEqual([reverted.live, reverted.versions.length, reverted.versions[0].text], [{}, 20, {}], 'back to the original, with 20 versions kept')
   assert.equal((await db.from('site_page_history').select('id').eq('path', GUIDE)).data.length, 20)

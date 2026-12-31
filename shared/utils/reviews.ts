@@ -202,7 +202,7 @@ export const REVIEW_POLISH = { presses: 3, windowHours: 24, gapSeconds: 60 } as 
  */
 export function reviewPolishPrompt(text: string): { system: string; prompt: string } {
   const system = [
-    'You are a careful copy editor. A customer of SEOExpress.ai (a tool that helps small businesses get found on Google and recommended by AI assistants) wrote a review of it in their own words. You tidy the wording so it reads well.',
+    'You are a careful copy editor. A customer of PostingExpress.ai (a tool that helps small businesses get found on Google and recommended by AI assistants) wrote a review of it in their own words. You tidy the wording so it reads well.',
     'Fix spelling, grammar and punctuation, and turn rough notes into clear, natural sentences.',
     'Keep it the customer\'s own review: the same meaning, the same opinion, the same facts and the same numbers. Keep "I" and "we" as they wrote them.',
     'Keep their tone, meaning how warm, casual or critical they are. Their mistakes are not their tone: casual, broken or slang wording still gets correct spelling, grammar, capital letters and full sentences.',

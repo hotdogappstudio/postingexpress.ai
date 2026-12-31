@@ -118,7 +118,7 @@ function wrapUpMail(kind: WrapUpKind, window: ReportWindow, sites: WrapUpSite[],
   const calendar = base ? `${base}/app/content` : null
   const footer = reportFooter(reader)
   return {
-    subject: weekly ? stIn(lang, 'Your weekly report from SEOExpress.ai') : stIn(lang, 'Your daily report from SEOExpress.ai'),
+    subject: weekly ? stIn(lang, 'Your weekly report from PostingExpress.ai') : stIn(lang, 'Your daily report from PostingExpress.ai'),
     text: [
       intro,
       ...blocks.flatMap(b => ['', b.domain, ...b.lines.map(l => `- ${l.text}`)]),

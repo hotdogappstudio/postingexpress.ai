@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * One of the four pictures of the SEOExpress.ai mascot, in a box with the shape of that picture. The page's classes
+ * One of the four pictures of the PostingExpress.ai mascot, in a box with the shape of that picture. The page's classes
  * say where the box is, how large, and whether it leans or has a shadow:
  *
  *   <MascotPicture look="builder" sizes="144px" class="absolute inset-x-0 top-0 h-auto w-full" />
@@ -12,8 +12,8 @@
  * everyday picture has them, so a page places it the same way. A page that cuts the mascot off at the sides leaves
  * room for that.
  *
- * The pictures are in public/images, each in a few widths. seoexpress-mascot.png (734 × 1289) and
- * seoexpress-mascot-monocle-full.webp are the original cut-outs of the main mascot and of the monocle.
+ * The pictures are in public/images, each in a few widths. postingexpress-mascot.png (734 × 1289) and
+ * postingexpress-mascot-monocle-full.webp are the original cut-outs of the main mascot and of the monocle.
  */
 type Look = 'main' | 'monocle' | 'builder' | 'doctor'
 const props = withDefaults(defineProps<{
@@ -28,25 +28,25 @@ type Copies = { name: string, widths: number[], width: number, height: number }
 const PICTURES: Record<Look, { box: string, everyday: Copies, xmas: Copies & { wide?: number } }> = {
   main: {
     box: '734 / 1289',
-    everyday: { name: 'seoexpress-mascot', widths: [160, 320, 640], width: 640, height: 1124 },
+    everyday: { name: 'postingexpress-mascot', widths: [160, 320, 640], width: 640, height: 1124 },
     // These copies are 1.25 times as wide as their name says: the name is the width of the box inside them, which
     // is what the browser has to compare with `sizes`.
-    xmas: { name: 'seoexpress-mascot-xmas', widths: [160, 320, 500], width: 625, height: 878, wide: 1.25 }
+    xmas: { name: 'postingexpress-mascot-xmas', widths: [160, 320, 500], width: 625, height: 878, wide: 1.25 }
   },
   monocle: {
     box: '640 / 1115',
-    everyday: { name: 'seoexpress-mascot-monocle', widths: [320, 640], width: 640, height: 1115 },
-    xmas: { name: 'seoexpress-mascot-monocle-xmas', widths: [320, 588], width: 588, height: 1024 }
+    everyday: { name: 'postingexpress-mascot-monocle', widths: [320, 640], width: 640, height: 1115 },
+    xmas: { name: 'postingexpress-mascot-monocle-xmas', widths: [320, 588], width: 588, height: 1024 }
   },
   builder: {
     box: '640 / 1066',
-    everyday: { name: 'seoexpress-mascot-builder', widths: [320, 640], width: 640, height: 1066 },
-    xmas: { name: 'seoexpress-mascot-builder-xmas', widths: [320, 491], width: 491, height: 819 }
+    everyday: { name: 'postingexpress-mascot-builder', widths: [320, 640], width: 640, height: 1066 },
+    xmas: { name: 'postingexpress-mascot-builder-xmas', widths: [320, 491], width: 491, height: 819 }
   },
   doctor: {
     box: '640 / 1127',
-    everyday: { name: 'seoexpress-mascot-doctor', widths: [320, 640], width: 640, height: 1127 },
-    xmas: { name: 'seoexpress-mascot-doctor-xmas', widths: [320, 580], width: 580, height: 1024 }
+    everyday: { name: 'postingexpress-mascot-doctor', widths: [320, 640], width: 640, height: 1127 },
+    xmas: { name: 'postingexpress-mascot-doctor-xmas', widths: [320, 580], width: 580, height: 1024 }
   }
 }
 

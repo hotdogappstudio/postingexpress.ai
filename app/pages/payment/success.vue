@@ -26,7 +26,7 @@ const fmtDate = (d: string | null | undefined) => d ? new Date(d).toLocaleDateSt
 const isTrial = computed(() => summary.value?.kind === 'plan' && !!summary.value.trial)
 // A promo code that takes the whole first payment off: the plan is on, and nothing was paid, so no receipt either.
 const isFree = computed(() => summary.value?.kind === 'plan' && !summary.value.trial && summary.value.status === 'paid' && summary.value.amount === 0)
-useSeoMeta({ title: () => isTrial.value ? tx('Your free trial has started — SEOExpress.ai') : isFree.value ? tx('Your plan is active — SEOExpress.ai') : tx('Payment successful — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: () => isTrial.value ? tx('Your free trial has started — PostingExpress.ai') : isFree.value ? tx('Your plan is active — PostingExpress.ai') : tx('Payment successful — PostingExpress.ai'), robots: 'noindex' })
 
 const headline = computed(() => summary.value?.status === 'pending' ? tx('Almost there…') : isTrial.value ? tx('Your free trial has started!') : isFree.value ? tx('Your plan is active!') : tx('Thank you for your payment!'))
 const what = computed(() => {
@@ -71,12 +71,13 @@ const what = computed(() => {
 // Google Ads: Purchase conversion only for non-trial checkouts (plans, credits, $0 promo). Trials stay on
 // dataLayer `start_trial` + Meta StartTrial so Ads bidding is not skewed by free trials.
 // Meta: `StartTrial` for a free trial, `Subscribe` for a paid plan, `Purchase` for a credit pack.
-const AW_PURCHASE_SEND_TO = 'AW-18636113377/gfwXCKS2gc8dEOGLsrZF'
+// The conversion's own code ("AW-…/…") is a setting. Empty: Google Ads is told nothing.
+const adsPurchase = useRuntimeConfig().public.tracking.googleAdsPurchase
 
 function reportConversion(s: CheckoutSummary) {
   // A payment made with Stripe's test key (a rehearsal) is not a sale: Google and Meta are told nothing.
   if (sessionId.value.startsWith('cs_test_')) return
-  const key = `seoexpress:conversion:${sessionId.value}`
+  const key = `postingexpress:conversion:${sessionId.value}`
   try {
     if (localStorage.getItem(key)) return
     localStorage.setItem(key, '1')
@@ -92,9 +93,9 @@ function reportConversion(s: CheckoutSummary) {
     event: isTrial.value ? 'start_trial' : 'purchase',
     ecommerce: { transaction_id: sessionId.value, value, currency: 'USD', items: [item] }
   })
-  if (!isTrial.value) {
+  if (!isTrial.value && adsPurchase) {
     w.gtag?.('event', 'conversion', {
-      send_to: AW_PURCHASE_SEND_TO,
+      send_to: adsPurchase,
       transaction_id: sessionId.value,
       value,
       currency: 'USD'

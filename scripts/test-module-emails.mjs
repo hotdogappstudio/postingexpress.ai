@@ -91,7 +91,7 @@ const db = { from: query, auth: { admin: { getUserById: async id => ({ data: { u
 const modules = await load("export * from './shared/utils/modules.ts'", 'shared-modules')
 const shared = await Promise.all(['phrases', 'uiLanguages', 'plans', 'discounts', 'displayCurrency', 'loginMethod', 'company', 'trialReminder']
   .map(name => load(`export * from './shared/utils/${name}.ts'`, `shared-${name}`)))
-const config = { resend: { apiKey: 'test-key', from: 'SEOExpress.ai <hello@seoexpress.ai>' }, billingEmail: 'billing@seoexpress.ai', siteUrl: 'https://www.seoexpress.ai', billingProvider: 'simulated' }
+const config = { resend: { apiKey: 'test-key', from: 'PostingExpress.ai <hello@postingexpress.ai>' }, billingEmail: 'billing@postingexpress.ai', siteUrl: 'https://www.postingexpress.ai', billingProvider: 'simulated' }
 Object.assign(globalThis, ...shared, {
   __world: null,
   useAdminSupabase: () => db,
@@ -178,55 +178,55 @@ const BEFORE = {
     subject: 'Your 7-day free trial has started',
     text: [
       'Hi Ann,', '',
-      'You have successfully signed up for the 7-day free trial of the SEOExpress.ai Accelerate plan. Nothing was charged today.', '',
+      'You have successfully signed up for the 7-day free trial of the PostingExpress.ai Accelerate plan. Nothing was charged today.', '',
       'Plan: Accelerate (monthly)', 'Trial ends: Jan 10, 2027', 'First payment: US$249.00 on Jan 10, 2027', 'Card: Visa ending 4242', '',
       'When your trial ends on Jan 10, 2027, your card (Visa ending 4242) is charged US$249.00 automatically for the Accelerate plan, and then every month until you cancel.', '',
       'Changed your mind? Cancel before Jan 10, 2027 from Plan & billing and you will not be charged.', '',
-      'Open your dashboard: https://www.seoexpress.ai/app', 'Plan & billing: https://www.seoexpress.ai/app/billing', '',
-      '— SEOExpress.ai'
+      'Open your dashboard: https://www.postingexpress.ai/app', 'Plan & billing: https://www.postingexpress.ai/app/billing', '',
+      '— PostingExpress.ai'
     ].join('\n'),
-    html: '7a686d316330859982baa4f39f70f8dcde2b9db55e92935018015916c91cdaeb'
+    html: 'e371f911a6dc45f10fc69dffea3e6c649a04ee594c68d66f20f417bce1bd93d1'
   },
   ending: {
     subject: 'Your free trial ends on Jan 10, 2027',
     text: [
       'Hi Ann,', '',
-      'This is a reminder that your free trial of the SEOExpress.ai Accelerate plan ends on Jan 10, 2027.', '',
+      'This is a reminder that your free trial of the PostingExpress.ai Accelerate plan ends on Jan 10, 2027.', '',
       'Plan: Accelerate (monthly)', 'Trial ends: Jan 10, 2027', 'First payment: US$249.00 on Jan 10, 2027', 'Card: Visa ending 4242', '',
       'When your trial ends on Jan 10, 2027, your card (Visa ending 4242) is charged US$249.00 automatically for the Accelerate plan, and then every month until you cancel.', '',
       'Want to keep your plan? You do not need to do anything.',
       'Changed your mind? Cancel before Jan 10, 2027 from Plan & billing and you will not be charged.', '',
-      'Plan & billing: https://www.seoexpress.ai/app/billing', '',
-      '— SEOExpress.ai'
+      'Plan & billing: https://www.postingexpress.ai/app/billing', '',
+      '— PostingExpress.ai'
     ].join('\n'),
-    html: 'd33924dec089386a443edab1a1c766dd02635d5e6399f8141c29fc54c927f7cb'
+    html: '2fb7bd29bfd13e889ec91528986390177ded519a9f10c59baf9ee5e12a693686'
   },
   onboarding: {
-    subject: 'I am Tom Brenner, your onboarding specialist at SEOExpress.ai',
+    subject: 'I am Tom Brenner, your onboarding specialist at PostingExpress.ai',
     text: [
       'Hi Ann,', '',
-      'My name is Tom Brenner and I am your onboarding specialist at SEOExpress.ai. Personal help with getting started is part of your Accelerate plan, so I am here to make sure everything works for you.', '',
+      'My name is Tom Brenner and I am your onboarding specialist at PostingExpress.ai. Personal help with getting started is part of your Accelerate plan, so I am here to make sure everything works for you.', '',
       'I can help you with:',
       '- Connecting your website, Google Search Console, Google Analytics and your blog',
       '- Running your first scan and reading your report',
       '- Setting up your articles and Autopilot',
       '- Any question about how something in your dashboard works', '',
       'Just reply to this email with your question, or tell me what you would like to set up first.', '',
-      'Open your dashboard: https://www.seoexpress.ai/app', '',
-      'Best regards,', 'Tom Brenner', 'Onboarding specialist, SEOExpress.ai'
+      'Open your dashboard: https://www.postingexpress.ai/app', '',
+      'Best regards,', 'Tom Brenner', 'Onboarding specialist, PostingExpress.ai'
     ].join('\n'),
-    html: 'b3bcff74d045f80d1f9921b9a5c1d37e00005804602918efd19265a1e17edfdc'
+    html: '17034d659107df16753ed5739262df06998f8cdfab9af2823daac8604e5df0a7'
   },
   receipt: {
-    subject: 'Payment successful: your SEOExpress.ai receipt (invoice SX-0001)',
+    subject: 'Payment successful: your PostingExpress.ai receipt (invoice PX-0001)',
     text: [
       'Hi Ann,', '',
       'Thank you for your payment. It was successful.', '',
-      'What: Accelerate plan (monthly)', 'Amount: US$129.00', 'Date: Jan 15, 2027', 'Invoice: SX-0001', '', '',
-      'You can download every past invoice from Plan & billing: https://www.seoexpress.ai/app/billing', '',
-      '— SEOExpress.ai'
+      'What: Accelerate plan (monthly)', 'Amount: US$129.00', 'Date: Jan 15, 2027', 'Invoice: PX-0001', '', '',
+      'You can download every past invoice from Plan & billing: https://www.postingexpress.ai/app/billing', '',
+      '— PostingExpress.ai'
     ].join('\n'),
-    html: 'c05fe5a27162e309fb0fce907ce08d0b6532135e2e50bdbe20cc5792c9dae6b0'
+    html: 'da8bce42364b7ca3af1a4145465e097aecc809bb439ace68a3fee8a32f04e4bc'
   }
 }
 const asBefore = (mail, before, what) => {
@@ -238,7 +238,7 @@ const asBefore = (mail, before, what) => {
 // ---------- The four emails, as the website sends them ----------
 const NOW = new Date(END).getTime() - 40 * HOUR
 const invoiceOf = (pick, cycle = 'monthly') => ({
-  id: 'in_1', number: 'SX-0001', amount_paid: 12900, currency: 'usd', created: 1799999999, metadata: {}, invoice_pdf: null, hosted_invoice_url: null, customer_email: null,
+  id: 'in_1', number: 'PX-0001', amount_paid: 12900, currency: 'usd', created: 1799999999, metadata: {}, invoice_pdf: null, hosted_invoice_url: null, customer_email: null,
   parent: { subscription_details: { metadata: pick ? pickMetadata(pick, cycle) : { cycle } } }
 })
 /** Every email one account gets: the trial started, the reminder, the onboarding specialist (when due) and a receipt. */
@@ -293,11 +293,11 @@ function checkTrialMails({ started, ending, reminderRow }, { names, amount, cycl
   const row = `${names.join(' + ')} (${cycle})`
 
   for (const body of bodies(started)) {
-    assert.ok(body.includes(`You have successfully signed up for the 7-day free trial of ${words} at SEOExpress.ai. Nothing was charged today.`), body)
+    assert.ok(body.includes(`You have successfully signed up for the 7-day free trial of ${words} at PostingExpress.ai. Nothing was charged today.`), body)
     assert.ok(body.includes('What your 7-day free trial includes'), body)
   }
   for (const body of bodies(ending)) {
-    assert.ok(body.includes(`This is a reminder that your free trial of ${words} at SEOExpress.ai ends on ${DAY}.`), body)
+    assert.ok(body.includes(`This is a reminder that your free trial of ${words} at PostingExpress.ai ends on ${DAY}.`), body)
     assert.ok(body.includes(several ? 'Want to keep your plans? You do not need to do anything.' : 'Want to keep your plan? You do not need to do anything.'), body)
     assert.ok(!body.includes(several ? 'Want to keep your plan?' : 'Want to keep your plans?'))
     // The reminder is about the charge: what the trial includes was said when it started.
@@ -315,7 +315,7 @@ function checkTrialMails({ started, ending, reminderRow }, { names, amount, cycl
       assert.ok(body.includes(`${amount} on ${DAY}`))
       assert.ok(body.includes(row))
       // Not one plan with a long name: no "the … plan" around the names, and not the price of the old plan of that size.
-      assert.ok(!/the SEOExpress\.ai|automatically for the /.test(body), body)
+      assert.ok(!/the PostingExpress\.ai|automatically for the /.test(body), body)
       for (const name of names) assert.ok(!body.includes(`${name} plan`), body)
       assert.ok(!body.includes(usd(old[cycle])), 'the price of the old Accelerate plan is not named')
       assert.ok(body.includes('Cancel before Jan 10, 2027 from Plan & billing and you will not be charged.'))
@@ -349,7 +349,7 @@ for (const key of MODULE_CASES) {
 // The amounts, written out once: what each of the three really pays a month.
 assert.ok(mails.a.started.text.includes(`First payment: ${usd(pickChargeAmount({ scan: null, content: 'growth', social: false }, 'monthly'))} on`))
 assert.equal(pickChargeAmount(CASES.c.pick, 'monthly'), pickChargeAmount(CASES.b.pick, 'monthly') + pickChargeAmount({ scan: null, content: 'starter', social: false }, 'monthly'), 'two plans cost what each costs alone')
-assert.ok(mails.c.started.text.includes('of SEO & GEO Scan Accelerate and AI Content Explore at SEOExpress.ai'))
+assert.ok(mails.c.started.text.includes('of SEO & GEO Scan Accelerate and AI Content Explore at PostingExpress.ai'))
 assert.ok(mails.c.started.text.includes('\nPlans: SEO & GEO Scan Accelerate + AI Content Explore (monthly)\n'))
 assert.ok(mails.a.started.text.includes('\nPlan: AI Content Growth (monthly)\n'))
 assert.ok(mails.b.ending.text.includes('automatically for SEO & GEO Scan Accelerate, and then every month'))
@@ -380,7 +380,7 @@ await sendTrialStartedEmail(undefined, {
 })
 let mail = sent.pop()
 assert.ok(mail.html.includes('Hi Ann &lt;b&gt;,') && !mail.html.includes('Ann <b>'))
-assert.ok(mail.text.includes('of SEO & GEO Scan Growth and AI Content Explore at SEOExpress.ai'), 'the owner\'s own example')
+assert.ok(mail.text.includes('of SEO & GEO Scan Growth and AI Content Explore at PostingExpress.ai'), 'the owner\'s own example')
 assert.ok(mail.html.includes('SEO &amp; GEO Scan Growth and AI Content Explore'))
 assert.ok(!mail.html.includes('<a '), 'no link without an address to link to')
 clean(mail)
@@ -417,8 +417,8 @@ const CONTENT_HELP = 'Setting up your articles and Autopilot'
 const WITH_BLOG = 'Connecting your website, Google Search Console, Google Analytics and your blog'
 const NO_BLOG = 'Connecting your website, Google Search Console and Google Analytics'
 function checkOnboarding(mail, { comesWith, scan, content }) {
-  assert.equal(mail.subject, 'I am Tom Brenner, your onboarding specialist at SEOExpress.ai')
-  assert.equal(mail.from, 'Tom Brenner <support@seoexpress.ai>')
+  assert.equal(mail.subject, 'I am Tom Brenner, your onboarding specialist at PostingExpress.ai')
+  assert.equal(mail.from, 'Tom Brenner <support@postingexpress.ai>')
   clean(mail)
   for (const body of bodies(mail)) {
     assert.ok(body.includes(`Personal help with getting started comes with ${comesWith}, so I am here to make sure everything works for you.`), body)
@@ -490,8 +490,8 @@ for (const language of LANGUAGES) {
 const jp = JSON.parse(readFileSync(join(root, 'i18n/phrases/jp.json'), 'utf8'))
 const oldJp = await emailsOf(null, 'agency', { language: 'jp' })
 const fill = (sentence, values) => sentence.replace(/\{(\w+)\}/g, (_, key) => values[key])
-assert.ok(oldJp.started.text.includes(fill(jp['You have successfully signed up for the 7-day free trial of the SEOExpress.ai {plan} plan. Nothing was charged today.'], { plan: 'Accelerate' })))
-assert.ok(oldJp.ending.text.includes(fill(jp['This is a reminder that your free trial of the SEOExpress.ai {plan} plan ends on {date}.'], { plan: 'Accelerate', date: oldJp.reminderRow.trialEnds })))
+assert.ok(oldJp.started.text.includes(fill(jp['You have successfully signed up for the 7-day free trial of the PostingExpress.ai {plan} plan. Nothing was charged today.'], { plan: 'Accelerate' })))
+assert.ok(oldJp.ending.text.includes(fill(jp['This is a reminder that your free trial of the PostingExpress.ai {plan} plan ends on {date}.'], { plan: 'Accelerate', date: oldJp.reminderRow.trialEnds })))
 assert.ok(oldJp.receipt.text.includes(fill(jp['{plan} plan (monthly)'], { plan: 'Accelerate' })))
 assert.ok(oldJp.onboarding.text.includes(jp['Connecting your website, Google Search Console, Google Analytics and your blog']))
 assert.ok(!oldJp.started.text.includes(jp['What your 7-day free trial includes']))
@@ -503,7 +503,7 @@ console.log('✓ every sentence of these emails is in the nine languages, and th
 // "You have switched": the old plan by its name, the new plans one by one, and the amounts it is handed.
 await sendPlanSwitchedEmail(undefined, {
   to: 'ann@shop.hk', name: 'Ann', fromPlan: 'Growth', modules: 'SEO & GEO Scan Growth + AI Content Explore', cycle: 'monthly', trial: false,
-  paid: 'US$30.00', refund: 'US$38.32', nextAmount: 'US$30.00', nextDate: '20 Feb 2027', billingUrl: 'https://www.seoexpress.ai/app/billing'
+  paid: 'US$30.00', refund: 'US$38.32', nextAmount: 'US$30.00', nextDate: '20 Feb 2027', billingUrl: 'https://www.postingexpress.ai/app/billing'
 })
 mail = sent.pop()
 for (const body of bodies(mail)) {
@@ -521,7 +521,7 @@ console.log('✓ the emails about the switch name the old plan and the new plans
 
 // The follow-ups to the notice: every 7 days, and one very last time on the last day. Each names the customer's own
 // last day, says what it means for them in the notice's own words, and links to the switch page.
-const reminder = { to: 'ann@shop.hk', name: 'Ann', planName: 'Growth', kind: 'paying', startDate: '10 Jan 2027', deadline: '9 Feb 2027', endDate: '1 Feb 2027', amount: 'US$99.00', scanPrice: 'US$12', contentPrice: 'US$15', switchUrl: 'https://www.seoexpress.ai/app/switch' }
+const reminder = { to: 'ann@shop.hk', name: 'Ann', planName: 'Growth', kind: 'paying', startDate: '10 Jan 2027', deadline: '9 Feb 2027', endDate: '1 Feb 2027', amount: 'US$99.00', scanPrice: 'US$12', contentPrice: 'US$15', switchUrl: 'https://www.postingexpress.ai/app/switch' }
 await sendPlanReminderEmail(undefined, { ...reminder, last: false })
 mail = sent.pop()
 assert.equal(mail.subject, '[Action required] Reminder: you can switch to the new plans until 9 Feb 2027')
@@ -534,7 +534,7 @@ for (const body of bodies(mail)) {
   assert.ok(body.includes('We will remind you again before the offer ends on 9 Feb 2027.'))
   assert.ok(!body.includes('This is our last reminder'))
 }
-assert.ok(mail.text.includes('https://www.seoexpress.ai/app/switch') && mail.html.includes('href="https://www.seoexpress.ai/app/switch"'))
+assert.ok(mail.text.includes('https://www.postingexpress.ai/app/switch') && mail.html.includes('href="https://www.postingexpress.ai/app/switch"'))
 clean(mail)
 await sendPlanReminderEmail(undefined, { ...reminder, kind: 'trial', last: true })
 mail = sent.pop()
@@ -551,7 +551,7 @@ for (const last of [false, true]) {
   await sendPlanReminderEmail(undefined, { ...reminder, last }, 'jp')
   mail = sent.pop()
   assert.ok(mail.subject.startsWith('[要対応]') && mail.subject.includes('9 Feb 2027'), mail.subject)
-  for (const english of ['Reminder', 'reminder', 'switch', 'You are', 'plans']) assert.ok(!mail.text.replace('https://www.seoexpress.ai/app/switch', '').includes(english), `still English (${english}):\n${mail.text}`)
+  for (const english of ['Reminder', 'reminder', 'switch', 'You are', 'plans']) assert.ok(!mail.text.replace('https://www.postingexpress.ai/app/switch', '').includes(english), `still English (${english}):\n${mail.text}`)
   clean(mail)
 }
 console.log('✓ the follow-ups to the notice: two wordings, the last day of that customer, and the paragraph that fits them')

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // The title and description are written in shared/utils/sitePages.ts. Staff can change them in the admin area (Website → Pages).
 const faqs = [
-  { q: phrase('Which languages can SEOExpress.ai write in?'), a: phrase('Choose from English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Filipino.') },
-  { q: phrase('Is it translation or writing in that language?'), a: phrase('Writing in that language. SEOExpress.ai aims for local tone and idioms, not a word-for-word translation of an English draft.') },
+  { q: phrase('Which languages can PostingExpress.ai write in?'), a: phrase('Choose from English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Filipino.') },
+  { q: phrase('Is it translation or writing in that language?'), a: phrase('Writing in that language. PostingExpress.ai aims for local tone and idioms, not a word-for-word translation of an English draft.') },
   { q: phrase('Who is this page for?'), a: phrase('Small businesses whose customers search and ask AI in Asian languages — flower shops, cafés, online stores and local brands across Asia.') },
   { q: phrase('Can I publish in more than one language?'), a: phrase('Yes. Multi-language blogs are supported. You choose the language for each article from your dashboard.') }
 ]
@@ -36,7 +36,7 @@ const forWho = [
         </span>
         <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ tx('SEO articles in your customers\' language') }}</h1>
         <p class="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-          {{ tx('Most SEO tools only work well in English. SEOExpress.ai is tuned for Asian markets.') }}
+          {{ tx('Most SEO tools only work well in English. PostingExpress.ai is tuned for Asian markets.') }}
         </p>
         <!-- The Traditional Chinese site starts at /zh-tw, which is a language address rather than a page path. -->
         <p class="mt-3 text-sm"><NuxtLink to="/zh-tw" class="font-bold text-primary underline underline-offset-2">{{ tx('Explore the Traditional Chinese version') }}</NuxtLink></p>
@@ -47,7 +47,7 @@ const forWho = [
       <div class="mx-auto max-w-3xl">
         <h2 class="text-center text-2xl font-extrabold sm:text-3xl">{{ tx('Who this is for') }}</h2>
         <p class="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {{ tx('SEOExpress.ai writes SEO and GEO articles that sound local in the languages your customers actually use — so Google and AI assistants can recommend you in those languages too.') }}
+          {{ tx('PostingExpress.ai writes SEO and GEO articles that sound local in the languages your customers actually use — so Google and AI assistants can recommend you in those languages too.') }}
         </p>
         <ul class="mt-8 space-y-3">
           <li v-for="line in forWho" :key="line" class="flex items-start gap-2.5 rounded-2xl border border-border bg-white p-4 text-sm font-medium shadow-soft">

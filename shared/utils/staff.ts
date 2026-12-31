@@ -1,5 +1,5 @@
 /**
- * SEOExpress.ai staff and what each role may do in the admin area (/admin).
+ * PostingExpress.ai staff and what each role may do in the admin area (/admin).
  * This is separate from `permissions.ts`, which is about a customer's own team.
  * The server checks these on every admin request (see server/utils/staff.ts); the pages only use them to hide
  * what a role cannot use.
@@ -75,11 +75,11 @@ export type StaffPermission = typeof STAFF_PERMISSIONS[number]
  * `team` is the sender name a customer sees on a reply sent from that mailbox.
  */
 export const STAFF_INBOXES = [
-  { id: 'hello', email: 'hello@seoexpress.ai', label: 'Sales', team: 'SEOExpress.ai Sales', permission: 'inbox.hello' },
-  { id: 'support', email: 'support@seoexpress.ai', label: 'Support', team: 'SEOExpress.ai Support', permission: 'inbox.support' },
-  { id: 'billing', email: 'billing@seoexpress.ai', label: 'Billing', team: 'SEOExpress.ai Billing', permission: 'inbox.billing' },
-  { id: 'partners', email: 'partners@seoexpress.ai', label: 'Partners & press', team: 'SEOExpress.ai Partnerships', permission: 'inbox.partners' },
-  { id: 'careers', email: 'careers@seoexpress.ai', label: 'Careers', team: 'SEOExpress.ai Careers', permission: 'inbox.careers' }
+  { id: 'hello', email: 'hello@postingexpress.ai', label: 'Sales', team: 'PostingExpress.ai Sales', permission: 'inbox.hello' },
+  { id: 'support', email: 'support@postingexpress.ai', label: 'Support', team: 'PostingExpress.ai Support', permission: 'inbox.support' },
+  { id: 'billing', email: 'billing@postingexpress.ai', label: 'Billing', team: 'PostingExpress.ai Billing', permission: 'inbox.billing' },
+  { id: 'partners', email: 'partners@postingexpress.ai', label: 'Partners & press', team: 'PostingExpress.ai Partnerships', permission: 'inbox.partners' },
+  { id: 'careers', email: 'careers@postingexpress.ai', label: 'Careers', team: 'PostingExpress.ai Careers', permission: 'inbox.careers' }
 ] as const satisfies readonly { id: string; email: string; label: string; team: string; permission: StaffPermission }[]
 
 export type StaffInboxId = typeof STAFF_INBOXES[number]['id']

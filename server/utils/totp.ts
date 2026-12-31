@@ -48,9 +48,9 @@ export function checkTotp(secret: string, code: string, usedStep: number | null 
   return found
 }
 
-/** What the QR code holds: the app reads the secret and shows "SEOExpress.ai Admin (email)". */
+/** What the QR code holds: the app reads the secret and shows "PostingExpress.ai Admin (email)". */
 export const totpLink = (secret: string, email: string) =>
-  `otpauth://totp/${encodeURIComponent(`SEOExpress.ai Admin:${email}`)}?secret=${secret}&issuer=${encodeURIComponent('SEOExpress.ai Admin')}&algorithm=SHA1&digits=6&period=${STEP_SECONDS}`
+  `otpauth://totp/${encodeURIComponent(`PostingExpress.ai Admin:${email}`)}?secret=${secret}&issuer=${encodeURIComponent('PostingExpress.ai Admin')}&algorithm=SHA1&digits=6&period=${STEP_SECONDS}`
 
 /** The code an app shows right now. Only for tests. */
 export const totpNow = (secret: string, now = Date.now()) => codeAt(decode(secret), Math.floor(now / 1000 / STEP_SECONDS))

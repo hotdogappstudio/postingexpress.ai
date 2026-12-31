@@ -9,7 +9,7 @@ export default defineEventHandler((event) => {
   const site = publicSiteUrl(event)
   const disallow = PRIVATE.map(p => `Disallow: ${p}`).join('\n')
   const body = [
-    '# SEOExpress.ai: public pages are open to search engines and AI assistants.',
+    '# PostingExpress.ai: public pages are open to search engines and AI assistants.',
     'User-agent: *',
     'Allow: /',
     disallow,

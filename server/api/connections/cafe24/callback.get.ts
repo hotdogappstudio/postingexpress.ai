@@ -3,7 +3,7 @@ import { cafe24Allowed, cafe24App, cafe24RedirectUri, connectCafe24Site } from '
 
 // Where Cafe24 sends the person back after they approve (or refuse) our app for their shop.
 // This address is on file at Cafe24 Developers (Redirect URI), so it must never change:
-//   https://www.seoexpress.ai/api/connections/cafe24/callback
+//   https://www.postingexpress.ai/api/connections/cafe24/callback
 export default defineEventHandler(async (event) => {
   const ws = await requireMember(event, 'integrations.connect')
   try { await requirePlan(event, ws) } catch { return sendRedirect(event, '/app/billing') }

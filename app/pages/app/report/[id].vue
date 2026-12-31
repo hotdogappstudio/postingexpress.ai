@@ -7,7 +7,7 @@ const id = computed(() => String(route.params.id))
 const scanLoad = useFetch<ScanView>(() => `/api/scans/${id.value}`, { query: { detail: '1' } })
 const { data: scan, error, refresh } = scanLoad
 
-useSeoMeta({ title: () => scan.value?.domain ? `${scan.value.domain} — SEOExpress.ai` : tx('Report — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: () => scan.value?.domain ? `${scan.value.domain} — PostingExpress.ai` : tx('Report — PostingExpress.ai'), robots: 'noindex' })
 
 // Waiting in line because too many full scans are running (see server/services/scan/queue.ts). The pop-up explains it
 // once when the page opens; the card below keeps saying it until the scan starts.

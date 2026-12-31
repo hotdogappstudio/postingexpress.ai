@@ -1,6 +1,6 @@
 ---
 title: "WordPress 與 WooCommerce 的 SEO 與 GEO 教學"
-description: "如何提升 WordPress 的 SEO 與 AI 能見度：無須安裝外掛即可將部落格連結至 SEOExpress.ai、搭配 Yoast 或 Rank Math 使用，並設定發布方式。"
+description: "如何提升 WordPress 的 SEO 與 AI 能見度：無須安裝外掛即可將部落格連結至 PostingExpress.ai、搭配 Yoast 或 Rank Math 使用，並設定發布方式。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress 給您最大的掌控權，但 SEO 的成效取決於您自己選擇和維護的設定、外掛與主機。"
   - "使用一個 SEO 外掛（Yoast SEO、Rank Math 或 All in One SEO）、載入快速的佈景主題和效能良好的主機，並定期更新各項元件。"
   - "WooCommerce 商店需要獨一無二的商品描述、商品 schema 標記、替代文字（alt text）和選購指南。"
-  - "SEOExpress.ai 不需要外掛：您用一組 WordPress 應用程式密碼連結部落格，再把我們寫好的標題和描述貼到您自己的 SEO 外掛裡。"
+  - "PostingExpress.ai 不需要外掛：您用一組 WordPress 應用程式密碼連結部落格，再把我們寫好的標題和描述貼到您自己的 SEO 外掛裡。"
 faq:
   - q: "可以搭配頁面快取使用嗎？"
     a: "可以。文章會以一般 WordPress 文章的形式發布，所以您的快取外掛會把它當成您自己寫的文章來處理。"
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "免費檢查您的 WordPress 網站，了解應優先修正的項目。"
   button: "免費檢查我的網站"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-全球有很大一部分的網站都是用 WordPress 架設的，它也讓您能完全掌控 SEO。但掌控權也伴隨著責任：您對佈景主題、外掛和主機所做的選擇，決定了網站的表現好壞。這篇教學涵蓋 WordPress SEO 的一般優先事項，以及如何連結 SEOExpress.ai。
+全球有很大一部分的網站都是用 WordPress 架設的，它也讓您能完全掌控 SEO。但掌控權也伴隨著責任：您對佈景主題、外掛和主機所做的選擇，決定了網站的表現好壞。這篇教學涵蓋 WordPress SEO 的一般優先事項，以及如何連結 PostingExpress.ai。
 
 ## WordPress SEO 一覽
 
@@ -52,7 +52,7 @@ translatedFrom: "9bbd7d76ea81bda7"
 
 ## 步驟 1：連結您的部落格
 
-[免費檢查您的 WordPress 網站](/free-check)只需要它的網址。連結之後，SEOExpress.ai 才能把文章發布到您的 WordPress 部落格。不用安裝任何外掛：您只要做一次，到主控台的「整合服務」，用一組應用程式密碼來連結。[整合服務頁面](/integrations)比較了您在各個平台上能得到的功能。
+[免費檢查您的 WordPress 網站](/free-check)只需要它的網址。連結之後，PostingExpress.ai 才能把文章發布到您的 WordPress 部落格。不用安裝任何外掛：您只要做一次，到主控台的「整合服務」，用一組應用程式密碼來連結。[整合服務頁面](/integrations)比較了您在各個平台上能得到的功能。
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "開啟您的個人資料"
     body: "登入您的 WordPress 後台，前往「使用者」，再點選「個人資料」。如果要以其他使用者的名義發布，請前往「使用者」，再點選該使用者的「編輯」。"
   - title: "建立應用程式密碼"
-    body: "捲動到「應用程式密碼」，輸入名稱 SEOExpress，然後按下「新增應用程式密碼」。"
+    body: "捲動到「應用程式密碼」，輸入名稱 PostingExpress，然後按下「新增應用程式密碼」。"
   - title: "複製密碼"
     body: "複製 WordPress 顯示的密碼。它不是您的登入密碼。"
-  - title: "貼到 SEOExpress.ai"
+  - title: "貼到 PostingExpress.ai"
     body: "在您的主控台開啟「整合服務」，選擇 WordPress，輸入您的部落格網址、WordPress 使用者名稱和應用程式密碼。"
 ---
 ::
@@ -74,7 +74,7 @@ items:
 
 ## 步驟 2：與您的 SEO 外掛搭配運作
 
-若已安裝 Yoast SEO、Rank Math 或 All in One SEO，可以繼續使用。SEOExpress.ai 不會在網站上加入可能與外掛衝突的元件。只需將我們撰寫的標題和描述貼至 SEO 外掛的對應欄位。若想了解這些建議是什麼樣子，可開啟 [SEO 與 GEO 範例報告](/results)。
+若已安裝 Yoast SEO、Rank Math 或 All in One SEO，可以繼續使用。PostingExpress.ai 不會在網站上加入可能與外掛衝突的元件。只需將我們撰寫的標題和描述貼至 SEO 外掛的對應欄位。若想了解這些建議是什麼樣子，可開啟 [SEO 與 GEO 範例報告](/results)。
 
 | SEO 外掛 | 負責什麼 | 備註 |
 |---|---|---|
@@ -189,7 +189,7 @@ rows:
 | **1** | 檢查爬蟲設定；選定一個 SEO 外掛；為最重要的五個頁面設定標題和描述 | 搜尋得到，內容清楚 |
 | **2** | 速度：快取、圖片壓縮、檢視佈景主題、清理外掛 | 更快的網站 |
 | **3** | 永久連結、內容單薄的頁面、schema 標記、FAQ 區塊、作者與聯絡方式 | 架構與信任 |
-| **4** | 連結 SEOExpress.ai；開始發布；把網站加入 Search Console；檢查 AI 爬蟲能否存取 | 為持續成長做好準備 |
+| **4** | 連結 PostingExpress.ai；開始發布；把網站加入 Search Console；檢查 AI 爬蟲能否存取 | 為持續成長做好準備 |
 
 ## 常見的 WordPress SEO 問題
 

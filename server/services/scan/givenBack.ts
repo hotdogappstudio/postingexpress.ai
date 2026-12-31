@@ -23,7 +23,7 @@ interface GivenBackMail {
 export function givenBackEmail(m: GivenBackMail, language?: EmailLanguage): { subject: string; text: string; html: string } {
   const lang = language
   const subject = stIn(lang, 'We have given back your full scan of {site}', { site: m.domain })
-  const intro = stIn(lang, 'A message from the SEOExpress.ai team about your last report.')
+  const intro = stIn(lang, 'A message from the PostingExpress.ai team about your last report.')
   const hello = m.name ? stIn(lang, 'Hi {name},', { name: m.name }) : stIn(lang, 'Hi,')
   // The sentence of the dashboard notice (app/pages/app/index.vue).
   const sorry = m.trial
@@ -35,7 +35,7 @@ export function givenBackEmail(m: GivenBackMail, language?: EmailLanguage): { su
   const paragraph = (text: string) => `<p style="font-size:15px;line-height:1.6;margin:0 0 14px">${escapeHtml(text)}</p>`
   return {
     subject,
-    text: [hello, '', sorry, '', fixed, '', `${button}: ${m.dashboardUrl}`, '', questions, '', '— SEOExpress.ai'].join('\n'),
+    text: [hello, '', sorry, '', fixed, '', `${button}: ${m.dashboardUrl}`, '', questions, '', '— PostingExpress.ai'].join('\n'),
     html: reportHtml({
       title: subject,
       intro,

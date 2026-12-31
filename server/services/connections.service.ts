@@ -206,7 +206,7 @@ export const cafe24Allowed = async (event: H3Event, accountId: string): Promise<
 
 /**
  * The address Cafe24 sends the person back to after they approve. It has to be, letter for letter, the Redirect URI
- * on file at Cafe24 Developers: https://www.seoexpress.ai/api/connections/cafe24/callback
+ * on file at Cafe24 Developers: https://www.postingexpress.ai/api/connections/cafe24/callback
  */
 export const cafe24RedirectUri = (event: H3Event): string =>
   `${getRequestURL(event, { xForwardedHost: true, xForwardedProto: true }).origin}/api/connections/cafe24/callback`

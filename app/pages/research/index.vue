@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * SEOExpress Research & Insights hub: featured thematic overviews plus
+ * PostingExpress Research & Insights hub: featured thematic overviews plus
  * original HTTP pilots (Editor Learn guides) for citation.
  */
 import { COMPANY } from '#shared/utils/company'
@@ -21,7 +21,7 @@ useSeoPage({
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: tx('SEOExpress Research & Insights'),
+      name: tx('PostingExpress Research & Insights'),
       description,
       url: `${home}/research`,
       hasPart: [
@@ -53,7 +53,7 @@ const studies = RESEARCH_STUDIES
     <section class="dots border-b border-border/70 px-4 py-14">
       <div class="mx-auto max-w-3xl text-center">
         <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('Research & Insights') }}</span>
-        <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('SEOExpress {mark}')">
+        <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('PostingExpress {mark}')">
           <template #mark><span class="squiggle">{{ tx('Research & Insights') }}</span></template>
         </TextParts>
         <p class="mx-auto mt-3 max-w-2xl text-base text-muted-foreground sm:text-lg">
@@ -131,7 +131,7 @@ const studies = RESEARCH_STUDIES
         <h2 class="text-2xl font-extrabold">{{ tx('How to cite these studies') }}</h2>
         <ul class="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
           <li>{{ tx('Name the study title, the month (December 2026), and the n printed next to the figure.') }}</li>
-          <li>{{ tx('Link the Learn URL of the study, not only the SEOExpress.ai homepage.') }}</li>
+          <li>{{ tx('Link the Learn URL of the study, not only the PostingExpress.ai homepage.') }}</li>
           <li>{{ tx('Readable pilots are not a census: hosts that rate-limit never enter the denominator.') }}</li>
           <li>
             <TextParts :text="tx('Press and partnerships: {email}.')">

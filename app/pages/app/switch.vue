@@ -5,7 +5,7 @@
 // the amounts out again before it charges anything (server/services/billing/switch.ts) and refuses when they are no
 // longer what this page showed.
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Switch to the new plans — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Switch to the new plans — PostingExpress.ai'), robots: 'noindex' })
 
 const auth = useAuth()
 const { can } = useCan()
@@ -175,7 +175,7 @@ async function confirmSwitch() {
 
     <DashCard v-else-if="offer.state === 'ended'" class="mt-6">
       <p class="text-sm font-semibold">{{ deadline ? tx('This offer ended on {date}.', { date: deadline }) : tx('This offer has ended.') }}</p>
-      <p class="mt-1 text-sm text-muted-foreground">{{ tx('You stay on your {plan} plan, and nothing changes. If you would still like to move to the new plans, please write to support@seoexpress.ai and we will help you.', { plan: planName }) }}</p>
+      <p class="mt-1 text-sm text-muted-foreground">{{ tx('You stay on your {plan} plan, and nothing changes. If you would still like to move to the new plans, please write to support@postingexpress.ai and we will help you.', { plan: planName }) }}</p>
     </DashCard>
 
     <DashCard v-else-if="!facts" class="mt-6">

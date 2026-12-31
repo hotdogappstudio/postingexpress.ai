@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
   // that first reading starts here, behind this answer, so it is under way before the dashboard is opened. It starts
   // nothing for a website that works from full scans, records its cost as every reading does (see runContentReading),
   // and never stops the trial: the dashboard and the hourly round start it too.
-  if (input.domain) await openReadingFor(event, ws, input.domain).catch(err => console.warn('[billing] first content reading not started:', (err as Error).message))
+  if (SEO_FEATURES_LIVE && input.domain) await openReadingFor(event, ws, input.domain).catch(err => console.warn('[billing] first content reading not started:', (err as Error).message))
   const me = await getMe(event, ws.user)
   // Test-mode billing only gets here (with Stripe the trial starts on Stripe's page, and fulfil.ts sends this email).
   // An account that is on a trial now has just started it: a running plan is refused above. The email never stops the trial.

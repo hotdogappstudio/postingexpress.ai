@@ -124,10 +124,10 @@ export const inboxMaxTokens = (chars: number) => Math.min(12_000, 2500 + Math.ma
  */
 export const INBOX_THINKING: { read: 'minimal' | 'low' | 'high' | undefined; reply: 'minimal' | 'low' | 'high' | undefined } = { read: 'low', reply: 'high' }
 
-const ABOUT = 'SEOExpress.ai (a tool that helps small businesses get found on Google and recommended by AI assistants)'
+const ABOUT = 'PostingExpress.ai (a tool that helps small businesses get found on Google and recommended by AI assistants)'
 // Dates are apart from the rest on purpose: told to keep dates "exactly as they are", the model left "3 December" in
 // English inside a Chinese and a Thai reply (seen in the quality check, Dec 2026).
-const KEEP = 'Keep names, brand and product names such as "SEOExpress.ai", numbers, amounts of money, ticket numbers such as SX-1042, links, email addresses and code exactly as they are. A date keeps its day, month and year, written the way the language you translate into writes dates. Keep the line breaks.'
+const KEEP = 'Keep names, brand and product names such as "PostingExpress.ai", numbers, amounts of money, ticket numbers such as PX-1042, links, email addresses and code exactly as they are. A date keeps its day, month and year, written the way the language you translate into writes dates. Keep the line breaks.'
 
 /**
  * What the AI is told when a staff member wants to read a customer's message in `lang`.

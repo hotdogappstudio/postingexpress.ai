@@ -4,7 +4,7 @@
 // themselves (every 7 days, and on the last day): the page says how many customers they are for. A switch whose refund could not be made
 // is listed first and in red: the customer was charged, and somebody has to refund them by hand.
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Switch offer — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Switch offer — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const { can } = useStaff()
 const { say } = useAdminNotice()

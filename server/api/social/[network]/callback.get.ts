@@ -3,7 +3,7 @@ import { connectTrip, isSocialTrip, socialAllowed, socialApp, socialPublishAllow
 
 // Where a network sends the person back after they approve (or refuse) our app.
 // These addresses are on file with each network, so they must never change:
-//   https://www.seoexpress.ai/api/social/<meta|threads|linkedin|x>/callback
+//   https://www.postingexpress.ai/api/social/<meta|threads|linkedin|x>/callback
 export default defineEventHandler(async (event) => {
   const ws = await requireMember(event, 'integrations.connect')
   try { await requirePlan(event, ws) } catch { return sendRedirect(event, '/app/billing') }

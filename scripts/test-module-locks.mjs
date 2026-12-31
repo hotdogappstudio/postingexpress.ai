@@ -24,8 +24,8 @@ const m = await load("export * from './shared/utils/modules.ts'", 'modules')
 const t = await load("export * from './shared/utils/moduleTabs.ts'", 'moduleTabs')
 const { phrase } = await load("export * from './shared/utils/phrases.ts'", 'phrases')
 // app/utils/dashboard.ts reads these as names the website gives every file. The switches only decide "Coming
-// soon", which is not what is checked here.
-Object.assign(globalThis, { phrase, tabLock: t.tabLock, BUSINESS_PROFILE_LIVE: false, AI_PR_LIVE: false, socialTabReady: () => true })
+// soon", which is not what is checked here. The SEO parts are read as switched on (test-seo-switch.mjs has them off).
+Object.assign(globalThis, { phrase, tabLock: t.tabLock, BUSINESS_PROFILE_LIVE: false, AI_PR_LIVE: false, socialTabReady: () => true, SEO_FEATURES_LIVE: true, seoPageClosed: () => false })
 const dash = await load("export * from './app/utils/dashboard.ts'", 'dashboard')
 // server/utils/moduleRefusal.ts makes its error with the server's own createError.
 Object.assign(globalThis, { createError: ({ statusCode, message, data }) => Object.assign(new Error(message), { statusCode, data }) })
@@ -45,6 +45,7 @@ const held = (extra) => {
 test('each tab names the modules decided for it', () => {
   assert.deepEqual(Object.fromEntries(dash.dashHubs.map(h => [h.id, h.modules ?? []])), {
     home: ['scan', 'content'],
+    brands: [],
     seo: ['scan'],
     ai: ['scan'],
     traffic: ['scan', 'content'],
@@ -168,7 +169,7 @@ test('the tour speaks of the modules the account holds', () => {
 })
 
 test('a locked page shows the lock card in place of its content, and the menu shows a lock', () => {
-  const pages = { seo: 'app/pages/app/seo.vue', ai: 'app/pages/app/ai-visibility.vue', content: 'app/pages/app/content/index.vue', social: 'app/pages/app/social.vue', home: 'app/pages/app/index.vue' }
+  const pages = { seo: 'app/pages/app/seo.vue', ai: 'app/pages/app/ai-visibility.vue', content: 'app/pages/app/content/index.vue', social: 'app/pages/app/social.vue', home: 'app/components/dash/SeoHome.vue' }
   for (const [hub, file] of Object.entries(pages)) {
     const page = read(file)
     assert.ok(page.includes(`const lock = useTabLock('${hub}')`), `${file} asks whether its tab is locked`)
@@ -188,7 +189,7 @@ test('a locked page shows the lock card in place of its content, and the menu sh
   assert.match(layout, /<span v-if="lockOf\(h\)"[^>]*><AppIcon name="lock"/, 'a lock beside a locked tab')
 
   // Home: one small card for the module of the two that is not held, and no scan or article it cannot have.
-  const home = read('app/pages/app/index.vue')
+  const home = read('app/components/dash/SeoHome.vue')
   assert.equal(home.match(/<DashModuleLocked v-if="offer"[^>]* small \/>/g)?.length, 1, 'one small offer card')
   assert.match(home, /selected\.value && !noContent\.value/, 'no articles asked for without AI Content')
   // The scan bar (start a scan) is SEO & GEO Scan's; reports the account already has stay readable.

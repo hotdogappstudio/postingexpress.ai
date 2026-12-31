@@ -99,7 +99,7 @@ const input = 'h-11 w-full rounded-xl border border-border bg-white px-3.5 text-
       <div class="mx-auto max-w-3xl">
         <ScanCta :text="tx('llms.txt is one small piece. See everything AI assistants and Google find on your site with the free check.')" :button="tx('Check my site free')" />
         <PageText tag="p" class="text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('Learn more: [llms.txt explained: what it does and does not do](/learn/llms-txt-explained).')" />
-        <PageText tag="p" class="mt-2 text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('SEOExpress.ai also writes the llms.txt text for your site as one of its fixes, with the steps for where to paste it: see the [website platforms it works with](/integrations).')" />
+        <PageText tag="p" class="mt-2 text-sm text-muted-foreground" link="font-semibold text-primary underline" :text="tx('PostingExpress.ai also writes the llms.txt text for your site as one of its fixes, with the steps for where to paste it: see the [website platforms it works with](/integrations).')" />
         <h2 class="mt-6 text-2xl font-extrabold">{{ tx('Frequently asked questions') }}</h2>
         <div class="mt-4 space-y-3">
           <details v-for="q in faq" :key="q.q" class="group rounded-2xl border border-border bg-white p-5">

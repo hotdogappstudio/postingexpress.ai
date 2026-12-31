@@ -11,7 +11,7 @@ takeaways:
   - "Google Analytics 4（GA4）是 Google 的免費工具，會計算您的網站的每一次造訪，並告訴您每一次是從哪裡來的。"
   - "一共 4 個步驟：建立資源、將網站新增為網站資料串流、安裝 Google 代碼，再查看「即時」報表。"
   - "Analytics 只會從安裝代碼那天開始計算造訪，在那之前的完全看不到，所以越早設定越好。"
-  - "建立資料串流時，請一字不差地輸入您的網站網址：SEOExpress.ai 就是靠這個網址找到您的資源。"
+  - "建立資料串流時，請一字不差地輸入您的網站網址：PostingExpress.ai 就是靠這個網址找到您的資源。"
 faq:
   - q: "Google Analytics 4 是免費的嗎？"
     a: "是的。標準版是免費的，對小型企業來說已經綽綽有餘。"
@@ -23,22 +23,22 @@ faq:
     a: "Google 表示，資料最多可能要 30 分鐘才會開始收集。「即時」報表在幾分鐘內就會顯示造訪，完整的報表則可能需要 24 到 48 小時。"
   - q: "可以看到安裝代碼之前的造訪嗎？"
     a: "不行。Analytics 是從安裝代碼那天才開始計算的。"
-  - q: "SEOExpress.ai 會拿我的 Analytics 做什麼？"
+  - q: "PostingExpress.ai 會拿我的 Analytics 做什麼？"
     a: "系統僅讀取以下統計數據：造訪次數、造訪從哪裡來，以及有多少是來自 ChatGPT、Perplexity 這類 AI 助理。系統不會修改 Analytics 中的任何資料或設定。"
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
   text: "貼上網站連結，即可免費查看 Google 和 AI 助理如何解讀您的網站。"
   button: "免費檢查我的網站"
-translatedFrom: "cd7663492bbd5e02"
+translatedFrom: "d16e692037b40dd3"
 ---
 
-**Google Analytics 4**（簡稱 GA4）是 Google 的免費工具，會計算您的網站的造訪次數，並告訴您每一次造訪是從哪裡來的：Google、社群媒體、電子郵件，或是 ChatGPT 這類 AI 助理。本指南以 4 個步驟說明初始設定流程，再介紹如何將服務連結至 SEOExpress.ai。
+**Google Analytics 4**（簡稱 GA4）是 Google 的免費工具，會計算您的網站的造訪次數，並告訴您每一次造訪是從哪裡來的：Google、社群媒體、電子郵件，或是 ChatGPT 這類 AI 助理。本指南以 4 個步驟說明初始設定流程，再介紹如何將服務連結至 PostingExpress.ai。
 
 若主控台顯示「已經設定好 Google Analytics 4 了嗎？」，請按照本指南完成設定，並在最後一步返回主控台按下「連結」。
 
 ## Search Console 還是 Analytics：我需要哪一個？
 
-兩個都要。它們回答的是不同的問題，而且只要登入 Google 一次，就能把兩者都連結到 SEOExpress.ai。
+兩個都要。它們回答的是不同的問題，而且只要登入 Google 一次，就能把兩者都連結到 PostingExpress.ai。
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-請確認資料串流中的網址正確無誤。SEOExpress.ai 會比對 Analytics 資源中的網站串流網址與您的網站網址。若兩者不符，系統便無法找到對應的資源。
+請確認資料串流中的網址正確無誤。PostingExpress.ai 會比對 Analytics 資源中的網站串流網址與您的網站網址。若兩者不符，系統便無法找到對應的資源。
 ::
 
 之後如果要再找評估 ID，請開啟**管理**，再到**資料串流**，然後點選您的串流。
@@ -161,15 +161,15 @@ items:
 如果您的網站會顯示 Cookie 同意橫幅，沒有按下接受的訪客通常不會被計算。這樣一來，Analytics 顯示的造訪次數會比實際少。這是正常的。
 ::
 
-## 步驟 5：將 Analytics 連結至 SEOExpress.ai
+## 步驟 5：將 Analytics 連結至 PostingExpress.ai
 
-1. 在您的 SEOExpress.ai 主控台，按下設定步驟裡的**連結 Analytics**，或是「整合服務」頁面上的**連結**。
+1. 在您的 PostingExpress.ai 主控台，按下設定步驟裡的**連結 Analytics**，或是「整合服務」頁面上的**連結**。
 2. 選擇您在步驟 1 使用的同一個 Google 帳號。
 3. 在 Google 的權限畫面上，保持勾選 Analytics 的選項，再按下**繼續**。
 
 這和 Search Console 用的是同一個 Google 登入，所以只要兩個選項都保持勾選，登入一次就能同時連結兩者。我們僅讀取統計數據，不會修改 Analytics 中的任何資料或設定。
 
-**資源在另一個 Google 帳號裡嗎**？用擁有該資源的帳號開啟 Analytics，前往**管理**，再到**資源存取權管理**，新增您用來連結 SEOExpress.ai 的那個 Google 帳號的電子郵件地址，並把角色設為**檢視者**。「檢視者」就夠了，因為我們只會讀取。
+**資源在另一個 Google 帳號裡嗎**？用擁有該資源的帳號開啟 Analytics，前往**管理**，再到**資源存取權管理**，新增您用來連結 PostingExpress.ai 的那個 Google 帳號的電子郵件地址，並把角色設為**檢視者**。「檢視者」就夠了，因為我們只會讀取。
 
 ## 設定完成後會看到什麼
 
@@ -177,7 +177,7 @@ items:
 |---|---|
 | 30 分鐘內 | 「即時」報表裡會出現您自己的造訪。 |
 | 24 到 48 小時後 | 第一整天的資料會出現在 Analytics 的標準報表裡。 |
-| 在 SEOExpress.ai | 您的「流量與競爭對手」頁面會顯示最近 28 天的資料：每一次造訪、造訪從哪裡來，以及有多少是來自 AI 助理。 |
+| 在 PostingExpress.ai | 您的「流量與競爭對手」頁面會顯示最近 28 天的資料：每一次造訪、造訪從哪裡來，以及有多少是來自 AI 助理。 |
 | 永遠看不到 | 安裝代碼之前的造訪。 |
 
 ## 疑難排解
@@ -186,7 +186,7 @@ items:
 |---|---|---|
 | 「即時」報表裡沒有人 | 代碼沒有裝在已上線的網站上，或是您拒絕了 Cookie 同意橫幅 | 重新檢查步驟 3，自己造訪時接受 Cookie，再等 30 分鐘 |
 | 每一次造訪都被算成兩次 | 代碼裝在兩個地方 | 留下一個，移除另一個 |
-| SEOExpress.ai 找不到您的網站的資源 | 資料串流的網址不符，或是資源在另一個 Google 帳號裡 | 到「管理」的「資料串流」修正網址，或是把您的帳號新增為「檢視者」 |
+| PostingExpress.ai 找不到您的網站的資源 | 資料串流的網址不符，或是資源在另一個 Google 帳號裡 | 到「管理」的「資料串流」修正網址，或是把您的帳號新增為「檢視者」 |
 | 數字比您預期的低很多 | 拒絕 Cookie 的訪客不會被計算 | 無須調整：請比較本月與上月的數據，避免與其他工具的數據直接比較 |
 
 ## 設定檢查清單
@@ -199,10 +199,10 @@ items:
   - "網站資料串流裡的網址和我的網站網址完全一致。"
   - "Google 代碼只安裝了一次，而且每個網頁都有。"
   - "我在「即時」報表裡看到了自己的造訪。"
-  - "Analytics 已用同一個 Google 帳號連結到 SEOExpress.ai。"
+  - "Analytics 已用同一個 Google 帳號連結到 PostingExpress.ai。"
 ---
 ::
 
 ## 下一步
 
-兩項工具均完成連結後，主控台便會顯示使用者的搜尋字詞及造訪網站後的行為。如果想追蹤 AI 助理提及商家的頻率（這是 Analytics 看不到的），請閱讀[如何衡量您的 AI 能見度](/learn/measure-ai-visibility)。尚未使用 SEOExpress.ai？可在 [SEO 與 GEO 範例報告](/results)中查看主控台和報告的樣貌。
+兩項工具均完成連結後，主控台便會顯示使用者的搜尋字詞及造訪網站後的行為。如果想追蹤 AI 助理提及商家的頻率（這是 Analytics 看不到的），請閱讀[如何衡量您的 AI 能見度](/learn/measure-ai-visibility)。尚未使用 PostingExpress.ai？可在 [SEO 與 GEO 範例報告](/results)中查看主控台和報告的樣貌。

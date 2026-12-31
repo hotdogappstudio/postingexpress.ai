@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Article — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Article — PostingExpress.ai'), robots: 'noindex' })
 
 const route = useRoute()
 const id = computed(() => String(route.params.id))
@@ -52,7 +52,7 @@ const connectionLoaded = ref(false)
  */
 const blogProblem = computed(() => {
   const needs = connection.value?.needs
-  if (needs === 'reconnect') return { title: tx('Cafe24 stopped accepting this connection.'), text: tx('Articles cannot be published to your shop until you approve SEOExpress in Cafe24 again. Your board stays chosen.'), link: tx('Connect again') }
+  if (needs === 'reconnect') return { title: tx('Cafe24 stopped accepting this connection.'), text: tx('Articles cannot be published to your shop until you approve PostingExpress in Cafe24 again. Your board stays chosen.'), link: tx('Connect again') }
   if (needs === 'board') return { title: tx('The board your articles go in has not been chosen yet.'), text: tx('Articles cannot be published on Cafe24 until you choose it.'), link: tx('Choose the board') }
   return null
 })

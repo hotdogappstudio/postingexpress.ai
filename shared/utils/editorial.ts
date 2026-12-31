@@ -22,9 +22,9 @@ export interface EditorialPerson {
 /** Collective research / editorial credit used on Learn bylines and About. */
 export const EDITORIAL_LEAD: EditorialPerson = {
   id: 'research-team',
-  name: 'SEOExpress research team',
+  name: 'PostingExpress research team',
   jobTitle: phrase('Research and editorial team'),
-  bio: phrase('The SEOExpress research team edits the Learn guides and original HTTP research pilots. We check that every public statistic names its source, and we publish methods and sample sizes with each study.'),
+  bio: phrase('The PostingExpress research team edits the Learn guides and original HTTP research pilots. We check that every public statistic names its source, and we publish methods and sample sizes with each study.'),
   imagePath: '',
   sameAs: [],
   email: COMPANY.salesEmail

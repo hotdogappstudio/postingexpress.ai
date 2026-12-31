@@ -37,7 +37,7 @@ await build({ entryPoints: ['app/utils/broadcastEditor.ts'], bundle: true, forma
 const { broadcastEditorExtensions } = await import(pathToFileURL(boxOut).href)
 const { Editor, getSchema } = await import('@tiptap/vue-3')
 
-const SITE = 'https://www.seoexpress.ai'
+const SITE = 'https://www.postingexpress.ai'
 const text = (subject = '', body = '', footer = '') => ({ subject, body, footer })
 
 // ---------- Limits ----------
@@ -66,7 +66,7 @@ assert.equal(b.isEmptyBroadcastText(text()), true)
 assert.equal(b.isEmptyBroadcastText(null), true)
 assert.equal(b.isEmptyBroadcastText(text('', '', 'x')), false)
 
-const english = text('Happy New Year', 'Thank you for a **great** year.\n\nSee [what is new](/pricing).', 'The SEOExpress.ai team')
+const english = text('Happy New Year', 'Thank you for a **great** year.\n\nSee [what is new](/pricing).', 'The PostingExpress.ai team')
 const key = b.broadcastSourceKey(english)
 assert.equal(key, b.broadcastSourceKey({ ...english }), 'the same English has the same fingerprint')
 assert.notEqual(key, b.broadcastSourceKey({ ...english, body: `${english.body} ` }), 'any change gives another one')
@@ -159,7 +159,7 @@ for (const bad of ['javascript:alert(1)', 'data:text/html,x', '//evil.example', 
   assert.match(b.broadcastTextProblem(text('Hi', `See [this](${bad}).`), 'en') ?? '', /cannot be used in an email/, `${bad} is not a link for an email`)
   assert.equal(b.isBroadcastLink(bad), false)
 }
-for (const good of ['https://example.com/a?b=1', 'http://example.com', '/pricing', 'mailto:hello@seoexpress.ai', 'tel:+85212345678']) {
+for (const good of ['https://example.com/a?b=1', 'http://example.com', '/pricing', 'mailto:hello@postingexpress.ai', 'tel:+85212345678']) {
   assert.equal(b.broadcastTextProblem(text('Hi', `See [this](${good}).`, `[us](${good})`), 'en'), null, `${good} can be linked to`)
   assert.equal(b.isBroadcastLink(good), true)
 }
@@ -259,14 +259,14 @@ assert.equal(b.broadcastHref('#top', SITE), null)
 const html = b.broadcastBodyHtml('Hello **there**.\nSecond line.\n\nSee [our plans](/pricing) & <b>more</b> "now".\n\n[bad](javascript:x) <script>alert(1)</script>', SITE, 'margin:0', 'color:red')
 assert.equal(html.split('\n').length, 3, 'a blank line starts a new paragraph')
 assert.match(html, /^<p style="margin:0">Hello <strong>there<\/strong>\.<br>Second line\.<\/p>/)
-assert.match(html, /<a href="https:\/\/www\.seoexpress\.ai\/pricing" style="color:red">our plans<\/a> &amp; &lt;b&gt;more&lt;\/b&gt; &quot;now&quot;\./)
+assert.match(html, /<a href="https:\/\/www\.postingexpress\.ai\/pricing" style="color:red">our plans<\/a> &amp; &lt;b&gt;more&lt;\/b&gt; &quot;now&quot;\./)
 assert.ok(!html.includes('<script'), 'nothing staff type is ever HTML')
 assert.ok(!html.includes('javascript:x"'), 'a link that cannot be used is never an address')
 assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
 assert.equal(b.broadcastBodyHtml('', SITE, '', ''), '')
 
 const plain = b.broadcastBodyPlain('Hello **there**.\nSecond line.\n\nSee [our plans](/pricing) or [https://example.com](https://example.com).', SITE)
-assert.equal(plain, 'Hello there.\nSecond line.\n\nSee our plans (https://www.seoexpress.ai/pricing) or https://example.com.')
+assert.equal(plain, 'Hello there.\nSecond line.\n\nSee our plans (https://www.postingexpress.ai/pricing) or https://example.com.')
 
 const unsubscribeUrl = `${SITE}/api/email/unsubscribe?token=${'a'.repeat(64)}`
 const preferencesUrl = `${SITE}/email-preferences?token=${'a'.repeat(64)}`
@@ -279,22 +279,22 @@ assert.match(mail.html, /<title>A &lt;b&gt;subject&lt;\/b&gt;<\/title>/)
 assert.match(mail.html, /<img src="https:\/\/files\.example\/site-media\/email\/x\.jpg\?a=1&amp;b=2" width="600" alt="Lanterns &quot;at&quot; night"/)
 assert.match(mail.html, /max-width:600px/)
 assert.match(mail.html, /Hello <strong>there<\/strong>\./)
-assert.match(mail.html, /<a href="https:\/\/www\.seoexpress\.ai\/pricing"/)
-assert.match(mail.html, /The team<br><a href="https:\/\/www\.seoexpress\.ai\/"/)
+assert.match(mail.html, /<a href="https:\/\/www\.postingexpress\.ai\/pricing"/)
+assert.match(mail.html, /The team<br><a href="https:\/\/www\.postingexpress\.ai\/"/)
 assert.ok(mail.html.includes(`<a href="${unsubscribeUrl}"`), 'every email has its unsubscribe link')
 assert.ok(mail.html.includes(fillPhrase(b.BROADCAST_WHY)) && mail.html.includes(fillPhrase(b.BROADCAST_UNSUBSCRIBE)))
 assert.ok(mail.html.indexOf('display:none') < mail.html.indexOf('<img'), 'the line a mail app shows next to the subject comes first')
 assert.ok(!/<script|<style|<link|onerror|onclick/i.test(mail.html), 'no scripts and no style sheets: mail apps drop them')
 assert.equal(mail.text, [
-  'Hello there.\n\nSee our plans (https://www.seoexpress.ai/pricing).',
+  'Hello there.\n\nSee our plans (https://www.postingexpress.ai/pricing).',
   '--',
-  'The team\nWebsite (https://www.seoexpress.ai/)',
+  'The team\nWebsite (https://www.postingexpress.ai/)',
   `${fillPhrase(b.BROADCAST_WHY)}\n${fillPhrase(b.BROADCAST_UNSUBSCRIBE)}: ${unsubscribeUrl}`
 ].join('\n\n'))
 
 const bare = b.renderBroadcastEmail({ lang: 'en', subject: 'Hi', body: 'Hello.', footer: '', cover: null, site: SITE, unsubscribeUrl, preferencesUrl, say: s => `«${s}»` })
 // Every broadcast has our logo in its top left corner (the owner, 30 December 2026), with or without a cover.
-const LOGO = `<a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email-logo.png" width="140" height="20" alt="SEOExpress.ai" style="display:block;width:140px;height:20px;border:0"></a>`
+const LOGO = `<a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email-logo.png" width="140" height="20" alt="PostingExpress.ai" style="display:block;width:140px;height:20px;border:0"></a>`
 assert.ok(bare.html.includes(`<tr><td align="left" style="padding:24px 32px 0px">${LOGO}</td></tr>`), 'the logo is the first thing in the email')
 assert.ok(mail.html.includes(`<tr><td align="left" style="padding:24px 32px 20px">${LOGO}</td></tr>\n<tr><td style="padding:0;font-size:0;line-height:0"><img src="https://files.example/`), 'the logo sits above the cover')
 assert.equal(bare.html.split('<img').length - 1, 1, 'no cover: the logo is the only picture')
@@ -489,7 +489,7 @@ const throughBox = text => b.broadcastDocToText(schema.nodeFromJSON(b.broadcastT
 for (const text of [
   '',
   'Hello **there**.\nSecond line.\n\nSee [our plans](/pricing) now.',
-  '{center}{xlarge}**Merry Christmas!**{/xlarge}\n\n{center}_From all of us_ at [SEOExpress.ai](https://www.seoexpress.ai)',
+  '{center}{xlarge}**Merry Christmas!**{/xlarge}\n\n{center}_From all of us_ at [PostingExpress.ai](https://www.postingexpress.ai)',
   '**See [our page](https://a.example/b_c) now**',
   '{large}Big _and italic_ words{/large} then {small}small print{/small}',
   'first_name and my_file.pdf stay, 5 ** 2 too, __init__ as well',
@@ -498,7 +498,7 @@ for (const text of [
   'Was {s}$20{/s}, now {mark}**$10**{/mark} {green}this week{/green}',
   'We did three things:\n\n- one **bold**\n- two{br}more\n- [three](https://a.example)\n\n1. first\n2. second\n\n---\n\nThe end',
   `{center}![Our logo](${PIC}){w120}\n\n{right}[![Shop now](${PIC}){w300}](/pricing)\n\n![](${PIC}){w536}`,
-  '{center}{small}The SEOExpress.ai team{/small}\n\n{center}[Unsubscribe](/unsubscribe) · [Email preferences](/email-preferences)'
+  '{center}{small}The PostingExpress.ai team{/small}\n\n{center}[Unsubscribe](/unsubscribe) · [Email preferences](/email-preferences)'
 ]) {
   schema.nodeFromJSON(b.broadcastTextToDoc(text)).check()
   assert.equal(throughBox(text), text, `"${text.slice(0, 30)}" comes back from the box as it went in`)
@@ -698,7 +698,7 @@ assert.match(service, /byUser = new Map\(\(\(saved \?\? \[\]\) as \{ id: string;
 assert.ok(service.indexOf('replaceAll(BROADCAST_TOKEN_MARK, token)') < service.indexOf('}, name)'), 'the secret goes in before the name: a name can never stand in for it')
 assert.match(service, /const put = named \? broadcastWithNameMark : broadcastWithoutName/)
 assert.match(service, /html: mail\.html\.replaceAll\(BROADCAST_TOKEN_MARK, token\)/)
-assert.match(service, /BROADCAST_FROM = `SEOExpress\.ai <\$\{HELLO\}>`/)
+assert.match(service, /BROADCAST_FROM = `PostingExpress\.ai <\$\{HELLO\}>`/)
 assert.match(service, /db\.rpc\('claim_broadcast_recipients', \{ p_batches: BROADCAST_SEND\.batchesPerRun \}\)/, 'people are taken from the line in the database, so two runs never email the same person')
 assert.match(service, /row\.status !== 'sending'\) \{ await release\(rows\); continue \}/, 'a broadcast that was stopped sends nothing more')
 assert.match(service, /if \(!isBroadcastToken\(token\)\) return false/, 'a made-up unsubscribe link never reaches the database')

@@ -1,6 +1,6 @@
 ---
 title: "Wix SEO 與 GEO 教學：把網誌和 SEO 設定成自動駕駛"
-description: "如何改善 Wix 網站的 SEO 和 AI 能見度：把 Wix Blog 連接到 SEOExpress.ai、設定發佈方式，並修正標題和描述。"
+description: "如何改善 Wix 網站的 SEO 和 AI 能見度：把 Wix Blog 連接到 PostingExpress.ai、設定發佈方式，並修正標題和描述。"
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,12 +11,12 @@ takeaways:
   - "Wix 為每個頁面都提供 SEO 設定。大部分的進步都來自好好運用這些設定：獨一無二的標題、描述、圖片替代文字（alt text），以及一個認真經營的網誌。"
   - "如果標題中預設加上的網站名稱後綴，在 Google 搜尋結果中白白佔用位置，就把它關掉。"
   - "加入你的商戶資料和常見問題部分，讓 AI 助手讀得到關於你的事實。"
-  - "只要用 API 金鑰連接好，SEOExpress.ai 就會把文章直接發佈到你的 Wix Blog，而且不會改動你的設計。"
+  - "只要用 API 金鑰連接好，PostingExpress.ai 就會把文章直接發佈到你的 Wix Blog，而且不會改動你的設計。"
 faq:
   - q: "支援 Wix Studio 嗎？"
     a: "支援，只要網站已加入 Wix Blog 應用程式。無論你用哪個編輯器建立網站，文章都是透過 Wix 本身的網誌發佈。"
   - q: "我的設計會改變嗎？"
-    a: "不會。SEOExpress.ai 只會加入網誌文章，連同文章的封面圖片。網站上的其他內容，只有在你自己貼上修正時才會改變。"
+    a: "不會。PostingExpress.ai 只會加入網誌文章，連同文章的封面圖片。網站上的其他內容，只有在你自己貼上修正時才會改變。"
   - q: "可以中斷連接嗎？"
     a: "可以，隨時在你控制台的「整合服務」中斷連接，你亦可以在 Wix 帳戶刪除 API 金鑰。已發佈的文章會保留在你的網站上。"
   - q: "連接之前需要準備甚麼？"
@@ -28,7 +28,7 @@ cta:
 translatedFrom: "484fa054c2c2b817"
 ---
 
-Wix 為每個頁面都內置了 SEO 工具。一個 Wix 網站能不能被人找到，分別通常在於這些欄位有沒有好好填寫，以及網站有沒有發佈有用的內容。本教學既講解一般的優先次序，也說明如何連接 SEOExpress.ai。
+Wix 為每個頁面都內置了 SEO 工具。一個 Wix 網站能不能被人找到，分別通常在於這些欄位有沒有好好填寫，以及網站有沒有發佈有用的內容。本教學既講解一般的優先次序，也說明如何連接 PostingExpress.ai。
 
 ## Wix SEO 一覽
 
@@ -49,7 +49,7 @@ Wix 為每個頁面都內置了 SEO 工具。一個 Wix 網站能不能被人找
 
 ## 第 1 步：連接你的 Wix Blog
 
-檢查網站只需要它的網址。連接的作用，是讓 SEOExpress.ai 可以把文章發佈到你的 Wix Blog。連接只需做一次：在你控制台的「整合服務」，使用 Wix 帳戶的 API 金鑰完成。
+檢查網站只需要它的網址。連接的作用，是讓 PostingExpress.ai 可以把文章發佈到你的 Wix Blog。連接只需做一次：在你控制台的「整合服務」，使用 Wix 帳戶的 API 金鑰完成。
 
 ::process-steps
 ---
@@ -57,12 +57,12 @@ items:
   - title: "開啟 API Keys Manager"
     body: "在你的 Wix 帳戶開啟 API Keys Manager。只有帳戶擁有人才可以開啟。"
   - title: "產生金鑰"
-    body: "產生一個名為 SEOExpress 的金鑰，並授予你網站的網誌及媒體權限。"
+    body: "產生一個名為 PostingExpress 的金鑰，並授予你網站的網誌及媒體權限。"
   - title: "複製金鑰"
     body: "立即複製金鑰。Wix 只會顯示一次。"
   - title: "找出你的網站 ID"
     body: "開啟你 Wix 網站的控制台。網站 ID 是網址中的一長串代碼，緊接在 /dashboard/ 之後。"
-  - title: "把兩者貼到 SEOExpress.ai"
+  - title: "把兩者貼到 PostingExpress.ai"
     body: "在你的控制台開啟「整合服務」，選擇 Wix，貼上 API 金鑰和網站 ID。"
 ---
 ::
@@ -79,7 +79,7 @@ items:
 
 ## 第 3 步：套用 SEO 修正
 
-SEOExpress.ai 會檢查你的頁面，並為你寫好更佳的標題、描述和圖片替代文字。打開待辦清單，複製每項修正，然後貼到你的 Wix SEO 設定。每項修正都附有步驟，說明應該貼在哪裏。
+PostingExpress.ai 會檢查你的頁面，並為你寫好更佳的標題、描述和圖片替代文字。打開待辦清單，複製每項修正，然後貼到你的 Wix SEO 設定。每項修正都附有步驟，說明應該貼在哪裏。
 
 ::callout{type="tip"}
 在 SEO 設定中關掉預設的「Wix Site」標題後綴。它會在 Google 搜尋結果中浪費寶貴的字數。
@@ -102,7 +102,7 @@ title: "Wix 網站 AI 就緒清單"
 items:
   - "在 Wix 控制台填寫你的商戶資料：地址、營業時間和聯絡資料。"
   - "在首頁或服務頁面加入常見問題部分。"
-  - "貼上 SEOExpress.ai 為你的網站寫好的 LocalBusiness 結構化資料。"
+  - "貼上 PostingExpress.ai 為你的網站寫好的 LocalBusiness 結構化資料。"
   - "營業時間、價錢和服務要用純文字顯示，不要只放在圖片裏。"
   - "你的名稱、地址和電話號碼，在網站和 Google Business Profile 上要保持完全一致。"
   - "用免費的 AI 爬蟲檢查工具，確認 AI 爬蟲沒有被封鎖。"
@@ -191,7 +191,7 @@ Wix 的頁面可以使用易讀的網址。以下幾個習慣，在任何語言�
 
 **支援 Wix Studio 嗎**？支援，只要網站已加入 Wix Blog 應用程式。無論你用哪個編輯器建立網站，文章都是透過 Wix 本身的網誌發佈。
 
-**我的設計會改變嗎**？不會。SEOExpress.ai 只會加入網誌文章，連同文章的封面圖片。網站上的其他內容，只有在你自己貼上修正時才會改變。
+**我的設計會改變嗎**？不會。PostingExpress.ai 只會加入網誌文章，連同文章的封面圖片。網站上的其他內容，只有在你自己貼上修正時才會改變。
 
 **可以中斷連接嗎**？可以，隨時在你控制台的「整合服務」中斷連接，你亦可以在 Wix 帳戶刪除 API 金鑰。已發佈的文章會保留在你的網站上。
 

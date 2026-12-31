@@ -1,13 +1,13 @@
 ---
 title: "Panduan SEO dan GEO SHOPLINE: tambahkan artikel dan perbaikan SEO"
-description: "Tingkatkan SEO dan visibilitas AI toko SHOPLINE dengan SEOExpress.ai: periksa toko Anda, tempelkan setiap artikel yang sudah jadi ke blog Anda, dan terapkan perbaikannya."
+description: "Tingkatkan SEO dan visibilitas AI toko SHOPLINE dengan PostingExpress.ai: periksa toko Anda, tempelkan setiap artikel yang sudah jadi ke blog Anda, dan terapkan perbaikannya."
 level: intermediate
 topic: ecommerce
 published: "2026-12-24"
 updated: "2026-12-24"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai memeriksa toko SHOPLINE cukup dari alamatnya saja. Tidak ada yang perlu dipasang."
+  - "PostingExpress.ai memeriksa toko SHOPLINE cukup dari alamatnya saja. Tidak ada yang perlu dipasang."
   - "Penerbitan langsung ke blog SHOPLINE Anda sedang kami siapkan. Sementara itu, Anda sendiri yang menempelkan setiap artikel yang sudah jadi ke blog Anda."
   - "Editor blog SHOPLINE punya tombol “Source”. Tempelkan artikelnya di sana sebagai HTML, dan judul bagian, daftar, serta tabelnya tetap seperti aslinya."
   - "Isi judul SEO, deskripsi, dan gambar pratinjau setiap postingan, lalu tambahkan blog ke menu toko Anda."
@@ -24,10 +24,10 @@ related: ["any-website-guide", "shopify-guide", "asian-language-seo", "schema-ma
 cta:
   text: "Periksa toko SHOPLINE Anda secara gratis dan lihat apa yang perlu diperbaiki lebih dulu."
   button: "Periksa situs saya gratis"
-translatedFrom: "7c96e2b994ecc5b9"
+translatedFrom: "96caecbb8cb4382e"
 ---
 
-SHOPLINE menjalankan banyak toko online di Hong Kong, Taiwan, dan Asia Tenggara, dan setiap toko SHOPLINE sudah dilengkapi blog bawaan. Panduan ini menunjukkan cara memakai SEOExpress.ai dengan toko SHOPLINE saat ini: pemeriksaan, artikel yang untuk sementara Anda tempelkan sendiri ke blog Anda, dan perbaikan.
+SHOPLINE menjalankan banyak toko online di Hong Kong, Taiwan, dan Asia Tenggara, dan setiap toko SHOPLINE sudah dilengkapi blog bawaan. Panduan ini menunjukkan cara memakai PostingExpress.ai dengan toko SHOPLINE saat ini: pemeriksaan, artikel yang untuk sementara Anda tempelkan sendiri ke blog Anda, dan perbaikan.
 
 ## Yang sudah bisa dipakai di SHOPLINE saat ini
 
@@ -85,7 +85,7 @@ items:
 SHOPLINE menerima hingga 80 karakter untuk judul postingan, 55 untuk judul SEO-nya, dan 230 untuk deskripsinya. Persingkat teks Anda jika tidak muat.
 ::
 
-Kembali ke SEOExpress.ai, nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu. Artikel itu lalu ditandai sebagai diterbitkan di daftar Anda.
+Kembali ke PostingExpress.ai, nyalakan “Sudah saya tempel di situs web saya” di halaman artikel itu. Artikel itu lalu ditandai sebagai diterbitkan di daftar Anda.
 
 ## Langkah 4: Masukkan blog ke menu toko Anda
 
@@ -107,7 +107,7 @@ items:
 
 ## Langkah 5: Terapkan perbaikan SEO
 
-SEOExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda, beserta baris robots.txt, llms.txt, dan data terstruktur. Buka daftar tugas Anda dan salin setiap perbaikan. Di SHOPLINE, setiap perbaikan disertai langkah yang berlaku di situs web apa pun: buka halaman, produk, atau kategori di admin SHOPLINE Anda, cari pengaturan SEO-nya, lalu tempelkan perbaikannya di sana.
+PostingExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda, beserta baris robots.txt, llms.txt, dan data terstruktur. Buka daftar tugas Anda dan salin setiap perbaikan. Di SHOPLINE, setiap perbaikan disertai langkah yang berlaku di situs web apa pun: buka halaman, produk, atau kategori di admin SHOPLINE Anda, cari pengaturan SEO-nya, lalu tempelkan perbaikannya di sana.
 
 ::callout{type="tip"}
 Jika toko Anda tidak menyediakan cara untuk menambahkan file ke folder utamanya, taruh teks llms.txt di sebuah halaman, lalu tautkan halaman itu dari footer Anda.
@@ -124,7 +124,7 @@ items:
   - "Tampilkan harga serta aturan pengiriman dan pengembalian dalam teks biasa, bukan hanya di dalam gambar."
   - "Tambahkan FAQ ke halaman-halaman utama Anda."
   - "Jaga agar nama, alamat, dan nomor telepon toko Anda sama di mana pun."
-  - "Tempelkan data terstruktur yang ditulis SEOExpress.ai untuk toko Anda."
+  - "Tempelkan data terstruktur yang ditulis PostingExpress.ai untuk toko Anda."
   - "Terbitkan artikel yang masing-masing menjawab satu pertanyaan nyata dari pelanggan."
   - "Pastikan perayap AI tidak diblokir dengan pemeriksa bot AI gratis."
 ---

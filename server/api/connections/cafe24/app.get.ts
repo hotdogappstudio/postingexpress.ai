@@ -3,7 +3,7 @@ import { cafe24App } from '../../../services/connections.service'
 
 // Our app's address at Cafe24 (App URL). Cafe24 opens it when a shop's owner installs our app from Cafe24, or clicks
 // it in their Cafe24 admin. This address is on file at Cafe24 Developers, so it must never change:
-//   https://www.seoexpress.ai/api/connections/cafe24/app
+//   https://www.postingexpress.ai/api/connections/cafe24/app
 //
 // Nothing is connected here: the person is taken to the Integrations page with their shop's ID filled in, where they
 // pick the website and press Connect. (They may first be asked to log in: the page they wanted is kept.)

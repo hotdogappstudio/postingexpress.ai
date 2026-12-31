@@ -71,11 +71,11 @@ async function sendConfirmEmail(event: H3Event, to: string, token: string) {
   const href = escapeHtml(link)
   await sendEmail(event, {
     to,
-    subject: st(event, 'Confirm your SEOExpress.ai learning updates'),
-    text: `${st(event, 'You asked to get SEO and GEO tips from SEOExpress.ai.')}\n\n${st(event, 'Confirm your email here:')}\n${link}\n\n${st(event, "If this wasn't you, ignore this email and you won't hear from us.")}`,
+    subject: st(event, 'Confirm your PostingExpress.ai learning updates'),
+    text: `${st(event, 'You asked to get SEO and GEO tips from PostingExpress.ai.')}\n\n${st(event, 'Confirm your email here:')}\n${link}\n\n${st(event, "If this wasn't you, ignore this email and you won't hear from us.")}`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(st(event, 'One click to confirm'))}</h1>
-  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(st(event, 'You asked to get SEO and GEO tips from SEOExpress.ai. Confirm your email to start receiving them.'))}</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(st(event, 'You asked to get SEO and GEO tips from PostingExpress.ai. Confirm your email to start receiving them.'))}</p>
   <p style="margin:0 0 24px"><a href="${href}" style="display:inline-block;background:#6c47ff;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:999px">${escapeHtml(st(event, 'Confirm my email'))}</a></p>
   <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">${escapeSentence(st(event, "If this wasn't you, ignore this email and you won't hear from us."))}</p>
 </div>`

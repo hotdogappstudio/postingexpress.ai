@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "Hãy bắt đầu bằng việc xem miễn phí các trợ lý AI đang nói gì về doanh nghiệp của bạn hôm nay."
   button: "Kiểm tra độ hiển thị trên AI của tôi"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 Khi một trợ lý AI trả lời câu hỏi về thị trường của bạn, những nguồn nó trích dẫn là một món quà hiếm có: bạn được thấy trực tiếp nó đã tin vào những trang nào. **Rà soát trích dẫn** là việc thu thập các nguồn đó cho những câu hỏi quan trọng của bạn, để bạn thấy các trợ lý đang tìm ở đâu và bạn đang vắng mặt ở đâu.
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "Diễn đàn và nguồn khác"
     value: 8.5
-source: "Ví dụ minh họa do SEOExpress.ai tạo ra để trình bày phương pháp. Không phải dữ liệu đo lường."
+source: "Ví dụ minh họa do PostingExpress.ai tạo ra để trình bày phương pháp. Không phải dữ liệu đo lường."
 ---
 ::
 

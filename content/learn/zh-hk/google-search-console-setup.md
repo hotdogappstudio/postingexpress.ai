@@ -11,7 +11,7 @@ takeaways:
   - "Google Search Console 是 Google 的免費工具，讓你知道人們搜尋甚麼而來到你的網站。設定大約需要 15 分鐘。"
   - "一共 4 個步驟：加入你的網站、證明網站是你的、提交 Sitemap，以及要求 Google 為最重要的網頁建立索引。"
   - "Shopify 和 Wix 的 Sitemap 位於 /sitemap.xml。WordPress 的位於 /wp-sitemap.xml；如果是由 SEO 外掛程式產生，則位於 /sitemap_index.xml。"
-  - "先完成這些步驟，再把 Search Console 連接到 SEOExpress.ai，並用同一個 Google 帳戶登入，我們才能讀取你在 Google 的真實數字。"
+  - "先完成這些步驟，再把 Search Console 連接到 PostingExpress.ai，並用同一個 Google 帳戶登入，我們才能讀取你在 Google 的真實數字。"
 faq:
   - q: "Google Search Console 是免費的嗎？"
     a: "是的。任何網站都可以免費使用，你只需要一個 Google 帳戶。"
@@ -20,10 +20,10 @@ faq:
   - q: "要等多久才看到數字？"
     a: "Google 表示，加入網站幾天之後就會開始出現數據。訪客不多的新網站，起初可能只有很少數字。"
   - q: "應該選 Domain（網域）資源，還是 URL prefix（網址前置字元）資源？"
-    a: "兩種都可以配合 SEOExpress.ai 使用。在 Shopify、Wix 和 WordPress 上，URL prefix 資源比較容易驗證。Domain 資源涵蓋你網址的所有版本，但你要到購買網域的公司那邊加入一項記錄。"
+    a: "兩種都可以配合 PostingExpress.ai 使用。在 Shopify、Wix 和 WordPress 上，URL prefix 資源比較容易驗證。Domain 資源涵蓋你網址的所有版本，但你要到購買網域的公司那邊加入一項記錄。"
   - q: "我的 Sitemap 在哪裏？"
     a: "Shopify 和 Wix：在你的網址後面加上 /sitemap.xml。WordPress：試試 /wp-sitemap.xml；如果你用 Yoast SEO 或 Rank Math，就試 /sitemap_index.xml。"
-  - q: "SEOExpress.ai 會怎樣使用我的 Search Console？"
+  - q: "PostingExpress.ai 會怎樣使用我的 Search Console？"
     a: "只會讀取你的數字：點擊次數、你的網站出現了多少次，以及背後的搜尋字詞和網頁。它絕不會更改你 Search Console 裏的任何東西。"
 related: ["google-analytics-4-setup", "shopify-guide", "wix-guide", "wordpress-guide"]
 cta:
@@ -32,7 +32,7 @@ cta:
 translatedFrom: "ecdf934b968704fc"
 ---
 
-**Google Search Console** 是 Google 為網站擁有人而設的免費工具。它會告訴你人們搜尋甚麼而來到你的網站、你的網頁在 Google 出現了多少次，以及 Google 讀取哪些網頁時遇到困難。本教學會帶你用 4 個步驟由零開始完成設定，然後說明如何把它連接到 SEOExpress.ai。
+**Google Search Console** 是 Google 為網站擁有人而設的免費工具。它會告訴你人們搜尋甚麼而來到你的網站、你的網頁在 Google 出現了多少次，以及 Google 讀取哪些網頁時遇到困難。本教學會帶你用 4 個步驟由零開始完成設定，然後說明如何把它連接到 PostingExpress.ai。
 
 如果控制台問你「您是否已為網站設定 Google Search Console？」，跟着這一頁做就可以了。做到最後一步時，再回到控制台按「連接」。
 
@@ -76,7 +76,7 @@ items:
 | **驗證方法** | 有幾種，包括在網站加入一行程式碼 | 只能在購買網域的公司加入一項記錄 |
 | **最適合** | 想用最快方法的 Shopify、Wix 和 WordPress 用戶 | 可以更改網域設定的人 |
 
-兩種類型都可以配合 SEOExpress.ai 使用。如果不確定，就選 URL prefix，然後開啟你的首頁，把瀏覽器顯示的網址一字不差地輸入。
+兩種類型都可以配合 PostingExpress.ai 使用。如果不確定，就選 URL prefix，然後開啟你的首頁，把瀏覽器顯示的網址一字不差地輸入。
 
 ## 第 2 步：證明網站是你的
 
@@ -174,17 +174,17 @@ items:
 
 每次發佈重要的新網頁，或者大幅修改某個網頁之後，都再做一次。
 
-## 第 5 步：把 Search Console 連接到 SEOExpress.ai
+## 第 5 步：把 Search Console 連接到 PostingExpress.ai
 
 現在，控制台終於有數據可以讀取了。
 
-1. 在 SEOExpress.ai 控制台的設定步驟中按 **連接 Search Console**，或者在「整合服務」頁面按 **連接**。
+1. 在 PostingExpress.ai 控制台的設定步驟中按 **連接 Search Console**，或者在「整合服務」頁面按 **連接**。
 2. 選擇你在第 1 步使用的同一個 Google 帳戶。
 3. 在 Google 的授權畫面上，保持剔選 Search Console 的方格，然後按 **Continue**（繼續）。
 
 我們只會讀取你的數字，絕不會更改你 Search Console 裏的任何東西。如果想了解我們收集了你的哪些資料，請[按這裡](/privacy)。
 
-**資源在另一個 Google 帳戶裏**？用擁有該資源的帳戶開啟 Search Console，前往 **Settings**（設定），再選 **Users and permissions**（用戶和權限），按 **Add user**（新增用戶），然後輸入你用來連接 SEOExpress.ai 的 Google 帳戶電郵地址。選「Restricted」（受限制）權限就足夠，因為我們只會讀取。
+**資源在另一個 Google 帳戶裏**？用擁有該資源的帳戶開啟 Search Console，前往 **Settings**（設定），再選 **Users and permissions**（用戶和權限），按 **Add user**（新增用戶），然後輸入你用來連接 PostingExpress.ai 的 Google 帳戶電郵地址。選「Restricted」（受限制）權限就足夠，因為我們只會讀取。
 
 ## 之後會看到甚麼
 
@@ -193,7 +193,7 @@ items:
 | 當天 | 資源已經建立並通過驗證。報告仍然是空白的。 |
 | 幾天之後 | Search Console 的 Performance（成效）報告開始出現第一批點擊次數和曝光次數。 |
 | 之後每一天 | Search Console 的數字通常會遲大約 2 天，所以今天的到訪要到後天才會顯示。 |
-| 在 SEOExpress.ai | 你的「首頁」和「流量及對手」頁面會顯示過去 28 日的數字：點擊次數、曝光次數、熱門搜尋和熱門網頁。 |
+| 在 PostingExpress.ai | 你的「首頁」和「流量及對手」頁面會顯示過去 28 日的數字：點擊次數、曝光次數、熱門搜尋和熱門網頁。 |
 
 ## 如果出了問題
 
@@ -202,7 +202,7 @@ items:
 | 驗證失敗 | 標籤還未出現在已發佈的首頁上，或者網站要輸入密碼才看得到 | 發佈網站，等 15 分鐘，再按一次「Verify」 |
 | Sitemap 顯示「Couldn't fetch」（無法擷取） | 網址有錯，或者網站封鎖了 Google | 在瀏覽器開啟 Sitemap 網址。如果開得到，就等幾天：Google 會自動再試 |
 | 「Sitemaps」頁面不讓你提交 | 你只是資源的用戶，不是擁有人 | 請擁有人代為提交，或者請對方把你設為擁有人 |
-| SEOExpress.ai 說你的網站不在 Search Console 裏 | 你連接的 Google 帳戶，不是擁有該資源的那一個 | 用正確的帳戶重新連接，或者在「Users and permissions」加入你的帳戶 |
+| PostingExpress.ai 說你的網站不在 Search Console 裏 | 你連接的 Google 帳戶，不是擁有該資源的那一個 | 用正確的帳戶重新連接，或者在「Users and permissions」加入你的帳戶 |
 | 全部設定好了，但數字是零 | 網站還很新，或者 Google 還未在任何搜尋中顯示它 | 多等幾個星期，並繼續發佈有用的網頁 |
 
 ## 你的設定清單
@@ -215,7 +215,7 @@ items:
   - "驗證用的標籤或記錄仍然留在原處。"
   - "我的 Sitemap 已經提交，狀態是「Success」。"
   - "我已要求 Google 為首頁和最重要的網頁建立索引。"
-  - "Search Console 已用同一個 Google 帳戶連接到 SEOExpress.ai。"
+  - "Search Console 已用同一個 Google 帳戶連接到 PostingExpress.ai。"
 ---
 ::
 

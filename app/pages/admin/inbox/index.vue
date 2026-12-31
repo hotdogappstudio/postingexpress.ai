@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Inbox — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Inbox — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 const route = useRoute()
 const { can } = useStaff()
@@ -410,7 +410,7 @@ const LAST_WORD: Record<AdminTicket['lastWord'], string> = { none: 'Not answered
 
 const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })
 const roleLabel = (r: AdminTicketReply) => (r.role ? ` (${STAFF_ROLES[r.role].label})` : '')
-const teamName = (t: AdminTicket) => STAFF_INBOXES.find(i => i.id === t.inbox)?.team ?? 'SEOExpress.ai'
+const teamName = (t: AdminTicket) => STAFF_INBOXES.find(i => i.id === t.inbox)?.team ?? 'PostingExpress.ai'
 // Esc closes the conversation, unless the Forward box is open on top of it: then Esc closes only that box.
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !forwarding.value) close() }
 onMounted(() => window.addEventListener('keydown', onKey))

@@ -634,7 +634,7 @@ export interface AdminStaffMember {
 
 export interface AdminTicket {
   id: string
-  /** What the customer was told, for example SX-1001. */
+  /** What the customer was told, for example PX-1001. */
   ticketNo: string
   /** Set when the person was logged in as a customer. */
   userId: string | null
@@ -645,7 +645,7 @@ export interface AdminTicket {
   topic: string
   /** The page they wrote from. */
   page: string | null
-  /** The mailbox the question was sent to, for example billing@seoexpress.ai. */
+  /** The mailbox the question was sent to, for example billing@postingexpress.ai. */
   inbox: StaffInboxId
   inboxEmail: string
   /** 'web': the help bubble or the Contact page. 'email': written to one of our addresses. */

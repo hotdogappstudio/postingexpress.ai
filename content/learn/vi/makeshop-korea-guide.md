@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai kiểm tra cửa hàng MakeShop từ địa chỉ của nó và chỉ cho bạn mỗi bản sửa lỗi cần đặt vào đâu trong trang quản trị MakeShop."
+  - "PostingExpress.ai kiểm tra cửa hàng MakeShop từ địa chỉ của nó và chỉ cho bạn mỗi bản sửa lỗi cần đặt vào đâu trong trang quản trị MakeShop."
   - "Cửa hàng MakeShop không có blog, nên bài viết được đăng trong một bảng tin của cửa hàng. Bạn tự dán từng bài viết hoàn chỉnh vào."
   - "Tiêu đề và mô tả trang chủ, robots.txt và sơ đồ trang web đều nằm trên một màn hình: Tối ưu hóa công cụ tìm kiếm."
   - "Hãy đánh dấu Bảng tin khi bạn bật sơ đồ trang web, nếu không các bài viết của bạn sẽ không có trong đó."
 faq:
   - q: "Hướng dẫn này dành cho MakeShop ở Hàn Quốc hay ở Nhật Bản?"
     a: "Hàn Quốc: các cửa hàng được tạo bằng makeshop.co.kr. MakeShop ở Nhật Bản (makeshop.jp) là hệ thống của một công ty khác và có hướng dẫn riêng."
-  - q: "SEOExpress.ai có thể đăng bài lên cửa hàng MakeShop thay tôi không?"
+  - q: "PostingExpress.ai có thể đăng bài lên cửa hàng MakeShop thay tôi không?"
     a: "Hiện tại thì chưa. Bạn sao chép từng bài viết hoàn chỉnh rồi dán vào một bảng tin của cửa hàng. Việc kiểm tra và các bản sửa lỗi hoạt động đầy đủ."
   - q: "Tôi nên dùng bảng tin nào cho các bài viết?"
     a: "Một bảng tin mà mọi người đọc được mà không cần đăng nhập và chỉ bạn mới đăng bài được, chẳng hạn bảng tin dành cho tin tức hoặc tạp chí."
@@ -24,10 +24,10 @@ related: ["makeshop-japan-guide", "cafe24-guide", "any-website-guide", "asian-la
 cta:
   text: "Kiểm tra miễn phí cửa hàng MakeShop của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "79c06daab4d1614e"
+translatedFrom: "1731de958ad75179"
 ---
 
-MakeShop là một trong những nền tảng dựng cửa hàng lâu năm của Hàn Quốc. Hướng dẫn này dành cho các cửa hàng được tạo bằng makeshop.co.kr. Hướng dẫn chỉ cách dùng SEOExpress.ai với cửa hàng của bạn: việc kiểm tra, các bài viết (bạn dán vào một bảng tin) và các bản sửa lỗi, mỗi bản kèm vị trí của nó trong trang quản trị MakeShop. Nếu cửa hàng của bạn ở Nhật Bản, hãy đọc [hướng dẫn cho MakeShop Japan](/learn/makeshop-japan-guide).
+MakeShop là một trong những nền tảng dựng cửa hàng lâu năm của Hàn Quốc. Hướng dẫn này dành cho các cửa hàng được tạo bằng makeshop.co.kr. Hướng dẫn chỉ cách dùng PostingExpress.ai với cửa hàng của bạn: việc kiểm tra, các bài viết (bạn dán vào một bảng tin) và các bản sửa lỗi, mỗi bản kèm vị trí của nó trong trang quản trị MakeShop. Nếu cửa hàng của bạn ở Nhật Bản, hãy đọc [hướng dẫn cho MakeShop Japan](/learn/makeshop-japan-guide).
 
 ## Những gì dùng được trên MakeShop Korea hôm nay
 
@@ -78,11 +78,11 @@ items:
 Một bảng tin mà không ai nhấp vào được thì khách truy cập lẫn công cụ tìm kiếm đều không tìm thấy. Hãy kiểm tra xem menu của cửa hàng đã có liên kết đến bảng tin chưa.
 ::
 
-Quay lại SEOExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn.
+Quay lại PostingExpress.ai, bật “Tôi đã dán bài lên trang web của mình” trên trang của bài viết. Bài viết khi đó được đánh dấu là đã đăng trong danh sách của bạn.
 
 ## Bước 4: Áp dụng các bản sửa lỗi SEO
 
-SEOExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào trang quản trị MakeShop của bạn. Mỗi bản sửa lỗi đều kèm các bước chỉ rõ cần dán vào đâu.
+PostingExpress.ai kiểm tra các trang của bạn và viết sẵn cho bạn tiêu đề, mô tả và văn bản thay thế cho hình ảnh tốt hơn, cùng với các dòng robots.txt, llms.txt và dữ liệu có cấu trúc. Hãy mở danh sách việc cần làm, sao chép từng bản sửa lỗi rồi dán vào trang quản trị MakeShop của bạn. Mỗi bản sửa lỗi đều kèm các bước chỉ rõ cần dán vào đâu.
 
 Phần lớn được dán vào cùng một màn hình: Cài đặt (설정), rồi Cài đặt cơ bản (기본 설정), rồi Tối ưu hóa công cụ tìm kiếm (검색엔진 최적화).
 
@@ -109,9 +109,9 @@ Trợ lý AI trả lời những câu hỏi như “mua dụng cụ làm bánh �
 ---
 title: "Danh sách kiểm tra: MakeShop sẵn sàng cho AI"
 items:
-  - "MakeShop tự tạo một tệp llms.txt chung cho cửa hàng của bạn. Nếu trang quản trị có hiển thị cài đặt llms.txt, hãy thay bằng nội dung mà SEOExpress.ai viết từ chính các trang của bạn."
+  - "MakeShop tự tạo một tệp llms.txt chung cho cửa hàng của bạn. Nếu trang quản trị có hiển thị cài đặt llms.txt, hãy thay bằng nội dung mà PostingExpress.ai viết từ chính các trang của bạn."
   - "Dùng công cụ kiểm tra trình thu thập dữ liệu AI miễn phí để chắc rằng các trình thu thập dữ liệu AI không bị chặn."
-  - "Dán dữ liệu có cấu trúc mà SEOExpress.ai viết cho cửa hàng của bạn. MakeShop tự thêm dữ liệu sản phẩm."
+  - "Dán dữ liệu có cấu trúc mà PostingExpress.ai viết cho cửa hàng của bạn. MakeShop tự thêm dữ liệu sản phẩm."
   - "Hiển thị giá, quy định giao hàng và đổi trả bằng văn bản thường, không chỉ trong hình ảnh."
   - "Đăng những bài viết mà mỗi bài trả lời một câu hỏi có thật của khách hàng."
 ---
@@ -119,7 +119,7 @@ items:
 
 ## Câu hỏi thường gặp
 
-**SEOExpress.ai có thể đăng bài lên cửa hàng MakeShop thay tôi không?** Hiện tại thì chưa. Bạn sao chép từng bài viết hoàn chỉnh rồi dán vào một bảng tin của cửa hàng. Việc kiểm tra và các bản sửa lỗi hoạt động đầy đủ.
+**PostingExpress.ai có thể đăng bài lên cửa hàng MakeShop thay tôi không?** Hiện tại thì chưa. Bạn sao chép từng bài viết hoàn chỉnh rồi dán vào một bảng tin của cửa hàng. Việc kiểm tra và các bản sửa lỗi hoạt động đầy đủ.
 
 **Tôi nên dùng bảng tin nào cho các bài viết?** Một bảng tin mà mọi người đọc được mà không cần đăng nhập và chỉ bạn mới đăng bài được, chẳng hạn bảng tin dành cho tin tức hoặc tạp chí.
 

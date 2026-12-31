@@ -2,7 +2,7 @@
 // subscriber: active, monthly, simulated card, exactly like TEST_PAID_EMAIL in seed-test-accounts.mjs.
 // The password is read from the environment so it never lands in the repo:
 //   $env:TEST_PASSWORD="..."; node --env-file=.env scripts/seed-explore-accounts.mjs
-// Optional: EXPLORE_COUNT (default 50), EXPLORE_PREFIX (default explore), EXPLORE_DOMAIN (default seoexpress.ai)
+// Optional: EXPLORE_COUNT (default 50), EXPLORE_PREFIX (default explore), EXPLORE_DOMAIN (default postingexpress.ai)
 // Add --remove to delete the accounts this script made instead.
 import { createClient } from '@supabase/supabase-js'
 
@@ -10,7 +10,7 @@ const { NUXT_SUPABASE_URL: url, NUXT_SUPABASE_SERVICE_KEY: serviceKey } = proces
 const password = process.env.TEST_PASSWORD
 const count = Number(process.env.EXPLORE_COUNT || 50)
 const prefix = (process.env.EXPLORE_PREFIX || 'explore').trim().toLowerCase()
-const domain = (process.env.EXPLORE_DOMAIN || 'seoexpress.ai').trim().toLowerCase()
+const domain = (process.env.EXPLORE_DOMAIN || 'postingexpress.ai').trim().toLowerCase()
 const remove = process.argv.includes('--remove')
 const plan = 'starter'
 // Marks the accounts this script made, so it never resets or deletes an account that someone else made.

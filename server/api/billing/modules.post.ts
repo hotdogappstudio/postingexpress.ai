@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
   // A smaller size is set by staff, after the customer has taken websites and people off the module (see the admin
   // area). During the free trial nothing was paid yet, so any size can be picked.
   if (before.billingModel === 'modules' && before.status !== 'trialing' && pickShrinks({ scan: before.modules.scan, content: before.modules.content, social: before.modules.social !== null }, modules)) {
-    throw createError({ statusCode: 409, message: 'To move to a smaller size, please write to support@seoexpress.ai. We will set it to start at your next renewal.' })
+    throw createError({ statusCode: 409, message: 'To move to a smaller size, please write to support@postingexpress.ai. We will set it to start at your next renewal.' })
   }
   // The account can have as many websites and people as its largest module allows.
   if (modules.scan || modules.content) await assertFitsPlan(event, ws.accountId, largestSize([modules.scan, modules.content]))

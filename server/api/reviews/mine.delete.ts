@@ -7,7 +7,7 @@ export default defineEventHandler(async (event): Promise<{ ok: true }> => {
   const row = await reviewOf(event, ws.user.id)
   if (row) {
     await removeReview(event, row)
-    await logActivity(event, ws, 'review.delete', 'Deleted their review of SEOExpress.ai')
+    await logActivity(event, ws, 'review.delete', 'Deleted their review of PostingExpress.ai')
   }
   return { ok: true }
 })

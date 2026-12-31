@@ -11,7 +11,7 @@ takeaways:
   - "Ang Google Analytics 4 (GA4) ay libreng tool ng Google na nagbibilang ng bawat pagbisita sa website mo at nagpapakita kung saan galing ang bawat isa."
   - "May apat na hakbang: gumawa ng property, idagdag ang website mo bilang web data stream, i-install ang Google tag, at i-check ang Realtime report."
   - "Nagbibilang lang ang Analytics ng mga pagbisita mula sa araw na na-install ang tag. Wala itong maipapakita mula sa mga naunang araw, kaya i-set up ito nang maaga."
-  - "I-type nang eksakto ang address ng website mo kapag ginawa mo ang data stream: sa address na iyon hinahanap ng SEOExpress.ai ang property mo."
+  - "I-type nang eksakto ang address ng website mo kapag ginawa mo ang data stream: sa address na iyon hinahanap ng PostingExpress.ai ang property mo."
 faq:
   - q: "Libre ba ang Google Analytics 4?"
     a: "Oo. Libre ang standard na bersyon, at iyon lang ang kailangan ng isang maliit na negosyo."
@@ -23,22 +23,22 @@ faq:
     a: "Ayon sa Google, puwedeng abutin ng hanggang 30 minuto bago magsimula ang pagkolekta ng data. Sa Realtime report, lumalabas ang mga pagbisita sa loob ng ilang minuto, at puwedeng abutin ng 24 hanggang 48 oras ang mga buong report."
   - q: "Makikita ko ba ang mga pagbisita bago ko na-install ang tag?"
     a: "Hindi. Nagsisimulang magbilang ang Analytics sa araw na na-install ang tag."
-  - q: "Ano ang ginagawa ng SEOExpress.ai sa Analytics ko?"
+  - q: "Ano ang ginagawa ng PostingExpress.ai sa Analytics ko?"
     a: "Binabasa lang nito ang mga numero mo: mga pagbisita, kung saan galing ang mga ito, at kung ilan ang galing sa mga AI assistant gaya ng ChatGPT at Perplexity. Wala itong binabago kahit kailan sa Analytics mo."
 related: ["google-search-console-setup", "measure-ai-visibility", "what-is-seo", "seo-vs-geo"]
 cta:
   text: "Gusto mong malaman kung ano ang itsura ng website mo sa Google at sa mga AI assistant ngayon? I-paste ang link mo at kumuha ng libreng check."
   button: "I-check ang site ko nang libre"
-translatedFrom: "cd7663492bbd5e02"
+translatedFrom: "d16e692037b40dd3"
 ---
 
-Ang **Google Analytics 4**, o GA4, ay libreng tool ng Google na nagbibilang ng mga pagbisita sa website mo at nagpapakita kung saan galing ang bawat isa: Google, social media, email, o AI assistant gaya ng ChatGPT. Sasamahan ka ng gabay na ito mula sa wala hanggang sa gumaganang setup sa apat na hakbang, at pagkatapos ay ipapakita nito kung paano ito i-connect sa SEOExpress.ai.
+Ang **Google Analytics 4**, o GA4, ay libreng tool ng Google na nagbibilang ng mga pagbisita sa website mo at nagpapakita kung saan galing ang bawat isa: Google, social media, email, o AI assistant gaya ng ChatGPT. Sasamahan ka ng gabay na ito mula sa wala hanggang sa gumaganang setup sa apat na hakbang, at pagkatapos ay ipapakita nito kung paano ito i-connect sa PostingExpress.ai.
 
 Kung tinanong ka ng dashboard mo ng “na-set up mo na ba ang Google Analytics 4?”, ito ang page na dapat mong sundan. Bumalik at pindutin ang I-connect kapag nasa huling hakbang ka na.
 
 ## Search Console o Analytics: alin ang kailangan ko?
 
-Pareho. Magkaibang tanong ang sinasagot nila, at isang Google sign-in lang ang kailangan para ma-connect ang dalawa sa SEOExpress.ai.
+Pareho. Magkaibang tanong ang sinasagot nila, at isang Google sign-in lang ang kailangan para ma-connect ang dalawa sa PostingExpress.ai.
 
 | | Google Search Console | Google Analytics 4 |
 |---|---|---|
@@ -97,7 +97,7 @@ items:
 ::
 
 ::callout{type="warning"}
-I-check kung may typo ang address sa data stream. Hinahanap ng SEOExpress.ai sa mga Analytics property mo ang may web stream na may address ng website mo. Kapag iba ang address, hindi namin ito mahahanap.
+I-check kung may typo ang address sa data stream. Hinahanap ng PostingExpress.ai sa mga Analytics property mo ang may web stream na may address ng website mo. Kapag iba ang address, hindi namin ito mahahanap.
 ::
 
 Para mahanap ulit ang Measurement ID sa susunod, buksan ang **Admin**, tapos ang **Data streams**, at pindutin ang stream mo.
@@ -161,15 +161,15 @@ Ayon sa Google, puwedeng abutin ng hanggang 30 minuto bago magsimula ang pagkole
 Kung may cookie banner ang website mo, karaniwang hindi nabibilang ang bisitang hindi tumanggap nito. Kaya mas kaunti ang pagbisitang ipapakita ng Analytics kaysa sa totoong bilang. Normal lang iyon.
 ::
 
-## Hakbang 5: I-connect ang Analytics sa SEOExpress.ai
+## Hakbang 5: I-connect ang Analytics sa PostingExpress.ai
 
-1. Sa SEOExpress.ai dashboard mo, pindutin ang **I-connect ang Analytics** sa mga hakbang sa pag-set up, o ang **I-connect** sa page na Mga integration.
+1. Sa PostingExpress.ai dashboard mo, pindutin ang **I-connect ang Analytics** sa mga hakbang sa pag-set up, o ang **I-connect** sa page na Mga integration.
 2. Piliin ang parehong Google account na ginamit mo sa hakbang 1.
 3. Sa permission screen ng Google, panatilihing naka-check ang box na Analytics at pindutin ang **Continue**.
 
 Pareho ito sa Google sign-in para sa Search Console, kaya kung pananatilihin mong naka-check ang dalawang box, isang sign-in lang ang kailangan para ma-connect ang dalawa. Binabasa lang namin ang mga numero mo. Wala kaming binabago kahit kailan sa Analytics mo.
 
-**Nasa ibang Google account ba ang property?** Buksan ang Analytics gamit ang account na may-ari nito, pumunta sa **Admin**, tapos sa **Property access management**, idagdag ang email address ng Google account na ikino-connect mo sa SEOExpress.ai, at bigyan ito ng role na **Viewer**. Sapat na ang Viewer, dahil nagbabasa lang kami.
+**Nasa ibang Google account ba ang property?** Buksan ang Analytics gamit ang account na may-ari nito, pumunta sa **Admin**, tapos sa **Property access management**, idagdag ang email address ng Google account na ikino-connect mo sa PostingExpress.ai, at bigyan ito ng role na **Viewer**. Sapat na ang Viewer, dahil nagbabasa lang kami.
 
 ## Ano ang aasahan pagkatapos
 
@@ -177,7 +177,7 @@ Pareho ito sa Google sign-in para sa Search Console, kaya kung pananatilihin mon
 |---|---|
 | Sa loob ng 30 minuto | Ang sarili mong pagbisita sa Realtime report. |
 | Pagkalipas ng 24 hanggang 48 oras | Ang unang buong araw sa mga standard na report ng Analytics. |
-| Sa SEOExpress.ai | Ipinapakita ng page na Traffic at mga kakumpitensya ang huling 28 araw: bawat pagbisita, kung saan ito galing, at kung ilan ang galing sa mga AI assistant. |
+| Sa PostingExpress.ai | Ipinapakita ng page na Traffic at mga kakumpitensya ang huling 28 araw: bawat pagbisita, kung saan ito galing, at kung ilan ang galing sa mga AI assistant. |
 | Hindi kailanman | Mga pagbisita bago na-install ang tag. |
 
 ## Kapag may nagkaproblema
@@ -186,7 +186,7 @@ Pareho ito sa Google sign-in para sa Search Console, kaya kung pananatilihin mon
 |---|---|---|
 | Walang ipinapakitang bisita ang Realtime | Wala sa live na website ang tag, o tinanggihan mo ang cookie banner | I-check ulit ang hakbang 3, tanggapin ang cookies sa sarili mong pagbisita, maghintay ng 30 minuto |
 | Dalawang beses nabibilang ang bawat pagbisita | Naidagdag ang tag sa dalawang lugar | Itira ang isa, alisin ang isa pa |
-| Walang mahanap na property ang SEOExpress.ai para sa website mo | Iba ang address sa data stream, o nasa ibang Google account ang property | Ayusin ang address sa Admin, tapos Data streams, o idagdag ang account mo bilang Viewer |
+| Walang mahanap na property ang PostingExpress.ai para sa website mo | Iba ang address sa data stream, o nasa ibang Google account ang property | Ayusin ang address sa Admin, tapos Data streams, o idagdag ang account mo bilang Viewer |
 | Di-hamak na mas mababa ang mga numero kaysa sa inaasahan mo | Hindi nabibilang ang mga bisitang tumatanggi sa cookies | Wala: ikumpara ang buwan sa buwan, hindi sa ibang tool |
 
 ## Ang checklist mo sa pag-set up
@@ -199,10 +199,10 @@ items:
   - "Eksaktong address ng website ko ang nasa web data stream."
   - "Isang beses lang naka-install ang Google tag, sa bawat page."
   - "Nakita ko ang sarili kong pagbisita sa Realtime report."
-  - "Naka-connect na ang Analytics sa SEOExpress.ai gamit ang parehong Google account."
+  - "Naka-connect na ang Analytics sa PostingExpress.ai gamit ang parehong Google account."
 ---
 ::
 
 ## Mga susunod na hakbang
 
-Kapag naka-connect na ang dalawang tool, ipinapakita ng dashboard mo kung ano ang sine-search ng mga tao at kung ano ang ginagawa nila pagdating nila. Para masubaybayan kung gaano kadalas binabanggit ng mga AI assistant ang negosyo mo, na hindi nakikita ng Analytics, basahin ang [paano sukatin ang AI visibility mo](/learn/measure-ai-visibility). Hindi ka pa gumagamit ng SEOExpress.ai? Tingnan kung ano ang itsura ng dashboard at ng report sa [sample na SEO at GEO report](/results).
+Kapag naka-connect na ang dalawang tool, ipinapakita ng dashboard mo kung ano ang sine-search ng mga tao at kung ano ang ginagawa nila pagdating nila. Para masubaybayan kung gaano kadalas binabanggit ng mga AI assistant ang negosyo mo, na hindi nakikita ng Analytics, basahin ang [paano sukatin ang AI visibility mo](/learn/measure-ai-visibility). Hindi ka pa gumagamit ng PostingExpress.ai? Tingnan kung ano ang itsura ng dashboard at ng report sa [sample na SEO at GEO report](/results).

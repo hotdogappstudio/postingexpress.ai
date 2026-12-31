@@ -38,7 +38,7 @@ async function submit() {
         </button>
       </div>
       <p v-if="error" class="mt-2 text-sm font-semibold text-rose-600" role="alert">{{ error }}</p>
-      <TextParts tag="p" class="mt-3 text-xs text-muted-foreground" :text="tx('By subscribing you agree to get emails from SEOExpress.ai. See our {link}.')"><template #link><NuxtLinkLocale to="/privacy" class="underline">{{ tx('Privacy policy') }}</NuxtLinkLocale></template></TextParts>
+      <TextParts tag="p" class="mt-3 text-xs text-muted-foreground" :text="tx('By subscribing you agree to get emails from PostingExpress.ai. See our {link}.')"><template #link><NuxtLinkLocale to="/privacy" class="underline">{{ tx('Privacy policy') }}</NuxtLinkLocale></template></TextParts>
     </form>
   </div>
 </template>

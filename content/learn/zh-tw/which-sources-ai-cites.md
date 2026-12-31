@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "免費查看 AI 助理目前如何描述您的商家。"
   button: "檢查我的 AI 能見度"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 當 AI 助理回答一個和您的市場有關的問題時，它引用的來源是一份難得的禮物：您可以直接看到它信任了哪些網頁。**引用盤點**就是把您的關鍵問題所對應的這些來源收集起來，讓您看出 AI 助理都往哪裡看，以及哪些地方少了您。
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "討論區和其他"
     value: 8.5
-source: "SEOExpress.ai 為了說明方法而製作的示意範例，並非實測數據。"
+source: "PostingExpress.ai 為了說明方法而製作的示意範例，並非實測數據。"
 ---
 ::
 

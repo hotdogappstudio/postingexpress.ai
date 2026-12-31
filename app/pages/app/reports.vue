@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Reports — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Reports — PostingExpress.ai'), robots: 'noindex' })
 
 const { selected } = useCurrentSite()
 // Reports opens with SEO & GEO Scan or with AI Content. Without SEO & GEO Scan the page does not ask for a scan:

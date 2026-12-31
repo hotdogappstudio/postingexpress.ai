@@ -50,10 +50,10 @@ useHead(() => ({
       '@graph': [
         // Who the company is: name, logo, office, phone, founding year and its pages elsewhere (shared/utils/company.ts).
         organizationLd(site),
-        { '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'SEOExpress.ai', publisher: { '@id': `${site}/#organization` }, inLanguage: languageTag.value },
+        { '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'PostingExpress.ai', publisher: { '@id': `${site}/#organization` }, inLanguage: languageTag.value },
         {
           '@type': 'SoftwareApplication',
-          name: 'SEOExpress.ai',
+          name: 'PostingExpress.ai',
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Web',
           url: site,
@@ -69,12 +69,11 @@ useHead(() => ({
 // login link holds a one-time code that must not be passed on to another company.
 // dataLayer boots early; the heavy scripts wait for a real interaction (or 8s) so Lighthouse unused-JS
 // is not charged for the analytics bundles on first paint.
-// GTM_ID is the Tag Manager container (GA4 and other tags). GOOGLE_TAG_ID is the Ads "Google tag" from the
+// The codes are settings (runtimeConfig.public.tracking in nuxt.config.ts). A code that is empty loads nothing.
+// gtmId is the Tag Manager container (GA4 and other tags). googleTagId is the Ads "Google tag" from the
 // conversion setup email — not the same container. Purchase conversions fire in code on /payment/success;
 // do not also add that same Ads Purchase tag inside GTM or it will double-count.
-const GTM_ID = 'GTM-WDQSL2JB'
-const GOOGLE_TAG_ID = 'GTM-KNH4GCM3'
-const CLARITY_ID = 'ztiizhlmky'
+const tracking = useRuntimeConfig().public.tracking
 const isStaffArea = computed(() => route.path.startsWith('/admin'))
 // The thank-you page after Stripe moves on to the dashboard by itself within seconds, often before anyone touches it,
 // so GTM, the Ads Google tag and Meta Pixel load at once there or the conversions they report (see pages/payment/success.vue) would be lost.
@@ -87,27 +86,27 @@ useHead(() => ({
 }))
 
 function injectGtm () {
-  if (import.meta.server || document.getElementById('gtm-script')) return
+  if (import.meta.server || !tracking.gtmId || document.getElementById('gtm-script')) return
   const s = document.createElement('script')
   s.id = 'gtm-script'
   s.async = true
-  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${tracking.gtmId}`
   document.head.appendChild(s)
 }
 
 function injectGoogleAdsTag () {
-  if (import.meta.server || document.getElementById('google-ads-tag')) return
+  if (import.meta.server || !tracking.googleTagId || document.getElementById('google-ads-tag')) return
   const s = document.createElement('script')
   s.id = 'google-ads-tag'
   s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${tracking.googleTagId}`
   document.head.appendChild(s)
   const w = window as Window & { gtag?: (...args: unknown[]) => void }
-  w.gtag?.('config', GOOGLE_TAG_ID)
+  w.gtag?.('config', tracking.googleTagId)
 }
 
 function injectClarity () {
-  if (import.meta.server || document.getElementById('clarity-script')) return
+  if (import.meta.server || !tracking.clarityId || document.getElementById('clarity-script')) return
   type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] }
   const w = window as Window & { clarity?: ClarityFn }
   w.clarity = w.clarity || function (...args: unknown[]) {
@@ -116,12 +115,12 @@ function injectClarity () {
   const s = document.createElement('script')
   s.id = 'clarity-script'
   s.async = true
-  s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`
+  s.src = `https://www.clarity.ms/tag/${tracking.clarityId}`
   document.head.appendChild(s)
 }
 
 function injectMetaPixel () {
-  if (import.meta.server || document.getElementById('meta-pixel-script')) return
+  if (import.meta.server || !tracking.metaPixelId || document.getElementById('meta-pixel-script')) return
   type FbqFn = ((...args: unknown[]) => void) & {
     callMethod?: (...args: unknown[]) => void
     queue: unknown[]
@@ -147,7 +146,7 @@ function injectMetaPixel () {
   s.async = true
   s.src = 'https://connect.facebook.net/en_US/fbevents.js'
   document.head.appendChild(s)
-  w.fbq('init', META_PIXEL_ID)
+  w.fbq('init', tracking.metaPixelId)
   w.fbq('track', 'PageView')
 }
 

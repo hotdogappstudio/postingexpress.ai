@@ -159,7 +159,7 @@ items:
   - label: "Month 3 (directory listings and reviews)"
     value: 37
 max: 100
-source: "Illustrative example created by SEOExpress.ai to show the format. Not measured data; real results vary and are not guaranteed."
+source: "Illustrative example created by PostingExpress.ai to show the format. Not measured data; real results vary and are not guaranteed."
 ---
 ::
 
@@ -180,7 +180,7 @@ source: "Illustrative example created by SEOExpress.ai to show the format. Not m
 | **Reliability** | You control the method | Depends on the tool's method; check how it queries assistants |
 | **Best for** | First 3 to 6 months, small businesses | Larger prompt lists, agencies, many locations |
 
-SEOExpress.ai is one such tool. Each AI visibility check asks AI assistants a set of customer questions and records who is named. The [sample SEO and GEO report](/results) shows what comes back, and [plans and pricing](/pricing) lists how many assistants and questions each plan covers.
+PostingExpress.ai is one such tool. Each AI visibility check asks AI assistants a set of customer questions and records who is named. The [sample SEO and GEO report](/results) shows what comes back, and [plans and pricing](/pricing) lists how many assistants and questions each plan covers.
 
 ## Step 5: Turn results into actions
 

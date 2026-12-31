@@ -106,7 +106,7 @@ const local = computed(() => (monthly.value ? localPrice(monthly.value) : null))
             <span class="shrink-0 whitespace-nowrap text-sm font-bold text-muted-foreground">{{ s.price }}{{ tx('/mo') }}</span>
           </button>
         </div>
-        <p v-if="m.smallerByStaff" class="mt-2 text-[11px] leading-snug text-muted-foreground">{{ tx('To move to a smaller size, please write to support@seoexpress.ai. We will set it to start at your next renewal.') }}</p>
+        <p v-if="m.smallerByStaff" class="mt-2 text-[11px] leading-snug text-muted-foreground">{{ tx('To move to a smaller size, please write to support@postingexpress.ai. We will set it to start at your next renewal.') }}</p>
         <slot name="details" :module="m.id" :size="m.size" />
       </template>
     </div>

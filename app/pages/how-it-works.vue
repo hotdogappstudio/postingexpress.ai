@@ -14,7 +14,7 @@ const steps = [
     num: '02',
     time: phrase('60 seconds'),
     title: phrase('Get your custom growth plan'),
-    body: phrase('SEOExpress.ai researches what your local customers actually search for on Google and ask ChatGPT, then builds a weekly publishing and fix plan.'),
+    body: phrase('PostingExpress.ai researches what your local customers actually search for on Google and ask ChatGPT, then builds a weekly publishing and fix plan.'),
     outcome: phrase('Outcome: a clear plan of articles and fixes tailored to your shop and language.'),
     bullets: [phrase('Local keyword & AI prompt research in your language'), phrase('Target audience personas tailored to your shop'), phrase('Prioritised to-do list with ready-to-paste fixes')],
     badge: 'bg-violet-100 text-violet-800'
@@ -23,7 +23,7 @@ const steps = [
     num: '03',
     time: phrase('Every week, on autopilot'),
     title: phrase('Articles & fixes run 24/7'),
-    body: phrase('While you run your business, SEOExpress.ai writes natural, helpful articles, publishes them to your blog, and re-checks your AI mentions in every full scan.'),
+    body: phrase('While you run your business, PostingExpress.ai writes natural, helpful articles, publishes them to your blog, and re-checks your AI mentions in every full scan.'),
     outcome: phrase('Outcome: new content and checks keep running while you run the business.'),
     bullets: [phrase('Weekly SEO + GEO articles published automatically'), phrase('Backlink analysis on every full scan'), phrase('Plain-English morning reports in your inbox')],
     badge: 'bg-emerald-100 text-emerald-800'
@@ -52,7 +52,7 @@ const whyMonthlyPoints = [
   {
     icon: 'refresh',
     title: phrase('Autopilot keeps the loop running'),
-    body: phrase('SEOExpress.ai runs Scan → Fix → Articles on a steady schedule, so you get consistent progress without building the workflow yourself.')
+    body: phrase('PostingExpress.ai runs Scan → Fix → Articles on a steady schedule, so you get consistent progress without building the workflow yourself.')
   }
 ]
 // Once the product is sold in modules (SEO & GEO Scan, AI Content), two answers speak of them: how big a full scan
@@ -106,11 +106,11 @@ const otherAiHelp = [
     <section class="dots border-b border-border/70 px-4 py-16 sm:py-20">
       <div class="mx-auto max-w-4xl text-center">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary">
-          <AppIcon name="sparkle" class="h-3.5 w-3.5" /> {{ tx('How SEOExpress.ai works') }}
+          <AppIcon name="sparkle" class="h-3.5 w-3.5" /> {{ tx('How PostingExpress.ai works') }}
         </span>
-        <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ tx('How SEOExpress.ai improves your search visibility in 3 steps') }}</h1>
+        <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ tx('How PostingExpress.ai improves your search visibility in 3 steps') }}</h1>
         <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {{ tx('No confusing dashboards, no 50-page agency PDFs. Connect your site once and let SEOExpress.ai grow your Google rankings and AI mentions while you sleep.') }}
+          {{ tx('No confusing dashboards, no 50-page agency PDFs. Connect your site once and let PostingExpress.ai grow your Google rankings and AI mentions while you sleep.') }}
         </p>
       </div>
     </section>
@@ -145,7 +145,7 @@ const otherAiHelp = [
             </ul>
           </div>
         </div>
-        <PageText tag="p" class="mt-8 text-center text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[See what your website report includes](/results)')" />
+        <PageText v-if="SEO_FEATURES_LIVE" tag="p" class="mt-8 text-center text-sm" link="font-bold text-primary underline underline-offset-2" :text="tx('[See what your website report includes](/results)')" />
       </div>
     </section>
 
@@ -167,7 +167,7 @@ const otherAiHelp = [
       </div>
     </section>
 
-    <section class="border-t border-border/70 bg-cream px-4 py-16 sm:py-20">
+    <section class="border-t border-border/70 bg-white px-4 py-16 sm:py-20">
       <div class="mx-auto max-w-5xl">
         <div class="mx-auto max-w-2xl text-center">
           <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">
@@ -244,7 +244,7 @@ const otherAiHelp = [
           <div class="rounded-3xl border border-border bg-cream/60 p-6 sm:p-7">
             <h3 class="text-lg font-extrabold">{{ tx('AI also helps with') }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {{ tx('These jobs use AI inside SEOExpress.ai too. You do not pick a brand for them — they run on the models we connect for you.') }}
+              {{ tx('These jobs use AI inside PostingExpress.ai too. You do not pick a brand for them — they run on the models we connect for you.') }}
             </p>
             <ul class="mt-4 space-y-2.5 text-sm font-semibold">
               <li v-for="item in otherAiHelp" :key="item" class="flex items-start gap-2.5">
@@ -267,14 +267,14 @@ const otherAiHelp = [
           <div>
             <h3 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{{ tx('Works even where some AI apps are blocked') }}</h3>
             <p class="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-              {{ tx('If you live in a country where some of these AI apps are hard to open (for example Hong Kong), you can still use them inside SEOExpress.ai for the functions we provide. Our servers call those assistants from a place where the APIs are available — so your scans and AI checks still run. This is only for what SEOExpress.ai does for you, not a full replacement for the consumer apps themselves.') }}
+              {{ tx('If you live in a country where some of these AI apps are hard to open (for example Hong Kong), you can still use them inside PostingExpress.ai for the functions we provide. Our servers call those assistants from a place where the APIs are available — so your scans and AI checks still run. This is only for what PostingExpress.ai does for you, not a full replacement for the consumer apps themselves.') }}
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="familiar" class="scroll-mt-20 border-t border-border/70 bg-cream px-4 py-16 sm:py-20">
+    <section id="familiar" class="scroll-mt-20 border-t border-border/70 bg-white px-4 py-16 sm:py-20">
       <div class="mx-auto max-w-5xl">
         <div class="mx-auto max-w-2xl text-center">
           <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">
@@ -328,9 +328,9 @@ const otherAiHelp = [
           <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">
             <AppIcon name="moon" class="h-3.5 w-3.5" /> {{ tx('The night shift') }}
           </span>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight">{{ tx('What SEOExpress.ai does while you sleep') }}</h2>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight">{{ tx('What PostingExpress.ai does while you sleep') }}</h2>
           <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {{ tx('SEOExpress.ai works in the background: planning topics, writing articles and publishing them to your blog. Once a month it re-checks your website. Each full scan also checks how AI assistants such as ChatGPT, Gemini and Perplexity talk about your business.') }}
+            {{ tx('PostingExpress.ai works in the background: planning topics, writing articles and publishing them to your blog. Once a month it re-checks your website. Each full scan also checks how AI assistants such as ChatGPT, Gemini and Perplexity talk about your business.') }}
           </p>
           <NuxtLink to="/dashboard" class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
             {{ tx('Explore the dashboard') }} <AppIcon name="arrow" class="h-4 w-4" />

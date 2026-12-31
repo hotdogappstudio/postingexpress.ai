@@ -1,6 +1,6 @@
 ---
 title: "SEO và GEO cho Shopify: lên top Google và được AI tìm thấy"
-description: "SEO cho Shopify theo từng bước: kết nối blog của cửa hàng với SEOExpress.ai, cải thiện trang sản phẩm, thiết lập việc đăng bài và sẵn sàng cho trợ lý AI."
+description: "SEO cho Shopify theo từng bước: kết nối blog của cửa hàng với PostingExpress.ai, cải thiện trang sản phẩm, thiết lập việc đăng bài và sẵn sàng cho trợ lý AI."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,15 +11,15 @@ takeaways:
   - "Shopify đã lo các phần kỹ thuật cơ bản như sơ đồ trang web (sitemap), thanh toán bảo mật và giao diện (theme) cho thiết bị di động, vì vậy phần lớn kết quả đến từ phần mô tả sản phẩm, trang bộ sưu tập, dữ liệu có cấu trúc và nội dung."
   - "Tiêu đề, thẻ mô tả meta và văn bản thay thế (alt text) của hình ảnh, viết riêng cho từng sản phẩm và bộ sưu tập, là những việc sửa mang lại giá trị cao nhất."
   - "Thông tin rõ ràng về vận chuyển, đổi trả và kích cỡ, viết bằng văn bản thuần, giúp ích cho cả người mua lẫn trợ lý AI."
-  - "SEOExpress.ai đăng bài viết thẳng lên blog Shopify của bạn sau khi bạn kết nối blog bằng một khóa truy cập, và đưa cho bạn những cách sửa còn lại, sẵn sàng để dán."
+  - "PostingExpress.ai đăng bài viết thẳng lên blog Shopify của bạn sau khi bạn kết nối blog bằng một khóa truy cập, và đưa cho bạn những cách sửa còn lại, sẵn sàng để dán."
 faq:
   - q: "Công cụ này có làm chậm cửa hàng của tôi không?"
-    a: "Không. SEOExpress.ai không thêm script nào vào trang cửa hàng của bạn. Công cụ chỉ đăng bài blog, còn những cách sửa khác thì bạn tự dán vào."
+    a: "Không. PostingExpress.ai không thêm script nào vào trang cửa hàng của bạn. Công cụ chỉ đăng bài blog, còn những cách sửa khác thì bạn tự dán vào."
   - q: "Tôi có thể hoàn tác một bài viết hoặc một cách sửa không?"
     a: "Có. Bài viết đã đăng là một bài blog Shopify bình thường, bạn có thể chỉnh sửa, ẩn hoặc xóa trong trang quản trị Shopify. Các cách sửa là văn bản do chính bạn dán vào, nên bạn cũng có thể đổi lại theo cách đó."
   - q: "Công cụ có hoạt động với giao diện của tôi không?"
     a: "Có. Bài viết được đăng dưới dạng bài blog bình thường, nên sẽ mang diện mạo của bất kỳ giao diện nào bạn đang dùng."
-  - q: "SEOExpress.ai được quyền truy cập những gì?"
+  - q: "PostingExpress.ai được quyền truy cập những gì?"
     a: "Chỉ nội dung của cửa hàng: bài blog, trang, bình luận và chuyển hướng. Quyền này không chạm tới được đơn hàng, khách hàng hay sản phẩm, và chúng tôi chỉ dùng nó để đăng bài blog."
   - q: "Tôi cần gì để kết nối?"
     a: "Một cửa hàng Shopify có blog, và tài khoản Shopify sở hữu cửa hàng đó. Ứng dụng nhỏ dùng để kết nối blog phải thuộc cùng tài khoản Shopify với cửa hàng."
@@ -27,10 +27,10 @@ related: ["wix-guide", "wordpress-guide", "schema-markup-guide", "link-building-
 cta:
   text: "Kiểm tra miễn phí cửa hàng Shopify của bạn và xem nên sửa gì trước."
   button: "Kiểm tra trang web miễn phí"
-translatedFrom: "02d734529c6702f4"
+translatedFrom: "dd7b25bab6de5649"
 ---
 
-Shopify cho bạn sẵn một nền tảng kỹ thuật vững chắc ngay từ đầu. Khác biệt giữa cửa hàng được tìm thấy và cửa hàng không được tìm thấy chủ yếu nằm ở nội dung và những chi tiết bạn bổ sung. Hướng dẫn này nói về cả các ưu tiên SEO chung cho Shopify lẫn cách kết nối cửa hàng của bạn với SEOExpress.ai.
+Shopify cho bạn sẵn một nền tảng kỹ thuật vững chắc ngay từ đầu. Khác biệt giữa cửa hàng được tìm thấy và cửa hàng không được tìm thấy chủ yếu nằm ở nội dung và những chi tiết bạn bổ sung. Hướng dẫn này nói về cả các ưu tiên SEO chung cho Shopify lẫn cách kết nối cửa hàng của bạn với PostingExpress.ai.
 
 ## Shopify làm gì cho bạn, và không làm gì
 
@@ -52,20 +52,20 @@ Bạn cần một cửa hàng Shopify có blog, và tài khoản Shopify sở h�
 
 ## Bước 1: Kết nối blog của cửa hàng
 
-Một lần [kiểm tra miễn phí cho cửa hàng Shopify của bạn](/free-check) chỉ cần địa chỉ của cửa hàng. Việc kết nối là để SEOExpress.ai có thể đăng bài viết lên blog Shopify của bạn. Bạn chỉ làm một lần, từ mục Tích hợp trong bảng điều khiển, bằng cách dán khóa truy cập lấy từ một ứng dụng nhỏ bạn tạo trong Shopify. [Trang Tích hợp](/integrations) so sánh những gì bạn nhận được trên từng nền tảng.
+Một lần [kiểm tra miễn phí cho cửa hàng Shopify của bạn](/free-check) chỉ cần địa chỉ của cửa hàng. Việc kết nối là để PostingExpress.ai có thể đăng bài viết lên blog Shopify của bạn. Bạn chỉ làm một lần, từ mục Tích hợp trong bảng điều khiển, bằng cách dán khóa truy cập lấy từ một ứng dụng nhỏ bạn tạo trong Shopify. [Trang Tích hợp](/integrations) so sánh những gì bạn nhận được trên từng nền tảng.
 
 ::process-steps
 ---
 items:
   - title: "Tạo một ứng dụng"
-    body: "Mở Shopify Dev Dashboard bằng tài khoản sở hữu cửa hàng của bạn, tạo một ứng dụng và đặt tên là SEOExpress."
+    body: "Mở Shopify Dev Dashboard bằng tài khoản sở hữu cửa hàng của bạn, tạo một ứng dụng và đặt tên là PostingExpress."
   - title: "Cấp cho ứng dụng một quyền"
     body: "Trong phần cài đặt quyền truy cập của ứng dụng, thêm quyền write_content, rồi phát hành phiên bản."
   - title: "Cài ứng dụng vào cửa hàng"
     body: "Cài ứng dụng vào cửa hàng của bạn. Ứng dụng phải thuộc cùng tài khoản Shopify với cửa hàng."
   - title: "Sao chép khóa"
     body: "Mở “Settings” của ứng dụng rồi sao chép Client ID và Client secret."
-  - title: "Dán vào SEOExpress.ai"
+  - title: "Dán vào PostingExpress.ai"
     body: "Trong bảng điều khiển của bạn, mở mục Tích hợp, chọn Shopify rồi dán cả hai, cùng với địa chỉ cửa hàng kết thúc bằng .myshopify.com."
 ---
 ::
@@ -76,7 +76,7 @@ Quyền write_content chỉ bao gồm nội dung của cửa hàng: bài blog, t
 
 ## Bước 2: Chọn nơi đăng bài viết
 
-Một cửa hàng Shopify có thể có nhiều blog. Nếu cửa hàng của bạn có hơn một blog, SEOExpress.ai sẽ hỏi bạn muốn đăng vào blog nào khi bạn kết nối. Hầu hết cửa hàng dùng blog mặc định “News”, hoặc tạo một blog mới có tên như “Hướng dẫn” hay “Nhật ký”.
+Một cửa hàng Shopify có thể có nhiều blog. Nếu cửa hàng của bạn có hơn một blog, PostingExpress.ai sẽ hỏi bạn muốn đăng vào blog nào khi bạn kết nối. Hầu hết cửa hàng dùng blog mặc định “News”, hoặc tạo một blog mới có tên như “Hướng dẫn” hay “Nhật ký”.
 
 - Mỗi bài viết có một ngày đăng trên lịch của bạn. Trong mục Cài đặt, hãy chọn để bài viết mới chờ bạn duyệt hay tự đăng đúng ngày đã hẹn.
 - Bạn có thể chỉnh sửa bất kỳ bài viết nào trước khi bài được đăng.
@@ -85,7 +85,7 @@ Một cửa hàng Shopify có thể có nhiều blog. Nếu cửa hàng của b�
 
 ## Bước 3: Cải thiện trang sản phẩm và trang bộ sưu tập
 
-SEOExpress.ai kiểm tra các trang trong cửa hàng của bạn và viết sẵn cho bạn tiêu đề, thẻ mô tả meta và văn bản thay thế của hình ảnh tốt hơn. Hãy mở danh sách việc cần làm, sao chép từng cách sửa rồi dán vào Shopify. Mỗi cách sửa đều kèm các bước chỉ rõ cần dán vào đâu. Để xem danh sách đó trông như thế nào, hãy mở [báo cáo SEO và GEO mẫu](/results).
+PostingExpress.ai kiểm tra các trang trong cửa hàng của bạn và viết sẵn cho bạn tiêu đề, thẻ mô tả meta và văn bản thay thế của hình ảnh tốt hơn. Hãy mở danh sách việc cần làm, sao chép từng cách sửa rồi dán vào Shopify. Mỗi cách sửa đều kèm các bước chỉ rõ cần dán vào đâu. Để xem danh sách đó trông như thế nào, hãy mở [báo cáo SEO và GEO mẫu](/results).
 
 | Thành phần của trang | Ví dụ yếu | Ví dụ tốt hơn |
 |---|---|---|
@@ -111,7 +111,7 @@ title: "Danh sách kiểm tra Shopify sẵn sàng cho AI"
 items:
   - "Thêm một khối FAQ vào các sản phẩm hàng đầu của bạn, giải đáp thắc mắc về vận chuyển, kích cỡ và cách bảo quản."
   - "Đưa chính sách vận chuyển và đổi trả của bạn thành những trang công khai, rõ ràng."
-  - "Dán dữ liệu có cấu trúc mà SEOExpress.ai viết cho tên cửa hàng, địa điểm và thông tin liên hệ của bạn."
+  - "Dán dữ liệu có cấu trúc mà PostingExpress.ai viết cho tên cửa hàng, địa điểm và thông tin liên hệ của bạn."
   - "Viết các thông tin chính (kích cỡ, chất liệu, giá, thời gian giao hàng) bằng văn bản thuần, không chỉ để trong hình ảnh."
   - "Giữ tên, địa chỉ và số điện thoại của bạn giống hệt nhau trên trang web và trên Google Business Profile."
   - "Kiểm tra để chắc rằng các trình thu thập dữ liệu của AI không bị chặn. Hãy dùng công cụ kiểm tra trình thu thập dữ liệu AI miễn phí."
@@ -215,7 +215,7 @@ Xóa một trang là mất hết thứ hạng và liên kết mà trang đó đ�
 
 ## Câu hỏi thường gặp
 
-**Công cụ này có làm chậm cửa hàng của tôi không?** Không. SEOExpress.ai không thêm script nào vào trang cửa hàng của bạn. Công cụ chỉ đăng bài blog, còn những cách sửa khác thì bạn tự dán vào.
+**Công cụ này có làm chậm cửa hàng của tôi không?** Không. PostingExpress.ai không thêm script nào vào trang cửa hàng của bạn. Công cụ chỉ đăng bài blog, còn những cách sửa khác thì bạn tự dán vào.
 
 **Tôi có thể hoàn tác một bài viết hoặc một cách sửa không?** Có. Bài viết đã đăng là một bài blog Shopify bình thường, bạn có thể chỉnh sửa, ẩn hoặc xóa trong trang quản trị Shopify. Các cách sửa là văn bản do chính bạn dán vào, nên bạn cũng có thể đổi lại theo cách đó.
 

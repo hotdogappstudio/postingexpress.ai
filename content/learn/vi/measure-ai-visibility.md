@@ -27,7 +27,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "which-sources-ai-cites",
 cta:
   text: "Lần xem đầu tiên chưa cần đến bảng tính: hãy kiểm tra miễn phí xem các trợ lý AI nói gì về doanh nghiệp của bạn."
   button: "Kiểm tra độ hiển thị trên AI của tôi"
-translatedFrom: "d94e65a96204f04c"
+translatedFrom: "48116106fed17f08"
 ---
 
 Bạn không thể cải thiện thứ mình không đo lường, mà câu trả lời của AI lại có vẻ rất khó đo vì chúng luôn thay đổi. Hướng dẫn này đưa ra một phương pháp đơn giản, có thể lặp lại, phù hợp với doanh nghiệp nhỏ và chỉ cần một bảng tính.
@@ -160,7 +160,7 @@ items:
   - label: "Tháng 3 (hồ sơ trên danh bạ và đánh giá)"
     value: 37
 max: 100
-source: "Ví dụ minh họa do SEOExpress.ai tạo ra để cho thấy định dạng. Không phải dữ liệu đo lường; kết quả thực tế sẽ khác nhau và không được bảo đảm."
+source: "Ví dụ minh họa do PostingExpress.ai tạo ra để cho thấy định dạng. Không phải dữ liệu đo lường; kết quả thực tế sẽ khác nhau và không được bảo đảm."
 ---
 ::
 
@@ -181,7 +181,7 @@ source: "Ví dụ minh họa do SEOExpress.ai tạo ra để cho thấy định 
 | **Độ tin cậy** | Bạn kiểm soát phương pháp | Phụ thuộc vào phương pháp của công cụ; hãy kiểm tra cách nó truy vấn các trợ lý |
 | **Phù hợp nhất cho** | 3 đến 6 tháng đầu, doanh nghiệp nhỏ | Danh sách câu lệnh lớn hơn, agency, nhiều địa điểm |
 
-SEOExpress.ai là một công cụ như vậy. Mỗi lần kiểm tra độ hiển thị trên AI sẽ hỏi các trợ lý AI một bộ câu hỏi của khách hàng và ghi lại ai được nêu tên. [Báo cáo SEO và GEO mẫu](/results) cho thấy kết quả nhận về, còn trang [các gói và bảng giá](/pricing) nêu rõ mỗi gói bao gồm bao nhiêu trợ lý và bao nhiêu câu hỏi.
+PostingExpress.ai là một công cụ như vậy. Mỗi lần kiểm tra độ hiển thị trên AI sẽ hỏi các trợ lý AI một bộ câu hỏi của khách hàng và ghi lại ai được nêu tên. [Báo cáo SEO và GEO mẫu](/results) cho thấy kết quả nhận về, còn trang [các gói và bảng giá](/pricing) nêu rõ mỗi gói bao gồm bao nhiêu trợ lý và bao nhiêu câu hỏi.
 
 ## Bước 5: Biến kết quả thành hành động
 

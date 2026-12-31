@@ -327,12 +327,9 @@ test('the visitor sees the suggestion whether or not it could be kept', () => {
   // (the compare chart reads the same choice). The pages' own switch is for the plans sold before.
   assert.ok(/tx\('Pick your plans'\)[^]{0,700}<div class="ml-auto inline-flex[^"]*">\s*<button[^>]*@click="emit\('update:billing', 'monthly'\)">\{\{ tx\('Monthly'\) \}\}<\/button>\s*<button[^>]*@click="emit\('update:billing', 'yearly'\)">\{\{ tx\('Yearly'\) \}\}/.test(cards), 'the switch, on the right of the title')
   assert.ok(/<div v-if="!modules" class="mt-8 inline-flex[^"]*">\s*<button[^>]*@click="billing = 'monthly'"/.test(pricing))
-  assert.ok(/<div v-if="!modules" class="mt-8 inline-flex[^"]*">\s*<button[^>]*@click="billing = 'monthly'"/.test(read('app/pages/index.vue')))
-  assert.ok(/<LazyPricingCards v-model:billing="billing"/.test(read('app/pages/index.vue')))
   assert.ok(/flex flex-col items-center/.test(button) && /min-h-14[^"]*text-lg/.test(button), 'in the middle, and large')
   const home = read('app/pages/index.vue')
   assert.ok(!/PlanSurvey|Help me choose my plan/.test(home), 'no button on the home page')
-  assert.ok(/<NuxtLinkLocale :to="modules \? '\/pricing#compare' : '\/pricing'" :class="modules \? 'inline-flex min-h-14[^']*text-lg[^']*' : 'font-bold text-primary hover:underline'">/.test(home), 'a large button to the compare chart; the old link as it was')
   assert.ok(/<section id="compare"/.test(pricing))
   // "Use these plans" reaches the price cards, which show the plans in their picker and come back into view.
   assert.ok(/suggestion\.value = \{ \.\.\.wanted \}/.test(button) && /usePlanSuggestion\(\)/.test(button))

@@ -1,6 +1,6 @@
 ---
 title: "Panduan SEO dan GEO Wix: atur blog dan SEO secara autopilot"
-description: "Cara meningkatkan SEO Wix dan visibilitas AI: hubungkan Wix Blog Anda ke SEOExpress.ai, atur penerbitan, serta perbaiki judul dan deskripsi."
+description: "Cara meningkatkan SEO Wix dan visibilitas AI: hubungkan Wix Blog Anda ke PostingExpress.ai, atur penerbitan, serta perbaiki judul dan deskripsi."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,12 +11,12 @@ takeaways:
   - "Wix menyediakan pengaturan SEO untuk setiap halaman. Sebagian besar kemajuan datang dari memanfaatkannya: judul yang unik, deskripsi, teks alt gambar, dan blog yang benar-benar aktif."
   - "Matikan akhiran nama situs bawaan pada judul jika akhiran itu membuang-buang ruang di hasil Google."
   - "Tambahkan informasi bisnis Anda dan bagian FAQ supaya asisten AI bisa membaca fakta tentang Anda."
-  - "SEOExpress.ai menerbitkan artikel langsung ke Wix Blog Anda setelah Anda menghubungkannya dengan API key, dan tidak mengubah desain Anda."
+  - "PostingExpress.ai menerbitkan artikel langsung ke Wix Blog Anda setelah Anda menghubungkannya dengan API key, dan tidak mengubah desain Anda."
 faq:
   - q: "Apakah bisa dipakai dengan Wix Studio?"
     a: "Ya, asalkan situsnya memiliki aplikasi Wix Blog. Artikel diterbitkan lewat blog milik Wix sendiri, apa pun editor yang Anda pakai untuk membuat situs itu."
   - q: "Apakah desain saya akan berubah?"
-    a: "Tidak. SEOExpress.ai hanya menambahkan postingan blog, lengkap dengan gambar sampulnya. Bagian lain di situs Anda hanya berubah jika Anda sendiri yang menempelkan perbaikan."
+    a: "Tidak. PostingExpress.ai hanya menambahkan postingan blog, lengkap dengan gambar sampulnya. Bagian lain di situs Anda hanya berubah jika Anda sendiri yang menempelkan perbaikan."
   - q: "Bisakah saya memutuskan sambungan?"
     a: "Ya, kapan saja dari Integrasi di dasbor Anda, dan Anda bisa menghapus API key di akun Wix Anda. Artikel yang sudah terbit tetap ada di situs Anda."
   - q: "Apa yang saya perlukan sebelum menghubungkan?"
@@ -25,10 +25,10 @@ related: ["shopify-guide", "wordpress-guide", "schema-markup-guide", "eeat-expla
 cta:
   text: "Periksa situs Wix Anda secara gratis dan lihat apa yang perlu diperbaiki lebih dulu."
   button: "Periksa situs saya gratis"
-translatedFrom: "486f86c833108c57"
+translatedFrom: "fc0de652e4357f57"
 ---
 
-Wix punya alat SEO bawaan untuk setiap halaman. Perbedaan antara situs Wix yang ditemukan dan yang tidak biasanya terletak pada apakah kolom-kolom itu diisi dengan benar dan apakah situsnya menerbitkan konten yang bermanfaat. Panduan ini membahas prioritas umum sekaligus cara menghubungkan SEOExpress.ai.
+Wix punya alat SEO bawaan untuk setiap halaman. Perbedaan antara situs Wix yang ditemukan dan yang tidak biasanya terletak pada apakah kolom-kolom itu diisi dengan benar dan apakah situsnya menerbitkan konten yang bermanfaat. Panduan ini membahas prioritas umum sekaligus cara menghubungkan PostingExpress.ai.
 
 ## Sekilas tentang SEO Wix
 
@@ -49,7 +49,7 @@ Anda memerlukan aplikasi Wix Blog yang gratis di situs Anda, dengan setidaknya s
 
 ## Langkah 1: Hubungkan Wix Blog Anda
 
-[Pemeriksaan gratis untuk situs Wix Anda](/free-check) hanya memerlukan alamatnya. Menghubungkan adalah langkah yang membuat SEOExpress.ai bisa menerbitkan artikel ke Wix Blog Anda. Anda melakukannya satu kali, dari Integrasi di dasbor Anda, dengan API key dari akun Wix Anda. [Halaman Integrasi](/integrations) membandingkan apa yang Anda dapatkan di setiap platform.
+[Pemeriksaan gratis untuk situs Wix Anda](/free-check) hanya memerlukan alamatnya. Menghubungkan adalah langkah yang membuat PostingExpress.ai bisa menerbitkan artikel ke Wix Blog Anda. Anda melakukannya satu kali, dari Integrasi di dasbor Anda, dengan API key dari akun Wix Anda. [Halaman Integrasi](/integrations) membandingkan apa yang Anda dapatkan di setiap platform.
 
 ::process-steps
 ---
@@ -57,12 +57,12 @@ items:
   - title: "Buka “API Keys Manager”"
     body: "Di akun Wix Anda, buka “API Keys Manager”. Hanya pemilik akun yang bisa membukanya."
   - title: "Buat kunci akses"
-    body: "Buat kunci akses bernama SEOExpress, lalu beri izin untuk blog dan media situs Anda."
+    body: "Buat kunci akses bernama PostingExpress, lalu beri izin untuk blog dan media situs Anda."
   - title: "Salin kunci aksesnya"
     body: "Segera salin kunci akses itu. Wix hanya menampilkannya satu kali."
   - title: "Temukan Site ID Anda"
     body: "Buka dasbor situs Anda. Site ID adalah kode panjang di alamatnya, tepat setelah /dashboard/."
-  - title: "Tempelkan keduanya ke SEOExpress.ai"
+  - title: "Tempelkan keduanya ke PostingExpress.ai"
     body: "Di dasbor Anda, buka Integrasi, pilih Wix, lalu tempelkan API key dan Site ID."
 ---
 ::
@@ -80,7 +80,7 @@ Anda bisa menghapus kunci akses itu kapan saja di “API Keys Manager”, dan ka
 
 ## Langkah 3: Terapkan perbaikan SEO
 
-SEOExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke pengaturan SEO Wix Anda. Setiap perbaikan disertai langkah-langkah yang menunjukkan di mana harus menempelkannya. Untuk melihat seperti apa daftar itu, buka [contoh laporan SEO dan GEO](/results).
+PostingExpress.ai memeriksa halaman-halaman Anda dan menuliskan judul, deskripsi, dan teks alt gambar yang lebih baik untuk Anda. Buka daftar tugas Anda, salin setiap perbaikan, lalu tempelkan ke pengaturan SEO Wix Anda. Setiap perbaikan disertai langkah-langkah yang menunjukkan di mana harus menempelkannya. Untuk melihat seperti apa daftar itu, buka [contoh laporan SEO dan GEO](/results).
 
 ::callout{type="tip"}
 Matikan akhiran judul bawaan “Wix Site” di pengaturan SEO. Akhiran itu membuang karakter berharga di hasil Google.
@@ -103,7 +103,7 @@ title: "Daftar periksa Wix yang siap untuk AI"
 items:
   - "Isi info bisnis Anda di dasbor Wix: alamat, jam buka, dan detail kontak."
   - "Tambahkan bagian FAQ ke beranda atau halaman layanan Anda."
-  - "Tempelkan data terstruktur LocalBusiness yang ditulis SEOExpress.ai untuk situs Anda."
+  - "Tempelkan data terstruktur LocalBusiness yang ditulis PostingExpress.ai untuk situs Anda."
   - "Tampilkan jam buka, harga, dan layanan dalam teks biasa, bukan hanya di dalam gambar."
   - "Jaga agar nama, alamat, dan nomor telepon Anda sama persis di situs Anda dan di Google Business Profile."
   - "Pastikan perayap AI tidak diblokir dengan pemeriksa bot AI gratis."
@@ -192,7 +192,7 @@ Halaman Wix bisa memakai alamat yang mudah dibaca. Beberapa kebiasaan berikut me
 
 **Apakah bisa dipakai dengan Wix Studio?** Ya, asalkan situsnya memiliki aplikasi Wix Blog. Artikel diterbitkan lewat blog milik Wix sendiri, apa pun editor yang Anda pakai untuk membuat situs itu.
 
-**Apakah desain saya akan berubah?** Tidak. SEOExpress.ai hanya menambahkan postingan blog, lengkap dengan gambar sampulnya. Bagian lain di situs Anda hanya berubah jika Anda sendiri yang menempelkan perbaikan.
+**Apakah desain saya akan berubah?** Tidak. PostingExpress.ai hanya menambahkan postingan blog, lengkap dengan gambar sampulnya. Bagian lain di situs Anda hanya berubah jika Anda sendiri yang menempelkan perbaikan.
 
 **Bisakah saya memutuskan sambungan?** Ya, kapan saja dari Integrasi di dasbor Anda, dan Anda bisa menghapus API key di akun Wix Anda. Artikel yang sudah terbit tetap ada di situs Anda.
 

@@ -1,6 +1,6 @@
 ---
 title: "WordPress와 WooCommerce의 SEO와 GEO 가이드"
-description: "WordPress의 SEO와 AI 노출도를 높이는 방법입니다. 플러그인 없이 블로그를 SEOExpress.ai에 연결하기, Yoast나 Rank Math와 함께 쓰기, 게시 설정을 다룹니다."
+description: "WordPress의 SEO와 AI 노출도를 높이는 방법입니다. 플러그인 없이 블로그를 PostingExpress.ai에 연결하기, Yoast나 Rank Math와 함께 쓰기, 게시 설정을 다룹니다."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,7 +11,7 @@ takeaways:
   - "WordPress는 가장 많은 것을 직접 통제할 수 있게 해 주지만, SEO는 내가 고르고 관리하는 설정과 플러그인, 호스팅에 달려 있습니다."
   - "SEO 플러그인은 하나만(Yoast SEO, Rank Math, All in One SEO 중 하나) 쓰고, 빠른 테마와 좋은 호스팅을 고르고, 모든 것을 최신 상태로 유지해야 합니다."
   - "WooCommerce 스토어에는 고유한 상품 설명, 상품 스키마, 대체 텍스트(alt 텍스트), 구매 가이드가 필요합니다."
-  - "SEOExpress.ai에는 플러그인이 필요 없습니다. WordPress 애플리케이션 비밀번호로 블로그를 연결하고, 저희가 써 드리는 제목과 설명을 사용 중인 SEO 플러그인에 붙여넣으면 됩니다."
+  - "PostingExpress.ai에는 플러그인이 필요 없습니다. WordPress 애플리케이션 비밀번호로 블로그를 연결하고, 저희가 써 드리는 제목과 설명을 사용 중인 SEO 플러그인에 붙여넣으면 됩니다."
 faq:
   - q: "페이지 캐싱과 함께 쓸 수 있나요?"
     a: "네. 글은 일반 WordPress 글로 게시되므로, 캐싱 플러그인이 이 글을 직접 쓴 글과 똑같이 처리합니다."
@@ -27,10 +27,10 @@ related: ["shopify-guide", "wix-guide", "schema-markup-guide", "ai-crawlers-robo
 cta:
   text: "WordPress 사이트를 무료로 점검하고 무엇부터 고쳐야 하는지 확인해 보세요."
   button: "내 사이트 무료 점검"
-translatedFrom: "9bbd7d76ea81bda7"
+translatedFrom: "17e448e4c43a696f"
 ---
 
-WordPress는 웹의 큰 부분을 떠받치고 있으며 SEO를 온전히 직접 통제할 수 있게 해 줍니다. 그만큼 책임도 따릅니다. 테마, 플러그인, 호스팅을 어떻게 고르느냐에 따라 사이트의 성과가 결정됩니다. 이 가이드에서는 WordPress SEO에서 일반적으로 먼저 챙길 일들과 SEOExpress.ai 연결 방법을 다룹니다.
+WordPress는 웹의 큰 부분을 떠받치고 있으며 SEO를 온전히 직접 통제할 수 있게 해 줍니다. 그만큼 책임도 따릅니다. 테마, 플러그인, 호스팅을 어떻게 고르느냐에 따라 사이트의 성과가 결정됩니다. 이 가이드에서는 WordPress SEO에서 일반적으로 먼저 챙길 일들과 PostingExpress.ai 연결 방법을 다룹니다.
 
 ## 한눈에 보는 WordPress SEO
 
@@ -52,7 +52,7 @@ WordPress는 웹의 큰 부분을 떠받치고 있으며 SEO를 온전히 직접
 
 ## 1단계: 블로그 연결하기
 
-[WordPress 사이트 무료 점검](/free-check)에는 사이트 주소만 있으면 됩니다. 연결은 SEOExpress.ai가 WordPress 블로그에 글을 게시할 수 있게 해 주는 절차입니다. 설치할 플러그인은 없습니다. 대시보드의 연동 페이지에서 애플리케이션 비밀번호로 한 번만 하면 됩니다. 플랫폼마다 무엇을 이용할 수 있는지는 [연동 안내 페이지](/integrations)에서 비교해 볼 수 있습니다.
+[WordPress 사이트 무료 점검](/free-check)에는 사이트 주소만 있으면 됩니다. 연결은 PostingExpress.ai가 WordPress 블로그에 글을 게시할 수 있게 해 주는 절차입니다. 설치할 플러그인은 없습니다. 대시보드의 연동 페이지에서 애플리케이션 비밀번호로 한 번만 하면 됩니다. 플랫폼마다 무엇을 이용할 수 있는지는 [연동 안내 페이지](/integrations)에서 비교해 볼 수 있습니다.
 
 ::process-steps
 ---
@@ -60,10 +60,10 @@ items:
   - title: "프로필 열기"
     body: "WordPress 관리자 화면에 로그인한 뒤 Users(사용자), Profile(프로필) 순으로 이동하세요. 다른 사용자 이름으로 게시하려면 Users(사용자)로 이동한 뒤 해당 사용자의 Edit(편집)를 누르세요."
   - title: "애플리케이션 비밀번호 만들기"
-    body: "Application Passwords(애플리케이션 비밀번호)까지 스크롤한 뒤 이름에 SEOExpress를 입력하고 Add New Application Password(새 애플리케이션 비밀번호 추가)를 누르세요."
+    body: "Application Passwords(애플리케이션 비밀번호)까지 스크롤한 뒤 이름에 PostingExpress를 입력하고 Add New Application Password(새 애플리케이션 비밀번호 추가)를 누르세요."
   - title: "비밀번호 복사하기"
     body: "WordPress가 보여 주는 비밀번호를 복사하세요. 이것은 로그인 비밀번호가 아닙니다."
-  - title: "SEOExpress.ai에 붙여넣기"
+  - title: "PostingExpress.ai에 붙여넣기"
     body: "대시보드에서 연동 페이지를 열고 WordPress를 선택한 다음 블로그 주소, WordPress 사용자 이름, 애플리케이션 비밀번호를 입력하세요."
 ---
 ::
@@ -74,7 +74,7 @@ items:
 
 ## 2단계: 사용 중인 SEO 플러그인과 함께 쓰기
 
-이미 Yoast SEO, Rank Math, All in One SEO를 쓰고 있나요? 그대로 두세요. SEOExpress.ai는 그 플러그인과 충돌할 만한 것을 사이트에 아무것도 추가하지 않습니다. 저희가 써 드리는 제목과 설명을 SEO 플러그인의 입력란에 직접 붙여넣으면 됩니다. 그 제안이 어떤 모습인지 보려면 [SEO·GEO 샘플 리포트](/results)를 열어 보세요.
+이미 Yoast SEO, Rank Math, All in One SEO를 쓰고 있나요? 그대로 두세요. PostingExpress.ai는 그 플러그인과 충돌할 만한 것을 사이트에 아무것도 추가하지 않습니다. 저희가 써 드리는 제목과 설명을 SEO 플러그인의 입력란에 직접 붙여넣으면 됩니다. 그 제안이 어떤 모습인지 보려면 [SEO·GEO 샘플 리포트](/results)를 열어 보세요.
 
 | SEO 플러그인 | 처리하는 것 | 참고 |
 |---|---|---|
@@ -189,7 +189,7 @@ rows:
 | **1** | 크롤러 설정 확인, SEO 플러그인 하나 고르기, 상위 다섯 페이지의 제목과 설명 정하기 | 잘 보이고 분명한 사이트 |
 | **2** | 속도: 캐싱, 이미지 압축, 테마 검토, 플러그인 정리 | 더 빠른 사이트 |
 | **3** | 고유주소, 내용이 빈약한 페이지, 스키마, FAQ 섹션, 작성자와 연락처 정보 | 구조와 신뢰 |
-| **4** | SEOExpress.ai 연결, 게시 시작, Search Console에 사이트 추가, AI 크롤러 접근 확인 | 지속적인 성장 기반 마련 |
+| **4** | PostingExpress.ai 연결, 게시 시작, Search Console에 사이트 추가, AI 크롤러 접근 확인 | 지속적인 성장 기반 마련 |
 
 ## 흔한 WordPress SEO 문제
 

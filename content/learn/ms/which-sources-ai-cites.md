@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "Mulakan dengan melihat secara percuma cara pembantu AI bercakap tentang perniagaan anda hari ini."
   button: "Semak keterlihatan AI saya"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 Apabila pembantu AI menjawab soalan tentang pasaran anda, sumber yang dipetiknya ialah hadiah yang jarang diperoleh: gambaran langsung tentang halaman mana yang dipercayainya. **Audit petikan** mengumpulkan sumber-sumber itu untuk soalan utama anda, supaya anda dapat melihat ke mana pembantu AI merujuk dan di mana anda tiada.
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "Forum dan lain-lain"
     value: 8.5
-source: "Contoh ilustrasi yang dibuat oleh SEOExpress.ai untuk menunjukkan kaedahnya. Bukan data yang diukur."
+source: "Contoh ilustrasi yang dibuat oleh PostingExpress.ai untuk menunjukkan kaedahnya. Bukan data yang diukur."
 ---
 ::
 

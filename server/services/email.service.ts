@@ -123,14 +123,14 @@ export async function sendVerifyEmail(event: H3Event, to: string, link: string, 
   const href = escapeHtml(link)
   await sendEmail(event, {
     to,
-    subject: stIn(lang, 'Confirm your email for SEOExpress.ai'),
-    text: `${stIn(lang, 'Welcome to SEOExpress.ai.')}\n\n${stIn(lang, 'Confirm your email address to finish creating your account (the link works for 1 hour):')}\n${link}\n\n${stIn(lang, 'If you did not sign up for SEOExpress.ai, you can ignore this email.')}`,
+    subject: stIn(lang, 'Confirm your email for PostingExpress.ai'),
+    text: `${stIn(lang, 'Welcome to PostingExpress.ai.')}\n\n${stIn(lang, 'Confirm your email address to finish creating your account (the link works for 1 hour):')}\n${link}\n\n${stIn(lang, 'If you did not sign up for PostingExpress.ai, you can ignore this email.')}`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(stIn(lang, 'Confirm your email'))}</h1>
-  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(stIn(lang, 'Welcome to SEOExpress.ai. Click the button to confirm your email address and finish creating your account. The link works for 1 hour.'))}</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(stIn(lang, 'Welcome to PostingExpress.ai. Click the button to confirm your email address and finish creating your account. The link works for 1 hour.'))}</p>
   <p style="margin:0 0 24px"><a href="${href}" style="display:inline-block;background:#6c47ff;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:999px">${escapeHtml(stIn(lang, 'Confirm my email'))}</a></p>
   <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0 0 8px">${escapeHtml(stIn(lang, 'Button not working? Copy this link into your browser:'))}<br><a href="${href}" style="color:#6c47ff;word-break:break-all">${href}</a></p>
-  <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">${escapeHtml(stIn(lang, 'If you did not sign up for SEOExpress.ai, you can ignore this email.'))}</p>
+  <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">${escapeHtml(stIn(lang, 'If you did not sign up for PostingExpress.ai, you can ignore this email.'))}</p>
 </div>`
   })
 }
@@ -146,16 +146,16 @@ export async function sendAccountExistsEmail(event: H3Event, to: string, loginUr
   const reset = resetLink ? escapeHtml(resetLink) : null
   await sendEmail(event, {
     to,
-    subject: stIn(lang, 'You already have a SEOExpress.ai account'),
+    subject: stIn(lang, 'You already have a PostingExpress.ai account'),
     text: [
-      stIn(lang, 'Someone tried to sign up for SEOExpress.ai with this email address, but it already has an account.'),
+      stIn(lang, 'Someone tried to sign up for PostingExpress.ai with this email address, but it already has an account.'),
       `${stIn(lang, 'If that was you, log in here:')}\n${loginUrl}`,
       ...(resetLink ? [`${stIn(lang, 'Forgot your password? Choose a new one here (the link works for 1 hour):')}\n${resetLink}`] : []),
       stIn(lang, "If this wasn't you, you can ignore this email. Nothing has changed.")
     ].join('\n\n'),
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(stIn(lang, 'You already have an account'))}</h1>
-  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(stIn(lang, 'Someone tried to sign up for SEOExpress.ai with this email address, but it already has an account.'))}</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(stIn(lang, 'Someone tried to sign up for PostingExpress.ai with this email address, but it already has an account.'))}</p>
   <p style="margin:0 0 24px"><a href="${login}" style="display:inline-block;background:#6c47ff;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:999px">${escapeHtml(stIn(lang, 'Log in'))}</a></p>
   ${reset ? `<p style="font-size:14px;line-height:1.6;margin:0 0 16px">${escapeHtml(stIn(lang, 'Forgot your password? Choose a new one here (the link works for 1 hour):'))}<br><a href="${reset}" style="color:#6c47ff;word-break:break-all">${escapeHtml(stIn(lang, 'Set a new password'))}</a></p>` : ''}
   <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">${escapeSentence(stIn(lang, "If this wasn't you, you can ignore this email. Nothing has changed."))}</p>
@@ -172,11 +172,11 @@ export async function sendPasswordResetEmail(event: H3Event, to: string, link: s
   const href = escapeHtml(link)
   await sendEmail(event, {
     to,
-    subject: stIn(lang, 'Reset your SEOExpress.ai password'),
-    text: `${stIn(lang, 'Someone asked to reset the password for your SEOExpress.ai account.')}\n\n${stIn(lang, 'Set a new password here (the link works for 1 hour):')}\n${link}\n\n${stIn(lang, "If this wasn't you, you can ignore this email. Your password will not change.")}`,
+    subject: stIn(lang, 'Reset your PostingExpress.ai password'),
+    text: `${stIn(lang, 'Someone asked to reset the password for your PostingExpress.ai account.')}\n\n${stIn(lang, 'Set a new password here (the link works for 1 hour):')}\n${link}\n\n${stIn(lang, "If this wasn't you, you can ignore this email. Your password will not change.")}`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(stIn(lang, 'Reset your password'))}</h1>
-  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(stIn(lang, 'Someone asked to reset the password for your SEOExpress.ai account. Click the button to set a new one. The link works for 1 hour.'))}</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(stIn(lang, 'Someone asked to reset the password for your PostingExpress.ai account. Click the button to set a new one. The link works for 1 hour.'))}</p>
   <p style="margin:0 0 24px"><a href="${href}" style="display:inline-block;background:#6c47ff;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:999px">${escapeHtml(stIn(lang, 'Set a new password'))}</a></p>
   <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0 0 8px">${escapeHtml(stIn(lang, 'Button not working? Copy this link into your browser:'))}<br><a href="${href}" style="color:#6c47ff;word-break:break-all">${href}</a></p>
   <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0">${escapeSentence(stIn(lang, "If this wasn't you, you can ignore this email. Your password will not change."))}</p>
@@ -192,17 +192,17 @@ export async function sendStaffPasswordEmail(event: H3Event, to: string, link: s
   const href = escapeHtml(link)
   const works = hours >= 48 ? `${Math.round(hours / 24)} days` : hours === 1 ? '1 hour' : `${hours} hours`
   const invite = kind === 'invite'
-  const title = invite ? 'You were added to the SEOExpress.ai staff area' : 'Reset your staff password'
+  const title = invite ? 'You were added to the PostingExpress.ai staff area' : 'Reset your staff password'
   const intro = invite
-    ? `You were given access to the SEOExpress.ai staff area with this email address (${to}). Choose a password to get started.`
-    : 'Someone asked to reset the password of your SEOExpress.ai staff account.'
+    ? `You were given access to the PostingExpress.ai staff area with this email address (${to}). Choose a password to get started.`
+    : 'Someone asked to reset the password of your PostingExpress.ai staff account.'
   const note = invite
     ? 'This is your staff account. It is separate from any customer account you may have with the same email, and it has its own password.'
     : 'This only changes your staff password. A customer account with the same email keeps its own password.'
   const ignore = invite ? 'If you did not expect this, you can ignore this email.' : "If this wasn't you, you can ignore this email. Your password will not change."
   await sendEmail(event, {
     to,
-    subject: invite ? 'Set up your SEOExpress.ai staff login' : 'Reset your SEOExpress.ai staff password',
+    subject: invite ? 'Set up your PostingExpress.ai staff login' : 'Reset your PostingExpress.ai staff password',
     text: `${intro}\n\nChoose your password here (the link works for ${works}, once):\n${link}\n\n${note}\n\n${ignore}`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
@@ -230,7 +230,7 @@ export async function sendScanFinishedEmail(s: { to: string; domain: string; don
   await sendEmail(undefined, {
     to: s.to,
     subject: title,
-    text: `${body}\n\n${button}: ${s.link}\n\n— SEOExpress.ai`,
+    text: `${body}\n\n${button}: ${s.link}\n\n— PostingExpress.ai`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
   <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(body)}</p>
@@ -250,15 +250,15 @@ export async function sendTrialReminderEmail(r: { to: string; domain: string; li
   const href = escapeHtml(r.link)
   const title = r.domain ? stIn(lang, 'Your check of {domain} is waiting', { domain: r.domain }) : stIn(lang, 'Your 7-day free trial is waiting')
   const body = r.domain
-    ? stIn(lang, 'You created a SEOExpress.ai account but have not started your free trial yet, so your SEO and GEO analysis of {domain} has not run.', { domain: r.domain })
-    : stIn(lang, 'You created a SEOExpress.ai account but have not started your free trial yet, so your SEO and GEO analysis has not run.')
+    ? stIn(lang, 'You created a PostingExpress.ai account but have not started your free trial yet, so your SEO and GEO analysis of {domain} has not run.', { domain: r.domain })
+    : stIn(lang, 'You created a PostingExpress.ai account but have not started your free trial yet, so your SEO and GEO analysis has not run.')
   const price = stIn(lang, 'The trial is free for 7 days and you pay $0 today. Cancel before it ends and you are not charged.')
   const button = stIn(lang, 'Start my free trial')
   const once = stIn(lang, 'This is the only reminder we send. If you are not interested, you can ignore this email.')
   await sendEmail(undefined, {
     to: r.to,
     subject: title,
-    text: `${body}\n\n${price}\n\n${button}: ${r.link}\n\n${once}\n\n— SEOExpress.ai`,
+    text: `${body}\n\n${price}\n\n${button}: ${r.link}\n\n${once}\n\n— PostingExpress.ai`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
   <p style="font-size:15px;line-height:1.6;margin:0 0 12px">${escapeHtml(body)}</p>
@@ -285,8 +285,8 @@ export async function sendScanLeadClaimEmail(
     ? stIn(lang, 'Your X\'mas Promotion code for {domain}: {percent}% off the first month', { domain: r.domain, percent: XMAS_PERCENT })
     : stIn(lang, 'Your 10% off code for {domain}', { domain: r.domain })
   const body = xmas
-    ? stIn(lang, 'Thanks for checking {domain} with SEOExpress.ai. Here is your X\'mas Promotion code for {percent}% off the first month of your subscription after the free trial. It works until {until}.', { domain: r.domain, percent: XMAS_PERCENT, until })
-    : stIn(lang, 'Thanks for checking {domain} with SEOExpress.ai. Here is your code for 10% off your first payment after the free trial. It works until {until}.', { domain: r.domain, until })
+    ? stIn(lang, 'Thanks for checking {domain} with PostingExpress.ai. Here is your X\'mas Promotion code for {percent}% off the first month of your subscription after the free trial. It works until {until}.', { domain: r.domain, percent: XMAS_PERCENT, until })
+    : stIn(lang, 'Thanks for checking {domain} with PostingExpress.ai. Here is your code for 10% off your first payment after the free trial. It works until {until}.', { domain: r.domain, until })
   const codeLine = stIn(lang, 'Your code: {code}', { code: r.code })
   const button = stIn(lang, 'Continue my free trial')
   const tip = stIn(lang, 'Start your 7-day free trial ($0 today), then enter this code at checkout before it expires.')
@@ -295,7 +295,7 @@ export async function sendScanLeadClaimEmail(
   await sendEmail(undefined, {
     to: r.to,
     subject: title,
-    text: `${body}\n\n${codeLine}\n\n${tip}\n\n${button}: ${r.link}\n\n${ignore}\n\n— SEOExpress.ai`,
+    text: `${body}\n\n${codeLine}\n\n${tip}\n\n${button}: ${r.link}\n\n${ignore}\n\n— PostingExpress.ai`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
   <p style="font-size:15px;line-height:1.6;margin:0 0 12px">${escapeHtml(body)}</p>
@@ -327,7 +327,7 @@ export async function sendScanLeadReminderEmail(
   await sendEmail(undefined, {
     to: r.to,
     subject: title,
-    text: `${body}\n\n${button}: ${r.link}\n\n${once}\n\n— SEOExpress.ai`,
+    text: `${body}\n\n${button}: ${r.link}\n\n${once}\n\n— PostingExpress.ai`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
   <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(body)}</p>
@@ -363,16 +363,16 @@ export async function sendPaymentReceiptEmail(event: H3Event | undefined, r: Rec
   const lang = r.payer ? UI_LANGUAGE_DEFAULT : language
   const hello = r.name ? stIn(lang, 'Hi {name},', { name: r.name }) : stIn(lang, 'Hi,')
   const subject = r.invoiceNumber
-    ? stIn(lang, 'Payment successful: your SEOExpress.ai receipt (invoice {number})', { number: r.invoiceNumber })
-    : stIn(lang, 'Payment successful: your SEOExpress.ai receipt')
+    ? stIn(lang, 'Payment successful: your PostingExpress.ai receipt (invoice {number})', { number: r.invoiceNumber })
+    : stIn(lang, 'Payment successful: your PostingExpress.ai receipt')
   const attached = !!r.pdf
   const fallbackLink = !attached && r.invoiceUrl ? r.invoiceUrl : null
-  const filename = `Invoice-${(r.invoiceNumber ?? 'SEOExpress').replace(/[^A-Za-z0-9._-]/g, '_')}.pdf`
+  const filename = `Invoice-${(r.invoiceNumber ?? 'PostingExpress').replace(/[^A-Za-z0-9._-]/g, '_')}.pdf`
   const { billingEmail } = useRuntimeConfig(event)
   const row = (label: string, value: string) =>
     `<tr><td style="padding:6px 0;color:#6b7280;font-size:14px">${escapeHtml(label)}</td><td style="padding:6px 0;text-align:right;font-size:14px;font-weight:bold">${escapeHtml(value)}</td></tr>`
   await sendEmail(event, {
-    from: `SEOExpress.ai Billing <${billingEmail}>`,
+    from: `PostingExpress.ai Billing <${billingEmail}>`,
     replyTo: billingEmail,
     to: r.to,
     subject: r.payer ? `Payment received: ${r.amount} from ${r.payer}` : subject,
@@ -387,11 +387,11 @@ export async function sendPaymentReceiptEmail(event: H3Event | undefined, r: Rec
       attached ? stIn(lang, 'Your invoice is attached to this email as a PDF.') : fallbackLink ? stIn(lang, 'View your invoice: {link}', { link: fallbackLink }) : '',
       ...(r.billingUrl ? [stIn(lang, 'You can download every past invoice from Plan & billing: {link}', { link: r.billingUrl })] : []),
       '',
-      '— SEOExpress.ai'
+      '— PostingExpress.ai'
     ].join('\n'),
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${r.payer ? 'Payment received' : escapeHtml(stIn(lang, 'Thank you for your payment'))}</h1>
-  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${r.payer ? `${escapeHtml(r.payer)} paid for SEOExpress.ai.` : `${escapeHtml(hello)}<br>${escapeHtml(stIn(lang, 'Your payment was successful.'))}`}</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${r.payer ? `${escapeHtml(r.payer)} paid for PostingExpress.ai.` : `${escapeHtml(hello)}<br>${escapeHtml(stIn(lang, 'Your payment was successful.'))}`}</p>
   <table style="width:100%;border-collapse:collapse;margin:0 0 20px;padding:14px 18px;background:#f3efff;border-radius:14px">
     ${row(stIn(lang, 'What'), r.description)}${row(stIn(lang, 'Amount'), r.amount)}${row(stIn(lang, 'Date'), r.date)}${r.invoiceNumber ? row(stIn(lang, 'Invoice'), r.invoiceNumber) : ''}
   </table>
@@ -473,8 +473,8 @@ export async function sendTrialStartedEmail(event: H3Event | undefined, t: Trial
   const names = t.pick ? planNames(t.pick) : []
   const several = names.length > 1
   const intro = t.pick
-    ? stIn(lang, 'You have successfully signed up for the 7-day free trial of {plans} at SEOExpress.ai. Nothing was charged today.', { plans: inWords(lang, names) })
-    : stIn(lang, 'You have successfully signed up for the 7-day free trial of the SEOExpress.ai {plan} plan. Nothing was charged today.', { plan: t.planName })
+    ? stIn(lang, 'You have successfully signed up for the 7-day free trial of {plans} at PostingExpress.ai. Nothing was charged today.', { plans: inWords(lang, names) })
+    : stIn(lang, 'You have successfully signed up for the 7-day free trial of the PostingExpress.ai {plan} plan. Nothing was charged today.', { plan: t.planName })
   // What the trial of the plans picked includes: one line for each plan, from the numbers the server counts the trial with.
   const included = t.pick ? pickTrialLines(t.pick, (english, values) => stIn(lang, english, values)) : []
   const includedTitle = stIn(lang, 'What your 7-day free trial includes')
@@ -484,7 +484,7 @@ export async function sendTrialStartedEmail(event: H3Event | undefined, t: Trial
   const row = (label: string, value: string) =>
     `<tr><td style="padding:6px 0;color:#6b7280;font-size:14px">${escapeHtml(label)}</td><td style="padding:6px 0;text-align:right;font-size:14px;font-weight:bold">${escapeHtml(value)}</td></tr>`
   await sendEmail(event, {
-    from: `SEOExpress.ai Billing <${billingEmail}>`,
+    from: `PostingExpress.ai Billing <${billingEmail}>`,
     replyTo: billingEmail,
     to: t.to,
     subject: stIn(lang, 'Your 7-day free trial has started'),
@@ -505,7 +505,7 @@ export async function sendTrialStartedEmail(event: H3Event | undefined, t: Trial
       ...(t.dashboardUrl ? ['', stIn(lang, 'Open your dashboard: {link}', { link: t.dashboardUrl })] : []),
       ...(t.billingUrl ? [stIn(lang, 'Plan & billing: {link}', { link: t.billingUrl })] : []),
       '',
-      '— SEOExpress.ai'
+      '— PostingExpress.ai'
     ].join('\n'),
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(stIn(lang, 'Your 7-day free trial has started'))}</h1>
@@ -538,8 +538,8 @@ export async function sendTrialEndingEmail(event: H3Event | undefined, t: TrialS
   const names = t.pick ? planNames(t.pick) : []
   const several = names.length > 1
   const intro = t.pick
-    ? stIn(lang, 'This is a reminder that your free trial of {plans} at SEOExpress.ai ends on {date}.', { plans: inWords(lang, names), date: t.trialEnds })
-    : stIn(lang, 'This is a reminder that your free trial of the SEOExpress.ai {plan} plan ends on {date}.', { plan: t.planName, date: t.trialEnds })
+    ? stIn(lang, 'This is a reminder that your free trial of {plans} at PostingExpress.ai ends on {date}.', { plans: inWords(lang, names), date: t.trialEnds })
+    : stIn(lang, 'This is a reminder that your free trial of the PostingExpress.ai {plan} plan ends on {date}.', { plan: t.planName, date: t.trialEnds })
   const billing = trialChargeSentence(lang, t)
   const keep = several ? stIn(lang, 'Want to keep your plans? You do not need to do anything.') : stIn(lang, 'Want to keep your plan? You do not need to do anything.')
   const cancel = stIn(lang, 'Changed your mind? Cancel before {date} from Plan & billing and you will not be charged.', { date: t.trialEnds })
@@ -552,7 +552,7 @@ export async function sendTrialEndingEmail(event: H3Event | undefined, t: TrialS
   const row = (label: string, value: string) =>
     `<tr><td style="padding:6px 0;color:#6b7280;font-size:14px">${escapeHtml(label)}</td><td style="padding:6px 0;text-align:right;font-size:14px;font-weight:bold">${escapeHtml(value)}</td></tr>`
   await sendEmail(event, {
-    from: `SEOExpress.ai Billing <${billingEmail}>`,
+    from: `PostingExpress.ai Billing <${billingEmail}>`,
     replyTo: billingEmail,
     to: t.to,
     subject: title,
@@ -573,7 +573,7 @@ export async function sendTrialEndingEmail(event: H3Event | undefined, t: TrialS
       ...(switchNote && t.switchOffer ? ['', switchNote, t.switchOffer.url] : []),
       ...(t.billingUrl ? ['', stIn(lang, 'Plan & billing: {link}', { link: t.billingUrl })] : []),
       '',
-      '— SEOExpress.ai'
+      '— PostingExpress.ai'
     ].join('\n'),
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
@@ -714,11 +714,11 @@ export async function sendPlanAnnouncementEmail(event: H3Event | undefined, m: P
   const next = stIn(lang, 'What happens next')
   const link = stIn(lang, 'On {date} we will email you a link to the page where you can compare the new plans, read the terms and switch. You then have 30 days to decide. Until then there is nothing you need to do.', { date: m.startDate })
   const questions = stIn(lang, 'Questions? Write to {email}.', { email: COMPANY.supportEmail })
-  const closing = stIn(lang, 'At SEOExpress.ai we always strive to give you the best service, so you get the most out of it.')
-  const team = stIn(lang, 'The SEOExpress.ai team')
+  const closing = stIn(lang, 'At PostingExpress.ai we always strive to give you the best service, so you get the most out of it.')
+  const team = stIn(lang, 'The PostingExpress.ai team')
   const p = planParagraph
   await sendEmail(event, {
-    from: `SEOExpress.ai <${COMPANY.supportEmail}>`,
+    from: `PostingExpress.ai <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
     subject,
@@ -768,7 +768,7 @@ export interface PlanNewsMail {
  * "Unsubscribe" button from.
  */
 function planNewsFooter(lang: EmailLanguage, unsubscribeUrl: string | null): { text: string[]; html: string; headers?: Record<string, string> } {
-  const why = stIn(lang, 'You are getting this email because you have a SEOExpress.ai account.')
+  const why = stIn(lang, 'You are getting this email because you have a PostingExpress.ai account.')
   const style = 'font-size:12px;line-height:1.5;margin:0;padding-top:14px;border-top:1px solid #e7e3f5;color:#5b6170'
   if (!unsubscribeUrl) return { text: [why], html: `<p style="${style}">${escapeSentence(why)}</p>` }
   const unsubscribe = stIn(lang, 'Unsubscribe from these emails')
@@ -795,12 +795,12 @@ export async function sendPlanNewsEmail(event: H3Event | undefined, m: PlanNewsM
   const table = planPriceTable(lang, m.priceList)
   const next = stIn(lang, 'The new plans go on sale on {date}. We will email you that day with a link to the new price cards.', { date: m.startDate })
   const questions = stIn(lang, 'Questions? Write to {email}.', { email: COMPANY.supportEmail })
-  const closing = stIn(lang, 'At SEOExpress.ai we always strive to give you the best service, so you get the most out of it.')
-  const team = stIn(lang, 'The SEOExpress.ai team')
+  const closing = stIn(lang, 'At PostingExpress.ai we always strive to give you the best service, so you get the most out of it.')
+  const team = stIn(lang, 'The PostingExpress.ai team')
   const footer = planNewsFooter(lang, m.unsubscribeUrl)
   const p = planParagraph
   await sendEmail(event, {
-    from: `SEOExpress.ai <${COMPANY.supportEmail}>`,
+    from: `PostingExpress.ai <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
     subject,
@@ -835,11 +835,11 @@ export async function sendPlanNewsLiveEmail(event: H3Event | undefined, m: PlanN
   const from = stIn(lang, 'SEO & GEO Scan starts at {scan} a month and AI Content at {content} a month. The price cards show every size and what it includes.', { scan: m.scanPrice, content: m.contentPrice })
   const button = stIn(lang, 'Let me see the price cards')
   const questions = stIn(lang, 'Questions? Write to {email}.', { email: COMPANY.supportEmail })
-  const team = stIn(lang, 'The SEOExpress.ai team')
+  const team = stIn(lang, 'The PostingExpress.ai team')
   const footer = planNewsFooter(lang, m.unsubscribeUrl)
   const p = planParagraph
   await sendEmail(event, {
-    from: `SEOExpress.ai <${COMPANY.supportEmail}>`,
+    from: `PostingExpress.ai <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
     subject,
@@ -892,11 +892,11 @@ export async function sendPlanNoticeEmail(event: H3Event | undefined, m: PlanNot
   const how = stIn(lang, 'To switch, open the page below, read the terms and confirm by {deadline}.', { deadline: m.deadline })
   const button = stIn(lang, 'Choose my plan')
   const questions = stIn(lang, 'Questions? Write to {email}.', { email: COMPANY.supportEmail })
-  const closing = stIn(lang, 'At SEOExpress.ai we always strive to give you the best service, so you get the most out of it.')
-  const team = stIn(lang, 'The SEOExpress.ai team')
+  const closing = stIn(lang, 'At PostingExpress.ai we always strive to give you the best service, so you get the most out of it.')
+  const team = stIn(lang, 'The PostingExpress.ai team')
   const p = planParagraph
   await sendEmail(event, {
-    from: `SEOExpress.ai <${COMPANY.supportEmail}>`,
+    from: `PostingExpress.ai <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
     subject,
@@ -949,10 +949,10 @@ export async function sendPlanReminderEmail(event: H3Event | undefined, m: PlanR
     ? stIn(lang, 'This is our last reminder. After {deadline} the offer to switch is closed.', { deadline: m.deadline })
     : stIn(lang, 'We will remind you again before the offer ends on {deadline}.', { deadline: m.deadline })
   const questions = stIn(lang, 'Questions? Write to {email}.', { email: COMPANY.supportEmail })
-  const team = stIn(lang, 'The SEOExpress.ai team')
+  const team = stIn(lang, 'The PostingExpress.ai team')
   const p = (text: string, style = 'margin:0 0 16px') => `<p style="font-size:15px;line-height:1.6;${style}">${escapeSentence(text)}</p>`
   await sendEmail(event, {
-    from: `SEOExpress.ai <${COMPANY.supportEmail}>`,
+    from: `PostingExpress.ai <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
     subject,
@@ -1024,11 +1024,11 @@ export async function sendPlanSwitchedEmail(event: H3Event | undefined, m: PlanS
     [m.trial ? stIn(lang, 'First payment') : stIn(lang, 'Next payment'), next]
   ]
   await sendEmail(event, {
-    from: `SEOExpress.ai Billing <${billingEmail}>`,
+    from: `PostingExpress.ai Billing <${billingEmail}>`,
     replyTo: billingEmail,
     to: m.to,
     subject: title,
-    text: [hello, '', intro, '', ...rows.map(([label, value]) => `${label}: ${value}`), '', ...lines, ...(m.billingUrl ? ['', stIn(lang, 'Plan & billing: {link}', { link: m.billingUrl })] : []), '', '— SEOExpress.ai'].join('\n'),
+    text: [hello, '', intro, '', ...rows.map(([label, value]) => `${label}: ${value}`), '', ...lines, ...(m.billingUrl ? ['', stIn(lang, 'Plan & billing: {link}', { link: m.billingUrl })] : []), '', '— PostingExpress.ai'].join('\n'),
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>
   <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${escapeHtml(hello)}<br>${escapeSentence(intro)}</p>
@@ -1062,7 +1062,7 @@ export interface DataRemovalWarningMail {
 }
 
 /**
- * "Your SEOExpress.ai data will be deleted on …": sent 14 days before the data of an account whose plan ended is
+ * "Your PostingExpress.ai data will be deleted on …": sent 14 days before the data of an account whose plan ended is
  * removed (server/services/dataRemoval.service.ts decides who is due it, and writes down that it went out). It says
  * when the plan ended, on which day the data is deleted and that this cannot be undone, what is deleted and what
  * stays at the level in force, and how to keep everything: start a plan before that day.
@@ -1075,8 +1075,8 @@ export async function sendDataRemovalWarningEmail(event: H3Event | undefined, m:
   const day = (at: string) => new Date(at).toLocaleDateString(dateTag(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   const date = day(m.removeOn)
   const hello = m.name ? stIn(lang, 'Hi {name},', { name: m.name }) : stIn(lang, 'Hi,')
-  const title = stIn(lang, 'Your SEOExpress.ai data will be deleted on {date}', { date })
-  const ended = stIn(lang, 'Your SEOExpress.ai plan ended on {ended}. Under our Cancellation Policy, we keep your account data for {days} days after a plan ends, in case you come back.', { ended: day(m.endedAt), days: m.keptDays })
+  const title = stIn(lang, 'Your PostingExpress.ai data will be deleted on {date}', { date })
+  const ended = stIn(lang, 'Your PostingExpress.ai plan ended on {ended}. Under our Cancellation Policy, we keep your account data for {days} days after a plan ends, in case you come back.', { ended: day(m.endedAt), days: m.keptDays })
   const when = stIn(lang, 'On {date} we will delete this data. This cannot be undone.', { date })
   // What goes and what stays, one whole sentence set for each level. The list names what a customer would look for
   // and ends with "everything else you made in your dashboard" (Brand DNA, keywords, content readings and the rest
@@ -1090,10 +1090,10 @@ export async function sendDataRemovalWarningEmail(event: H3Event | undefined, m:
   const keep = stIn(lang, 'To keep your data, start a plan before {date}.', { date })
   const button = stIn(lang, 'Choose my plan')
   const questions = stIn(lang, 'Questions? Write to {email}.', { email: COMPANY.supportEmail })
-  const team = stIn(lang, 'The SEOExpress.ai team')
+  const team = stIn(lang, 'The PostingExpress.ai team')
   const p = (text: string, style = 'margin:0 0 16px') => `<p style="font-size:15px;line-height:1.6;${style}">${escapeSentence(text)}</p>`
   await sendEmail(event, {
-    from: `SEOExpress.ai <${COMPANY.supportEmail}>`,
+    from: `PostingExpress.ai <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
     subject: title,
@@ -1151,8 +1151,8 @@ export async function sendOnboardingSpecialistEmail(event: H3Event | undefined, 
   const parts = m.pick ? pickParts(m.pick) : []
   const withSpecialist = parts.filter(p => ONBOARDING_PLANS.includes(p.size))
   const intro = m.pick
-    ? stIn(lang, 'My name is {specialist} and I am your onboarding specialist at SEOExpress.ai. Personal help with getting started comes with {plans}, so I am here to make sure everything works for you.', { specialist, plans: inWords(lang, (withSpecialist.length ? withSpecialist : parts).map(p => modulePartName(p.module, p.size))) })
-    : stIn(lang, 'My name is {specialist} and I am your onboarding specialist at SEOExpress.ai. Personal help with getting started is part of your {plan} plan, so I am here to make sure everything works for you.', { specialist, plan: m.planName })
+    ? stIn(lang, 'My name is {specialist} and I am your onboarding specialist at PostingExpress.ai. Personal help with getting started comes with {plans}, so I am here to make sure everything works for you.', { specialist, plans: inWords(lang, (withSpecialist.length ? withSpecialist : parts).map(p => modulePartName(p.module, p.size))) })
+    : stIn(lang, 'My name is {specialist} and I am your onboarding specialist at PostingExpress.ai. Personal help with getting started is part of your {plan} plan, so I am here to make sure everything works for you.', { specialist, plan: m.planName })
   const listTitle = stIn(lang, 'I can help you with:')
   // Scans and reports belong to SEO & GEO Scan; articles, Autopilot's writing and the blog connection to AI Content.
   const scan = !m.pick || !!m.pick.scan
@@ -1167,12 +1167,12 @@ export async function sendOnboardingSpecialistEmail(event: H3Event | undefined, 
   ]
   const ask = stIn(lang, 'Just reply to this email with your question, or tell me what you would like to set up first.')
   const regards = stIn(lang, 'Best regards,')
-  const role = stIn(lang, 'Onboarding specialist, SEOExpress.ai')
+  const role = stIn(lang, 'Onboarding specialist, PostingExpress.ai')
   await sendEmail(event, {
     from: `${specialist} <${COMPANY.supportEmail}>`,
     replyTo: COMPANY.supportEmail,
     to: m.to,
-    subject: stIn(lang, 'I am {specialist}, your onboarding specialist at SEOExpress.ai', { specialist }),
+    subject: stIn(lang, 'I am {specialist}, your onboarding specialist at PostingExpress.ai', { specialist }),
     text: [
       hello,
       '',
@@ -1200,12 +1200,12 @@ export async function sendOnboardingSpecialistEmail(event: H3Event | undefined, 
   })
 }
 
-/** The ticket number shown to customers, for example SX-1001. */
-export const formatTicketNo = (n: number) => `SX-${n}`
+/** The ticket number shown to customers, for example PX-1001. */
+export const formatTicketNo = (n: number) => `PX-${n}`
 
-/** "SEOExpress.ai Support <help@seoexpress.ai>": the sender of every support email. */
+/** "PostingExpress.ai Support <help@postingexpress.ai>": the sender of every support email. */
 function supportFrom(supportEmail: string) {
-  return `SEOExpress.ai Support <${supportEmail}>`
+  return `PostingExpress.ai Support <${supportEmail}>`
 }
 
 /** `inbox` is the address that handles this topic (see supportTopics): it receives the question and gets the customer's replies. */
@@ -1229,11 +1229,11 @@ export async function sendTicketReceivedEmail(event: H3Event, t: SupportMail, la
     replyTo: t.inbox,
     to: t.email,
     subject: stIn(lang, 'We got your question (ticket {ticket})', { ticket: ref }),
-    text: `${hello}\n\n${stIn(lang, 'Thanks for writing to SEOExpress.ai. We received your question about "{topic}" and the right person on our team will get in touch with you soon.', { topic })}\n\n${stIn(lang, 'Your ticket number: {ticket}', { ticket: ref })}\n\n${stIn(lang, 'You can reply to this email to add more details. Please keep the ticket number in the subject.')}${echo ? `\n\n${stIn(lang, 'Your question:')}\n${t.message}` : ''}\n\n— SEOExpress.ai Support`,
+    text: `${hello}\n\n${stIn(lang, 'Thanks for writing to PostingExpress.ai. We received your question about "{topic}" and the right person on our team will get in touch with you soon.', { topic })}\n\n${stIn(lang, 'Your ticket number: {ticket}', { ticket: ref })}\n\n${stIn(lang, 'You can reply to this email to add more details. Please keep the ticket number in the subject.')}${echo ? `\n\n${stIn(lang, 'Your question:')}\n${t.message}` : ''}\n\n— PostingExpress.ai Support`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1f2430">
   <h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(stIn(lang, 'We got your question'))}</h1>
   <p style="font-size:15px;line-height:1.6;margin:0 0 16px">${escapeHtml(hello)}</p>
-  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${fillPhrase(escapeHtml(stIn(lang, 'Thanks for writing to SEOExpress.ai. We received your question about {topic} and the right person on our team will get in touch with you soon.')), { topic: `<b>${escapeHtml(topic)}</b>` })}</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 20px">${fillPhrase(escapeHtml(stIn(lang, 'Thanks for writing to PostingExpress.ai. We received your question about {topic} and the right person on our team will get in touch with you soon.')), { topic: `<b>${escapeHtml(topic)}</b>` })}</p>
   <p style="margin:0 0 20px;padding:14px 18px;background:#f3efff;border-radius:14px;font-size:14px;color:#4b3aa8">${escapeHtml(stIn(lang, 'Your ticket number'))}<br><b style="font-size:20px;letter-spacing:.5px">${escapeHtml(ref)}</b></p>
   ${echo ? `<p style="font-size:13px;line-height:1.6;color:#6b7280;margin:0 0 6px">${escapeHtml(stIn(lang, 'Your question:'))}</p>
   <p style="font-size:14px;line-height:1.6;margin:0 0 20px;padding:12px 16px;border-left:3px solid #6c47ff;background:#fafafa;white-space:pre-wrap">${escapeHtml(t.message)}</p>` : ''}
@@ -1271,7 +1271,7 @@ interface TicketReplyMail {
   reply: string
   /** The mailbox the question was sent to: the reply comes from it, and the customer's answer goes back to it. */
   inbox: string
-  /** The sender name the customer sees, for example "SEOExpress.ai Billing". The staff member's own email is never shown. */
+  /** The sender name the customer sees, for example "PostingExpress.ai Billing". The staff member's own email is never shown. */
   team: string
   /** The subject of the customer's own email, when the question came by email. */
   subject?: string | null
@@ -1321,7 +1321,7 @@ interface TicketForwardMail {
   note: string
   /** The mailbox the question was sent to: the forward comes from it, and an answer to it goes back to it. */
   inbox: string
-  /** The sender name the reader sees, for example "SEOExpress.ai Billing". The staff member's own email is never shown. */
+  /** The sender name the reader sees, for example "PostingExpress.ai Billing". The staff member's own email is never shown. */
   team: string
   /** The subject of the customer's own email, when the question came by email. */
   subject: string | null

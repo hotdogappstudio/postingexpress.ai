@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// A page that is switched off (shared/utils/seoFeatures.ts) is left out of the menu.
 const nav = [
   { label: phrase('How it works'), to: '/how-it-works' },
   { label: phrase('Results'), to: '/results' },
@@ -9,7 +10,7 @@ const nav = [
   { label: phrase('Research'), to: '/research' },
   { label: phrase('Free tools'), to: '/tools' },
   { label: phrase('FAQ'), to: '/faq' }
-]
+].filter(l => !seoPageClosed(l.to))
 
 const mobileOpen = ref(false)
 const langOpen = ref(false)
@@ -72,9 +73,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEsc))
 // where it fits in most languages. Where it is not shown, the same buttons are in the footer of every page.
 const barRow = ref<HTMLElement>()
 const shareBox = ref<HTMLElement>()
+const menuBar = ref<HTMLElement>()
 /** Null until measured, and at phone widths, where the bar's buttons are in the menu instead. */
 const shareRoom = ref<boolean | null>(null)
 const SHARE_BUTTON = 36 + 8 // the round button (h-9 w-9) and the gap after it (gap-2)
+const MENU_GAP = 4 // between two links of the menu (gap-1)
 const BAR_GAP = 16 // between the logo, the menu and the buttons (gap-4)
 const SCREEN_EDGE = 16 // what must stay free between the last button and the edge of the screen
 
@@ -84,8 +87,11 @@ function measureShareRoom() {
   if (!row || !share) return
   if (!share.parentElement?.offsetWidth) { shareRoom.value = null; return }
   const parts = ([...row.children] as HTMLElement[]).filter(part => part.offsetWidth)
+  // The menu counts with all its links, also the ones that are hidden for lack of room: they come before the share button.
+  const links = [...(menuBar.value?.children ?? [])] as HTMLElement[]
+  const menuWidth = links.reduce((sum, link) => sum + link.offsetWidth, 0) + MENU_GAP * Math.max(0, links.length - 1)
   // How wide the bar is with the share button in it, whether it is shown at this moment or not.
-  const width = parts.reduce((sum, part) => sum + part.offsetWidth, 0) + BAR_GAP * (parts.length - 1) + (share.offsetWidth ? 0 : SHARE_BUTTON)
+  const width = parts.reduce((sum, part) => sum + (part === menuBar.value ? menuWidth : part.offsetWidth), 0) + BAR_GAP * (parts.length - 1) + (share.offsetWidth ? 0 : SHARE_BUTTON)
   const start = row.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(row).paddingLeft)
   shareRoom.value = start + width <= document.documentElement.clientWidth - SCREEN_EDGE
   if (!shareRoom.value) shareOpen.value = false
@@ -151,21 +157,24 @@ onBeforeUnmount(() => {
     </div>
   </div>
   <div v-else class="bg-primary px-4 py-2 text-center text-[13px] font-medium text-white">
-    {{ tx('Choose from {count} languages for your articles', { count: languages.length.toLocaleString(uiTag()) }) }}
+    {{ SEO_FEATURES_LIVE ? tx('Choose from {count} languages for your articles', { count: languages.length.toLocaleString(uiTag()) }) : tx('Social media posts in the languages of Asia') }}
     <NuxtLinkLocale to="/languages" class="ml-1 font-bold underline underline-offset-2">{{ tx('See languages') }}</NuxtLinkLocale>
   </div>
 
-  <header class="sticky top-0 z-40 border-b border-border/70 bg-cream/85 backdrop-blur">
-    <div ref="barRow" class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-      <NuxtLinkLocale to="/" class="flex items-center">
+  <header class="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
+    <!-- On a computer the bar starts where the page's column starts and may run past its right side, up to the edge of
+         the screen and never over it. When even that is too narrow, the menu gives way: links that do not fit wrap onto
+         a second line, which is hidden. They are in the footer too. The logo and the buttons always stay whole. -->
+    <div ref="barRow" class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 lg:ml-[max(0px,calc((100%-72rem)/2))] lg:mr-0 lg:w-fit lg:min-w-[min(100%,72rem)] lg:max-w-none">
+      <NuxtLinkLocale to="/" class="flex shrink-0 items-center">
         <LogoWord class="text-2xl" />
       </NuxtLinkLocale>
 
-      <nav class="hidden items-center gap-1 text-sm font-semibold text-muted-foreground lg:flex">
+      <nav ref="menuBar" class="hidden h-9 min-w-0 flex-wrap items-center gap-1 overflow-hidden text-sm font-semibold text-muted-foreground lg:flex">
         <NuxtLinkLocale v-for="l in nav" :key="l.to" :to="l.to" class="whitespace-nowrap rounded-full px-2.5 py-2 transition hover:bg-secondary hover:text-primary xl:px-3">{{ tx(l.label) }}</NuxtLinkLocale>
       </nav>
 
-      <div class="hidden items-center gap-2 lg:flex">
+      <div class="hidden shrink-0 items-center gap-2 lg:flex">
         <!-- Share the page being read. It opens like the language picker next to it, and only one of the two is open.
              Shown where the bar has room for it: see measureShareRoom above. -->
         <div ref="shareBox" class="relative" :class="shareRoom === null ? 'hidden min-[1440px]:block' : shareRoom ? '' : 'hidden'">

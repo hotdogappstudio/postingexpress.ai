@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-useSeoMeta({ title: tx('Traffic & Rivals — SEOExpress.ai'), robots: 'noindex' })
+useSeoMeta({ title: tx('Traffic & Rivals — PostingExpress.ai'), robots: 'noindex' })
 
 // Everything on this page comes from the owner's Google account. Until it is connected the page says what to
 // connect and what will show then; it never shows example numbers.
@@ -109,7 +109,7 @@ const searchNote = computed<{ text: string; action: string; href?: string }>(() 
     <template v-if="analytics">
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <!-- Every visit in the period, and the visits that came from an AI assistant. The titles say just that:
-             neither number is the traffic SEOExpress.ai brought. -->
+             neither number is the traffic PostingExpress.ai brought. -->
         <DashStat :label="tx('All visits')" :value="compact(analytics.totals.sessions)" :delta="delta(gaChange)" :hint="periodHint" icon="users" tone="bg-sky-100 text-sky-700" />
         <DashStat :label="tx('Visits from AI')" :value="compact(analytics.ai.reduce((s, a) => s + a.sessions, 0))" :hint="tx('ChatGPT, Perplexity and others')" icon="sparkle" tone="bg-amber-100 text-amber-800" />
         <DashStat :label="tx('Pages per visit')" :value="analytics.totals.pagesPerVisit ? String(analytics.totals.pagesPerVisit) : '–'" :hint="tx('{rate}% stayed and looked around', { rate: analytics.totals.engagementRate })" icon="list" tone="bg-violet-100 text-violet-700" />

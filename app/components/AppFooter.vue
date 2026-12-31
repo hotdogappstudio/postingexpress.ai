@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // The words are in i18n/locales/<language>/footer.json: a column's title under `columns`, a link's words under `links`.
+// Links to switched-off pages are left out (shared/utils/seoFeatures.ts), and so is a column with no links left.
 const columns = [
   {
     id: 'product',
@@ -44,7 +45,7 @@ const columns = [
       { label: phrase('Data Deletion'), to: '/data-deletion' }
     ]
   }
-]
+].map(c => ({ ...c, links: c.links.filter(l => !seoPageClosed(l.to)) })).filter(c => c.links.length)
 
 const year = new Date().getFullYear()
 </script>
@@ -58,7 +59,7 @@ const year = new Date().getFullYear()
         <NuxtLinkLocale to="/" class="flex items-center gap-2">
           <LogoWord class="text-2xl" />
         </NuxtLinkLocale>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{{ tx('Your autopilot for Google and AI. Made with love for small businesses across Asia.') }}</p>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{{ SEO_FEATURES_LIVE ? tx('Your autopilot for Google and AI. Made with love for small businesses across Asia.') : tx('Your AI marketing team for Asia. Made with love for small businesses.') }}</p>
         <!-- Name, address and phone: the same facts search engines read in the company schema (shared/utils/company.ts). -->
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
           <span class="font-bold text-foreground">{{ COMPANY.name }}</span>{{ ' ' }}<span class="font-normal text-foreground">by Popcorn App Studio Limited</span><br>
@@ -71,7 +72,7 @@ const year = new Date().getFullYear()
           <span v-for="l in liveUiLanguages()" :key="l.code" class="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">{{ l.own }}</span>
         </div>
         <!-- Share buttons (WhatsApp, LINE, Facebook, …). They share the page being read, in the reader's language. -->
-        <h3 class="mt-7 font-bold">{{ tx('Share SEOExpress.ai') }}</h3>
+        <h3 class="mt-7 font-bold">{{ tx('Share PostingExpress.ai') }}</h3>
         <ShareLinks class="mt-3" />
       </div>
       <div v-for="c in columns" :key="c.id" class="min-w-0" :class="c.id === 'learn' ? 'row-span-2 sm:row-span-1' : ''">
@@ -82,7 +83,7 @@ const year = new Date().getFullYear()
       </div>
     </div>
     <div class="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-      <p>{{ tx('© {year} SEOExpress.ai. All rights reserved.', { year }) }}</p>
+      <p>{{ tx('© {year} PostingExpress.ai. All rights reserved.', { year }) }}</p>
       <p>{{ tx('Hong Kong · Taipei · Tokyo · Seoul · Bangkok · Ho Chi Minh City · Singapore') }}</p>
     </div>
   </footer>

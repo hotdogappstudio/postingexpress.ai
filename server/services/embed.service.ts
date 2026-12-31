@@ -27,7 +27,7 @@ export function embedLinks(event: H3Event, token: string): EmbedInfo {
   const scriptUrl = `${base}/embed/${token}/widget.js`
   return {
     token, feedUrl: `${base}/embed/${token}/feed.xml`, jsonUrl: `${base}/embed/${token}/articles.json`, scriptUrl,
-    snippet: `<div id="seoexpress-articles"></div>\n<script async src="${scriptUrl}" data-target="seoexpress-articles"></script>`
+    snippet: `<div id="postingexpress-articles"></div>\n<script async src="${scriptUrl}" data-target="postingexpress-articles"></script>`
   }
 }
 
@@ -134,7 +134,7 @@ export function buildPostPage(a: EmbedArticle, domain: string): string {
 export const WIDGET_SCRIPT = `(function(){
   var s = document.currentScript; if (!s) return;
   var base = s.src.replace(/\\/widget\\.js(\\?.*)?$/, '');
-  var target = document.getElementById(s.getAttribute('data-target') || 'seoexpress-articles');
+  var target = document.getElementById(s.getAttribute('data-target') || 'postingexpress-articles');
   if (!target) { target = document.createElement('div'); s.parentNode.insertBefore(target, s); }
   var limit = parseInt(s.getAttribute('data-limit') || '12', 10);
   var css = '.sx{font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937}.sx *{box-sizing:border-box}.sx-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.sx-card{border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;transition:box-shadow .15s}.sx-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}.sx-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.sx-card div{padding:14px 16px}.sx-card h3{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.sx-card p{margin:0;color:#6b7280;font-size:.9rem}.sx-back{background:none;border:0;color:#6c47ff;font-weight:700;cursor:pointer;padding:0 0 12px}.sx-art img{max-width:100%;border-radius:12px}.sx-art table{border-collapse:collapse;width:100%}.sx-art td,.sx-art th{border:1px solid #e5e7eb;padding:8px;text-align:left}';

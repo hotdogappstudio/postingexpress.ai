@@ -7,14 +7,14 @@ published: "2026-12-30"
 updated: "2026-12-30"
 readMinutes: 5
 takeaways:
-  - "SEOExpress.ai 凭网址就能检查 MakeShop 店铺，并告诉你每项修复该放在 MakeShop 后台的哪个位置。"
+  - "PostingExpress.ai 凭网址就能检查 MakeShop 店铺，并告诉你每项修复该放在 MakeShop 后台的哪个位置。"
   - "MakeShop 店铺没有博客，所以文章放在店铺的某个版块里。每篇写好的文章由你自己粘贴进去。"
   - "首页的标题和描述、robots.txt 和站点地图都在同一个页面上：“搜索引擎优化”。"
   - "打开站点地图时，记得勾选“版块”，否则你的文章不会包含在里面。"
 faq:
   - q: "这份指南讲的是韩国的 MakeShop，还是日本的 MakeShop？"
     a: "韩国的：用 makeshop.co.kr 搭建的店铺。日本 MakeShop（makeshop.jp）是另一家公司的系统，有单独的指南。"
-  - q: "SEOExpress.ai 能替我发布到 MakeShop 店铺吗？"
+  - q: "PostingExpress.ai 能替我发布到 MakeShop 店铺吗？"
     a: "目前还不能。你需要复制每篇写好的文章，再粘贴到店铺的某个版块里。检查和修复功能都可以完整使用。"
   - q: "文章应该放在哪个版块？"
     a: "选一个所有人不用登录就能阅读、而且只有你能发帖的版块，例如新闻版块或杂志版块。"
@@ -24,10 +24,10 @@ related: ["makeshop-japan-guide", "cafe24-guide", "any-website-guide", "asian-la
 cta:
   text: "免费检查你的 MakeShop 店铺，看看该先修复什么。"
   button: "免费检查我的网站"
-translatedFrom: "79c06daab4d1614e"
+translatedFrom: "1731de958ad75179"
 ---
 
-MakeShop 是韩国历史较久的开店平台之一。本指南适用于用 makeshop.co.kr 搭建的店铺，讲的是怎样把 SEOExpress.ai 用在你的店铺上：检查、文章（需要你自己粘贴到版块里）和修复，每项修复都会告诉你它在 MakeShop 后台的位置。如果你的店铺在日本，请阅读[日本 MakeShop 指南](/learn/makeshop-japan-guide)。
+MakeShop 是韩国历史较久的开店平台之一。本指南适用于用 makeshop.co.kr 搭建的店铺，讲的是怎样把 PostingExpress.ai 用在你的店铺上：检查、文章（需要你自己粘贴到版块里）和修复，每项修复都会告诉你它在 MakeShop 后台的位置。如果你的店铺在日本，请阅读[日本 MakeShop 指南](/learn/makeshop-japan-guide)。
 
 ## 韩国 MakeShop 上现在能用的功能
 
@@ -78,11 +78,11 @@ items:
 没人点得进去的版块，访客找不到，搜索引擎也找不到。请确认店铺的菜单里有指向这个版块的链接。
 ::
 
-回到 SEOExpress.ai，在这篇文章的页面上打开“我已粘贴到我的网站”开关。之后这篇文章在你的列表里就会标记为已发布。
+回到 PostingExpress.ai，在这篇文章的页面上打开“我已粘贴到我的网站”开关。之后这篇文章在你的列表里就会标记为已发布。
 
 ## 第 4 步：应用 SEO 修复
 
-SEOExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本，还有 robots.txt 规则、llms.txt 和结构化数据。打开待办清单，把每项修复内容复制下来，粘贴到你的 MakeShop 后台。每一项都附有步骤，告诉你该粘贴到哪里。
+PostingExpress.ai 会检查你的网页，并替你写好更好的标题、描述和图片替代文本，还有 robots.txt 规则、llms.txt 和结构化数据。打开待办清单，把每项修复内容复制下来，粘贴到你的 MakeShop 后台。每一项都附有步骤，告诉你该粘贴到哪里。
 
 大多数修复都在同一个页面上完成：先进入“设置”（설정），再进入“基本设置”（기본 설정），然后进入“搜索引擎优化”（검색엔진 최적화）。
 
@@ -109,9 +109,9 @@ AI 助手会回答“在韩国哪里能买到烘焙工具”这类问题。它�
 ---
 title: "让 AI 读得懂的 MakeShop 清单"
 items:
-  - "MakeShop 会为你的店铺生成一份通用的 llms.txt。如果后台显示 llms.txt 设置，请把它换成 SEOExpress.ai 根据你自己的网页写好的文本。"
+  - "MakeShop 会为你的店铺生成一份通用的 llms.txt。如果后台显示 llms.txt 设置，请把它换成 PostingExpress.ai 根据你自己的网页写好的文本。"
   - "用免费的 AI 爬虫检查工具，确认 AI 爬虫没有被屏蔽。"
-  - "把 SEOExpress.ai 为你的店铺写好的结构化数据粘贴进去。商品数据由 MakeShop 自动添加。"
+  - "把 PostingExpress.ai 为你的店铺写好的结构化数据粘贴进去。商品数据由 MakeShop 自动添加。"
   - "用纯文字展示价格、配送和退货规则，不要只放在图片里。"
   - "发布文章，每篇回答一个顾客真正会问的问题。"
 ---
@@ -119,7 +119,7 @@ items:
 
 ## 常见问题
 
-**SEOExpress.ai 能替我发布到 MakeShop 店铺吗**？目前还不能。你需要复制每篇写好的文章，再粘贴到店铺的某个版块里。检查和修复功能都可以完整使用。
+**PostingExpress.ai 能替我发布到 MakeShop 店铺吗**？目前还不能。你需要复制每篇写好的文章，再粘贴到店铺的某个版块里。检查和修复功能都可以完整使用。
 
 **文章应该放在哪个版块**？选一个所有人不用登录就能阅读、而且只有你能发帖的版块，例如新闻版块或杂志版块。
 

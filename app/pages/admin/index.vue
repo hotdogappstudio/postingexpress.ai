@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'staff' })
-useSeoMeta({ title: 'Overview — SEOExpress.ai Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Overview — PostingExpress.ai Admin', robots: 'noindex, nofollow' })
 
 import type { ShareBarRow } from '~/components/admin/ShareBars.vue'
 

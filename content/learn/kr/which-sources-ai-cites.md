@@ -25,7 +25,7 @@ related: ["measure-ai-visibility", "how-ai-assistants-choose-who-to-recommend", 
 cta:
   text: "지금 AI 어시스턴트가 내 사업체에 대해 어떻게 말하는지 무료로 살펴보는 것부터 시작하세요."
   button: "내 AI 노출도 점검"
-translatedFrom: "e692ea34b5dc105b"
+translatedFrom: "cadb32c0500cb422"
 ---
 
 AI 어시스턴트가 내 시장에 관한 질문에 답할 때 인용하는 출처는 흔치 않은 선물입니다. 어시스턴트가 어떤 페이지를 신뢰했는지 직접 들여다볼 수 있기 때문입니다. **인용 점검**은 핵심 질문에 대한 그 출처들을 모으는 작업으로, 어시스턴트가 어디를 보는지, 그리고 내가 어디에 빠져 있는지 알 수 있게 해 줍니다.
@@ -157,7 +157,7 @@ items:
     value: 7.5
   - label: "포럼 및 기타"
     value: 8.5
-source: "방법을 보여 주기 위해 SEOExpress.ai가 만든 가상의 예시입니다. 측정한 데이터가 아닙니다."
+source: "방법을 보여 주기 위해 PostingExpress.ai가 만든 가상의 예시입니다. 측정한 데이터가 아닙니다."
 ---
 ::
 

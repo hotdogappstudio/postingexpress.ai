@@ -11,9 +11,9 @@ const sections: ArticleSection[] = [
   {
     id: 'how',
     title: phrase('How to delete your account and data'),
-    paragraphs: [phrase('You can ask us to delete your SEOExpress.ai account and the personal data we hold about you at any time. There is no charge.')],
+    paragraphs: [phrase('You can ask us to delete your PostingExpress.ai account and the personal data we hold about you at any time. There is no charge.')],
     bullets: [
-      phrase('Send the email template at the top of this page to support@seoexpress.ai, from the email address on your account'),
+      phrase('Send the email template at the top of this page to support@postingexpress.ai, from the email address on your account'),
       phrase('If you logged in with Facebook, LINE, Naver or Google, use the email address that service shared with us. It is the email shown in your account settings'),
       phrase('We may reply to confirm it is really you before we delete anything')
     ],
@@ -42,26 +42,26 @@ const sections: ArticleSection[] = [
   {
     id: 'social',
     title: phrase('Removing the app from Facebook, LINE or Naver'),
-    paragraphs: [phrase('Deleting your data with us does not remove SEOExpress.ai from your Facebook, LINE or Naver account. You can also remove it there yourself:')],
+    paragraphs: [phrase('Deleting your data with us does not remove PostingExpress.ai from your Facebook, LINE or Naver account. You can also remove it there yourself:')],
     bullets: [
-      phrase('Facebook: Settings → Apps and Websites → select SEOExpress.ai → Remove'),
-      phrase('LINE: Settings → Account → Connected apps → select SEOExpress.ai → Remove'),
-      phrase('Naver: Naver account → Security Settings → Manage linked apps → select SEOExpress.ai → Remove'),
+      phrase('Facebook: Settings → Apps and Websites → select PostingExpress.ai → Remove'),
+      phrase('LINE: Settings → Account → Connected apps → select PostingExpress.ai → Remove'),
+      phrase('Naver: Naver account → Security Settings → Manage linked apps → select PostingExpress.ai → Remove'),
     ]
   },
   {
     id: 'questions',
     title: phrase('Questions'),
-    paragraphs: [phrase('Email support@seoexpress.ai and our team will help.')]
+    paragraphs: [phrase('Email support@postingexpress.ai and our team will help.')]
   }
 ]
 
 // The message people send to ask for deletion, in the language they read the page in. Fill in the [brackets], then send it.
-const SUPPORT_EMAIL = 'support@seoexpress.ai'
+const SUPPORT_EMAIL = 'support@postingexpress.ai'
 const subject = computed(() => tx('Delete my data'))
-const body = computed(() => tx(`Hello SEOExpress.ai team,
+const body = computed(() => tx(`Hello PostingExpress.ai team,
 
-Please delete my SEOExpress.ai account and all personal data you hold about me.
+Please delete my PostingExpress.ai account and all personal data you hold about me.
 
 Account email: [the email address on your account]
 Name on the account: [your name]

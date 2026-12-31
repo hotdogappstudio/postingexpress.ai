@@ -1,6 +1,6 @@
 ---
 title: "Shopify SEO at GEO: mag-rank sa Google at mahanap ng AI"
-description: "Step-by-step na Shopify SEO: i-connect ang blog mo sa SEOExpress.ai, pagandahin ang mga page ng produkto, i-set up ang pag-publish, at maghanda para sa AI."
+description: "Step-by-step na Shopify SEO: i-connect ang blog mo sa PostingExpress.ai, pagandahin ang mga page ng produkto, i-set up ang pag-publish, at maghanda para sa AI."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,15 +11,15 @@ takeaways:
   - "Hawak na ng Shopify ang mga technical na pundasyon (sitemap, secure na checkout, mga mobile theme), kaya ang karamihan ng pag-angat ay nanggagaling sa paglalarawan ng produkto, mga collection page, structured data at content."
   - "Ang natatanging mga title, meta description at alt text ng larawan para sa bawat produkto at collection ang mga pag-aayos na may pinakamalaking halaga."
   - "Nakakatulong sa mga mamimili at sa mga AI assistant ang malinaw na impormasyon tungkol sa shipping, returns at sizing na nakasulat sa plain text."
-  - "Direktang nagpa-publish ang SEOExpress.ai ng mga article sa Shopify blog mo kapag na-connect mo na ito gamit ang access key, at ibinibigay nito sa iyo ang iba pang fix na handa nang i-paste."
+  - "Direktang nagpa-publish ang PostingExpress.ai ng mga article sa Shopify blog mo kapag na-connect mo na ito gamit ang access key, at ibinibigay nito sa iyo ang iba pang fix na handa nang i-paste."
 faq:
   - q: "Babagal ba ang store ko dahil dito?"
-    a: "Hindi. Hindi nagdadagdag ang SEOExpress.ai ng mga script sa storefront mo. Mga blog post lang ang pina-publish nito, at ikaw mismo ang magpe-paste ng iba pang fix."
+    a: "Hindi. Hindi nagdadagdag ang PostingExpress.ai ng mga script sa storefront mo. Mga blog post lang ang pina-publish nito, at ikaw mismo ang magpe-paste ng iba pang fix."
   - q: "Puwede ko bang i-undo ang isang article o fix?"
     a: "Oo. Ang na-publish na article ay karaniwang blog post sa Shopify na puwede mong i-edit, itago o i-delete sa Shopify admin mo. Ang mga fix naman ay text na ikaw mismo ang nag-paste, kaya puwede mo ring ibalik ang mga ito sa dati sa parehong paraan."
   - q: "Gumagana ba ito sa theme ko?"
     a: "Oo. Pina-publish ang mga article bilang karaniwang blog post, kaya sumusunod ang itsura ng mga ito sa kahit anong theme na gamit mo."
-  - q: "Saan nagkakaroon ng access ang SEOExpress.ai?"
+  - q: "Saan nagkakaroon ng access ang PostingExpress.ai?"
     a: "Sa content lang ng store mo: mga blog post, page, comment at redirect. Hindi nito naaabot ang mga order, customer o produkto, at ginagamit lang namin ito para mag-publish ng mga blog post."
   - q: "Ano ang kailangan ko para makapag-connect?"
     a: "Isang Shopify store na may blog, at ang Shopify account na may-ari ng store. Dapat nasa iisang Shopify account ang store at ang maliit na app na magko-connect sa blog mo."
@@ -27,10 +27,10 @@ related: ["wix-guide", "wordpress-guide", "schema-markup-guide", "link-building-
 cta:
   text: "I-check nang libre ang Shopify store mo at alamin kung ano ang unang dapat ayusin."
   button: "I-check ang site ko nang libre"
-translatedFrom: "02d734529c6702f4"
+translatedFrom: "dd7b25bab6de5649"
 ---
 
-Matibay na technical na pundasyon ang ibinibigay agad ng Shopify. Ang pagkakaiba ng mga store na nahahanap at ng mga hindi ay kadalasang nasa content at mga detalyeng idinadagdag mo. Sakop ng gabay na ito ang mga pangkalahatang prayoridad sa SEO ng Shopify at kung paano ikonekta ang store mo sa SEOExpress.ai.
+Matibay na technical na pundasyon ang ibinibigay agad ng Shopify. Ang pagkakaiba ng mga store na nahahanap at ng mga hindi ay kadalasang nasa content at mga detalyeng idinadagdag mo. Sakop ng gabay na ito ang mga pangkalahatang prayoridad sa SEO ng Shopify at kung paano ikonekta ang store mo sa PostingExpress.ai.
 
 ## Ano ang ginagawa ng Shopify para sa iyo, at ano ang hindi
 
@@ -52,20 +52,20 @@ Kailangan mo ng Shopify store na may blog, at ng Shopify account na may-ari ng s
 
 ## Hakbang 1: I-connect ang blog ng store mo
 
-Para sa [libreng check ng Shopify store mo](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa SEOExpress.ai na mag-publish ng mga article sa Shopify blog mo. Isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo, sa pamamagitan ng pag-paste ng key mula sa maliit na app na gagawin mo sa Shopify. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
+Para sa [libreng check ng Shopify store mo](/free-check), address lang nito ang kailangan. Ang pag-connect naman ang nagbibigay-daan sa PostingExpress.ai na mag-publish ng mga article sa Shopify blog mo. Isang beses mo lang itong gagawin, mula sa Mga integration sa dashboard mo, sa pamamagitan ng pag-paste ng key mula sa maliit na app na gagawin mo sa Shopify. Ikinukumpara ng [page na Mga integration](/integrations) kung ano ang makukuha mo sa bawat platform.
 
 ::process-steps
 ---
 items:
   - title: "Gumawa ng app"
-    body: "Buksan ang Shopify Dev Dashboard gamit ang account na may-ari ng store mo, gumawa ng app at pangalanan itong SEOExpress."
+    body: "Buksan ang Shopify Dev Dashboard gamit ang account na may-ari ng store mo, gumawa ng app at pangalanan itong PostingExpress."
   - title: "Bigyan ito ng isang permission"
     body: "Sa access settings ng app, idagdag ang permission na write_content, tapos i-release ang version."
   - title: "I-install ito sa store mo"
     body: "I-install ang app sa store mo. Dapat nasa iisang Shopify account ang app at ang store."
   - title: "Kopyahin ang key"
     body: "Buksan ang Settings ng app at kopyahin ang Client ID at ang Client secret."
-  - title: "I-paste ito sa SEOExpress.ai"
+  - title: "I-paste ito sa PostingExpress.ai"
     body: "Sa dashboard mo, buksan ang Mga integration, piliin ang Shopify at i-paste ang dalawa, kasama ang address ng store mo na nagtatapos sa .myshopify.com."
 ---
 ::
@@ -76,7 +76,7 @@ Content lang ng store mo ang sakop ng permission na write_content: mga blog post
 
 ## Hakbang 2: Piliin kung saan ipa-publish ang mga article
 
-Puwedeng magkaroon ng ilang blog ang isang Shopify store. Kung higit sa isa ang sa iyo, itatanong ng SEOExpress.ai kung saan magpa-publish kapag nag-connect ka. Karamihan ng store ay gumagamit ng default na blog na “News”, o gumagawa ng bago na tinatawag na “Guides” o “Journal”.
+Puwedeng magkaroon ng ilang blog ang isang Shopify store. Kung higit sa isa ang sa iyo, itatanong ng PostingExpress.ai kung saan magpa-publish kapag nag-connect ka. Karamihan ng store ay gumagamit ng default na blog na “News”, o gumagawa ng bago na tinatawag na “Guides” o “Journal”.
 
 - May petsa sa calendar mo ang bawat article. Sa Settings, piliin kung maghihintay ng approval mo ang mga bagong article o kusang mapa-publish sa petsa nila.
 - Puwede mong i-edit ang kahit anong article bago ito ma-publish.
@@ -85,7 +85,7 @@ Puwedeng magkaroon ng ilang blog ang isang Shopify store. Kung higit sa isa ang 
 
 ## Hakbang 3: Pagandahin ang mga page ng produkto at collection
 
-Chine-check ng SEOExpress.ai ang mga page ng store mo at isinusulat nito para sa iyo ang mas magagandang title, meta description at alt text ng larawan. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa Shopify. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste. Para makita kung ano ang itsura ng listahang iyon, buksan ang [sample na SEO at GEO report](/results).
+Chine-check ng PostingExpress.ai ang mga page ng store mo at isinusulat nito para sa iyo ang mas magagandang title, meta description at alt text ng larawan. Buksan ang to-do list mo, kopyahin ang bawat fix at i-paste ito sa Shopify. May kasamang mga hakbang ang bawat isa kung saan ito ipe-paste. Para makita kung ano ang itsura ng listahang iyon, buksan ang [sample na SEO at GEO report](/results).
 
 | Bahagi ng page | Mahinang halimbawa | Mas magandang halimbawa |
 |---|---|---|
@@ -111,7 +111,7 @@ title: "Checklist para maging handa sa AI ang Shopify store mo"
 items:
   - "Magdagdag ng FAQ block sa mga nangunguna mong produkto na sumasagot sa mga tanong tungkol sa shipping, sizing at pag-aalaga."
   - "Gawing malinaw at pampublikong mga page ang mga patakaran mo sa shipping at returns."
-  - "I-paste ang structured data na isinusulat ng SEOExpress.ai para sa pangalan, lokasyon at contact details ng shop mo."
+  - "I-paste ang structured data na isinusulat ng PostingExpress.ai para sa pangalan, lokasyon at contact details ng shop mo."
   - "Ilagay ang mahahalagang impormasyon (sukat, materyal, presyo, tagal ng delivery) sa plain text, hindi lang sa mga larawan."
   - "Panatilihing magkapareho ang pangalan, address at numero ng telepono mo sa site mo at sa Google Business Profile."
   - "Tiyaking hindi naka-block ang mga AI crawler. Gamitin ang libreng robots.txt checker para sa AI crawler."
@@ -215,7 +215,7 @@ Kapag binura mo ang isang page, nawawala ang anumang ranking at link na nakuha n
 
 ## Mga karaniwang tanong
 
-**Babagal ba ang store ko dahil dito?** Hindi. Hindi nagdadagdag ang SEOExpress.ai ng mga script sa storefront mo. Mga blog post lang ang pina-publish nito, at ikaw mismo ang magpe-paste ng iba pang fix.
+**Babagal ba ang store ko dahil dito?** Hindi. Hindi nagdadagdag ang PostingExpress.ai ng mga script sa storefront mo. Mga blog post lang ang pina-publish nito, at ikaw mismo ang magpe-paste ng iba pang fix.
 
 **Puwede ko bang i-undo ang isang article o fix?** Oo. Ang na-publish na article ay karaniwang blog post sa Shopify na puwede mong i-edit, itago o i-delete sa Shopify admin mo. Ang mga fix naman ay text na ikaw mismo ang nag-paste, kaya puwede mo ring ibalik ang mga ito sa dati sa parehong paraan.
 

@@ -25,7 +25,8 @@ export default defineEventHandler(async (event) => {
   const xml = sitemapXml(
     site,
     PUBLIC_PAGES.map(p => ({ path: p.path, priority: p.priority })),
-    articles.map(a => ({ path: a.path, lastmod: a.updated, priority: 0.7, everyLanguage: translated.has(a.path) }))
+    // The guides are about SEO: switched off with the rest (shared/utils/seoFeatures.ts).
+    (seoPageClosed('/learn') ? [] : articles).map(a => ({ path: a.path, lastmod: a.updated, priority: 0.7, everyLanguage: translated.has(a.path) }))
   )
 
   setResponseHeaders(event, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=3600' })

@@ -1,6 +1,6 @@
 ---
 title: "Shopify SEO and GEO guide: rank on Google and be found by AI"
-description: "Step-by-step Shopify SEO: connect your store's blog to SEOExpress.ai, improve product pages, set up publishing, and get ready for AI assistants."
+description: "Step-by-step Shopify SEO: connect your store's blog to PostingExpress.ai, improve product pages, set up publishing, and get ready for AI assistants."
 level: intermediate
 topic: ecommerce
 published: "2026-12-08"
@@ -11,15 +11,15 @@ takeaways:
   - "Shopify handles the technical basics (sitemap, secure checkout, mobile themes), so most wins come from product copy, collection pages, structured data and content."
   - "Unique titles, meta descriptions and image alt text for every product and collection are the highest-value fixes."
   - "Clear shipping, returns and sizing information in plain text helps both shoppers and AI assistants."
-  - "SEOExpress.ai publishes articles straight to your Shopify blog once you connect it with a key, and gives you the other fixes ready to paste."
+  - "PostingExpress.ai publishes articles straight to your Shopify blog once you connect it with a key, and gives you the other fixes ready to paste."
 faq:
   - q: "Will it slow down my store?"
-    a: "No. SEOExpress.ai does not add scripts to your storefront. It only publishes blog posts, and you paste in the other fixes yourself."
+    a: "No. PostingExpress.ai does not add scripts to your storefront. It only publishes blog posts, and you paste in the other fixes yourself."
   - q: "Can I undo an article or a fix?"
     a: "Yes. A published article is a normal Shopify blog post that you can edit, hide or delete in your Shopify admin. Fixes are text you paste in yourself, so you can change them back the same way."
   - q: "Does it work with my theme?"
     a: "Yes. Articles are published as normal blog posts, so they take the look of whatever theme you use."
-  - q: "What does SEOExpress.ai get access to?"
+  - q: "What does PostingExpress.ai get access to?"
     a: "Only your store's content: blog posts, pages, comments and redirects. It cannot reach orders, customers or products, and we only use it to publish blog posts."
   - q: "What do I need to connect?"
     a: "A Shopify store with a blog, and the Shopify account that owns the store. The small app that connects your blog has to belong to the same Shopify account as the store."
@@ -29,7 +29,7 @@ cta:
   button: "Check my site free"
 ---
 
-Shopify gives you a solid technical base out of the box. The difference between stores that get found and stores that do not is mostly in the content and details you add. This guide covers both the general Shopify SEO priorities and how to connect your store to SEOExpress.ai.
+Shopify gives you a solid technical base out of the box. The difference between stores that get found and stores that do not is mostly in the content and details you add. This guide covers both the general Shopify SEO priorities and how to connect your store to PostingExpress.ai.
 
 ## What Shopify does for you, and what it does not
 
@@ -51,20 +51,20 @@ You need a Shopify store with a blog, and the Shopify account that owns the stor
 
 ## Step 1: Connect your store's blog
 
-A [free check of your Shopify store](/free-check) needs only its address. Connecting is what lets SEOExpress.ai publish articles to your Shopify blog. You do it once, from Integrations in your dashboard, by pasting a key from a small app you create in Shopify. The [Integrations page](/integrations) compares what you get on each platform.
+A [free check of your Shopify store](/free-check) needs only its address. Connecting is what lets PostingExpress.ai publish articles to your Shopify blog. You do it once, from Integrations in your dashboard, by pasting a key from a small app you create in Shopify. The [Integrations page](/integrations) compares what you get on each platform.
 
 ::process-steps
 ---
 items:
   - title: "Create an app"
-    body: "Open the Shopify Dev Dashboard with the account that owns your store, create an app and name it SEOExpress."
+    body: "Open the Shopify Dev Dashboard with the account that owns your store, create an app and name it PostingExpress."
   - title: "Give it one permission"
     body: "In the app's access settings, add the permission write_content, then release the version."
   - title: "Install it on your store"
     body: "Install the app on your store. It has to belong to the same Shopify account as the store."
   - title: "Copy the key"
     body: "Open the app's Settings and copy the Client ID and the Client secret."
-  - title: "Paste it into SEOExpress.ai"
+  - title: "Paste it into PostingExpress.ai"
     body: "In your dashboard, open Integrations, choose Shopify and paste both, together with your store address ending in .myshopify.com."
 ---
 ::
@@ -75,7 +75,7 @@ The write_content permission only covers your store's content: blog posts, pages
 
 ## Step 2: Choose where articles are published
 
-Shopify stores can have several blogs. If yours has more than one, SEOExpress.ai asks which one to publish to when you connect. Most stores use the default "News" blog, or create a new one called "Guides" or "Journal".
+Shopify stores can have several blogs. If yours has more than one, PostingExpress.ai asks which one to publish to when you connect. Most stores use the default "News" blog, or create a new one called "Guides" or "Journal".
 
 - Each article gets a date in your calendar. In Settings, choose whether new articles wait for your approval or publish by themselves on their date.
 - You can edit any article before it is published.
@@ -84,7 +84,7 @@ Shopify stores can have several blogs. If yours has more than one, SEOExpress.ai
 
 ## Step 3: Improve product and collection pages
 
-SEOExpress.ai checks your store's pages and writes better titles, meta descriptions and image alt text for you. Open your to-do list, copy each fix and paste it into Shopify. Each one comes with the steps for where to paste it. To see what that list looks like, open the [sample SEO and GEO report](/results).
+PostingExpress.ai checks your store's pages and writes better titles, meta descriptions and image alt text for you. Open your to-do list, copy each fix and paste it into Shopify. Each one comes with the steps for where to paste it. To see what that list looks like, open the [sample SEO and GEO report](/results).
 
 | Page element | Weak example | Better example |
 |---|---|---|
@@ -110,7 +110,7 @@ title: "AI-ready Shopify checklist"
 items:
   - "Add an FAQ block to your top products answering shipping, sizing and care questions."
   - "Make your shipping and returns policies clear, public pages."
-  - "Paste in the structured data SEOExpress.ai writes for your shop name, location and contact details."
+  - "Paste in the structured data PostingExpress.ai writes for your shop name, location and contact details."
   - "Put key facts (size, material, price, delivery time) in plain text, not only in images."
   - "Keep your name, address and phone number identical on your site and Google Business Profile."
   - "Check that AI crawlers are not blocked. Use the free AI crawler checker."
@@ -214,7 +214,7 @@ Deleting a page loses whatever ranking and links it earned. Choose by situation.
 
 ## Common questions
 
-**Will it slow down my store?** No. SEOExpress.ai does not add scripts to your storefront. It only publishes blog posts, and you paste in the other fixes yourself.
+**Will it slow down my store?** No. PostingExpress.ai does not add scripts to your storefront. It only publishes blog posts, and you paste in the other fixes yourself.
 
 **Can I undo an article or a fix?** Yes. A published article is a normal Shopify blog post that you can edit, hide or delete in your Shopify admin. Fixes are text you paste in yourself, so you can change them back the same way.
 

@@ -36,9 +36,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* shadcn/ui style tokens — light, friendly theme */
+/* shadcn/ui style tokens: a white page with cool, faintly violet greys. White is what sets PostingExpress apart from
+   its sister SEOExpress, whose page is cream (decided by the owner on 31 December 2026). */
 :root {
-  --background: 36 100% 98%;
+  --background: 0 0% 100%;
   --foreground: 250 30% 14%;
   --card: 0 0% 100%;
   --card-foreground: 250 30% 14%;
@@ -46,12 +47,12 @@
   --primary-foreground: 0 0% 100%;
   --secondary: 252 100% 97%;
   --secondary-foreground: 254 60% 40%;
-  --muted: 30 40% 95%;
+  --muted: 250 25% 96%;
   --muted-foreground: 250 10% 42%;
   --accent: 48 100% 88%;
   --accent-foreground: 30 80% 25%;
-  --border: 30 25% 89%;
-  --input: 30 25% 89%;
+  --border: 250 18% 90%;
+  --input: 250 18% 90%;
   --ring: 254 100% 64%;
   --radius: 1rem;
 }
@@ -105,6 +106,13 @@ body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
       linear-gradient(to bottom, hsl(var(--fade) / 0) 88%, hsl(var(--fade)) 100%);
   }
 }
+/* The row of languages on the home page: two copies of the same list slide by, so it never ends. It stops under the
+   mouse, and for people who ask their device for less motion it stands still and can be swiped. */
+@keyframes marquee { to { transform: translateX(-100%); } }
+.marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.marquee > * { animation: marquee 40s linear infinite; }
+.marquee:hover > * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; scrollbar-width: none; } .marquee > * { animation: none; } }
 /* A row a phone visitor swipes sideways (home page: the SEO and GEO cards). It has no
    scrollbar: the edge of the next card shows there is more. On wider screens these rows do not scroll at all. */
 .swipe-row { scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -143,7 +151,7 @@ tr.locked-blur > td { filter: blur(6px); opacity: .85; }
 .learn-table table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
 .learn-table th { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); text-align: left; font-weight: 800; white-space: nowrap; }
 .learn-table th, .learn-table td { padding: .7rem .9rem; vertical-align: top; border-bottom: 1px solid hsl(var(--border)); }
-.learn-table tbody tr:nth-child(even) { background: hsl(var(--background)); }
+.learn-table tbody tr:nth-child(even) { background: hsl(var(--muted) / .5); }
 .learn-table tbody tr:last-child td { border-bottom: 0; }
 .learn-table td:first-child { font-weight: 600; }
 .learn-prose .not-prose a { text-decoration: none; }
@@ -152,7 +160,7 @@ tr.locked-blur > td { filter: blur(6px); opacity: .85; }
 /* Where a line may break, per language. Korean is never cut in the middle of a word. Japanese headings break between
    phrases where the browser can do that (others keep their usual breaks). A very long word or address still wraps. */
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
-:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+:lang(ja) :is(h1, h2, h3, .text-balance) { word-break: auto-phrase; }
 /* Chinese and Japanese may break after any character, so a short table heading in a narrow column was stacked one
    character per line. Table headings stay on one line in these languages, as single English words always do. */
 :lang(zh) th, :lang(ja) th { white-space: nowrap; }

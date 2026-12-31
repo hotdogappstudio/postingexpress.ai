@@ -367,7 +367,7 @@ export function fallbackDraft(action: AiPrActionType, bits: BrandBits, language:
       '',
       `Happy to send a short fact sheet if that helps.`,
       '',
-      `(About 120 words, in ${language}. Edit before you send. SEOExpress.ai does not send this for you.)`
+      `(About 120 words, in ${language}. Edit before you send. PostingExpress.ai does not send this for you.)`
     ].filter(Boolean).join('\n')
   }
 }

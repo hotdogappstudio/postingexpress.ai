@@ -1,8 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ middleware: 'guest' })
 useSeoMeta({
-  title: tx('Log in — SEOExpress.ai'),
-  description: tx('Log in to your SEOExpress.ai account to see your Google rankings, AI mentions, articles and to-do list.')
+  title: tx('Log in — PostingExpress.ai'),
+  description: tx('Log in to your PostingExpress.ai account to see your Google rankings, AI mentions, articles and to-do list.')
 })
 
 const route = useRoute()
@@ -167,7 +167,7 @@ onMounted(() => {
         </form>
 
         <p class="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-          {{ tx('By continuing with Google, LINE, Facebook or Naver, you agree that SEOExpress.ai may receive your name and email address from that service to create and sign in to your account, and to send you account and report emails.') }}
+          {{ tx('By continuing with Google, LINE, Facebook or Naver, you agree that PostingExpress.ai may receive your name and email address from that service to create and sign in to your account, and to send you account and report emails.') }}
           <PageText :text="tx('See our [Privacy Policy](/privacy) and [Terms](/terms).')" link="underline" />
         </p>
       </div>
@@ -176,7 +176,7 @@ onMounted(() => {
         <NuxtLink :to="resumeScanTo" class="font-bold text-primary hover:underline">{{ tx('Back to your website check') }}</NuxtLink>
       </p>
       <p class="mt-6 text-center text-sm text-muted-foreground" :class="resumeScanTo && 'mt-3'">
-        {{ tx('New to SEOExpress.ai?') }}
+        {{ tx('New to PostingExpress.ai?') }}
         <NuxtLinkLocale to="/free-check" class="font-bold text-primary hover:underline">{{ tx('Start your 7-day free trial') }}</NuxtLinkLocale>
       </p>
     </div>

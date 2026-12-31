@@ -86,7 +86,7 @@ function yesNo(extras: readonly PlanExtra[], say: Say): SurveyOption[] {
 export const surveyQuestions = (say: Say = fillPhrase): SurveyQuestion[] => [
   {
     id: 'goal', about: [],
-    text: say(phrase('What do you want SEOExpress.ai to do for you?')),
+    text: say(phrase('What do you want PostingExpress.ai to do for you?')),
     options: [
       { id: 'scan', label: say(phrase('Show me how Google and the AI assistants see my website, and what to fix')), size: null },
       { id: 'content', label: say(phrase('Write and publish blog articles for me')), size: null },

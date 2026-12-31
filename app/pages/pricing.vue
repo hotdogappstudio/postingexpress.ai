@@ -6,7 +6,7 @@ const billing = ref<BillingCycle>(useRoute().query.billing === 'monthly' ? 'mont
 const { localPrice } = useUiLanguage()
 
 const faqs = [
-  { q: phrase('Can I try SEOExpress.ai before paying?'), a: phrase('Yes! Every plan starts with a 7-day free trial. You add a card, Apple Pay or Google Pay to start, but today\'s charge is $0. You are only charged when the 7 days end.') },
+  { q: phrase('Can I try PostingExpress.ai before paying?'), a: phrase('Yes! Every plan starts with a 7-day free trial. You add a card, Apple Pay or Google Pay to start, but today\'s charge is $0. You are only charged when the 7 days end.') },
   { q: phrase('What do I get during the 7-day trial?'), a: phrase('Your own dashboard, 1 full scan, 1 quick refresh, and 3 AI articles, each with 1 AI picture. About 50% of each report section is readable and the rest is blurred. The full report opens with your first payment: when your free trial ends, or sooner if you pay now.') },
   { q: phrase('Can I cancel before I\'m charged?'), a: phrase('Yes. Cancel with one click in Plan & billing any time before day 7 and you pay nothing.') },
   { q: phrase('What happens when the trial ends?'), a: phrase('On day 7 your plan starts and you are charged its full price. You get the full report, full scans, weekly articles and autopilot.') },
@@ -17,7 +17,7 @@ const faqs = [
 // each includes (the numbers come from the tables the server counts with), taking one alone, and moving up a size.
 const modules = useModuleSales()
 const moduleFaqs = computed(() => [
-  { q: tx('Can I try SEOExpress.ai before paying?'), a: tx('Yes. You start with a 7-day free trial of the plans you pick. You add a card, Apple Pay or Google Pay to start, but today\'s charge is $0. You are only charged when the 7 days end.') },
+  { q: tx('Can I try PostingExpress.ai before paying?'), a: tx('Yes. You start with a 7-day free trial of the plans you pick. You add a card, Apple Pay or Google Pay to start, but today\'s charge is $0. You are only charged when the 7 days end.') },
   { q: tx('What do I get during the 7-day trial?'), a: tx('Your own dashboard. With SEO & GEO Scan: {full} full scan and {lite} quick refresh. About half of each report section is readable and the rest is blurred; the full report opens once SEO & GEO Scan is paid, when your free trial ends or sooner if you pay now. With AI Content: {articles} AI articles, each with {pictures} AI picture.', MODULE_TRIAL) },
   { q: tx('Can I cancel before I\'m charged?'), a: tx('Yes. Cancel with one click in Plan & billing any time before day 7 and you pay nothing.') },
   { q: tx('What happens when the trial ends?'), a: tx('On day 7 the plans you picked start and you are charged their full price. With SEO & GEO Scan the full report opens and your monthly scans start. With AI Content your monthly articles and Autopilot start.') },
@@ -43,7 +43,7 @@ useSeoPage({
         <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary">
           <AppIcon name="wallet" class="h-3.5 w-3.5" /> {{ tx('Simple pricing') }}
         </span>
-        <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ tx('SEOExpress.ai plans and pricing for small businesses') }}</h1>
+        <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ tx('PostingExpress.ai plans and pricing for small businesses') }}</h1>
         <p class="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
           {{ tx('No {amount}/month retainers. Start free, cancel anytime, and keep every article we write for you.', { amount: localPrice(2000) ?? formatUsd(2000, uiTag()) }) }}
         </p>

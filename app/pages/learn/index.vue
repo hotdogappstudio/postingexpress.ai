@@ -23,15 +23,15 @@ const names = { home: tx('Home'), learn: tx('Learn about SEO & GEO') }
 // (/learn?level=beginner|intermediate|advanced) keep /learn as canonical while using a distinct title and summary.
 const LEVEL_SEO: Record<LearnLevel, { title: string; description: string }> = {
   beginner: {
-    title: phrase('Beginner SEO & AI Search Guides — SEOExpress.ai'),
+    title: phrase('Beginner SEO & AI Search Guides — PostingExpress.ai'),
     description: phrase('Start with beginner SEO and AI search guides: plain-English basics, glossaries and checklists for small-business websites.')
   },
   intermediate: {
-    title: phrase('Intermediate SEO & AI Search Guides — SEOExpress.ai'),
+    title: phrase('Intermediate SEO & AI Search Guides — PostingExpress.ai'),
     description: phrase('Build stronger Google and AI search visibility with intermediate guides on schema markup, platform setup and content strategy.')
   },
   advanced: {
-    title: phrase('Advanced SEO & AI Search Guides — SEOExpress.ai'),
+    title: phrase('Advanced SEO & AI Search Guides — PostingExpress.ai'),
     description: phrase('Explore advanced SEO and AI search guides covering AI crawlers, citation audits, query fan-out and original visibility research.')
   }
 }
@@ -194,6 +194,6 @@ const reference = [
       </div>
     </section>
 
-    <PageCta :eyebrow="tx('Rather have it done for you?')" :title="tx('Learning is good. Autopilot is better.')" :body="tx('SEOExpress.ai checks your site, writes the content and fixes the issues these guides describe. Start with a 7-day free trial.')" />
+    <PageCta :eyebrow="tx('Rather have it done for you?')" :title="tx('Learning is good. Autopilot is better.')" :body="tx('PostingExpress.ai checks your site, writes the content and fixes the issues these guides describe. Start with a 7-day free trial.')" />
   </main>
 </template>

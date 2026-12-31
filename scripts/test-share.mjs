@@ -12,7 +12,7 @@ const out = join(mkdtempSync(join(tmpdir(), 'share-')), 'bundle.mjs')
 await build({ stdin: { contents: "export * from './shared/utils/shareLinks.ts'; export { SITE_PAGES } from './shared/utils/sitePages.ts'; export { builtUiLanguages } from './shared/utils/uiLanguages.ts'", resolveDir: process.cwd(), loader: 'ts' }, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' })
 const { SHARE_APPS, publicPagePath, shareAddress, shareLink, qrPath, SITE_PAGES, builtUiLanguages } = await import(pathToFileURL(out).href)
 
-const site = 'https://www.seoexpress.ai'
+const site = 'https://www.postingexpress.ai'
 
 // ---------- The apps ----------
 assert.deepEqual(SHARE_APPS.map(a => a.id), ['whatsapp', 'line', 'facebook', 'x', 'linkedin', 'wechat', 'naver', 'email'], 'the apps the owner chose, in this order')

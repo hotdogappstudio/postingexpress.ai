@@ -27,7 +27,7 @@ related: ["how-ai-assistants-choose-who-to-recommend", "which-sources-ai-cites",
 cta:
   text: "Lewati spreadsheet untuk gambaran pertama Anda: jalankan pemeriksaan gratis tentang cara asisten AI membicarakan bisnis Anda."
   button: "Periksa visibilitas AI saya"
-translatedFrom: "d94e65a96204f04c"
+translatedFrom: "48116106fed17f08"
 ---
 
 Anda tidak bisa memperbaiki apa yang tidak Anda ukur, dan jawaban AI terasa sulit diukur karena berubah-ubah. Panduan ini memberi Anda metode sederhana yang bisa diulang dan cocok untuk usaha kecil, cukup dengan sebuah spreadsheet.
@@ -160,7 +160,7 @@ items:
   - label: "Bulan 3 (listingan direktori dan ulasan)"
     value: 37
 max: 100
-source: "Contoh ilustrasi yang dibuat SEOExpress.ai untuk menunjukkan formatnya. Bukan data hasil pengukuran; hasil nyata berbeda-beda dan tidak dijamin."
+source: "Contoh ilustrasi yang dibuat PostingExpress.ai untuk menunjukkan formatnya. Bukan data hasil pengukuran; hasil nyata berbeda-beda dan tidak dijamin."
 ---
 ::
 
@@ -181,7 +181,7 @@ source: "Contoh ilustrasi yang dibuat SEOExpress.ai untuk menunjukkan formatnya.
 | **Keandalan** | Anda yang mengendalikan metodenya | Bergantung pada metode alat itu; periksa cara alat itu bertanya kepada asisten |
 | **Paling cocok untuk** | 3 hingga 6 bulan pertama, usaha kecil | Daftar prompt yang lebih panjang, agensi, banyak lokasi |
 
-SEOExpress.ai adalah salah satu alat semacam itu. Setiap pemeriksaan visibilitas AI mengajukan serangkaian pertanyaan pelanggan kepada asisten AI dan mencatat siapa yang disebut. [Contoh laporan SEO dan GEO](/results) menunjukkan hasil yang Anda terima, dan halaman [paket dan harga](/pricing) mencantumkan berapa banyak asisten dan pertanyaan yang dicakup setiap paket.
+PostingExpress.ai adalah salah satu alat semacam itu. Setiap pemeriksaan visibilitas AI mengajukan serangkaian pertanyaan pelanggan kepada asisten AI dan mencatat siapa yang disebut. [Contoh laporan SEO dan GEO](/results) menunjukkan hasil yang Anda terima, dan halaman [paket dan harga](/pricing) mencantumkan berapa banyak asisten dan pertanyaan yang dicakup setiap paket.
 
 ## Langkah 5: Ubah hasil menjadi tindakan
 
