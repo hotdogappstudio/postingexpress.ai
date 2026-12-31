@@ -10,7 +10,7 @@ import { getAccount } from './account.service'
 
 const COLUMNS = 'id, name, website, description, archived_at, created_at'
 /** The same with how far its Brand Brain is filled in. */
-export const BRAND_COLUMNS = `${COLUMNS}, brand_profiles(audience, tones, voice_notes, samples), brand_facts(count), brand_rules(count)`
+export const BRAND_COLUMNS = `${COLUMNS}, brand_profiles(audience, tones, voice_notes, samples), brand_facts(count), brand_rules(count), brand_markets(count)`
 interface BrandProfileParts { audience: string; tones: string[]; voice_notes: string; samples: string[] }
 export interface BrandRow {
   id: string; name: string; website: string | null; description: string; archived_at: string | null; created_at: string
@@ -18,6 +18,7 @@ export interface BrandRow {
   brand_profiles?: BrandProfileParts[]
   brand_facts?: { count: number }[]
   brand_rules?: { count: number }[]
+  brand_markets?: { count: number }[]
 }
 /** A row read without its Brand Brain (the answer to a change) says that no part is filled in: the page then loads the list again. */
 export function toBrand(r: BrandRow): Brand {
@@ -26,7 +27,7 @@ export function toBrand(r: BrandRow): Brand {
     id: r.id, name: r.name, website: r.website, description: r.description, archivedAt: r.archived_at, createdAt: r.created_at,
     parts: filledParts({
       audience: profile?.audience ?? '', tones: profile?.tones ?? [], voiceNotes: profile?.voice_notes ?? '', samples: profile?.samples ?? [],
-      facts: r.brand_facts?.[0]?.count ?? 0, rules: r.brand_rules?.[0]?.count ?? 0
+      facts: r.brand_facts?.[0]?.count ?? 0, rules: r.brand_rules?.[0]?.count ?? 0, markets: r.brand_markets?.[0]?.count ?? 0
     })
   }
 }

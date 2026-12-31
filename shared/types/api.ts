@@ -98,6 +98,21 @@ export interface BrandFact {
 }
 /** Something the owner wrote down. A rule always wins over anything the AI learns or suggests. */
 export interface BrandRule { id: string; kind: BrandRuleKind; text: string }
+/** Where a brand sells, in which language, and how it speaks there (see shared/utils/brandMarkets.ts). */
+export interface BrandMarket {
+  id: string
+  country: MarketCountry
+  language: MarketLanguage
+  /** Hong Kong in Chinese only: written the way people speak. */
+  cantonese: boolean
+  formality: MarketFormality
+  /** Blank: the same people as in Basics. */
+  audience: string
+  words: string
+  callToAction: string
+  hashtags: string
+  avoid: string
+}
 /** Everything on a brand's page (see server/services/brandBrain.service.ts). */
 export interface BrandBrain {
   brand: Brand
@@ -111,6 +126,7 @@ export interface BrandBrain {
   samples: string[]
   facts: BrandFact[]
   rules: BrandRule[]
+  markets: BrandMarket[]
 }
 export interface BrandList {
   brands: Brand[]

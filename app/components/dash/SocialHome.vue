@@ -22,7 +22,8 @@ const next = computed(() => {
     basics: tx('Say who buys from you and what makes you different.'),
     facts: tx('Add what you sell and what is true about it. Posts may only say what is written there.'),
     voice: tx('Choose how your posts should sound, and paste a few posts you like.'),
-    rules: tx('Write down the words you never use and the things you never claim.')
+    rules: tx('Write down the words you never use and the things you never claim.'),
+    markets: tx('Choose the countries you sell in and the language of the posts there.')
   }[part.id]
   return { title: tx('{brand}: fill in "{part}"', { brand: brand.name, part: tx(part.label) }), text, to: `/app/brands/${brand.id}?part=${part.id}`, action: tx('Continue') }
 })

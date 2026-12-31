@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import { MAX_BRAND_FACTS, MAX_BRAND_RULES } from '../../shared/utils/brandBrain'
+import { MARKET_COLUMNS, toMarket, type MarketRow } from './brandMarkets.service'
 import { BRAND_COLUMNS, brandNotFound, toBrand, updateBrand, workspaceId, type BrandRow } from './brands.service'
 
 /**
@@ -19,7 +20,7 @@ const toFact = (r: FactRow): BrandFact => ({ id: r.id, kind: r.kind, title: r.ti
 const toRule = (r: RuleRow): BrandRule => ({ id: r.id, kind: r.kind, text: r.text })
 
 /** The brand, for a change to it. An archived brand can be read but not changed. */
-async function brandInUse(event: H3Event, ws: Workspace, brandId: string): Promise<{ id: string; name: string; workspace: string }> {
+export async function brandInUse(event: H3Event, ws: Workspace, brandId: string): Promise<{ id: string; name: string; workspace: string }> {
   const workspace = await workspaceId(event, ws.accountId)
   const { data, error } = await useAdminSupabase(event).from('brands').select('id, name, archived_at').eq('id', brandId).eq('workspace_id', workspace).maybeSingle()
   if (error) dbError(error, 'load brand')
@@ -33,13 +34,14 @@ export async function getBrain(event: H3Event, ws: Workspace, brandId: string): 
   const db = useServerSupabase(event)
   const workspace = await workspaceId(event, ws.accountId)
   const of = (table: string, columns: string) => db.from(table).select(columns).eq('brand_id', brandId).eq('workspace_id', workspace)
-  const [brand, profile, facts, rules] = await Promise.all([
+  const [brand, profile, facts, rules, markets] = await Promise.all([
     db.from('brands').select(BRAND_COLUMNS).eq('id', brandId).eq('workspace_id', workspace).maybeSingle(),
     of('brand_profiles', PROFILE_COLUMNS).maybeSingle(),
     of('brand_facts', FACT_COLUMNS).order('created_at').order('id'),
-    of('brand_rules', RULE_COLUMNS).order('created_at').order('id')
+    of('brand_rules', RULE_COLUMNS).order('created_at').order('id'),
+    of('brand_markets', MARKET_COLUMNS).order('created_at').order('id')
   ])
-  for (const answer of [brand, profile, facts, rules]) if (answer.error) dbError(answer.error, 'load brand brain')
+  for (const answer of [brand, profile, facts, rules, markets]) if (answer.error) dbError(answer.error, 'load brand brain')
   if (!brand.data) throw brandNotFound()
   const p = profile.data as ProfileRow | null
   return {
@@ -47,7 +49,8 @@ export async function getBrain(event: H3Event, ws: Workspace, brandId: string): 
     audience: p?.audience ?? '', difference: p?.difference ?? '', howToBuy: p?.how_to_buy ?? '',
     tones: p?.tones ?? [], emoji: p?.emoji ?? 'few', voiceNotes: p?.voice_notes ?? '', samples: p?.samples ?? [],
     facts: (facts.data as unknown as FactRow[]).map(toFact),
-    rules: (rules.data as unknown as RuleRow[]).map(toRule)
+    rules: (rules.data as unknown as RuleRow[]).map(toRule),
+    markets: (markets.data as unknown as MarketRow[]).map(toMarket)
   }
 }
 

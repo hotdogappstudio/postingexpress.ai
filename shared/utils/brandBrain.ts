@@ -46,22 +46,24 @@ export const BRAND_RULES = [
 export type BrandRuleKind = (typeof BRAND_RULES)[number]['id']
 export const BRAND_RULE_KINDS = BRAND_RULES.map(r => r.id) as [BrandRuleKind, ...BrandRuleKind[]]
 
-/** The four parts of the Brand Brain, in the order they are filled in. */
+/** The parts of the Brand Brain, in the order they are filled in. */
 export const BRAND_PARTS = [
   { id: 'basics', label: phrase('Basics') },
   { id: 'facts', label: phrase('Products and facts') },
   { id: 'voice', label: phrase('Voice') },
-  { id: 'rules', label: phrase('Rules') }
+  { id: 'rules', label: phrase('Rules') },
+  { id: 'markets', label: phrase('Markets') }
 ] as const
 export type BrandPart = (typeof BRAND_PARTS)[number]['id']
 
 /** Which parts have something in them. Basics counts once it says who the brand is for: the name alone is no profile. */
-export const filledParts = (b: { audience: string; tones: readonly string[]; voiceNotes: string; samples: readonly string[]; facts: number; rules: number }): BrandPart[] =>
+export const filledParts = (b: { audience: string; tones: readonly string[]; voiceNotes: string; samples: readonly string[]; facts: number; rules: number; markets: number }): BrandPart[] =>
   BRAND_PARTS.map(p => p.id).filter(id =>
     id === 'basics' ? !!b.audience
       : id === 'facts' ? b.facts > 0
         : id === 'voice' ? b.tones.length > 0 || !!b.voiceNotes || b.samples.length > 0
-          : b.rules > 0)
+          : id === 'rules' ? b.rules > 0
+            : b.markets > 0)
 
 /** The part to fill in next, or null when every part has something in it. */
 export const nextPart = (parts: readonly BrandPart[]) => BRAND_PARTS.find(p => !parts.includes(p.id)) ?? null

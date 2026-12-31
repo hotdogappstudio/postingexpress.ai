@@ -3,6 +3,7 @@ import { isDay } from './adminRange'
 import { ARTICLE_INTERVAL } from './articleShare'
 import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
 import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
+import { MARKET_FORMALITY_IDS, MARKET_LANGUAGES, marketFits, type MarketCountry, type MarketLanguage } from './brandMarkets'
 import { cleanCountry, isCountry } from './countries'
 import { normalizeCode } from './discounts'
 import { cleanDomain } from './domain'
@@ -93,6 +94,20 @@ export const brandFactSchema = z.object({
 export const brandRuleSchema = z.object({
   kind: z.enum(BRAND_RULE_KINDS),
   text: z.string().trim().min(1, { error: 'Please write the rule first.' }).max(200, { error: 'Please keep the rule under 200 characters.' })
+})
+/** A market of a brand: a country with one of its languages (see brandMarkets.ts). */
+export const brandMarketSchema = z.object({
+  country: z.custom<MarketCountry>(v => typeof v === 'string' && Object.hasOwn(MARKET_LANGUAGES, v), { error: 'Please choose a country and a language.' }),
+  language: z.custom<MarketLanguage>(v => typeof v === 'string' && !!v, { error: 'Please choose a country and a language.' })
+}).refine(m => marketFits(m.country, m.language), { error: 'Please choose a country and a language.' })
+export const brandMarketStyleSchema = z.object({
+  formality: z.enum(MARKET_FORMALITY_IDS).default('polite'),
+  cantonese: z.boolean().default(false),
+  audience: z.string().trim().max(600, { error: 'Please keep who buys from you under 600 characters.' }).default(''),
+  words: z.string().trim().max(600, { error: 'Please keep the local words under 600 characters.' }).default(''),
+  callToAction: z.string().trim().max(200, { error: 'Please keep the end of a post under 200 characters.' }).default(''),
+  hashtags: z.string().trim().max(300, { error: 'Please keep the hashtags under 300 characters.' }).default(''),
+  avoid: z.string().trim().max(600, { error: 'Please keep what we never say here under 600 characters.' }).default('')
 })
 
 /** A country from our list, as its ISO code. */
@@ -571,6 +586,8 @@ export type BrandBasicsInput = z.infer<typeof brandBasicsSchema>
 export type BrandVoiceInput = z.infer<typeof brandVoiceSchema>
 export type BrandFactInput = z.infer<typeof brandFactSchema>
 export type BrandRuleInput = z.infer<typeof brandRuleSchema>
+export type BrandMarketInput = z.infer<typeof brandMarketSchema>
+export type BrandMarketStyleInput = z.infer<typeof brandMarketStyleSchema>
 /** What the "where is your business" boxes send: a country code, and the optional city and service area. */
 export type SitePlace = z.input<typeof siteLocationSchema>
 export type UpdateAccountInput = z.infer<typeof updateAccountSchema>

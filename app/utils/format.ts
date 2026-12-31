@@ -30,7 +30,7 @@ export function browserTimeZone(): string | undefined {
 }
 
 // ---------- Country names ----------
-// The names of the countries are not translated by hand: every browser (and the server) already knows them in every
+// The names of the countries are not translated by hand (but for the three below): every browser (and the server) already knows them in every
 // language (Intl.DisplayNames). In English the names stay the ones written in shared/utils/countries.ts.
 
 /** The lists of country names made so far, one per language and style. Null: that language has no list. */
@@ -46,10 +46,15 @@ function countryNamesIn(tag: string, style: 'long' | 'short'): Intl.DisplayNames
 }
 
 /**
- * The places whose full name is a long official title in most languages ("Hong Kong SAR China"). They get the short
- * name every language also has ("香港"), as our English list does ("Hong Kong").
+ * The places whose full name is a long official title in most languages ("Hong Kong SAR China"). They get their short
+ * name, as our English list does ("Hong Kong"). Written out here, because not every browser has the short names: it
+ * then showed the long title while the server had sent the short one, and the text jumped as the page loaded.
  */
-const SHORT_COUNTRY_NAMES = ['HK', 'MO', 'PS']
+const SHORT_COUNTRY_NAMES: Record<string, Record<string, string>> = {
+  HK: { 'zh-TW': '香港', 'zh-CN': '香港', ja: '香港', ko: '홍콩', th: 'ฮ่องกง', ms: 'Hong Kong', vi: 'Hồng Kông', id: 'Hong Kong', tl: 'Hong Kong' },
+  MO: { 'zh-TW': '澳門', 'zh-CN': '澳门', ja: 'マカオ', ko: '마카오', th: 'มาเก๊า', ms: 'Macau', vi: 'Macao', id: 'Makau', tl: 'Macau' },
+  PS: { 'zh-TW': '巴勒斯坦', 'zh-CN': '巴勒斯坦', ja: 'パレスチナ', ko: '팔레스타인', th: 'ปาเลสไตน์', ms: 'Palestin', vi: 'Palestine', id: 'Palestina', tl: 'Palestine' }
+}
 
 /**
  * A country's name in the reader's language: `JP` is "Japan" on an English page and "日本" on a Japanese one.
@@ -61,7 +66,7 @@ export function countryLabel(code: string | null | undefined): string {
   const tag = uiTag()
   if (!code || tag === 'en' || !isCountry(code)) return english
   try {
-    const name = countryNamesIn(tag, SHORT_COUNTRY_NAMES.includes(code) ? 'short' : 'long')?.of(code)
+    const name = SHORT_COUNTRY_NAMES[code]?.[tag] ?? countryNamesIn(tag, SHORT_COUNTRY_NAMES[code] ? 'short' : 'long')?.of(code)
     // A language without a name for the country gives its two letters back.
     return name && name !== code ? name : english
   } catch {

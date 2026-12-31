@@ -331,6 +331,7 @@ export const ACCOUNT_TABLES: readonly TableRule[] = [
   { table: 'brand_profiles', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: who a brand is for, its voice and sample posts' },
   { table: 'brand_facts', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: products and facts' },
   { table: 'brand_rules', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: rules' },
+  { table: 'brand_markets', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: the markets and how the brand speaks there' },
   { table: 'brands', group: 'work', by: 'workspaces.id', onDelete: 'cascade', why: 'the brands of the workspace, archived ones too' },
   // AI PR: the pages AI assistants cited for a website, and what was made of them. They hang on the website only.
   { table: 'mention_checks', group: 'work', by: 'pr_opportunities.id', onDelete: 'cascade', why: 'AI PR: checks of a listing' },

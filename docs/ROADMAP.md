@@ -13,7 +13,7 @@ Everything that does not help with social posts is switched off with one switch 
 
 ## Stage 1: from photo to approved post (the first version to sell)
 1. Brand Brain, filled in by hand. **Built on 31 December 2026 (Beta).**
-2. Market profiles: 11 markets, several per brand.
+2. Market profiles: 11 markets, several per brand. **Built on 31 December 2026 (Beta).**
 3. Photo library.
 4. Read the website with AI and fill in the same form, marked "Please check". *Needs an OpenRouter key of this project.*
 5. Campaigns: photo, ideas, then a draft for each market and network (Instagram, Facebook, Threads, X).

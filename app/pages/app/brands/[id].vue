@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
 
-// The Brand Brain of one brand, filled in by hand: Basics, Products and facts, Voice, Rules (see
+// The Brand Brain of one brand, filled in by hand: Basics, Products and facts, Voice, Rules, Markets (see
 // shared/utils/brandBrain.ts). ?part=voice in the address opens a part, so Home can lead straight to it.
 const route = useRoute()
 const id = String(route.params.id)
@@ -107,11 +107,14 @@ async function addRule(kind: BrandRuleKind) {
 }
 const removeRule = (r: BrandRule) => run(r.id, () => $fetch(`/api/brands/${id}/rules/${r.id}`, { method: 'DELETE' }), tx('The rule was removed.'))
 
+// ---------- Markets (components/dash/BrandMarkets.vue) ----------
+const marketTyped = ref(false)
+
 // ---------- Leaving with something typed and not saved ----------
 const unsaved = computed(() => mayEdit.value && (
   JSON.stringify(basics) !== JSON.stringify(savedBasics())
   || JSON.stringify({ ...voice, samples: voice.samples.filter(s => s.trim()) }) !== JSON.stringify({ ...savedVoice(), samples: data.value?.samples ?? [] })
-  || !!editing.value || Object.values(newRule).some(v => v.trim())
+  || marketTyped.value || !!editing.value || Object.values(newRule).some(v => v.trim())
 ))
 onBeforeRouteLeave(() => !unsaved.value || confirm(tx('You have changes that are not saved. Leave this page?')))
 
@@ -245,8 +248,11 @@ const spinner = 'h-4 w-4 animate-spin rounded-full border-2 border-white/40 bord
         </form>
       </DashCard>
 
+      <!-- Markets. Kept while another part is open, so nothing typed is lost. -->
+      <DashBrandMarkets v-show="part === 'markets'" v-model:dirty="marketTyped" :brand-id="id" :markets="data.markets" :may-edit="mayEdit" :busy="busy" :run="run" :refuse="refuse" />
+
       <!-- Rules -->
-      <div v-else class="space-y-6">
+      <div v-if="part === 'rules'" class="space-y-6">
         <p class="text-sm text-muted-foreground">{{ tx('Rules always win, whatever the AI suggests.') }}</p>
         <DashCard v-for="r in BRAND_RULES" :key="r.id" :title="tx(r.label)">
           <ul v-if="rulesOf(r.id).length" class="mb-4 flex flex-wrap gap-2">

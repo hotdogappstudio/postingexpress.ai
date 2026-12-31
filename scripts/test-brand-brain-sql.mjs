@@ -12,9 +12,10 @@ if (!url || url.includes('YOUR-')) {
   process.exit(1)
 }
 const body = await readFile(new URL('../supabase/migrations/20270220000100_brand_brain.sql', import.meta.url), 'utf8')
+const marketsBody = await readFile(new URL('../supabase/migrations/20270221000100_brand_markets.sql', import.meta.url), 'utf8')
 const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
 class Rollback extends Error {}
-const TABLES = ['brand_profiles', 'brand_facts', 'brand_rules']
+const TABLES = ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets']
 
 try {
   await sql.begin(async (tx) => {
@@ -23,6 +24,10 @@ try {
     else {
       await tx.unsafe(body)
       console.log('✓ migration runs')
+    }
+    if (!(await tx`select to_regclass('public.brand_markets') is not null as applied`)[0].applied) {
+      await tx.unsafe(marketsBody)
+      console.log('✓ migration of the markets runs')
     }
 
     /** Runs `fn` where a failure is expected, and gives back the error. The rest of the transaction goes on. */
@@ -64,13 +69,28 @@ try {
     await addFact(bens, bensLumi, 'Lamp')
     console.log('✓ facts keep their source and its day, the limits hold, and the same rule is not written twice')
 
+    // ---------- Markets ----------
+    const addMarket = (space, brand, country, language, { limit = 9, db = tx } = {}) => db`select * from public.add_brand_market(${space}, ${brand}, ${country}, ${language}, ${limit})`
+    const [hk] = await addMarket(anas, lumi, 'HK', 'zh-TW')
+    const [my] = await addMarket(anas, lumi, 'MY', 'ms')
+    await addMarket(anas, lumi, 'MY', 'en')
+    await addMarket(bens, bensLumi, 'HK', 'zh-TW')
+    assert.equal((await fails(s => addMarket(anas, lumi, 'HK', 'zh-TW', { db: s }))).code, '23505', 'one market is there once')
+    assert.equal((await fails(s => addMarket(anas, lumi, 'JP', 'ja', { limit: 3, db: s }))).message, 'brain_limit')
+    assert.equal((await fails(s => addMarket(anas, lumi, 'US', 'en', { db: s }))).code, '23514')
+    assert.equal((await fails(s => addMarket(bens, lumi, 'JP', 'ja', { db: s }))).message, 'no_brand')
+    await tx`update public.brand_markets set cantonese = true where id = ${hk.id}`
+    assert.equal((await fails(s => s`update public.brand_markets set cantonese = true where id = ${my.id}`)).code, '23514', 'Cantonese is for Hong Kong')
+    console.log('✓ a country can have two languages, the same market is not there twice, and the limit holds')
+
     // ---------- Never on another account's brand ----------
     assert.equal((await fails(s => addFact(bens, lumi, 'Mine', { db: s }))).message, 'no_brand')
     assert.equal((await fails(s => addRule(bens, lumi, 'mine', { db: s }))).message, 'no_brand')
     for (const [table, insert] of [
       ['brand_profiles', s => s`insert into public.brand_profiles (brand_id, workspace_id) values (${lumi}, ${bens})`],
       ['brand_facts', s => s`insert into public.brand_facts (brand_id, workspace_id, kind, title) values (${lumi}, ${bens}, 'fact', 'x')`],
-      ['brand_rules', s => s`insert into public.brand_rules (brand_id, workspace_id, kind, text) values (${lumi}, ${bens}, 'keep', 'x')`]
+      ['brand_rules', s => s`insert into public.brand_rules (brand_id, workspace_id, kind, text) values (${lumi}, ${bens}, 'keep', 'x')`],
+      ['brand_markets', s => s`insert into public.brand_markets (brand_id, workspace_id, country, language) values (${lumi}, ${bens}, 'JP', 'ja')`]
     ]) assert.equal((await fails(insert)).code, '23503', `${table}: the brand and the workspace must belong together`)
     for (const [brand, space] of [[lumi, anas], [bensLumi, bens]]) await tx`insert into public.brand_profiles (brand_id, workspace_id, audience) values (${brand}, ${space}, 'Couples')`
     console.log("✓ a row cannot hang on another account's brand, not even when the server makes a mistake")
@@ -97,6 +117,7 @@ try {
     }
     assert.equal((await fails(async (s) => { await become(s, 'authenticated', ben); await addFact(bens, bensLumi, 'Direct', { db: s }) })).code, '42501')
     assert.equal((await fails(async (s) => { await become(s, 'authenticated', ben); await addRule(bens, bensLumi, 'direct', { db: s }) })).code, '42501')
+    assert.equal((await fails(async (s) => { await become(s, 'authenticated', ben); await addMarket(bens, bensLumi, 'JP', 'ja', { db: s }) })).code, '42501')
     await tx`update public.account_members set status = 'disabled' where user_id = ${mei}`
     for (const table of TABLES) assert.deepEqual(await seen('authenticated', mei, table), [], `${table}: a seat that is turned off sees nothing`)
     console.log('✓ each account reaches only its own Brand Brain, and only the server can change one')
