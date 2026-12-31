@@ -45,7 +45,7 @@ export class SayToCustomer extends Error {}
  * Runs the job without letting the browser wait for it. Whatever goes wrong, the job is closed with a sentence for
  * the customer, and the reason is in the log.
  */
-export function runAiJob(event: H3Event, job: AiJobRow, owner: { accountId: string; feature: 'brand_reading' | 'post_ideas' | 'posts' | 'post_picture' }, work: () => Promise<void>): void {
+export function runAiJob(event: H3Event, job: AiJobRow, owner: { accountId: string; feature: 'brand_reading' | 'post_product' | 'post_ideas' | 'posts' | 'post_picture' }, work: () => Promise<void>): void {
   const running = withUsage({ accountId: owner.accountId, feature: owner.feature, refKind: 'brand_job', refId: job.id }, work).catch(async (err: Error) => {
     console.error(`[brand-ai] ${job.kind} ${job.id}:`, err.message, err.cause ?? '')
     const said = err instanceof SayToCustomer ? err.message

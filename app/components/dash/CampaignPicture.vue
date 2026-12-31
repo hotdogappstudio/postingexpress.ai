@@ -43,7 +43,7 @@ const pill = 'inline-flex min-h-10 cursor-pointer items-center rounded-full bord
 </script>
 
 <template>
-  <DashCard :title="tx('2. The picture')" :subtitle="tx('One picture for all posts of this campaign. Instagram needs one.')">
+  <DashCard :title="tx('3. The picture')" :subtitle="tx('One picture for all posts of this campaign. Instagram needs one.')">
     <div class="flex flex-wrap items-start gap-5">
       <figure v-if="campaign.picture" class="w-44 shrink-0">
         <img :src="campaign.picture.url" :width="campaign.picture.width" :height="campaign.picture.height" :alt="tx('The picture of this campaign')" class="h-auto w-full rounded-2xl bg-muted">

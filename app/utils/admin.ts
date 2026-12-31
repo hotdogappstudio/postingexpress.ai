@@ -398,6 +398,7 @@ const CUSTOMER_ACTIVITY_LABELS: Record<string, string> = {
   'brand.market_remove': 'Removed a market of a brand',
   'campaign.add': 'Started a campaign',
   'campaign.remove': 'Deleted a campaign',
+  'campaign.product': 'Had the AI look at product photos',
   'campaign.ideas': 'Asked the AI for campaign ideas',
   'campaign.write': 'Had posts written by the AI',
   'campaign.rewrite': 'Had a post written again by the AI',

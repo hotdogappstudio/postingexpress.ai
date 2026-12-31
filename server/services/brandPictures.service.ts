@@ -86,9 +86,13 @@ export async function pictureOf(event: H3Event, brand: BrandAt, id: string): Pro
 export async function removePicture(event: H3Event, brand: BrandAt, id: string): Promise<void> {
   const picture = await pictureOf(event, brand, id)
   const db = useAdminSupabase(event)
-  const { count, error } = await db.from('campaigns').select('id', { count: 'exact', head: true }).eq('picture_id', picture.id).eq('workspace_id', brand.workspace)
-  if (error) dbError(error, 'check brand picture')
-  if (count) throw createError({ statusCode: 409, message: 'A campaign uses this picture. Choose another picture there first.' })
+  const [used, photo] = await Promise.all([
+    db.from('campaigns').select('id', { count: 'exact', head: true }).eq('picture_id', picture.id).eq('workspace_id', brand.workspace),
+    db.from('campaign_photos').select('picture_id', { count: 'exact', head: true }).eq('picture_id', picture.id).eq('workspace_id', brand.workspace)
+  ])
+  for (const answer of [used, photo]) if (answer.error) dbError(answer.error, 'check brand picture')
+  if (used.count) throw createError({ statusCode: 409, message: 'A campaign uses this picture. Choose another picture there first.' })
+  if (photo.count) throw createError({ statusCode: 409, message: 'This is a product photo of a campaign. Take it off there first.' })
   const { error: removeError } = await db.from('brand_pictures').delete().eq('id', picture.id).eq('brand_id', brand.id).eq('workspace_id', brand.workspace)
   if (removeError) dbError(removeError, 'remove brand picture')
   await removeFile(picture.path)

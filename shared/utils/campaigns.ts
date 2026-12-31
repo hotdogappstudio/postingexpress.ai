@@ -20,12 +20,45 @@ export const POST_NETWORK_STYLE: Record<PostNetwork, string> = {
 }
 
 export const MAX_CAMPAIGN_BRIEF = 1500
+/** What the owner confirms about the product of a campaign. */
+export const MAX_CONFIRMED = 1000
+/** Photos of the product a campaign can start with. The database has five places too (campaign_photos). */
+export const MAX_CAMPAIGN_PHOTOS = 5
 /** Pictures a brand can keep. */
 export const MAX_BRAND_PICTURES = 200
 /** Posts one press of "Write" makes at most: 10 markets on 4 networks. */
 export const MAX_POSTS_AT_ONCE = 40
 
 export interface CampaignIdea { title: string; angle: string; why: string; facts: string[] }
+
+/**
+ * What the AI wrote about the photos of a product (server/services/ai/productReader.ts). `known` holds lines of the
+ * brand's own facts, word for word, with the page they come from. Everything else is what can be seen, or a suggestion:
+ * it is never used as a fact.
+ */
+export interface ProductReport {
+  what: string
+  packaging: string
+  /** The words printed on the product. */
+  label: string
+  features: string[]
+  style: string
+  known: { text: string; source: string | null }[]
+  /** Possible selling points. `known`: one of the brand's facts proves it. */
+  points: { text: string; known: boolean }[]
+  audience: string
+  /** What the owner should tell us, because nobody has written it down. */
+  check: string[]
+  /** The photos it was made from. */
+  photos: string[]
+}
+/** Lines in a list of the report: what can be seen, and selling points. */
+export const MAX_REPORT_LINES = 6
+
+/** A corrected report. A selling point keeps its proof only while its words stay the same. */
+export function correctReport(now: ProductReport, change: Pick<ProductReport, 'what' | 'packaging' | 'label' | 'features' | 'style' | 'audience'> & { points: string[] }): ProductReport {
+  return { ...now, ...change, points: change.points.map(text => ({ text, known: now.points.some(p => p.known && p.text === text) })) }
+}
 
 export const PICTURE_SHAPES = [
   { id: 'square', label: phrase('Square'), ratio: '1:1' },

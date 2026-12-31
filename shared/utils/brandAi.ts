@@ -6,10 +6,12 @@ import { phrase } from './phrases'
  *
  * The same numbers for every plan for now: PostingExpress has no plans of its own yet (docs/ROADMAP.md, step 10).
  */
-export type BrandAiKind = 'website' | 'ideas' | 'posts' | 'picture'
+export type BrandAiKind = 'website' | 'product' | 'ideas' | 'posts' | 'picture'
 export const BRAND_AI_LIMITS: Record<BrandAiKind, number> = {
   /** Readings of a website. About $0.10 each. */
   website: 10,
+  /** Reports on the photos of a product. */
+  product: 60,
   /** Sets of ideas for a campaign. */
   ideas: 60,
   /** Posts written: one for each market and network. */

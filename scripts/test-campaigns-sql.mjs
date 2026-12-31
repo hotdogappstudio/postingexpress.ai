@@ -12,10 +12,11 @@ if (!url || url.includes('YOUR-')) {
   console.error('Set SUPABASE_DB_URL in .env (see npm run db:migrate).')
   process.exit(1)
 }
-const body = await readFile(new URL('../supabase/migrations/20270223000100_campaigns.sql', import.meta.url), 'utf8')
+const file = name => readFile(new URL(`../supabase/migrations/${name}.sql`, import.meta.url), 'utf8')
+const [body, photosBody] = [await file('20270223000100_campaigns'), await file('20270225000100_campaign_product')]
 const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
 class Rollback extends Error {}
-const TABLES = ['brand_pictures', 'campaigns', 'brand_posts']
+const TABLES = ['brand_pictures', 'campaigns', 'campaign_photos', 'brand_posts']
 
 try {
   await sql.begin(async (tx) => {
@@ -23,6 +24,10 @@ try {
     else {
       await tx.unsafe(body)
       console.log('✓ migration runs')
+    }
+    if (!(await tx`select to_regclass('public.campaign_photos') is not null as applied`)[0].applied) {
+      await tx.unsafe(photosBody)
+      console.log('✓ the migration with the photos runs')
     }
     const fails = async (fn) => {
       try { await tx.savepoint(fn) } catch (err) { return err }
@@ -117,6 +122,35 @@ try {
     assert.equal((await tx`select public from storage.buckets where id = 'brand-pictures'`)[0].public, false, 'the files are private')
     console.log('✓ a picture made by the AI waits until a person chooses it, and the files are private')
 
+    // ---------- The photos of the product, and the report ----------
+    const addPhoto = (space, camp, pic, db = tx) => db`select public.add_campaign_photo(${space}, ${camp}, ${pic})`
+    const [bare] = await tx`insert into public.campaigns (brand_id, workspace_id, title, title_waits, brief) values (${lumi}, ${anas}, 'New campaign', true, '') returning id`
+    const shots = []
+    for (let i = 0; i < 6; i++) shots.push(await picture(anas, lumi, `a/shot${i}.jpg`))
+    for (const pic of shots.slice(0, 5)) await addPhoto(anas, bare.id, pic)
+    assert.match((await fails(s => addPhoto(anas, bare.id, shots[5], s))).message, /photos_full/, 'five and no more')
+    const places = async () => (await tx`select picture_id, position from public.campaign_photos where campaign_id = ${bare.id} order by position`).map(r => r.picture_id)
+    assert.deepEqual(await places(), shots.slice(0, 5))
+    assert.equal((await tx`select picture_id from public.campaigns where id = ${bare.id}`)[0].picture_id, shots[0], 'the first photo is the picture of the posts')
+    await tx`delete from public.campaign_photos where campaign_id = ${bare.id} and picture_id = ${shots[2]}`
+    await addPhoto(anas, bare.id, shots[5])
+    assert.deepEqual(await places(), [shots[0], shots[1], shots[5], shots[3], shots[4]], 'a free place is used again')
+    assert.match((await fails(s => addPhoto(bens, bare.id, bensPic, s))).message, /no_campaign/, 'not in the campaign of another account')
+    assert.equal((await fails(s => addPhoto(anas, gift, bensPic, s))).code, '23503', 'not the picture of another account')
+
+    const finishProduct = async (brand, title, space = anas) => {
+      const [j] = await start(brand, 'product', { space })
+      return (await tx`select public.finish_campaign_product(${j.id}, ${bare.id}, ${tx.json({ what: title })}, ${title}) as saved`)[0].saved
+    }
+    const named = async () => (await tx`select title, product->>'what' as what from public.campaigns where id = ${bare.id}`)[0]
+    assert.equal(await finishProduct(bensBrand, 'Wrong', bens), false, 'not by the job of another account')
+    assert.equal(await finishProduct(lumi, 'Cedar candle'), true)
+    assert.deepEqual({ ...await named() }, { title: 'Cedar candle', what: 'Cedar candle' }, 'the report names a campaign that has no name yet')
+    await finishProduct(lumi, 'Another name')
+    assert.deepEqual({ ...await named() }, { title: 'Cedar candle', what: 'Another name' }, 'and only once')
+    await addPhoto(bens, bensGift, bensPic)
+    console.log('✓ five photos at most, always of the same brand, and the report is saved once')
+
     // ---------- What a customer's own session can reach ----------
     const seen = async (role, id, table) => {
       let brands
@@ -136,7 +170,7 @@ try {
         ['a customer deletes', 'authenticated', ben, `delete from public.${table}`]
       ]) assert.equal((await fails(async (s) => { await become(s, role, id); await s.unsafe(text) })).code, '42501', `${what} ${table}`)
     }
-    for (const call of [`finish_campaign_ideas('${ana}', '${ana}', '[]', '')`, `finish_campaign_posts('${ana}', '${ana}', '[]', '[]')`, `finish_post_rewrite('${ana}', '${ana}', '', '', '')`, `finish_brand_picture('${ana}', '', 1, 1)`, `close_brand_ai_job('${ana}', 'posts', 1, '{}')`]) {
+    for (const call of [`add_campaign_photo('${ana}', '${ana}', '${ana}')`, `finish_campaign_product('${ana}', '${ana}', '{}', '')`, `finish_campaign_ideas('${ana}', '${ana}', '[]', '')`, `finish_campaign_posts('${ana}', '${ana}', '[]', '[]')`, `finish_post_rewrite('${ana}', '${ana}', '', '', '')`, `finish_brand_picture('${ana}', '', 1, 1)`, `close_brand_ai_job('${ana}', 'posts', 1, '{}')`]) {
       assert.equal((await fails(async (s) => { await become(s, 'authenticated', ben); await s.unsafe(`select public.${call}`) })).code, '42501', call)
     }
     await tx`delete from auth.users where id = ${ben}`

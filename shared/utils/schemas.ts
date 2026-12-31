@@ -5,7 +5,7 @@ import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
 import { MAX_SUGGESTIONS_AT_ONCE } from './brandAi'
 import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
 import { MARKET_FORMALITY_IDS, MARKET_LANGUAGES, marketFits, type MarketCountry, type MarketLanguage } from './brandMarkets'
-import { MAX_CAMPAIGN_BRIEF, PICTURE_SHAPE_IDS, POST_NETWORK_IDS } from './campaigns'
+import { MAX_CAMPAIGN_BRIEF, MAX_CONFIRMED, MAX_REPORT_LINES, PICTURE_SHAPE_IDS, POST_NETWORK_IDS } from './campaigns'
 import { cleanCountry, isCountry } from './countries'
 import { normalizeCode } from './discounts'
 import { cleanDomain } from './domain'
@@ -118,13 +118,22 @@ export const brandMarketStyleSchema = z.object({
 export const brandSuggestionsSchema = z.object({ ids: z.array(z.uuid()).min(1, { error: 'Please choose at least one suggestion.' }).max(MAX_SUGGESTIONS_AT_ONCE) })
 
 // ---------- Campaigns (see campaigns.ts) ----------
-const campaignBrief = z.string().trim().min(1, { error: 'Please say what you want to post about.' }).max(MAX_CAMPAIGN_BRIEF, { error: 'Please keep what you want to say under 1,500 characters.' })
-export const campaignSchema = z.object({ brandId: z.uuid({ error: 'Please choose a brand.' }), brief: campaignBrief, link: sourceUrl })
+const campaignBrief = z.string().trim().max(MAX_CAMPAIGN_BRIEF, { error: 'Please keep what you want to say under 1,500 characters.' })
+/** `photos`: photos of the product follow, so the words can be left out. */
+export const campaignSchema = z.object({ brandId: z.uuid({ error: 'Please choose a brand.' }), brief: campaignBrief.default(''), link: sourceUrl, photos: z.boolean().default(false) })
+  .refine(v => v.brief || v.photos, { error: 'Please add a photo, or say what you want to post about.' })
+const reportText = z.string().trim().max(400, { error: 'Please keep each part of the report under 400 characters.' })
+const reportLines = z.array(z.string().trim().max(200, { error: 'Please keep each line under 200 characters.' })).transform(v => [...new Set(v.filter(Boolean))])
+  .refine(v => v.length <= MAX_REPORT_LINES, { error: 'Please keep it to 6 lines.' })
+/** The report on the product, corrected by a person. What is known from the Brand Brain is changed there. */
+const productReportSchema = z.object({ what: reportText, packaging: reportText, label: reportText, features: reportLines, style: reportText, points: reportLines, audience: reportText })
 /** A change to a campaign: only what is sent is changed. */
 export const campaignChangeSchema = z.object({
   title: z.string().trim().min(1, { error: 'Please enter a name for the campaign.' }).max(120, { error: 'Please keep the name under 120 characters.' }).optional(),
   brief: campaignBrief.optional(),
   link: linkUrl.optional(),
+  confirmed: z.string().trim().max(MAX_CONFIRMED, { error: 'Please keep what you confirm under 1,000 characters.' }).optional(),
+  product: productReportSchema.optional(),
   /** The chosen idea by its place in the list, or null for none. */
   idea: z.number().int().min(0).nullable().optional(),
   pictureId: z.uuid().nullable().optional()

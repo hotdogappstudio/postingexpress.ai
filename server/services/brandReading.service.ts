@@ -20,9 +20,10 @@ const STUCK_MS = 20 * 60_000
 export async function getReading(event: H3Event, ws: Workspace, brandId: string): Promise<BrandReading> {
   const db = useServerSupabase(event)
   const workspace = await workspaceId(event, ws.accountId)
-  const [brand, job, found, used] = await Promise.all([
+  // The job is read before what it found: the other way round, one that ends in between is "done" without its result.
+  const job = await db.from('brand_ai_jobs').select(AI_JOB_COLUMNS).eq('brand_id', brandId).eq('workspace_id', workspace).eq('kind', 'website').order('created_at', { ascending: false }).limit(1).maybeSingle()
+  const [brand, found, used] = await Promise.all([
     db.from('brands').select('id').eq('id', brandId).eq('workspace_id', workspace).maybeSingle(),
-    db.from('brand_ai_jobs').select(AI_JOB_COLUMNS).eq('brand_id', brandId).eq('workspace_id', workspace).eq('kind', 'website').order('created_at', { ascending: false }).limit(1).maybeSingle(),
     db.from('brand_suggestions').select('id, kind, title, details, source_url, quote, read_on').eq('brand_id', brandId).eq('workspace_id', workspace).order('position'),
     aiUsed(event, workspace, 'website')
   ])

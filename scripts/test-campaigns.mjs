@@ -16,7 +16,7 @@ async function load(contents, name) {
 }
 Object.assign(globalThis, { phrase: s => s })
 const c = await load("export * from './shared/utils/campaigns.ts'; export { socialLength } from './shared/utils/socialNetworks.ts'; export * from './shared/utils/schemas.ts'", 'rules')
-const w = await load("export * from './server/services/ai/postWriter.ts'; export { picturePrompt, makePicture } from './server/services/ai/picture.ts'", 'writer')
+const w = await load("export * from './server/services/ai/postWriter.ts'; export { picturePrompt, makePicture } from './server/services/ai/picture.ts'; export * from './server/services/ai/productReader.ts'", 'writer')
 
 // ---------- Finding a word ----------
 for (const [text, word, there] of [
@@ -48,6 +48,12 @@ console.log('✓ forbidden words, wrong names, unknown numbers, emoji and length
 const id = '11111111-1111-4111-8111-111111111111'
 assert.equal(c.campaignSchema.parse({ brandId: id, brief: 'x' }).link, null)
 assert.equal(c.campaignSchema.parse({ brandId: id, brief: 'x', link: 'shop.example/a' }).link, 'https://shop.example/a')
+assert.equal(c.campaignSchema.safeParse({ brandId: id, brief: ' ' }).success, false, 'words or photos')
+assert.equal(c.campaignSchema.parse({ brandId: id, photos: true }).brief, '')
+const typedReport = { what: 'A candle', packaging: '', label: '', features: ['Round', ' ', 'Round'], style: '', points: ['Neat'], audience: '' }
+assert.deepEqual(c.campaignChangeSchema.parse({ product: typedReport }).product.features, ['Round'], 'empty and double lines are left out')
+assert.equal(c.campaignChangeSchema.safeParse({ product: { ...typedReport, points: Array.from({ length: 7 }, (_, i) => `Point ${i}`) } }).success, false)
+assert.equal(c.campaignChangeSchema.parse({ product: { ...typedReport, known: [{ text: 'Made up', source: null }] } }).product.known, undefined, 'nobody can send a "known" line')
 assert.equal(c.campaignSchema.safeParse({ brandId: id, brief: 'x', link: 'javascript:alert(1)' }).success, false)
 assert.deepEqual(c.campaignChangeSchema.parse({ idea: null }), { idea: null }, 'what is not sent does not change')
 assert.deepEqual(c.campaignChangeSchema.parse({ link: '' }), { link: null })
@@ -62,7 +68,7 @@ const brain = {
   facts: [{ kind: 'product', title: 'Cedar candle', details: '180 g\nHK$ 280' }, { kind: 'fact', title: 'Poured in Hong Kong', details: '' }],
   rules: [{ kind: 'never_word', text: 'cheap' }, { kind: 'never_claim', text: 'helps you sleep' }, { kind: 'keep', text: 'LUMI Home' }, { kind: 'always', text: 'Say delivery is free' }], markets: [market]
 }
-const campaign = { brief: 'The new gift set', link: 'https://lumi.example/gift', idea: { title: 'At home', angle: 'Show the table', why: '', facts: [] } }
+const campaign = { brief: 'The new gift set', confirmed: '', product: null, link: 'https://lumi.example/gift', idea: { title: 'At home', angle: 'Show the table', why: '', facts: [] } }
 const prompt = w.postsPrompt(brain, market, campaign, ['instagram', 'x'])
 for (const part of ['1. Cedar candle: 180 g; HK$ 280', 'cheap', 'helps you sleep', 'LUMI Home', 'Say delivery is free', 'A post we like', '私訊我們', 'No snow', 'The new gift set', 'At home. Show the table', '- instagram: ', '- x: ', 'no spoken Cantonese', 'none at all']) assert.ok(prompt.includes(part), part)
 assert.ok(!prompt.includes('- facebook: ') && !prompt.includes('POST_NOW'))
@@ -109,11 +115,37 @@ assert.equal(asked.length, 5, 'not a third time')
 assert.equal(c.checkPost('x', posts[0].text, w.postRules(brain, campaign.brief))[0].stop, true, 'and then the owner is told')
 
 answers = [{ picture_shows: 'A candle', ideas: [{ title: 'One', angle: 'a', why: 'w', facts: [2, 2, 99, 0] }, { title: '', angle: 'a', why: '', facts: [] }] }]
-const made = await w.writeIdeas(brain, 'New set', 'Japanese', null)
+const made = await w.writeIdeas(brain, { brief: 'New set', confirmed: '', product: null }, 'Japanese', null)
 assert.deepEqual(made, { ideas: [{ title: 'One', angle: 'a', why: 'w', facts: ['Poured in Hong Kong'] }], shows: '' }, 'a fact that does not exist is dropped')
 assert.match(asked.at(-1).messages.at(-1).content, /Write in Japanese/)
 assert.ok(recorded.every(u => u.ok && u.section === 'content') && recorded.length === asked.length, 'every request is recorded with its cost')
 console.log('✓ links, hashtags and rules are put right by us, and a made-up fact is dropped')
+
+// ---------- The report on the photos of a product ----------
+const said = { title: ' Cedar candle ', what: 'Looks like a candle.', packaging: 'A glass jar', label: 'LUMI 250 ml', features: ['White lid', 'Burns 40 hours', '3 wicks'], style: 'Warm', facts: [1, 99, 1, 0], points: [{ text: 'Weighs 180 g', facts: [1] }, { text: 'Fits 250 ml', facts: [99] }, { text: 'Only $99', facts: [1] }], audience: 'People at home', check: ['What is it made of?', ''] }
+const shots = [{ id: 'p1', url: 'https://files.example/1.jpg' }, { id: 'p2', url: 'https://files.example/2.jpg' }]
+answers = [said]
+const { report, title } = await w.readProduct({ ...brain, facts: brain.facts.map((f, i) => ({ ...f, sourceUrl: i ? null : 'https://lumi.example/cedar' })) }, { brief: '', confirmed: '', product: null }, 'English', shots)
+assert.equal(title, 'Cedar candle')
+assert.deepEqual(report.known, [{ text: 'Cedar candle: 180 g; HK$ 280', source: 'https://lumi.example/cedar' }], 'known: only real lines of the brand, word for word, with their page')
+assert.deepEqual(report.features, ['White lid', '3 wicks'], 'a number that is nowhere is left out')
+assert.deepEqual(report.points, [{ text: 'Weighs 180 g', known: true }, { text: 'Fits 250 ml', known: false }], 'a point is only "known" with a real fact, and an invented price is dropped')
+assert.deepEqual([report.check, report.photos], [['What is it made of?'], ['p1', 'p2']])
+const shown = asked.at(-1).messages.at(-1).content
+assert.deepEqual(shown.filter(p => p.type === 'image_url').map(p => p.image_url.url), shots.map(p => p.url), 'every photo is sent')
+answers = [{ ...said, what: '', features: [] }]
+await assert.rejects(w.readProduct(brain, { brief: '', confirmed: '', product: null }, 'English', shots), /nothing we could use/)
+const fixed = c.correctReport(report, { ...typedReport, points: ['Weighs 180 g', 'Weighs nothing'] })
+assert.deepEqual([fixed.points, fixed.known, fixed.what], [[{ text: 'Weighs 180 g', known: true }, { text: 'Weighs nothing', known: false }], report.known, 'A candle'], 'a changed point loses its proof')
+
+const about = { ...campaign, brief: '', confirmed: 'It holds 250 ml', product: report }
+const withPhotos = w.postsPrompt(brain, market, about, ['x'])
+const [briefPart, photoPart] = [withPhotos.match(/<BRIEF>([\s\S]*?)<\/BRIEF>/)[1], withPhotos.match(/<PRODUCT_PHOTOS>([\s\S]*?)<\/PRODUCT_PHOTOS>/)[1]]
+assert.ok(briefPart.includes('It holds 250 ml') && !briefPart.includes('White lid') && photoPart.includes('White lid') && !photoPart.includes('It holds'), 'what is seen never stands with what is true')
+const loud = text => c.checkPost('x', text, w.postRules(brain, w.ownerWords(about))).map(p => p.text)
+assert.deepEqual(loud('250 ml'), [], 'what the owner confirms is known')
+assert.match(c.checkPost('x', '250 ml', w.postRules(brain, w.ownerWords({ ...about, confirmed: '' })))[0].text, /250/, 'what is only read on the photo is not')
+console.log('✓ what is seen and what is known are never mixed, and made-up numbers are dropped')
 
 // ---------- Pictures ----------
 answers = [{ images: [{ image_url: { url: `data:image/png;base64,${Buffer.from('picture').toString('base64')}` } }] }, { images: [] }]
@@ -127,7 +159,7 @@ console.log('✓ a picture keeps its shape, and its cost is recorded, also when 
 
 // ---------- The routes ----------
 const routes = readdirSync('server/api/campaigns', { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name))
-assert.equal(routes.length, 14)
+assert.equal(routes.length, 17)
 for (const file of routes) {
   const text = readFileSync(file, 'utf8')
   if (/\.get\.ts$/.test(file)) assert.match(text, /await requireMember\(event\)/, file)
@@ -137,6 +169,11 @@ for (const file of routes) {
   }
 }
 for (const file of ['server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts']) {
-  for (const query of readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split(/(?=\.from\('(?:campaigns|brand_posts|brand_pictures|brand_markets)'\))/).slice(1)) assert.match(query.split(/\n {2,4}(?:if|return|const) /)[0], /workspace_id/, `${file}: ${query.slice(0, 120)}`)
+  for (const query of readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split(/(?=\.from\('(?:campaigns|campaign_photos|brand_posts|brand_pictures|brand_markets)'\))/).slice(1)) assert.match(query.split(/\n {2,4}(?:if|return|const) /)[0], /workspace_id/, `${file}: ${query.slice(0, 120)}`)
+}
+// A job must be read before what it makes, or it can be "done" in an answer that does not have its result yet.
+for (const [file, name, job, result] of [['campaigns', 'getCampaign', "lastJob('product')", ".from('campaigns')"], ['campaigns', 'getCampaign', "lastJob('posts')", ".from('brand_posts')"], ['brandReading', 'getReading', ".from('brand_ai_jobs')", ".from('brand_suggestions')"]]) {
+  const body = readFileSync(`server/services/${file}.service.ts`, 'utf8').split(`export async function ${name}(`)[1].split(/\r?\n}\r?\n/)[0]
+  assert.ok(body.includes(job) && body.indexOf(job) < body.lastIndexOf('await', body.indexOf(result)), `${name}: ${job} before ${result}`)
 }
 console.log('✓ every change asks for the permission first, and every query names the workspace')

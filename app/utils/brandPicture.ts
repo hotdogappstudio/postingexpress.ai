@@ -6,6 +6,13 @@ const SIDE = 2048
 const PICK_BYTES = 30 * 1024 * 1024
 export const BRAND_PICTURE_ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,image/heif'
 
+/** Sends one photo of the product to a campaign. `base`: the address of the campaign. */
+export async function sendCampaignPhoto(base: string, file: File): Promise<void> {
+  const body = new FormData()
+  body.append('file', await prepareBrandPicture(file), 'photo.jpg')
+  await $fetch(`${base}/photos`, { method: 'POST', body })
+}
+
 export async function prepareBrandPicture(file: File): Promise<Blob> {
   if (file.size > PICK_BYTES) throw new UploadProblem(tx('This picture is too big. Please choose a smaller one.'))
   // 'from-image' turns a phone photo the right way up. Safari opens an iPhone's HEIC photo, other browsers do not.

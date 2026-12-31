@@ -333,6 +333,7 @@ export const ACCOUNT_TABLES: readonly TableRule[] = [
   { table: 'brand_rules', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: rules' },
   { table: 'brand_markets', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: the markets and how the brand speaks there' },
   { table: 'brand_posts', group: 'work', by: 'campaigns.id', onDelete: 'cascade', why: 'the posts of a campaign, for each market and network' },
+  { table: 'campaign_photos', group: 'work', by: 'campaigns.id', onDelete: 'cascade', why: 'which pictures are the product photos of a campaign' },
   { table: 'campaigns', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'campaigns: what the brand wants to post about, and the ideas' },
   { table: 'brand_pictures', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'the pictures of a brand (the files are in the bucket brand-pictures)' },
   { table: 'brand_suggestions', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'what the AI read on the website of a brand and nobody answered yet' },

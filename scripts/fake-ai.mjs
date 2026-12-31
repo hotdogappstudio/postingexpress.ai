@@ -27,6 +27,15 @@ const answers = {
       facts: lines.slice(4, 8).map(l => ({ fact: l.quote.slice(0, 80), details: '', ...l }))
     }
   },
+  product() {
+    return {
+      title: 'Stand-in product', what: 'Looks like a product in a photo, seen by the stand-in AI.', packaging: 'A plain box.', label: 'STAND-IN 180 g', style: 'Soft purple and white.',
+      // "Lasts 77 hours" is made up on purpose and must never be shown, and fact 99 does not exist.
+      features: ['Round shape', 'White lid', 'Lasts 77 hours'], facts: [1, 99],
+      points: [{ text: 'Backed by the first fact of the brand.', facts: [1] }, { text: 'Looks neat on a shelf.', facts: [] }, { text: 'Saves you 88% every day.', facts: [99] }],
+      audience: 'People who like simple things at home.', check: ['What is it made of?', 'What does it cost?']
+    }
+  },
   ideas(prompt) {
     const brief = prompt.match(/<BRIEF>\n([\s\S]*?)\n<\/BRIEF>/)[1].slice(0, 60)
     return {

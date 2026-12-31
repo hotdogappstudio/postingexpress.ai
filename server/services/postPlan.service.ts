@@ -2,7 +2,7 @@ import type { H3Event } from 'h3'
 import { checkPost, type PostNetwork } from '../../shared/utils/campaigns'
 import { approvalStops } from '../../shared/utils/postPlan'
 import { scheduleProblem } from '../../shared/utils/socialNetworks'
-import { postRules } from './ai/postWriter'
+import { ownerWords, postRules } from './ai/postWriter'
 import { getBrain } from './brandBrain.service'
 import { withAddresses, type PictureRow } from './brandPictures.service'
 import { workspaceId } from './brands.service'
@@ -17,10 +17,10 @@ type One<T> = T | T[] | null
 interface Row {
   id: string; brand_id: string; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string
   approved_at: string | null; approved_picture: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null
-  campaigns: One<{ id: string; title: string; brief: string; brand_pictures: One<PictureRow> }>; brands: One<{ name: string }>
+  campaigns: One<{ id: string; title: string; brief: string; confirmed: string; brand_pictures: One<PictureRow> }>; brands: One<{ name: string }>
 }
 const COLUMNS = 'id, brand_id, country, language, network, text, doubt, updated_at, approved_at, approved_picture, planned_at, posted_at, posted_link, '
-  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, brand_pictures(id, path, width, height, source)), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
+  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, confirmed, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source)), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
 /** Posts one list shows at most. */
 const LIST_LIMIT = 300
 
@@ -33,7 +33,7 @@ const alreadyPosted = () => createError({ statusCode: 409, message: 'This post i
 async function toPosts(event: H3Event, ws: Workspace, rows: readonly Row[]): Promise<PlannedPost[]> {
   const brains = new Map(await Promise.all([...new Set(rows.map(r => r.brand_id))].map(async id => [id, await getBrain(event, ws, id)] as const)))
   const campaigns = new Map(rows.map(r => [one(r.campaigns)!.id, { brand: r.brand_id, ...one(r.campaigns)! }]))
-  const rules = new Map([...campaigns].map(([id, c]) => [id, postRules(brains.get(c.brand)!, c.brief)]))
+  const rules = new Map([...campaigns].map(([id, c]) => [id, postRules(brains.get(c.brand)!, ownerWords(c))]))
   const pictures = new Map([...campaigns.values()].flatMap((c) => { const p = one(c.brand_pictures); return p ? [[p.id, p] as const] : [] }))
   const shown = new Map((await withAddresses([...pictures.values()])).map(p => [p.id, p]))
   return rows.map((r) => {

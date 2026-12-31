@@ -1,24 +1,26 @@
 import type { H3Event } from 'h3'
 import { BRAND_AI_LIMITS } from '../../shared/utils/brandAi'
-import { campaignTitle, MAX_POSTS_AT_ONCE, type CampaignIdea, type PictureShape, type PostNetwork } from '../../shared/utils/campaigns'
+import { campaignTitle, correctReport, MAX_CAMPAIGN_PHOTOS, MAX_POSTS_AT_ONCE, type CampaignIdea, type PictureShape, type PostNetwork, type ProductReport } from '../../shared/utils/campaigns'
 import { AI_JOB_COLUMNS, aiNotReady, aiReady, aiUsed, runAiJob, SayToCustomer, startAiJob, type AiJobRow } from './ai/jobs'
 import { makePicture, picturePrompt } from './ai/picture'
-import { postRules, writeIdeas, writePosts } from './ai/postWriter'
+import { ownerWords, postRules, writeIdeas, writePosts } from './ai/postWriter'
+import { readProduct } from './ai/productReader'
 import { brandInUse, getBrain } from './brandBrain.service'
 import { brandNotFound, workspaceId } from './brands.service'
 import { addPicture, cleanPicture, PICTURE_COLUMNS, pictureOf, readPicture, removeFile, removePicture, requireRoomForPicture, storePicture, withAddresses, type PictureRow } from './brandPictures.service'
 
 /**
- * Campaigns and their posts (supabase/migrations/20270223000100_campaigns.sql). The same rules as
+ * Campaigns and their posts (supabase/migrations/20270223000100_campaigns.sql, and 20270225000100_campaign_product.sql for the photos). The same rules as
  * brandBrain.service.ts: callers check the permission, and every read and write names the workspace of the person who
  * asks, so the campaign of another account is simply "not found". Nothing here sends a post anywhere.
  */
 
-type AiKind = 'ideas' | 'posts' | 'picture'
-interface CampaignRow { id: string; brand_id: string; title: string; brief: string; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null }
+interface CampaignRow { id: string; brand_id: string; title: string; brief: string; confirmed: string; product: ProductReport | null; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null }
 interface PostRow { id: string; market_id: string | null; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string; approved_at: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null }
-const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, link, picture_id, ideas, idea'
+const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, confirmed, product, link, picture_id, ideas, idea'
 const POST_COLUMNS = 'id, market_id, country, language, network, text, doubt, updated_at, approved_at, planned_at, posted_at, posted_link'
+const PHOTO_COLUMNS = `brand_pictures!campaign_photos_picture_id_brand_id_fkey(${PICTURE_COLUMNS})`
+const photoRows = (data: unknown) => (data as { brand_pictures: PictureRow | PictureRow[] }[]).flatMap(r => r.brand_pictures)
 /** Pictures of the brand shown to choose from. */
 const PICTURES_SHOWN = 24
 /** A job that takes longer than this was cut off (the database closes it for good at the next start). */
@@ -49,7 +51,7 @@ async function saveCampaign(event: H3Event, campaign: { id: string }, brand: { w
 export async function listCampaigns(event: H3Event, ws: Workspace): Promise<CampaignSummary[]> {
   const workspace = await workspaceId(event, ws.accountId)
   const { data, error } = await useServerSupabase(event).from('campaigns')
-    .select('id, title, brand_id, created_at, brands!campaigns_brand_id_workspace_id_fkey(name), brand_pictures(path), brand_posts(count)').eq('workspace_id', workspace).order('created_at', { ascending: false }).limit(200)
+    .select('id, title, brand_id, created_at, brands!campaigns_brand_id_workspace_id_fkey(name), brand_pictures!campaigns_picture_id_brand_id_fkey(path), brand_posts(count)').eq('workspace_id', workspace).order('created_at', { ascending: false }).limit(200)
   if (error) dbError(error, 'load campaigns')
   // An embedded row comes alone or in a list, depending on the key it hangs on.
   const one = <T>(v: T | T[] | null): T | undefined => (Array.isArray(v) ? v[0] : v ?? undefined)
@@ -71,50 +73,63 @@ const toJob = (j: AiJobRow): CampaignJob => {
 export async function getCampaign(event: H3Event, ws: Workspace, id: string): Promise<Campaign> {
   const db = useServerSupabase(event)
   const workspace = await workspaceId(event, ws.accountId)
+  // The jobs are read before what they make. The other way round, a job that ends in between is "done" while its result
+  // is not in the answer, and the page stops asking.
+  const lastJob = (kind: CampaignAiKind) => db.from('brand_ai_jobs').select(AI_JOB_COLUMNS).eq('workspace_id', workspace).eq('kind', kind).eq('result->>campaign', id).order('created_at', { ascending: false }).limit(1).maybeSingle()
+  const [productJob, ideasJob, postsJob, pictureJob, productsUsed, ideasUsed, postsUsed, picturesUsed] = await Promise.all([
+    lastJob('product'), lastJob('ideas'), lastJob('posts'), lastJob('picture'),
+    aiUsed(event, workspace, 'product'), aiUsed(event, workspace, 'ideas'), aiUsed(event, workspace, 'posts'), aiUsed(event, workspace, 'picture')
+  ])
   const { data, error } = await db.from('campaigns').select(CAMPAIGN_COLUMNS).eq('id', id).eq('workspace_id', workspace).maybeSingle()
   if (error) dbError(error, 'load campaign')
   if (!data) throw campaignNotFound()
   const c = data as CampaignRow
-  const lastJob = (kind: AiKind) => db.from('brand_ai_jobs').select(AI_JOB_COLUMNS).eq('brand_id', c.brand_id).eq('workspace_id', workspace).eq('kind', kind).eq('result->>campaign', c.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
-  const [brain, posts, pictures, chosen, ideasJob, postsJob, pictureJob, ideasUsed, postsUsed, picturesUsed] = await Promise.all([
+  const [brain, posts, pictures, chosen, photos] = await Promise.all([
     getBrain(event, ws, c.brand_id),
     db.from('brand_posts').select(POST_COLUMNS).eq('campaign_id', c.id).eq('workspace_id', workspace).order('created_at').order('id'),
     db.from('brand_pictures').select(PICTURE_COLUMNS).eq('brand_id', c.brand_id).eq('workspace_id', workspace).order('created_at', { ascending: false }).limit(PICTURES_SHOWN),
     c.picture_id ? db.from('brand_pictures').select(PICTURE_COLUMNS).eq('id', c.picture_id).eq('workspace_id', workspace).maybeSingle() : null,
-    lastJob('ideas'), lastJob('posts'), lastJob('picture'),
-    aiUsed(event, workspace, 'ideas'), aiUsed(event, workspace, 'posts'), aiUsed(event, workspace, 'picture')
+    db.from('campaign_photos').select(PHOTO_COLUMNS).eq('campaign_id', c.id).eq('workspace_id', workspace).order('position')
   ])
-  for (const answer of [posts, pictures, chosen, ideasJob, postsJob, pictureJob]) if (answer?.error) dbError(answer.error, 'load campaign')
+  for (const answer of [posts, pictures, chosen, photos, productJob, ideasJob, postsJob, pictureJob]) if (answer?.error) dbError(answer.error, 'load campaign')
   const rows = pictures.data as PictureRow[]
   const own = chosen?.data as PictureRow | null | undefined
-  const shown = await withAddresses(own && !rows.some(r => r.id === own.id) ? [own, ...rows] : rows)
+  const list = own && !rows.some(r => r.id === own.id) ? [own, ...rows] : rows
+  const product = photoRows(photos.data)
+  // A photo may be older than the newest pictures: then it is asked for as well, but not shown among them.
+  const all = await withAddresses([...list, ...product.filter(p => !list.some(r => r.id === p.id))])
+  const shown = all.filter(p => list.some(r => r.id === p.id))
   const jobs: Campaign['ai']['jobs'] = {}
-  for (const [kind, answer] of [['ideas', ideasJob], ['posts', postsJob], ['picture', pictureJob]] as const) if (answer.data) jobs[kind] = toJob(answer.data as AiJobRow)
+  for (const [kind, answer] of [['product', productJob], ['ideas', ideasJob], ['posts', postsJob], ['picture', pictureJob]] as const) if (answer.data) jobs[kind] = toJob(answer.data as AiJobRow)
   return {
     id: c.id, title: c.title, brief: c.brief, link: c.link, brand: { id: brain.brand.id, name: brain.brand.name, archived: !!brain.brand.archivedAt, facts: brain.facts.length },
-    picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown, ideas: c.ideas, idea: c.idea,
+    picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown, photos: product.flatMap(p => all.find(a => a.id === p.id) ?? []), product: c.product, confirmed: c.confirmed, ideas: c.ideas, idea: c.idea,
     markets: brain.markets.map(m => ({ id: m.id, country: m.country, language: m.language })),
     posts: (posts.data as PostRow[]).map(p => ({ id: p.id, country: p.country, language: p.language, network: p.network, text: p.text, doubt: p.doubt, version: p.updated_at, approvedAt: p.approved_at, plannedAt: p.planned_at, postedAt: p.posted_at, postedLink: p.posted_link })),
-    rules: postRules(brain, c.brief),
-    ai: { ready: aiReady(event), left: { ideas: Math.max(0, BRAND_AI_LIMITS.ideas - ideasUsed), posts: Math.max(0, BRAND_AI_LIMITS.posts - postsUsed), picture: Math.max(0, BRAND_AI_LIMITS.picture - picturesUsed) }, jobs }
+    rules: postRules(brain, ownerWords(c)),
+    ai: { ready: aiReady(event), left: { product: Math.max(0, BRAND_AI_LIMITS.product - productsUsed), ideas: Math.max(0, BRAND_AI_LIMITS.ideas - ideasUsed), posts: Math.max(0, BRAND_AI_LIMITS.posts - postsUsed), picture: Math.max(0, BRAND_AI_LIMITS.picture - picturesUsed) }, jobs }
   }
 }
 
 export async function addCampaign(event: H3Event, ws: Workspace, input: { brandId: string; brief: string; link: string | null }): Promise<{ id: string; title: string; name: string }> {
   const brand = await brandInUse(event, ws, input.brandId)
-  const title = campaignTitle(input.brief)
+  // Started from photos alone: the report on them gives it its name.
+  const title = campaignTitle(input.brief) || st(event, 'New campaign')
   const { data, error } = await useAdminSupabase(event).from('campaigns')
-    .insert({ brand_id: brand.id, workspace_id: brand.workspace, title, brief: input.brief, link: input.link, created_by: ws.user.id }).select('id').single()
+    .insert({ brand_id: brand.id, workspace_id: brand.workspace, title, title_waits: !input.brief, brief: input.brief, link: input.link, created_by: ws.user.id }).select('id').single()
   if (error?.code === '23503') throw brandNotFound()
   if (error) dbError(error, 'add campaign')
   return { id: data!.id as string, title, name: brand.name }
 }
 
-export async function changeCampaign(event: H3Event, ws: Workspace, id: string, input: { title?: string; brief?: string; link?: string | null; idea?: number | null; pictureId?: string | null }): Promise<void> {
+export async function changeCampaign(event: H3Event, ws: Workspace, id: string, input: { title?: string; brief?: string; link?: string | null; confirmed?: string; product?: Parameters<typeof correctReport>[1]; idea?: number | null; pictureId?: string | null }): Promise<void> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
   if (input.pictureId) await pictureOf(event, brand, input.pictureId)
-  const { pictureId, ...rest } = input
-  await saveCampaign(event, campaign, brand, { ...rest, ...(pictureId !== undefined ? { picture_id: pictureId } : {}) })
+  const { pictureId, product, ...rest } = input
+  if (product && !campaign.product) throw createError({ statusCode: 409, message: 'There is no report yet. Please refresh the page.' })
+  await saveCampaign(event, campaign, brand, {
+    ...rest, ...(product ? { product: correctReport(campaign.product!, product) } : {}), ...(input.title && input.title !== campaign.title ? { title_waits: false } : {}), ...(pictureId !== undefined ? { picture_id: pictureId } : {})
+  })
 }
 
 /** The campaign and its posts are gone. Its pictures stay with the brand. */
@@ -123,6 +138,54 @@ export async function removeCampaign(event: H3Event, ws: Workspace, id: string):
   const { error } = await useAdminSupabase(event).from('campaigns').delete().eq('id', campaign.id).eq('workspace_id', brand.workspace)
   if (error) dbError(error, 'remove campaign')
   return { title: campaign.title }
+}
+
+// ---------- The photos of the product, and the report on them ----------
+
+const tooManyPhotos = () => sayError(409, 'A campaign can have up to {limit} photos. Take one off to add another.', { limit: MAX_CAMPAIGN_PHOTOS })
+
+export async function addCampaignPhoto(event: H3Event, ws: Workspace, id: string, file: Buffer): Promise<void> {
+  const { campaign, brand } = await campaignInUse(event, ws, id)
+  const db = useAdminSupabase(event)
+  const { count, error } = await db.from('campaign_photos').select('picture_id', { count: 'exact', head: true }).eq('campaign_id', campaign.id).eq('workspace_id', brand.workspace)
+  if (error) dbError(error, 'count campaign photos')
+  if (count! >= MAX_CAMPAIGN_PHOTOS) throw tooManyPhotos()
+  const picture = await addPicture(event, ws.accountId, brand, file)
+  const { error: addError } = await db.rpc('add_campaign_photo', { p_workspace: brand.workspace, p_campaign: campaign.id, p_picture: picture })
+  if (!addError) return
+  // Two came at the same moment, or the campaign is gone: nobody asked for this picture on its own.
+  await removePicture(event, brand, picture)
+  if (addError.message === 'photos_full') throw tooManyPhotos()
+  if (addError.message === 'no_campaign') throw campaignNotFound()
+  dbError(addError, 'add campaign photo')
+}
+
+export async function removeCampaignPhoto(event: H3Event, ws: Workspace, id: string, pictureId: string): Promise<void> {
+  const { campaign, brand } = await campaignInUse(event, ws, id)
+  const { error } = await useAdminSupabase(event).from('campaign_photos').delete().eq('campaign_id', campaign.id).eq('picture_id', pictureId).eq('workspace_id', brand.workspace)
+  if (error) dbError(error, 'remove campaign photo')
+}
+
+export async function startProduct(event: H3Event, ws: Workspace, id: string): Promise<{ title: string }> {
+  const { campaign, brand } = await campaignInUse(event, ws, id)
+  const { data, error } = await useAdminSupabase(event).from('campaign_photos').select(PHOTO_COLUMNS).eq('campaign_id', campaign.id).eq('workspace_id', brand.workspace).order('position')
+  if (error) dbError(error, 'load campaign photos')
+  const photos = await withAddresses(photoRows(data))
+  if (!photos.length) throw createError({ statusCode: 409, message: 'Add a photo of your product first.' })
+  const brain = await getBrain(event, ws, brand.id)
+  const language = uiLanguage(requestUiLanguage(event))?.name ?? 'English'
+  const job = await startAiJob(event, brand, 'product', { campaign: campaign.id })
+  runAiJob(event, job, { accountId: ws.accountId, feature: 'post_product' }, async () => {
+    const { report, title } = await readProduct(brain, campaign, language, photos)
+    const { error: saveError } = await useAdminSupabase().rpc('finish_campaign_product', { p_job: job.id, p_campaign: campaign.id, p_product: report, p_title: title })
+    if (saveError) throw new Error(saveError.message)
+  })
+  return { title: campaign.title }
+}
+
+/** Ideas and posts need something to be about: the owner's words, or the report on the photos. */
+function requireSubject(c: CampaignRow): void {
+  if (!ownerWords(c) && !c.product) throw createError({ statusCode: 409, message: 'Say what you want to post about, or have the AI look at your photos first.' })
 }
 
 // ---------- The picture ----------
@@ -162,12 +225,13 @@ export async function startPicture(event: H3Event, ws: Workspace, id: string, in
 
 export async function startIdeas(event: H3Event, ws: Workspace, id: string): Promise<{ title: string }> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
+  requireSubject(campaign)
   const brain = await getBrain(event, ws, brand.id)
   const language = uiLanguage(requestUiLanguage(event))?.name ?? 'English'
   const picture = campaign.picture_id ? (await withAddresses([await pictureOf(event, brand, campaign.picture_id)]))[0]?.url ?? null : null
   const job = await startAiJob(event, brand, 'ideas', { campaign: campaign.id })
   runAiJob(event, job, { accountId: ws.accountId, feature: 'post_ideas' }, async () => {
-    const { ideas, shows } = await writeIdeas(brain, campaign.brief, language, picture)
+    const { ideas, shows } = await writeIdeas(brain, campaign, language, picture)
     if (!ideas.length) throw new Error('The AI gave no idea we could use.')
     const { error } = await useAdminSupabase().rpc('finish_campaign_ideas', { p_job: job.id, p_campaign: campaign.id, p_ideas: ideas, p_shows: shows })
     if (error) throw new Error(error.message)
@@ -177,12 +241,13 @@ export async function startIdeas(event: H3Event, ws: Workspace, id: string): Pro
 
 // ---------- Posts ----------
 
-const briefOf = (c: CampaignRow) => ({ brief: c.brief, link: c.link, idea: c.idea === null ? null : c.ideas[c.idea] ?? null })
+const briefOf = (c: CampaignRow) => ({ brief: c.brief, confirmed: c.confirmed, product: c.product, link: c.link, idea: c.idea === null ? null : c.ideas[c.idea] ?? null })
 
 /** Writes the posts that are not there yet, one request to the AI for each market. */
 export async function startPosts(event: H3Event, ws: Workspace, id: string, input: { markets: string[]; networks: PostNetwork[] }): Promise<{ title: string; count: number }> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
   if (!aiReady(event)) throw aiNotReady()
+  requireSubject(campaign)
   const brain = await getBrain(event, ws, brand.id)
   const markets = brain.markets.filter(m => input.markets.includes(m.id))
   if (markets.length !== input.markets.length) throw marketGone()
