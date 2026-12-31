@@ -19,8 +19,6 @@ const homePage = computed(() => cleanPagePath(pathWithoutLanguage(route.path)) =
     <TrialBar v-if="trialBar.show.value" :to="trialBar.link.value" />
     <!-- Only shown to a member of staff who is looking at a draft of the page's text. -->
     <SitePreviewBar />
-    <!-- Snow, while the Christmas promotion is on (shared/utils/xmas.ts). It draws nothing after that. -->
-    <SnowFall />
   </div>
 </template>
 
