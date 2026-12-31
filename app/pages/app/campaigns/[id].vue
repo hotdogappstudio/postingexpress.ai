@@ -98,6 +98,19 @@ const groups = computed(() => {
   for (const g of list) g.posts.sort((a, b) => POST_NETWORK_IDS.indexOf(a.network) - POST_NETWORK_IDS.indexOf(b.network))
   return list
 })
+// ---------- The OK and the day for several posts at once ----------
+const openPosts = computed(() => data.value?.posts.filter(p => !p.postedAt) ?? [])
+const waiting = computed(() => openPosts.value.filter(p => !p.approvedAt))
+const clean = computed(() => waiting.value.filter(p => !typed.has(p.id) && cleanPost(p.network, checkPost(p.network, p.text, data.value!.rules), p.doubt, !!data.value!.picture)))
+const planning = ref(false)
+const planTime = ref('')
+async function planAll() {
+  const at = new Date(planTime.value).getTime()
+  const problem = scheduleProblem(at, Date.now(), tx)
+  if (problem) { notice.value = ''; error.value = problem; return }
+  if (await run('plan-all', () => $fetch('/api/posts/plan', { method: 'PUT', body: { posts: openPosts.value.map(p => p.id), at: new Date(at).toISOString() } }), tx('The day and time are saved.'))) planning.value = false
+}
+
 /** Posts that are being typed in, by their id. */
 const typed = reactive(new Set<string>())
 const onTyped = (post: string, is: boolean) => { if (is) typed.add(post); else typed.delete(post) }
@@ -221,7 +234,17 @@ const spinner = 'h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-prim
       <section v-if="groups.length" class="space-y-6" :aria-label="tx('5. Your posts')">
         <div>
           <h2 class="text-lg font-extrabold tracking-tight">{{ tx('5. Your posts') }}</h2>
-          <p class="mt-0.5 text-sm text-muted-foreground">{{ tx('Read every post before you use it. The AI can be wrong.') }}</p>
+          <p class="mt-0.5 text-sm text-muted-foreground">{{ tx('Read every post before you approve it. The AI can be wrong.') }}</p>
+          <div v-if="!data.brand.archived && openPosts.length > 1" class="mt-3 flex flex-wrap items-center gap-2">
+            <button v-if="can('posts.approve') && clean.length > 1" type="button" :disabled="!!busy" :class="primary" @click="approveAll(run, clean, t => { error = t })"><AppIcon name="check" class="h-4 w-4" />{{ tx('Approve all {count}', { count: clean.length }) }}</button>
+            <button v-if="mayPost && !planning" type="button" :disabled="!!busy" :class="second" @click="planning = true"><AppIcon name="calendar" class="h-4 w-4" />{{ tx('One day and time for all') }}</button>
+            <form v-if="planning" class="flex flex-wrap items-center gap-2" novalidate @submit.prevent="planAll">
+              <input v-model="planTime" type="datetime-local" :disabled="!!busy" :aria-label="tx('Day and time')" class="h-11 rounded-xl border border-border bg-white px-3 text-sm outline-none focus:border-primary">
+              <button type="submit" :disabled="!!busy" :class="primary">{{ tx('Save') }}</button>
+              <button type="button" :disabled="!!busy" :class="plain" @click="planning = false">{{ tx('Cancel') }}</button>
+            </form>
+          </div>
+          <p v-if="can('posts.approve') && clean.length > 1 && clean.length < waiting.length" class="mt-2 text-xs text-amber-800">{{ tx('Posts with something to check are left out: approve those one by one.') }}</p>
         </div>
         <DashCard v-for="g in groups" :key="g.key" :title="g.name">
           <div class="grid gap-4 xl:grid-cols-2">

@@ -157,6 +157,8 @@ export const dashGroups: { label: string; hubs: DashHub[] }[] = [
     hubs: [
       // Open to every account, like Brands.
       { id: 'campaigns', label: phrase('Campaigns'), to: '/app/campaigns', icon: 'pen', tone: 'bg-rose-100 text-rose-700', beta: true, blurb: phrase('Posts for every market and network, from one idea'), sections: [] },
+      { id: 'approvals', label: phrase('Approvals'), to: '/app/approvals', icon: 'check', tone: 'bg-amber-100 text-amber-800', beta: true, blurb: phrase('Posts that wait for your OK'), sections: [] },
+      { id: 'calendar', label: phrase('Calendar'), to: '/app/calendar', icon: 'calendar', tone: 'bg-sky-100 text-sky-700', beta: true, blurb: phrase('What goes out on which day'), sections: [] },
       {
         id: 'content', label: phrase('Content'), to: '/app/content', icon: 'pen', tone: 'bg-rose-100 text-rose-700',
         blurb: phrase('Articles written and optimised for you'),

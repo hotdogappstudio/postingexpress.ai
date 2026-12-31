@@ -160,6 +160,22 @@ export interface CampaignPost {
   text: string
   /** What the AI was not sure about. Blank once a person has saved the text. */
   doubt: string
+  /** The text and picture an OK is given for (see server/services/postPlan.service.ts). */
+  version: string
+  approvedAt: string | null
+  plannedAt: string | null
+  postedAt: string | null
+  postedLink: string | null
+}
+/** A post outside its campaign's page: in Approvals and in the calendar. `checks`: what is wrong with it, in the reader's language. */
+export interface PlannedPost extends CampaignPost { campaignId: string; campaign: string; brand: string; picture: BrandPicture | null; checks: PostCheck[] }
+export interface PostCalendar { posts: PlannedPost[]; open: PlannedPost[] }
+export interface PostSummary {
+  posts: number
+  waiting: number
+  /** Approved, and their time has come. */
+  due: number
+  next: { id: string; campaign: string; campaignId: string; brand: string; country: MarketCountry; network: PostNetwork; plannedAt: string; approved: boolean }[]
 }
 export interface CampaignSummary { id: string; title: string; brandId: string; brandName: string; pictureUrl: string | null; posts: number; createdAt: string }
 /** The last job of the AI for a campaign. `post`: the one post it writes again. `missed`: markets it wrote nothing for. */

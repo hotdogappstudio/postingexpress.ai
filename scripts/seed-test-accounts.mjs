@@ -85,7 +85,7 @@ try {
     const role = process.env.TEST_MEMBER_ROLE || 'viewer'
     const presets = {
       admin: null, // every permission
-      manager: ['billing.view', 'sites.add', 'sites.scan', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'social.post', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'autopilot.toggle', 'activity.view'],
+      manager: ['billing.view', 'sites.add', 'sites.scan', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'social.post', 'posts.approve', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'autopilot.toggle', 'activity.view'],
       editor: ['sites.scan', 'content.publish', 'social.post', 'local.reply', 'reports.export'],
       viewer: []
     }
@@ -100,7 +100,7 @@ try {
       if (error) throw error
       memberId = data.user.id
     }
-    const all = ['billing.view', 'billing.payment', 'billing.plan', 'billing.cancel', 'sites.add', 'sites.remove', 'sites.scan', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'social.post', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'settings.edit', 'autopilot.toggle', 'activity.view']
+    const all = ['billing.view', 'billing.payment', 'billing.plan', 'billing.cancel', 'sites.add', 'sites.remove', 'sites.scan', 'integrations.connect', 'integrations.disconnect', 'content.publish', 'social.post', 'posts.approve', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'settings.edit', 'autopilot.toggle', 'activity.view']
     must(await admin.from('profiles').upsert({ id: memberId }))
     must(await admin.from('account_members').delete().eq('user_id', memberId))
     must(await admin.from('account_members').delete().ilike('email', memberEmail))

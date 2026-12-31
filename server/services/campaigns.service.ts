@@ -16,9 +16,9 @@ import { addPicture, cleanPicture, PICTURE_COLUMNS, pictureOf, readPicture, remo
 
 type AiKind = 'ideas' | 'posts' | 'picture'
 interface CampaignRow { id: string; brand_id: string; title: string; brief: string; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null }
-interface PostRow { id: string; market_id: string | null; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string }
+interface PostRow { id: string; market_id: string | null; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string; approved_at: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null }
 const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, link, picture_id, ideas, idea'
-const POST_COLUMNS = 'id, market_id, country, language, network, text, doubt'
+const POST_COLUMNS = 'id, market_id, country, language, network, text, doubt, updated_at, approved_at, planned_at, posted_at, posted_link'
 /** Pictures of the brand shown to choose from. */
 const PICTURES_SHOWN = 24
 /** A job that takes longer than this was cut off (the database closes it for good at the next start). */
@@ -26,6 +26,7 @@ const STUCK_MS = 20 * 60_000
 
 const campaignNotFound = () => createError({ statusCode: 404, message: 'Campaign not found.' })
 const postNotFound = () => createError({ statusCode: 404, message: 'This post is no longer there. Please refresh the page.' })
+const postIsOut = () => createError({ statusCode: 409, message: 'This post is marked as posted. Take that back first.' })
 const marketGone = () => createError({ statusCode: 404, message: 'This market is no longer there. Please refresh the page.' })
 
 /** The campaign, for a change to it. Its brand must be in use: an archived brand can be read but not changed. */
@@ -93,7 +94,7 @@ export async function getCampaign(event: H3Event, ws: Workspace, id: string): Pr
     id: c.id, title: c.title, brief: c.brief, link: c.link, brand: { id: brain.brand.id, name: brain.brand.name, archived: !!brain.brand.archivedAt, facts: brain.facts.length },
     picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown, ideas: c.ideas, idea: c.idea,
     markets: brain.markets.map(m => ({ id: m.id, country: m.country, language: m.language })),
-    posts: (posts.data as PostRow[]).map(p => ({ id: p.id, country: p.country, language: p.language, network: p.network, text: p.text, doubt: p.doubt })),
+    posts: (posts.data as PostRow[]).map(p => ({ id: p.id, country: p.country, language: p.language, network: p.network, text: p.text, doubt: p.doubt, version: p.updated_at, approvedAt: p.approved_at, plannedAt: p.planned_at, postedAt: p.posted_at, postedLink: p.posted_link })),
     rules: postRules(brain, c.brief),
     ai: { ready: aiReady(event), left: { ideas: Math.max(0, BRAND_AI_LIMITS.ideas - ideasUsed), posts: Math.max(0, BRAND_AI_LIMITS.posts - postsUsed), picture: Math.max(0, BRAND_AI_LIMITS.picture - picturesUsed) }, jobs }
   }
@@ -242,9 +243,11 @@ async function postInUse(event: H3Event, ws: Workspace, id: string, postId: stri
   return { campaign, brand, post: data as PostRow }
 }
 
+/** A changed text needs a new OK: the database takes the old one away (brand_post_changed). */
 export async function savePost(event: H3Event, ws: Workspace, id: string, postId: string, text: string): Promise<{ title: string }> {
   const { campaign, brand, post } = await postInUse(event, ws, id, postId)
   const { data, error } = await useAdminSupabase(event).from('brand_posts').update({ text, doubt: '', updated_at: new Date().toISOString() }).eq('id', post.id).eq('workspace_id', brand.workspace).select('id').maybeSingle()
+  if (error?.message === 'post_posted') throw postIsOut()
   if (error) dbError(error, 'save post')
   if (!data) throw postNotFound()
   return { title: campaign.title }
@@ -259,6 +262,7 @@ export async function removePost(event: H3Event, ws: Workspace, id: string, post
 
 export async function startRewrite(event: H3Event, ws: Workspace, id: string, postId: string, wish: string): Promise<{ title: string }> {
   const { campaign, brand, post } = await postInUse(event, ws, id, postId)
+  if (post.posted_at) throw postIsOut()
   const brain = await getBrain(event, ws, brand.id)
   const market = brain.markets.find(m => m.country === post.country && m.language === post.language)
   if (!market) throw createError({ statusCode: 409, message: 'Your brand no longer has this market. Add it again in the Brand Brain to have this post written.' })

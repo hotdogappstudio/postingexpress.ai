@@ -405,6 +405,11 @@ const CUSTOMER_ACTIVITY_LABELS: Record<string, string> = {
   'campaign.post_add': 'Wrote a post',
   'campaign.post_edit': 'Changed a post',
   'campaign.post_remove': 'Deleted a post',
+  'post.approve': 'Approved posts',
+  'post.withdraw': 'Took back the OK for a post',
+  'post.plan': 'Planned posts',
+  'post.posted': 'Marked a post as posted by hand',
+  'post.unposted': 'Marked a post as not posted',
   'article.create': 'Added an article',
   'article.plan': 'Planned articles',
   'article.share': 'Changed the article schedule',
@@ -455,7 +460,7 @@ export function customerActivityDetail(action: string, detail: string): string {
 
   if (action === 'article.create') return domainAtEnd(text)
   if (action === 'article.publish') return '' // detail is only the title/topic
-  if (action.startsWith('brand.') || action.startsWith('campaign.')) return '' // the detail names the customer's brand
+  if (action.startsWith('brand.') || action.startsWith('campaign.') || action.startsWith('post.')) return '' // the detail names the customer's brand
   if (action === 'article.share') {
     const m = text.match(/^([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,})\s*:/i)
     return m?.[1] ?? ''

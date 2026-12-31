@@ -29,7 +29,7 @@ assert.deepEqual(closed, [
   '/changelog', '/customer-stories/x', '/dashboard', '/integrations', '/learn', '/learn/how-we-benchmark', '/learn/how-we-test', '/learn/primary-sources', '/learn/x',
   '/research', '/research/x', '/results', '/tools', '/tools/internal-link-tools', '/tools/llms-txt-generator', '/tools/robots-checker', '/tools/schema-generator'
 ])
-for (const open of ['/', '/app', '/app/brands', '/app/brands/x', '/app/campaigns', '/app/campaigns/x', '/app/billing', '/app/settings', '/app/review', '/pricing', '/login', '/scan', '/free-check', '/customer-stories', '/admin/articles', '/admin/editor/x']) {
+for (const open of ['/', '/app', '/app/brands', '/app/brands/x', '/app/campaigns', '/app/campaigns/x', '/app/approvals', '/app/calendar', '/app/billing', '/app/settings', '/app/review', '/pricing', '/login', '/scan', '/free-check', '/customer-stories', '/admin/articles', '/admin/editor/x']) {
   assert.ok(pages.includes(open), `${open} is a page`)
   assert.equal(s.seoPageClosed(open, false), false, `${open} stays open`)
 }
@@ -46,7 +46,7 @@ assert.match(guard, /if \(!seoPageClosed\(to\.path\)\) return\n/)
 // ---------- Server addresses ----------
 const routes = files('server/api').map(f => f.replace(/^server/, '').replace(/\.(get|post|put|patch|delete)?\.?ts$/, '').replace(/\/index$/, ''))
 const answered = [...new Set(routes.filter(r => !s.seoApiClosed(r, false)).map(r => r.split('/')[2]))].sort()
-assert.deepEqual(answered, ['account', 'admin', 'articles', 'auth', 'billing', 'brands', 'campaigns', 'cron', 'email', 'join', 'newsletter', 'reports', 'resend', 'reviews', 'scans', 'settings', 'site', 'sites', 'stripe', 'support', 'team', 'usage'])
+assert.deepEqual(answered, ['account', 'admin', 'articles', 'auth', 'billing', 'brands', 'campaigns', 'cron', 'email', 'join', 'newsletter', 'posts', 'reports', 'resend', 'reviews', 'scans', 'settings', 'site', 'sites', 'stripe', 'support', 'team', 'usage'])
 assert.deepEqual(routes.filter(r => /^\/api\/(articles|scans)/.test(r) && !s.seoApiClosed(r, false)).sort(), ['/api/articles/usage', '/api/scans/usage'], 'of scans and articles only the two counts for Plan & billing answer')
 for (const way of ['/api/scans?site=1', '/api/scans/', '//api/scans', '/API/Scans', '/embed/token', '/api/google/callback?code=1']) assert.ok(s.seoApiClosed(way, false), way)
 assert.equal(s.seoApiClosed('/api/auth/google/callback', false), false, 'signing in with Google is not a Google connection')
@@ -78,17 +78,17 @@ console.log('✓ their timed jobs are called and do nothing: no cost, no email')
 // ---------- The left menu ----------
 Object.assign(globalThis, { phrase: s.phrase, BUSINESS_PROFILE_LIVE: false, AI_PR_LIVE: false, socialTabReady: () => false, SEO_FEATURES_LIVE: s.SEO_FEATURES_LIVE, seoPageClosed: s.seoPageClosed })
 const dash = await load("export * from './app/utils/dashboard.ts'", 'dashboard')
-assert.deepEqual(dash.shownHubs.map(h => h.id), ['home', 'brands', 'campaigns', 'social', 'ads', 'settings'])
+assert.deepEqual(dash.shownHubs.map(h => h.id), ['home', 'brands', 'campaigns', 'approvals', 'calendar', 'social', 'ads', 'settings'])
 assert.ok(dash.shownHubs.find(h => h.id === 'social').soon, 'Social is greyed out: its old page is closed')
 assert.ok(dash.dashHubs.length > dash.shownHubs.length, 'the closed tabs are kept in the code')
 for (const h of dash.shownHubs) assert.doesNotMatch(JSON.stringify([h.label, h.blurb, h.sections]), /SEO|scan|Google Search|website/i, h.id)
-console.log('✓ the left menu shows Home, Brands, Campaigns, Social (coming soon), Ads (coming soon) and Settings')
+console.log('✓ the left menu shows Home, Brands, Campaigns, Approvals, Calendar, Social (coming soon), Ads (coming soon) and Settings')
 
 // ---------- What Google and AI assistants are told ----------
 for (const file of ['server/routes/sitemap.xml.get.ts', 'server/routes/llms-full.txt.get.ts']) assert.match(read(file), /SEO_FEATURES_LIVE|seoPageClosed/, file)
 
 // ---------- New code does not lean on the closed parts, and the owner's list names every one of them ----------
-for (const file of [...files('server/api/brands'), 'server/services/brands.service.ts', 'server/services/brandBrain.service.ts', 'server/services/brandMarkets.service.ts', 'server/services/brandReading.service.ts', ...files('server/services/ai'), 'shared/utils/brandBrain.ts', 'app/components/dash/SocialHome.vue', 'app/components/dash/BrandProgress.vue', ...files('app/pages/app/brands'), ...files('server/api/campaigns'), 'server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts', 'shared/utils/campaigns.ts', 'app/components/dash/CampaignPicture.vue', 'app/components/dash/CampaignPost.vue', ...files('app/pages/app/campaigns')]) {
+for (const file of [...files('server/api/brands'), 'server/services/brands.service.ts', 'server/services/brandBrain.service.ts', 'server/services/brandMarkets.service.ts', 'server/services/brandReading.service.ts', ...files('server/services/ai'), 'shared/utils/brandBrain.ts', 'app/components/dash/SocialHome.vue', 'app/components/dash/BrandProgress.vue', ...files('app/pages/app/brands'), ...files('server/api/campaigns'), 'server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts', 'shared/utils/campaigns.ts', 'app/components/dash/CampaignPicture.vue', 'app/components/dash/CampaignPost.vue', ...files('app/pages/app/campaigns'), ...files('server/api/posts'), 'server/services/postPlan.service.ts', 'shared/utils/postPlan.ts', 'app/components/dash/PostPlan.vue', 'app/components/dash/PlannedPost.vue', 'app/pages/app/approvals.vue', 'app/pages/app/calendar.vue']) {
   const text = read(file)
   assert.doesNotMatch(text, /from '[./]*(?:services\/)?(scan|content|aiPr|articles|google|connections|fixes)/, file)
   for (const [address] of text.matchAll(/\/api\/[a-z-]+/g)) assert.equal(s.seoApiClosed(address, false), false, `${file}: ${address}`)

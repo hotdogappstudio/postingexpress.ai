@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// One post of a campaign: its text, what is wrong with it, and what can be done with it. Nothing is sent from here.
+// One post of a campaign: its text, what is wrong with it, what can be done with it, and its OK and its day
+// (PostPlan.vue). Nothing is sent from here.
 const props = defineProps<{
   post: CampaignPost
   campaign: Campaign
@@ -23,6 +24,11 @@ watch(() => props.post.text, (now, before) => { if (text.value === before) text.
 const length = computed(() => socialLength(props.post.network, text.value))
 const checks = computed(() => checkPost(props.post.network, text.value, props.campaign.rules, tx))
 const noPicture = computed(() => props.post.network === 'instagram' && !props.campaign.picture)
+const stops = computed(() => approvalStops(props.post.network, checks.value, !!props.campaign.picture, tx))
+/** What was only something to look at is settled by the OK, until the text changes. */
+const shownChecks = computed(() => checks.value.filter(c => c.stop || dirty.value || !props.post.approvedAt))
+/** A post that is out stays as it was. */
+const mayChange = computed(() => props.mayPost && !props.post.postedAt)
 
 const job = computed(() => props.campaign.ai.jobs.posts)
 const rewriting = computed(() => job.value?.status === 'running' && job.value.post === props.post.id)
@@ -60,13 +66,14 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
     </header>
 
     <p v-if="rewriting" class="my-6 flex items-center gap-3 text-sm text-muted-foreground"><span class="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-primary/30 border-t-primary" aria-hidden="true" />{{ tx('Writing this post again…') }}</p>
-    <textarea v-else-if="mayPost" v-model="text" rows="8" maxlength="5000" :lang="post.language" :aria-label="tx('Post for {network}', { network: name })" :disabled="!!busy" class="mt-2 w-full flex-1 rounded-xl border border-border bg-cream/50 px-3.5 py-2.5 text-sm leading-relaxed outline-none focus:border-primary disabled:opacity-70" />
+    <textarea v-else-if="mayChange" v-model="text" rows="8" maxlength="5000" :lang="post.language" :aria-label="tx('Post for {network}', { network: name })" :disabled="!!busy" class="mt-2 w-full flex-1 rounded-xl border border-border bg-cream/50 px-3.5 py-2.5 text-sm leading-relaxed outline-none focus:border-primary disabled:opacity-70" />
     <p v-else :lang="post.language" class="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed [overflow-wrap:anywhere]">{{ post.text }}</p>
 
-    <ul v-if="checks.length || post.doubt || noPicture" class="mt-2 space-y-1 text-xs [overflow-wrap:anywhere]">
-      <li v-for="c in checks" :key="c.text" :class="c.stop ? 'font-semibold text-rose-600' : 'text-amber-800'">{{ c.text }}</li>
+    <ul v-if="!post.postedAt && (shownChecks.length || (post.doubt && !dirty && !post.approvedAt) || noPicture || (dirty && post.approvedAt))" class="mt-2 space-y-1 text-xs [overflow-wrap:anywhere]">
+      <li v-for="c in shownChecks" :key="c.text" :class="c.stop ? 'font-semibold text-rose-600' : 'text-amber-800'">{{ c.text }}</li>
       <li v-if="noPicture" class="text-amber-800">{{ tx('Instagram needs a picture. Add one in part 2.') }}</li>
-      <li v-if="post.doubt && !dirty" class="text-amber-800">{{ tx('The AI asks you to check: {text}', { text: post.doubt }) }}</li>
+      <li v-if="dirty && post.approvedAt" class="text-amber-800">{{ tx('A changed post needs an OK again.') }}</li>
+      <li v-if="post.doubt && !dirty && !post.approvedAt" class="text-amber-800">{{ tx('The AI asks you to check: {text}', { text: post.doubt }) }}</li>
     </ul>
     <p v-if="copyFailed" role="alert" class="mt-2 text-xs font-semibold text-rose-600">{{ tx('Your browser did not allow copying. Select the text and copy it yourself.') }}</p>
 
@@ -76,16 +83,17 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
       <button type="button" :disabled="!!busy" :class="small" class="text-muted-foreground" @click="wish.open = false">{{ tx('Cancel') }}</button>
     </form>
 
-    <footer v-if="!rewriting" class="mt-3 flex flex-wrap items-center gap-1">
-      <template v-if="mayPost && dirty">
+    <footer v-if="!rewriting" class="my-3 flex flex-wrap items-center gap-1">
+      <template v-if="mayChange && dirty">
         <button type="button" :disabled="!!busy" class="inline-flex h-9 items-center rounded-full bg-primary px-4 text-xs font-bold text-white disabled:opacity-60" @click="save">{{ busy === post.id ? tx('Saving…') : tx('Save') }}</button>
         <button type="button" :disabled="!!busy" :class="small" class="text-muted-foreground" @click="text = post.text">{{ tx('Undo') }}</button>
       </template>
       <template v-else>
         <button type="button" :class="small" @click="copy"><AppIcon :name="copied ? 'check' : 'copy'" class="h-3.5 w-3.5" />{{ copied ? tx('Copied') : tx('Copy') }}</button>
-        <button v-if="mayPost && campaign.ai.ready && !wish.open" type="button" :disabled="!!busy || job?.status === 'running' || !campaign.ai.left.posts" :class="small" @click="wish.open = true"><AppIcon name="refresh" class="h-3.5 w-3.5" />{{ tx('Write again') }}</button>
+        <button v-if="mayChange && campaign.ai.ready && !wish.open" type="button" :disabled="!!busy || job?.status === 'running' || !campaign.ai.left.posts" :class="small" @click="wish.open = true"><AppIcon name="refresh" class="h-3.5 w-3.5" />{{ tx('Write again') }}</button>
         <button v-if="mayPost" type="button" :disabled="!!busy" :class="small" class="text-muted-foreground" @click="remove">{{ tx('Delete') }}</button>
       </template>
     </footer>
+    <DashPostPlan v-if="!rewriting && !dirty && !campaign.brand.archived" :post="post" :stops="stops" :busy="busy" :run="run" />
   </article>
 </template>

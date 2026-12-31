@@ -117,7 +117,7 @@ const path = computed(() => route.path.replace(/\/$/, '') || '/')
 const planPage = computed(() => path.value === '/app/billing' || path.value === '/app/switch')
 // Brands open without a website too: a business that only sells on social media may have none.
 // While the SEO parts are switched off no page is about a website, so every page opens without one.
-const opensWithoutSite = computed(() => planPage.value || !SEO_FEATURES_LIVE || path.value === '/app/brands' || path.value.startsWith('/app/brands/') || path.value === '/app/campaigns' || path.value.startsWith('/app/campaigns/'))
+const opensWithoutSite = computed(() => planPage.value || !SEO_FEATURES_LIVE || path.value === '/app/brands' || path.value.startsWith('/app/brands/') || path.value === '/app/campaigns' || path.value.startsWith('/app/campaigns/') || path.value === '/app/approvals' || path.value === '/app/calendar')
 // The notice at the top of every page while a website's first scan is running: its pages have nothing to show
 // until that scan is done (they never show example numbers), so this says when the report will be ready. Once a
 // scan of the website has finished it does not show again. Until that website's scan list has loaded we can't tell,

@@ -13,6 +13,7 @@ import { GUIDE_PLATFORM_IDS } from './fixPack'
 import { localReplyFits } from './localProfile'
 import { ALL_PERMISSIONS, MEMBER_ROLES, type MemberRoleId, type Permission } from './permissions'
 import { filledPhrase } from './phrases'
+import { MAX_CALENDAR_DAYS, MAX_POSTS_PLANNED } from './postPlan'
 import { ACTION_LIMITS, CREDIT_KINDS, creditPackSizes, MAX_PLAN_ARTICLES, PLANS, type PlanId } from './plans'
 import { SCAN_ROUTINE_IDS } from './scanRoutine'
 import { cleanCompetitors, MAX_COMPETITORS, SCAN_ENGINE_IDS } from './scanSurvey'
@@ -137,6 +138,16 @@ export const writePostsSchema = z.object({
 export const ownPostSchema = z.object({ market: z.uuid({ error: 'Please choose at least one market.' }), network: z.enum(POST_NETWORK_IDS), text: postText })
 export const postTextSchema = z.object({ text: postText })
 export const postWishSchema = z.object({ wish: z.string().trim().max(300, { error: 'Please keep your wish under 300 characters.' }).default('') })
+/** An OK is for the version of a post the person has read. */
+export const approvePostsSchema = z.object({ posts: z.array(z.object({ id: z.uuid(), version: z.iso.datetime({ offset: true }) })).min(1).max(MAX_POSTS_PLANNED) })
+  .refine(v => new Set(v.posts.map(p => p.id)).size === v.posts.length)
+export const planPostsSchema = z.object({
+  posts: z.array(z.uuid()).min(1).max(MAX_POSTS_PLANNED).transform(v => [...new Set(v)]),
+  at: z.iso.datetime({ offset: true, error: 'Choose a day and a time.' }).nullable()
+})
+export const postedSchema = z.object({ link: sourceUrl })
+export const calendarSchema = z.object({ from: z.iso.datetime(), to: z.iso.datetime() })
+  .refine(v => v.from < v.to && Date.parse(v.to) - Date.parse(v.from) <= MAX_CALENDAR_DAYS * 86400_000)
 export const makePictureSchema = z.object({
   wish: z.string().trim().min(1, { error: 'Please say what the picture should show.' }).max(600, { error: 'Please keep what the picture shows under 600 characters.' }),
   shape: z.enum(PICTURE_SHAPE_IDS).default('square'),

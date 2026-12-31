@@ -40,7 +40,8 @@ const EVERY_PERMISSION_GROUP = [
     id: 'growth', label: phrase('Content & growth'), blurb: phrase('Things that go public or cost money'),
     items: [
       { id: 'content.publish', label: phrase('Publish articles') },
-      { id: 'social.post', label: phrase('Schedule and publish social posts') },
+      { id: 'social.post', label: phrase('Write, plan and publish social posts') },
+      { id: 'posts.approve', label: phrase('Approve posts before they go out') },
       { id: 'ads.launch', label: phrase('Launch and pause ads (spends money)') },
       { id: 'pr.send', label: phrase('Send PR pitches') },
       { id: 'local.reply', label: phrase('Reply to Google reviews and edit the business profile') }
@@ -108,7 +109,7 @@ export const ROLES: Record<RoleId, { label: string; blurb: string; permissions: 
     label: phrase('Manager'), blurb: phrase('Runs the marketing day to day. No payment or plan changes.'),
     permissions: [
       'billing.view', 'brands.edit', 'sites.add', 'sites.scan', 'fixes.mark', 'integrations.connect', 'integrations.disconnect',
-      'content.publish', 'social.post', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'autopilot.toggle', 'activity.view'
+      'content.publish', 'social.post', 'posts.approve', 'ads.launch', 'pr.send', 'local.reply', 'reports.export', 'reports.schedule', 'autopilot.toggle', 'activity.view'
     ]
   },
   editor: {
