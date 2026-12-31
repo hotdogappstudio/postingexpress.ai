@@ -84,7 +84,7 @@ for (const ids of [b.BRAND_EMOJI_IDS, b.BRAND_FACT_KINDS, b.BRAND_RULE_KINDS]) a
 
 // ---------- Every change asks for the permission before anything else ----------
 const routes = readdirSync('server/api/brands/[id]', { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name))
-assert.equal(routes.length, 13)
+assert.equal(routes.length, 17)
 for (const file of routes) {
   const text = read(file)
   if (/\.get\.ts$/.test(file)) { assert.doesNotMatch(text, /useAdminSupabase/, file); continue }
@@ -96,6 +96,6 @@ for (const file of routes) {
 }
 assert.match(read('server/utils/brandRoute.ts'), /requireMember\(event, 'brands\.edit'\)\n\s+await requirePlan\(/)
 // Every read and write of the service names the workspace of the person who asks.
-const service = read('server/services/brandBrain.service.ts') + read('server/services/brandMarkets.service.ts')
+const service = read('server/services/brandBrain.service.ts') + read('server/services/brandMarkets.service.ts') + read('server/services/brandReading.service.ts')
 for (const [chain] of service.matchAll(/\.(update|delete)\([\s\S]*?maybeSingle\(\)/g)) assert.match(chain, /\.eq\('brand_id', brand\.id\)\.eq\('workspace_id', brand\.workspace\)/, chain)
 console.log('✓ every change checks the permission first, names the workspace, and is written in the activity log')

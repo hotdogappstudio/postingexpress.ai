@@ -20,13 +20,13 @@ const toFact = (r: FactRow): BrandFact => ({ id: r.id, kind: r.kind, title: r.ti
 const toRule = (r: RuleRow): BrandRule => ({ id: r.id, kind: r.kind, text: r.text })
 
 /** The brand, for a change to it. An archived brand can be read but not changed. */
-export async function brandInUse(event: H3Event, ws: Workspace, brandId: string): Promise<{ id: string; name: string; workspace: string }> {
+export async function brandInUse(event: H3Event, ws: Workspace, brandId: string): Promise<{ id: string; name: string; website: string | null; workspace: string }> {
   const workspace = await workspaceId(event, ws.accountId)
-  const { data, error } = await useAdminSupabase(event).from('brands').select('id, name, archived_at').eq('id', brandId).eq('workspace_id', workspace).maybeSingle()
+  const { data, error } = await useAdminSupabase(event).from('brands').select('id, name, website, archived_at').eq('id', brandId).eq('workspace_id', workspace).maybeSingle()
   if (error) dbError(error, 'load brand')
   if (!data) throw brandNotFound()
   if (data.archived_at) throw createError({ statusCode: 409, message: 'This brand is archived. Restore it before you change it.' })
-  return { id: data.id as string, name: data.name as string, workspace }
+  return { id: data.id as string, name: data.name as string, website: data.website as string | null, workspace }
 }
 
 /** Everything the brand's page shows. Read as the customer, so the database checks the seat too. */

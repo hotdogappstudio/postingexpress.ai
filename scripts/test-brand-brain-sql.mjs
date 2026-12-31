@@ -13,9 +13,10 @@ if (!url || url.includes('YOUR-')) {
 }
 const body = await readFile(new URL('../supabase/migrations/20270220000100_brand_brain.sql', import.meta.url), 'utf8')
 const marketsBody = await readFile(new URL('../supabase/migrations/20270221000100_brand_markets.sql', import.meta.url), 'utf8')
+const aiBody = await readFile(new URL('../supabase/migrations/20270222000100_brand_ai.sql', import.meta.url), 'utf8')
 const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
 class Rollback extends Error {}
-const TABLES = ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets']
+const TABLES = ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_ai_jobs', 'brand_suggestions']
 
 try {
   await sql.begin(async (tx) => {
@@ -28,6 +29,10 @@ try {
     if (!(await tx`select to_regclass('public.brand_markets') is not null as applied`)[0].applied) {
       await tx.unsafe(marketsBody)
       console.log('✓ migration of the markets runs')
+    }
+    if (!(await tx`select to_regclass('public.brand_ai_jobs') is not null as applied`)[0].applied) {
+      await tx.unsafe(aiBody)
+      console.log('✓ migration of the AI jobs runs')
     }
 
     /** Runs `fn` where a failure is expected, and gives back the error. The rest of the transaction goes on. */
@@ -68,6 +73,49 @@ try {
     await addRule(bens, bensLumi, 'cheap')
     await addFact(bens, bensLumi, 'Lamp')
     console.log('✓ facts keep their source and its day, the limits hold, and the same rule is not written twice')
+
+    // ---------- What the AI does: the month's limit, and suggestions that wait for a yes ----------
+    const startJob = (space, brand, { kind = 'website', units = 1, limit = 3, db = tx } = {}) => db`select * from public.start_brand_ai_job(${space}, ${brand}, ${kind}, ${units}, ${limit}, '{"website":"lumi.example"}')`
+    const endJob = (id, status) => tx`update public.brand_ai_jobs set status = ${status}, finished_at = now() where id = ${id}`
+    const [job1] = await startJob(anas, lumi)
+    assert.equal((await fails(s => startJob(anas, lumi, { db: s }))).message, 'ai_busy', 'one reading at a time')
+    assert.equal((await fails(s => startJob(anas, bensLumi, { db: s }))).message, 'no_brand')
+    await endJob(job1.id, 'failed')
+    const [job2] = await startJob(anas, lumi)
+    await endJob(job2.id, 'done')
+    assert.equal((await fails(s => startJob(anas, lumi, { units: 3, db: s }))).message, 'ai_limit', 'units count, not jobs')
+    const [job3] = await startJob(anas, lumi, { units: 2 })
+    await tx`update public.brand_ai_jobs set created_at = now() - interval '21 minutes' where id = ${job3.id}`
+    const [job4] = await startJob(anas, lumi)
+    assert.equal((await tx`select status from public.brand_ai_jobs where id = ${job3.id}`)[0].status, 'failed', 'a job that was cut off is closed and gives its units back')
+    await tx`update public.brand_ai_jobs set created_at = now() - interval '40 days' where id = ${job2.id}`
+    const [bensJob] = await startJob(bens, bensLumi)
+
+    const page = 'https://lumi.example/shop'
+    const finish = (job, found) => tx`select public.finish_brand_reading(${job}, ${tx.json(found)}, '{"pages":["a","b"]}') as saved`
+    const row = (kind, title, details, position) => ({ kind, title, details, position, source_url: title ? page : null, quote: title ? 'words on the page' : '' })
+    assert.equal((await finish(bensJob.id, [row('product', 'Lamp', '', 0)]))[0].saved, true)
+    assert.equal((await finish(job4.id, [row('audience', '', 'Young couples', 0), row('product', 'Cedar candle', '180 g', 1), row('fact', 'Poured by hand', '', 2)]))[0].saved, true)
+    assert.equal((await finish(job4.id, []))[0].saved, false, 'a job that is closed saves nothing')
+    assert.deepEqual((await tx`select result from public.brand_ai_jobs where id = ${job4.id}`)[0].result, { website: 'lumi.example', pages: ['a', 'b'] })
+    assert.equal((await fails(s => s`update public.brand_suggestions set source_url = null where kind = 'product'`)).code, '23514', 'no product without its page')
+
+    const waiting = await tx`select id, kind from public.brand_suggestions where brand_id = ${lumi} order by position`
+    const bensRow = (await tx`select id from public.brand_suggestions where brand_id = ${bensLumi}`)[0].id
+    const accept = (space, brand, ids, { limit = 9, db = tx } = {}) => db`select public.accept_brand_suggestions(${space}, ${brand}, ${ids}, ${limit}) as n`
+    assert.equal((await fails(s => accept(anas, lumi, waiting.map(w => w.id), { limit: 3, db: s }))).message, 'brain_limit')
+    assert.equal((await tx`select 1 from public.brand_suggestions where brand_id = ${lumi}`).length, 3, 'all of them or none')
+    assert.equal((await accept(anas, lumi, [bensRow]))[0].n, 0, 'the suggestion of another account is not there')
+    assert.equal((await accept(anas, lumi, waiting.map(w => w.id)))[0].n, 3)
+    const [candle] = await tx`select * from public.brand_facts where brand_id = ${lumi} and title = 'Cedar candle'`
+    assert.deepEqual([candle.kind, candle.details, candle.source_url], ['product', '180 g', page])
+    assert.ok(candle.source_checked_on, 'with the day it was read')
+    assert.equal((await tx`select audience from public.brand_profiles where brand_id = ${lumi}`)[0].audience, 'Young couples')
+    await tx`delete from public.brand_facts where brand_id = ${lumi} and source_url = ${page}`
+    await tx`delete from public.brand_profiles where brand_id = ${lumi}`
+    const [job5] = await startJob(anas, lumi, { limit: 9 })
+    await finish(job5.id, [row('product', 'Left waiting', '', 0)])
+    console.log('✓ AI jobs keep to the month\'s limit, a failed one is free, and a suggestion counts only after a yes')
 
     // ---------- Markets ----------
     const addMarket = (space, brand, country, language, { limit = 9, db = tx } = {}) => db`select * from public.add_brand_market(${space}, ${brand}, ${country}, ${language}, ${limit})`

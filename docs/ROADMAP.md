@@ -15,7 +15,7 @@ Everything that does not help with social posts is switched off with one switch 
 1. Brand Brain, filled in by hand. **Built on 31 December 2026 (Beta).**
 2. Market profiles: 11 markets, several per brand. **Built on 31 December 2026 (Beta).**
 3. Photo library.
-4. Read the website with AI and fill in the same form, marked "Please check". *Needs an OpenRouter key of this project.*
+4. Read the website with AI and fill in the same form, marked "Please check". **Built on 31 December 2026 (Beta), tried with a stand-in AI only (`npm run dev:fake-ai`).** *Needs an OpenRouter key of this project; until then the page says that it is not switched on.* Limits for now, the same for every plan: `shared/utils/brandAi.ts`.
 5. Campaigns: photo, ideas, then a draft for each market and network (Instagram, Facebook, Threads, X).
 6. Approval, with "Approve all". The copied autopilot, which posts articles without asking, is replaced by the new switches.
 7. Calendar, with copy-and-post by hand.

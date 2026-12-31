@@ -447,7 +447,7 @@ export async function removeAccountData(accountId: string): Promise<AdminDataRem
   await remove('site_content_profiles', 'user_id', accountId)
   // The brands go, the empty workspace stays (see dataRemoval.ts).
   const workspaceIds = (await readAll('read workspaces', (from, to) => db.from('workspaces').select('id').eq('account_id', accountId).order('id').range(from, to))).map(r => String(r.id))
-  for (const table of ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brands']) await removeIn(table, 'workspace_id', workspaceIds)
+  for (const table of ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'brands']) await removeIn(table, 'workspace_id', workspaceIds)
 
   const siteIds = (await readAll('read websites', (from, to) => db.from('sites').select('id').eq('user_id', accountId).order('id').range(from, to))).map(r => String(r.id))
   const opportunityIds = await idsOf('pr_opportunities', 'site_id', siteIds)

@@ -12,8 +12,8 @@ export interface UsageOwner {
   accountId?: string | null
   siteId?: string | null
   feature: UsageFeature
-  /** What `refId` is the id of. 'reading': one run of a website's content reading (its `run_id`). */
-  refKind?: 'scan' | 'article' | 'editor' | 'reading' | null
+  /** What `refId` is the id of. 'reading': one run of a website's content reading (its `run_id`). 'brand_job': a row of `brand_ai_jobs`. */
+  refKind?: 'scan' | 'article' | 'editor' | 'reading' | 'brand_job' | null
   refId?: string | null
   /** Who started it. */
   trigger?: 'customer' | 'autopilot' | 'staff' | 'system'

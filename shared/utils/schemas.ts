@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { isDay } from './adminRange'
 import { ARTICLE_INTERVAL } from './articleShare'
 import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
+import { MAX_SUGGESTIONS_AT_ONCE } from './brandAi'
 import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
 import { MARKET_FORMALITY_IDS, MARKET_LANGUAGES, marketFits, type MarketCountry, type MarketLanguage } from './brandMarkets'
 import { cleanCountry, isCountry } from './countries'
@@ -109,6 +110,9 @@ export const brandMarketStyleSchema = z.object({
   hashtags: z.string().trim().max(300, { error: 'Please keep the hashtags under 300 characters.' }).default(''),
   avoid: z.string().trim().max(600, { error: 'Please keep what we never say here under 600 characters.' }).default('')
 })
+
+/** The suggestions of the website reader the owner says yes or no to. */
+export const brandSuggestionsSchema = z.object({ ids: z.array(z.uuid()).min(1, { error: 'Please choose at least one suggestion.' }).max(MAX_SUGGESTIONS_AT_ONCE) })
 
 /** A country from our list, as its ISO code. */
 const countryCode = z.string().transform(cleanCountry).refine(isCountry, { error: 'Please choose a country from the list.' })

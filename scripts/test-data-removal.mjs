@@ -292,6 +292,8 @@ function newWorld() {
     add('brands', who, { id: b1, workspace_id: w1, name: 'Lumi', archived_at: null }, { id: b2, workspace_id: w1, name: 'Old', archived_at: ago(200) })
     add('brand_profiles', who, { brand_id: b1, workspace_id: w1, audience: 'Young couples', samples: ['A post'] })
     add('brand_facts', who, { id: id(), brand_id: b1, workspace_id: w1, title: 'Candle' }, { id: id(), brand_id: b2, workspace_id: w1, title: 'Soap' })
+    add('brand_suggestions', who, { id: id(), brand_id: b1, workspace_id: w1, title: 'Lamp' })
+    add('brand_ai_jobs', who, { id: id(), brand_id: b1, workspace_id: w1, kind: 'website' }, { id: id(), brand_id: b2, workspace_id: w1, kind: 'website' })
     add('brand_rules', who, { id: id(), brand_id: b1, workspace_id: w1, text: 'cheap' })
     add('brand_markets', who, { id: id(), brand_id: b1, workspace_id: w1, country: 'HK', language: 'zh-TW' }, { id: id(), brand_id: b1, workspace_id: w1, country: 'TW', language: 'zh-TW' })
     const [c1, c2] = [id(), id()]
@@ -624,7 +626,7 @@ await test('the levels: what each may write to', () => {
   const all = tablesRemovedAt('all')
   assert.deepEqual(work, ACCOUNT_TABLES.filter(t => t.group === 'work').map(t => t.table))
   assert.deepEqual(all.filter(t => !work.includes(t)), ['profiles', 'account_settings', 'workspaces'])
-  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'sites', 'scans', 'scan_pages', 'articles', 'social_posts', 'content_readings', 'site_content_profiles', 'google_connections', 'site_connections', 'social_accounts', 'account_members']) assert.ok(work.includes(table), table)
+  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'sites', 'scans', 'scan_pages', 'articles', 'social_posts', 'content_readings', 'site_content_profiles', 'google_connections', 'site_connections', 'social_accounts', 'account_members']) assert.ok(work.includes(table), table)
   for (const t of ACCOUNT_TABLES.filter(t => t.group === 'kept' || t.group === 'unsure')) assert.ok(!all.includes(t.table), `${t.table} is never written to`)
   for (const t of ACCOUNT_TABLES) assert.ok(t.why.length > 10 && t.by, `${t.table} says why`)
   // The buckets are the ones the website itself writes to.
@@ -870,7 +872,7 @@ await test('level "work": exactly its tables, only the account that is due, noth
   assert.deepEqual({ ...done, rows: undefined }, { accountId: 'ann', level: 'work', endedAt: ago(90), rows: undefined, files: 5, loginsDeleted: 1, seatsTurnedOff: 2 })
   assert.deepEqual(done.rows, {
     account_members: 2, google_connections: 1, site_connections: 2, social_accounts: 1, site_business_locations: 1, social_posts: 2, articles: 2,
-    content_readings: 1, site_content_profiles: 2, brand_profiles: 1, brand_facts: 2, brand_rules: 1, brand_markets: 2, brands: 2, mention_checks: 1, pr_outreach_drafts: 1, pr_opportunities: 2, ai_citation_sources: 2,
+    content_readings: 1, site_content_profiles: 2, brand_profiles: 1, brand_facts: 2, brand_rules: 1, brand_markets: 2, brand_suggestions: 1, brand_ai_jobs: 2, brands: 2, mention_checks: 1, pr_outreach_drafts: 1, pr_opportunities: 2, ai_citation_sources: 2,
     scan_pages: 6, ai_mentions: 2, scans: 3, site_fix_status: 2, site_insights: 2, sites: 2
   })
   assert.deepEqual(world.tables[LOG].find(r => r.action === 'data.removed' && r.target_user_id === 'ann').detail.rows, done.rows)
@@ -1000,7 +1002,7 @@ await test('level "all": the same, and who the person is. The login is emptied, 
   assert.deepEqual(rowsOf('ann', 'profiles').filter(r => r.id === 'ann'), [{ of: 'ann', id: 'ann', full_name: null }])
   assert.deepEqual(rowsOf('ann', 'account_settings'), [{ of: 'ann', account_id: 'ann', business_name: '', brand_voice: '', report_recipients: [], country: 'HK', industry: 'retail', language: 'en', timezone: 'Asia/Hong_Kong' }])
   assert.deepEqual(rowsOf('ann', 'workspaces').map(r => r.name), ['My workspace'])
-  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets']) assert.deepEqual(rowsOf('ann', table), [], table)
+  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs']) assert.deepEqual(rowsOf('ann', table), [], table)
   const seat = rowsOf('ann', 'account_members').find(r => r.role === 'owner')
   assert.deepEqual([seat.email, seat.name], ['removed-ann@removed.invalid', null])
   assert.ok(!world.files[AVATAR_FILES_BUCKET].has('ann'))

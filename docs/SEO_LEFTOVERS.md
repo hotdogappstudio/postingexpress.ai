@@ -81,7 +81,7 @@ Kept and moved to a neutral place when a new function first needs it, not before
 
 | Group | Tables |
 |---|---|
-| **Keep**: brands | `workspaces`, `brands`, `brand_profiles`, `brand_facts`, `brand_rules`, `brand_markets` |
+| **Keep**: brands | `workspaces`, `brands`, `brand_profiles`, `brand_facts`, `brand_rules`, `brand_markets`, `brand_suggestions`, `brand_ai_jobs` |
 | **Keep**: accounts and team | `profiles`, `account_settings`, `account_members`, `account_suspensions`, `account_insights`, `customer_remarks`, `audit_log`, `signup_steps`, `signup_reminders` |
 | **Keep**: payments | `subscriptions`, `billing_events`, `cancel_feedback`, `credit_balances`, `credit_ledger`, `action_uses`, `discount_codes`, `discount_redemptions`, `plan_surveys`, `plan_switches`, `site_slots`, `stripe_events`, `stripe_payouts`, `stripe_balance_txns`, `stripe_disputes`, `stripe_sync_state` |
 | **Keep**: cost of AI | `ai_usage`, `ai_usage_daily`, `ai_cost_alerts`, `openrouter_activity`, `provider_bills` |

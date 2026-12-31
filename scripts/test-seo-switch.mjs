@@ -88,9 +88,9 @@ console.log('✓ the left menu shows Home, Brands, Social (coming soon), Ads (co
 for (const file of ['server/routes/sitemap.xml.get.ts', 'server/routes/llms-full.txt.get.ts']) assert.match(read(file), /SEO_FEATURES_LIVE|seoPageClosed/, file)
 
 // ---------- New code does not lean on the closed parts, and the owner's list names every one of them ----------
-for (const file of [...files('server/api/brands'), 'server/services/brands.service.ts', 'server/services/brandBrain.service.ts', 'shared/utils/brandBrain.ts', 'app/components/dash/SocialHome.vue', 'app/components/dash/BrandProgress.vue', ...files('app/pages/app/brands')]) {
+for (const file of [...files('server/api/brands'), 'server/services/brands.service.ts', 'server/services/brandBrain.service.ts', 'server/services/brandMarkets.service.ts', 'server/services/brandReading.service.ts', ...files('server/services/ai'), 'shared/utils/brandBrain.ts', 'app/components/dash/SocialHome.vue', 'app/components/dash/BrandProgress.vue', ...files('app/pages/app/brands')]) {
   const text = read(file)
-  assert.doesNotMatch(text, /services\/(scan|content|aiPr|articles|google|connections|fixes)/, file)
+  assert.doesNotMatch(text, /from '[./]*(?:services\/)?(scan|content|aiPr|articles|google|connections|fixes)/, file)
   for (const [address] of text.matchAll(/\/api\/[a-z-]+/g)) assert.equal(s.seoApiClosed(address, false), false, `${file}: ${address}`)
 }
 const list = read('docs/SEO_LEFTOVERS.md')

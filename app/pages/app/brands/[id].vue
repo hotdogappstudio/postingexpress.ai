@@ -63,6 +63,14 @@ async function saveVoice() {
   if (!parsed.success) return refuse(parsed.error.issues[0]!.message)
   if (await run('voice', () => $fetch(`/api/brands/${id}/voice`, { method: 'PUT', body: voice }), tx('The voice was saved.'))) Object.assign(voice, savedVoice())
 }
+/** The website reader filled in these boxes: the forms show them, and keep what is typed in the other boxes. */
+function filledFromWebsite(kinds: BrandSuggestionKind[]) {
+  for (const s of BRAND_SUGGESTIONS) {
+    if (!kinds.includes(s.id) || !s.field) continue
+    if (s.field === 'voiceNotes') voice.voiceNotes = savedVoice().voiceNotes
+    else basics[s.field] = savedBasics()[s.field]
+  }
+}
 const toneFull = (tone: BrandTone) => voice.tones.length >= MAX_BRAND_TONES && !voice.tones.includes(tone)
 
 // ---------- Products and facts ----------
@@ -151,6 +159,8 @@ const spinner = 'h-4 w-4 animate-spin rounded-full border-2 border-white/40 bord
       <p v-else-if="!mayEdit" class="mb-4 rounded-xl bg-muted/60 px-4 py-3 text-sm text-muted-foreground">{{ tx('You can look at this brand. Ask the account owner if you need to change it.') }}</p>
       <p v-if="notice" role="status" class="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 [overflow-wrap:anywhere]">{{ notice }}</p>
       <p v-if="error" role="alert" class="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 [overflow-wrap:anywhere]">{{ error }}</p>
+
+      <DashBrandReader v-if="mayEdit" :brain="data" :busy="busy" :run="run" @filled="filledFromWebsite" />
 
       <!-- Basics -->
       <DashCard v-if="part === 'basics'" :title="tx('Basics')" :subtitle="tx('Who you are and who you sell to.')">

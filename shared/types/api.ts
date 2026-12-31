@@ -128,6 +128,28 @@ export interface BrandBrain {
   rules: BrandRule[]
   markets: BrandMarket[]
 }
+/** Something the AI read on the brand's website. Not used for anything until the owner says yes. */
+export interface BrandSuggestion {
+  id: string
+  kind: BrandSuggestionKind
+  /** The name of a product or fact. Blank for a text that fills one box. */
+  title: string
+  details: string
+  /** The page it was read on, and the words there that say it. Null and blank: the AI's own reading of the pages. */
+  sourceUrl: string | null
+  quote: string
+  readOn: string
+}
+/** Filling in a brand from its website (see server/services/brandReading.service.ts). */
+export interface BrandReading {
+  /** False: the AI is not switched on (its key is missing). */
+  ready: boolean
+  /** Readings left this month, of `limit`. */
+  left: number
+  limit: number
+  last: { status: 'running' | 'done' | 'failed'; at: string; website: string; pages: number; error: string | null } | null
+  suggestions: BrandSuggestion[]
+}
 export interface BrandList {
   brands: Brand[]
   /** How many brands can be in use at once. Archived ones do not count. */

@@ -51,7 +51,7 @@ export const PLANNED_FULL_SCAN_COST: Record<PlanId, number> = { starter: 1.05, g
  * A full scan's written report and a quick refresh's summary are also on GPT-6.3 Astra, so a full scan is planned at
  * about $0.60 more than before the report moved, and a quick refresh at about $0.28.
  */
-export type UsageFeature = 'scan_full' | 'scan_lite' | 'prescan' | 'quick_rank' | 'scan_preview' | 'article' | 'picture' | 'topics' | 'profile' | 'content_reading' | 'review_reply' | 'social' | 'x_post' | 'ai_pr' | 'editor' | 'category' | 'review_polish' | 'inbox_translate' | 'site_translate' | 'broadcast_translate' | 'untagged'
+export type UsageFeature = 'scan_full' | 'scan_lite' | 'prescan' | 'quick_rank' | 'scan_preview' | 'article' | 'picture' | 'topics' | 'profile' | 'content_reading' | 'review_reply' | 'social' | 'x_post' | 'ai_pr' | 'editor' | 'category' | 'review_polish' | 'inbox_translate' | 'site_translate' | 'broadcast_translate' | 'brand_reading' | 'post_ideas' | 'posts' | 'post_picture' | 'untagged'
 export const USAGE_FEATURES: Record<UsageFeature, { label: string; unit: string; planned: number | null }> = {
   scan_full: { label: 'Full scan', unit: 'scan', planned: PLANNED_FULL_SCAN_COST.agency },
   scan_lite: { label: 'Quick refresh', unit: 'scan', planned: 0.28 },
@@ -89,6 +89,12 @@ export const USAGE_FEATURES: Record<UsageFeature, { label: string; unit: string;
   inbox_translate: { label: 'Inbox translation (ours)', unit: 'translation', planned: null },
   site_translate: { label: 'Website page translation (ours)', unit: 'translation', planned: null },
   broadcast_translate: { label: 'Broadcast email translation (ours)', unit: 'translation', planned: null },
+  // The jobs for brands (server/services/ai). Planned from what the like jobs of the copied code cost in December 2026
+  // (a website reading $0.092, social posts for one article $0.08, a picture $0.037). Not measured here yet.
+  brand_reading: { label: 'Brand website reading', unit: 'reading', planned: 0.1 },
+  post_ideas: { label: 'Campaign ideas', unit: 'set', planned: 0.04 },
+  posts: { label: 'Posts for brands', unit: 'campaign', planned: 0.08 },
+  post_picture: { label: 'Pictures for posts', unit: 'picture', planned: 0.04 },
   untagged: { label: 'Untagged', unit: 'call', planned: null }
 }
 export const isUsageFeature = (v: unknown): v is UsageFeature => typeof v === 'string' && v in USAGE_FEATURES
@@ -125,6 +131,10 @@ export const USAGE_STEPS: Record<string, string> = {
   review_reply: 'Google review reply draft',
   social: 'Social posts written from an article',
   x_post: 'Post sent to X (X\'s own charge)',
+  brand_reading: 'Reading a brand\'s website',
+  post_ideas: 'Campaign ideas for a brand',
+  posts: 'Posts written for a brand',
+  post_picture: 'Picture for a brand\'s post',
   ideas: 'Guide ideas',
   overlap: 'Duplicate check',
   guide: 'Guide text',

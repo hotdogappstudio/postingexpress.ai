@@ -164,7 +164,7 @@ assert.equal(service.match(/withUsage\(OURS,/g).length, 2, 'both buttons are rec
 assert.equal(service.match(/\bchat\(/g).length, 1, 'and there is one place that asks the AI')
 assert.match(service, /model: MODELS\.inboxTranslate,[^]*maxTokens: inboxMaxTokens\(text\.length\), reasoning: step === 'inbox_read' \? INBOX_THINKING\.read : INBOX_THINKING\.reply,\s*tries: 2,/)
 assert.deepEqual(t.INBOX_THINKING, { read: 'low', reply: 'high' }, 'thinking is paid for: held back for reading, always done for a reply the customer gets')
-assert.match(read('server/services/scan/openrouter.ts'), /reasoning\?: 'minimal' \| 'low' \| 'high'/)
+assert.match(read('server/services/ai/openrouter.ts'), /reasoning\?: 'minimal' \| 'low' \| 'high'/)
 assert.match(readPart, /if \(!waiting\.length\) return \{[^]*?\}\s*\n\s*const spentBefore = await startPress/, 'a press that finds everything saved costs nothing and is not counted')
 assert.match(readPart, /waiting\.slice\(-INBOX_TRANSLATE\.messagesPerPress\)\.reverse\(\)/, 'one press translates a limited number of messages, newest first')
 assert.match(readPart, /if \(!\(spentBefore \+ job\.spent < INBOX_TRANSLATE\.monthlyCapUsd\)\) \{ capHit = true; return \}/, 'the month\'s limit also holds in the middle of a long conversation')
