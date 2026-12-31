@@ -1,0 +1,155 @@
+// Tries the campaign tables against the real database, inside one transaction that is ALWAYS rolled back, so nothing
+// is kept. If the migration is already applied it is skipped and the tables are tested as they are.
+// What it is for: a campaign, its picture and its posts never cross from one brand or account to another, and a
+// draft a person changed is never written over.
+//   npm run test:campaigns-sql
+import { readFile } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import postgres from 'postgres'
+
+const url = process.env.SUPABASE_DB_URL
+if (!url || url.includes('YOUR-')) {
+  console.error('Set SUPABASE_DB_URL in .env (see npm run db:migrate).')
+  process.exit(1)
+}
+const body = await readFile(new URL('../supabase/migrations/20270223000100_campaigns.sql', import.meta.url), 'utf8')
+const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
+class Rollback extends Error {}
+const TABLES = ['brand_pictures', 'campaigns', 'brand_posts']
+
+try {
+  await sql.begin(async (tx) => {
+    if ((await tx`select to_regclass('public.campaigns') is not null as applied`)[0].applied) console.log('· migration already applied, testing the tables as they are')
+    else {
+      await tx.unsafe(body)
+      console.log('✓ migration runs')
+    }
+    const fails = async (fn) => {
+      try { await tx.savepoint(fn) } catch (err) { return err }
+      return assert.fail('this should have been refused')
+    }
+    const become = async (db, role, userId) => {
+      await db`select set_config('request.jwt.claims', ${JSON.stringify(userId ? { sub: userId, role } : { role })}, true)`
+      await db.unsafe(`set local role ${role}`)
+    }
+    const user = async name => (await tx`insert into auth.users (id, email, raw_user_meta_data) values (gen_random_uuid(), ${`campaign-test-${name}@example.invalid`}, '{}') returning id`)[0].id
+    const [ana, ben] = [await user('ana'), await user('ben')]
+    const spaces = await tx`select id, account_id from public.workspaces where account_id in (${ana}, ${ben})`
+    const [anas, bens] = [ana, ben].map(id => spaces.find(s => s.account_id === id).id)
+    const brandOf = async (space, name, by) => (await tx`select id from public.add_brand(${space}, ${name}, null, '', ${by}, 9)`)[0].id
+    const [lumi, tea, bensBrand] = [await brandOf(anas, 'Lumi', ana), await brandOf(anas, 'Tea', ana), await brandOf(bens, 'Lumi', ben)]
+    const market = async (space, brand, country, language) => (await tx`select id from public.add_brand_market(${space}, ${brand}, ${country}, ${language}, 9)`)[0].id
+    const [hk] = [await market(anas, lumi, 'HK', 'zh-TW'), await market(anas, lumi, 'JP', 'ja')]
+    const bensHk = await market(bens, bensBrand, 'HK', 'zh-TW')
+
+    const picture = async (space, brand, name, db = tx) => (await db`insert into public.brand_pictures (brand_id, workspace_id, path, width, height, source) values (${brand}, ${space}, ${name}, 900, 900, 'upload') returning id`)[0].id
+    const campaign = async (space, brand, { pic = null, db = tx } = {}) => (await db`insert into public.campaigns (brand_id, workspace_id, title, brief, picture_id) values (${brand}, ${space}, 'Gift set', 'Our new gift set', ${pic}) returning id`)[0].id
+    const lumiPic = await picture(anas, lumi, 'a/1.jpg')
+    const gift = await campaign(anas, lumi, { pic: lumiPic })
+    const bensPic = await picture(bens, bensBrand, 'b/1.jpg')
+    const bensGift = await campaign(bens, bensBrand, { pic: bensPic })
+    const post = (space, brand, camp, { mk = null, country = 'HK', language = 'zh-TW', network = 'x', db = tx } = {}) => db`insert into public.brand_posts (brand_id, workspace_id, campaign_id, market_id, country, language, network, text) values (${brand}, ${space}, ${camp}, ${mk}, ${country}, ${language}, ${network}, 'Hello') returning id`
+
+    // ---------- Everything of a post belongs to one brand ----------
+    for (const [what, fn] of [
+      ['a picture on another account\'s brand', s => picture(anas, bensBrand, 'c/1.jpg', s)],
+      ['a campaign on another account\'s brand', s => campaign(anas, bensBrand, { db: s })],
+      ['a campaign with the picture of another account', s => campaign(anas, lumi, { pic: bensPic, db: s })],
+      ['a campaign with the picture of another brand', s => campaign(anas, tea, { pic: lumiPic, db: s })],
+      ['a post in another account\'s campaign', s => post(anas, lumi, bensGift, { db: s })],
+      ['a post in another brand\'s campaign', s => post(anas, tea, gift, { db: s })],
+      ['a post for another account\'s market', s => post(anas, lumi, gift, { mk: bensHk, db: s })]
+    ]) assert.equal((await fails(fn)).code, '23503', what)
+    console.log('✓ a campaign, its picture, its market and its posts are always of one brand')
+
+    // ---------- Ideas ----------
+    const start = (brand, kind, { units = 1, space = anas } = {}) => tx`select * from public.start_brand_ai_job(${space}, ${brand}, ${kind}, ${units}, 50, ${tx.json({ campaign: gift })})`
+    const job = async id => (await tx`select status, units, result from public.brand_ai_jobs where id = ${id}`)[0]
+    const [ideasJob] = await start(lumi, 'ideas')
+    const ideas = n => Array.from({ length: n }, (_, i) => ({ title: `Idea ${i}`, angle: 'a', why: 'w', facts: [] }))
+    const finishIdeas = (id, camp, list) => tx`select public.finish_campaign_ideas(${id}, ${camp}, ${tx.json(list)}, 'A candle') as saved`
+    assert.equal((await finishIdeas(ideasJob.id, gift, ideas(3)))[0].saved, true)
+    assert.equal((await finishIdeas(ideasJob.id, gift, ideas(1)))[0].saved, false, 'a job that is closed saves nothing')
+    await tx`update public.campaigns set idea = 2 where id = ${gift}`
+    assert.equal((await fails(s => s`update public.campaigns set idea = 3 where id = ${gift}`)).code, '23514', 'only an idea of the list')
+    const [again] = await start(lumi, 'ideas')
+    await finishIdeas(again.id, gift, ideas(1))
+    assert.deepEqual((await tx`select idea, jsonb_array_length(ideas) as n from public.campaigns where id = ${gift}`)[0], { idea: null, n: 1 }, 'new ideas: nothing is chosen')
+    const [crossed] = await start(bensBrand, 'ideas', { space: bens })
+    assert.equal((await finishIdeas(crossed.id, gift, ideas(2)))[0].saved, false, 'the job of one brand cannot fill the campaign of another')
+    console.log('✓ ideas are saved once, and only one of them can be chosen')
+
+    // ---------- Posts ----------
+    const [own] = await post(anas, lumi, gift, { mk: hk, network: 'instagram' })
+    await tx`update public.brand_posts set text = 'Changed by Ana' where id = ${own.id}`
+    const [postsJob] = await start(lumi, 'posts', { units: 5 })
+    const written = [['HK', 'zh-TW', 'instagram'], ['HK', 'zh-TW', 'x'], ['JP', 'ja', 'x']].map(([country, language, network]) => ({ country, language, network, text: `AI ${network}`, doubt: network === 'x' ? 'Sure?' : '' }))
+    const finishPosts = (id, camp) => tx`select public.finish_campaign_posts(${id}, ${camp}, ${tx.json(written)}, ${tx.json([{ country: 'MY', language: 'ms' }])}) as saved`
+    assert.equal((await finishPosts(postsJob.id, gift))[0].saved, true)
+    const rows = await tx`select network, country, text, doubt, market_id from public.brand_posts where campaign_id = ${gift} order by country, network`
+    assert.deepEqual(rows.map(r => [r.country, r.network, r.text, r.doubt]), [['HK', 'instagram', 'Changed by Ana', ''], ['HK', 'x', 'AI x', 'Sure?'], ['JP', 'x', 'AI x', 'Sure?']], 'the text of a person is never written over')
+    assert.equal(rows[1].market_id, hk)
+    assert.deepEqual(await job(postsJob.id), { status: 'done', units: 3, result: { campaign: gift, missed: [{ country: 'MY', language: 'ms' }] } }, 'only what was written counts')
+    assert.equal((await finishPosts(postsJob.id, gift))[0].saved, false)
+
+    const rewrite = async (was, id = own.id) => {
+      const [j] = await start(lumi, 'posts')
+      return (await tx`select public.finish_post_rewrite(${j.id}, ${id}, ${was}, 'New text', '') as saved`)[0].saved
+    }
+    assert.equal(await rewrite('Hello'), false, 'someone changed it meanwhile: theirs stays')
+    assert.equal(await rewrite('Changed by Ana'), true)
+    const [bensPost] = await post(bens, bensBrand, bensGift)
+    assert.equal(await rewrite('Hello', bensPost.id), false, 'not the post of another account')
+    await tx`delete from public.brand_markets where id = ${hk}`
+    assert.deepEqual((await tx`select market_id, country, text from public.brand_posts where id = ${own.id}`)[0], { market_id: null, country: 'HK', text: 'New text' }, 'the post stays when its market goes')
+    console.log('✓ posts are written once, never over the words of a person, and count for what was written')
+
+    // ---------- Pictures ----------
+    const [pictureJob] = await start(lumi, 'picture')
+    const finishPicture = id => tx`select public.finish_brand_picture(${id}, 'a/ai.jpg', 900, 1125) as id`
+    const [{ id: made }] = await finishPicture(pictureJob.id)
+    assert.equal((await tx`select source from public.brand_pictures where id = ${made}`)[0].source, 'ai')
+    assert.equal((await job(pictureJob.id)).result.picture, made)
+    assert.equal((await tx`select picture_id from public.campaigns where id = ${gift}`)[0].picture_id, lumiPic, 'a picture of the AI is not used by itself')
+    assert.equal((await finishPicture(pictureJob.id))[0].id, null)
+    await tx`delete from public.brand_pictures where id = ${lumiPic}`
+    assert.equal((await tx`select picture_id from public.campaigns where id = ${gift}`)[0].picture_id, null)
+    assert.equal((await tx`select public from storage.buckets where id = 'brand-pictures'`)[0].public, false, 'the files are private')
+    console.log('✓ a picture made by the AI waits until a person chooses it, and the files are private')
+
+    // ---------- What a customer's own session can reach ----------
+    const seen = async (role, id, table) => {
+      let brands
+      await tx.savepoint(async (s) => {
+        await become(s, role, id)
+        brands = [...new Set((await s.unsafe(`select brand_id from public.${table}`)).map(r => r.brand_id))]
+        await s.unsafe('reset role')
+      })
+      return brands
+    }
+    for (const table of TABLES) {
+      assert.deepEqual(await seen('authenticated', ana, table), [lumi], `${table}: Ana sees her own`)
+      assert.deepEqual(await seen('authenticated', ben, table), [bensBrand], `${table}: Ben sees his own`)
+      for (const [what, role, id, text] of [
+        ['a visitor reads', 'anon', null, `select brand_id from public.${table}`],
+        ['a customer changes', 'authenticated', ben, `update public.${table} set workspace_id = workspace_id`],
+        ['a customer deletes', 'authenticated', ben, `delete from public.${table}`]
+      ]) assert.equal((await fails(async (s) => { await become(s, role, id); await s.unsafe(text) })).code, '42501', `${what} ${table}`)
+    }
+    for (const call of [`finish_campaign_ideas('${ana}', '${ana}', '[]', '')`, `finish_campaign_posts('${ana}', '${ana}', '[]', '[]')`, `finish_post_rewrite('${ana}', '${ana}', '', '', '')`, `finish_brand_picture('${ana}', '', 1, 1)`, `close_brand_ai_job('${ana}', 'posts', 1, '{}')`]) {
+      assert.equal((await fails(async (s) => { await become(s, 'authenticated', ben); await s.unsafe(`select public.${call}`) })).code, '42501', call)
+    }
+    await tx`delete from auth.users where id = ${ben}`
+    for (const table of TABLES) assert.equal((await tx.unsafe(`select 1 from public.${table} where brand_id = '${bensBrand}'`)).length, 0, table)
+    console.log('✓ each account reaches only its own campaigns, only the server can change one, and they go with the account')
+
+    throw new Rollback()
+  })
+} catch (err) {
+  if (!(err instanceof Rollback)) {
+    console.error(`FAILED: ${err.message}`)
+    process.exitCode = 1
+  } else console.log('Rolled back: nothing was changed in the database.')
+} finally {
+  await sql.end()
+}

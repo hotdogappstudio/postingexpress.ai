@@ -4,7 +4,7 @@ import type {
   AdminDataRemovalBoard, AdminDataRemovalCounts, AdminDataRemovalDone, AdminDataRemovalHeld, AdminDataRemovalRow, AdminDataRemovalRun
 } from '../../shared/types/admin'
 import {
-  ARTICLE_FILES_BUCKET, AVATAR_FILES_BUCKET, DATA_KEPT_DAYS, DATA_REMOVAL_AHEAD_DAYS, DATA_REMOVAL_LEVEL, DATA_REMOVAL_WARNING_DAYS, HELD_REASONS,
+  ARTICLE_FILES_BUCKET, AVATAR_FILES_BUCKET, BRAND_PICTURES_BUCKET, DATA_KEPT_DAYS, DATA_REMOVAL_AHEAD_DAYS, DATA_REMOVAL_LEVEL, DATA_REMOVAL_WARNING_DAYS, HELD_REASONS,
   PLAN_END_EVENTS, PLAN_START_EVENTS, daysSince, planEndedAt, removalStanding, removedEmail, tablesRemovedAt,
   type DataRemovalLevel, type PlanEvent, type RemovalAccount, type RemovalReason, type RemovalStanding
 } from '../../shared/utils/dataRemoval'
@@ -320,9 +320,9 @@ async function loginMustStay(db: Db, userId: string, accountId: string): Promise
   return held.some(n => n > 0)
 }
 
-/** Every file in the account's folder of the article pictures: `<account id>/<article id>/<file>`. */
-async function filesInFolder(db: Db, accountId: string): Promise<string[]> {
-  const bucket = db.storage.from(ARTICLE_FILES_BUCKET)
+/** Every file in the account's folder of a bucket: `<account id>/<article or brand id>/<file>`. */
+async function filesInFolder(db: Db, name: string, accountId: string): Promise<string[]> {
+  const bucket = db.storage.from(name)
   const list = async (folder: string) => {
     const names: { name: string; id: string | null }[] = []
     for (let offset = 0; ; offset += PAGE) {
@@ -334,7 +334,7 @@ async function filesInFolder(db: Db, accountId: string): Promise<string[]> {
   }
   const paths: string[] = []
   for (const entry of await list(accountId)) {
-    // An entry without an id is a folder (one per article).
+    // An entry without an id is a folder (one per article, or per brand).
     if (entry.id) paths.push(`${accountId}/${entry.name}`)
     else for (const file of await list(`${accountId}/${entry.name}`)) if (file.id) paths.push(`${accountId}/${entry.name}/${file.name}`)
   }
@@ -435,11 +435,13 @@ export async function removeAccountData(accountId: string): Promise<AdminDataRem
   }
 
   // 5. The pictures first, while the rows still name them; then the rows, children before parents.
-  const files = [...new Set([...await namedFiles(db, accountId), ...await filesInFolder(db, accountId)])]
-  for (const part of chunks(files, 100)) {
-    const { data, error } = await db.storage.from(ARTICLE_FILES_BUCKET).remove(part)
-    if (error) fail('remove pictures', error)
-    done.files += data?.length ?? 0
+  const files = [...new Set([...await namedFiles(db, accountId), ...await filesInFolder(db, ARTICLE_FILES_BUCKET, accountId)])]
+  for (const [bucket, paths] of [[ARTICLE_FILES_BUCKET, files], [BRAND_PICTURES_BUCKET, await filesInFolder(db, BRAND_PICTURES_BUCKET, accountId)]] as const) {
+    for (const part of chunks(paths, 100)) {
+      const { data, error } = await db.storage.from(bucket).remove(part)
+      if (error) fail('remove pictures', error)
+      done.files += data?.length ?? 0
+    }
   }
   await remove('social_posts', 'user_id', accountId)
   await remove('articles', 'user_id', accountId)
@@ -447,7 +449,7 @@ export async function removeAccountData(accountId: string): Promise<AdminDataRem
   await remove('site_content_profiles', 'user_id', accountId)
   // The brands go, the empty workspace stays (see dataRemoval.ts).
   const workspaceIds = (await readAll('read workspaces', (from, to) => db.from('workspaces').select('id').eq('account_id', accountId).order('id').range(from, to))).map(r => String(r.id))
-  for (const table of ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'brands']) await removeIn(table, 'workspace_id', workspaceIds)
+  for (const table of ['brand_profiles', 'brand_facts', 'brand_rules', 'brand_posts', 'campaigns', 'brand_pictures', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'brands']) await removeIn(table, 'workspace_id', workspaceIds)
 
   const siteIds = (await readAll('read websites', (from, to) => db.from('sites').select('id').eq('user_id', accountId).order('id').range(from, to))).map(r => String(r.id))
   const opportunityIds = await idsOf('pr_opportunities', 'site_id', siteIds)

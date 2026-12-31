@@ -396,6 +396,15 @@ const CUSTOMER_ACTIVITY_LABELS: Record<string, string> = {
   'brand.market_add': 'Added a market to a brand',
   'brand.market_update': 'Changed a market of a brand',
   'brand.market_remove': 'Removed a market of a brand',
+  'campaign.add': 'Started a campaign',
+  'campaign.remove': 'Deleted a campaign',
+  'campaign.ideas': 'Asked the AI for campaign ideas',
+  'campaign.write': 'Had posts written by the AI',
+  'campaign.rewrite': 'Had a post written again by the AI',
+  'campaign.picture_make': 'Had a picture made by the AI',
+  'campaign.post_add': 'Wrote a post',
+  'campaign.post_edit': 'Changed a post',
+  'campaign.post_remove': 'Deleted a post',
   'article.create': 'Added an article',
   'article.plan': 'Planned articles',
   'article.share': 'Changed the article schedule',
@@ -446,7 +455,7 @@ export function customerActivityDetail(action: string, detail: string): string {
 
   if (action === 'article.create') return domainAtEnd(text)
   if (action === 'article.publish') return '' // detail is only the title/topic
-  if (action.startsWith('brand.')) return '' // the detail names the customer's brand
+  if (action.startsWith('brand.') || action.startsWith('campaign.')) return '' // the detail names the customer's brand
   if (action === 'article.share') {
     const m = text.match(/^([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,})\s*:/i)
     return m?.[1] ?? ''

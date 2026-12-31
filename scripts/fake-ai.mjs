@@ -26,7 +26,41 @@ const answers = {
       ],
       facts: lines.slice(4, 8).map(l => ({ fact: l.quote.slice(0, 80), details: '', ...l }))
     }
+  },
+  ideas(prompt) {
+    const brief = prompt.match(/<BRIEF>\n([\s\S]*?)\n<\/BRIEF>/)[1].slice(0, 60)
+    return {
+      picture_shows: 'A picture, seen by the stand-in AI.',
+      // Fact 99 does not exist on purpose: it must be left out.
+      ideas: ['Show it at home', 'Who made it', 'A small gift'].map((title, i) => ({ title, angle: `Stand-in idea ${i + 1} about: ${brief}`, why: 'It says something true about the shop.', facts: [i + 1, 99] }))
+    }
+  },
+  posts(prompt) {
+    const networks = [...prompt.matchAll(/^- (instagram|facebook|threads|x): /gm)].map(m => m[1])
+    const country = prompt.match(/^Country: (.*)$/m)[1]
+    const never = prompt.match(/Words that are never used:\n- (.+)/)?.[1]
+    const again = prompt.includes('Your last version broke a rule')
+    const wish = prompt.match(/<OWNER_ASKS>\n(.*)\n/)?.[1]
+    if (country === 'Vietnam') throw new Error('The stand-in AI fails for Vietnam on purpose.')
+    return {
+      posts: networks.map(network => ({
+        network, hashtags: ['StandIn', country.replace(/\s/g, '')],
+        // The first try on Facebook uses a forbidden word, and X names a price nobody gave: both must be noticed.
+        text: `Stand-in post for ${network} in ${country}.${wish ? ` Asked for: ${wish}.` : ''}${network === 'facebook' && never && !again && never !== '(none)' ? ` So ${never}!` : ''}${network === 'x' ? ' Only $999.' : ''}`,
+        doubt: network === 'threads' ? 'Is the shop open on Friday?' : ''
+      }))
+    }
   }
+}
+
+/** A picture request has no answer form: it gets a plain picture back, in the shape it asked for. */
+async function picture(body) {
+  const { default: sharp } = await import('sharp')
+  const [w, h] = body.image_config.aspect_ratio.split(':').map(Number)
+  const width = 900, height = Math.round(900 * h / w)
+  const given = Array.isArray(body.messages.at(-1).content)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${given ? '#c4b5fd' : '#fde68a'}"/><text x="50%" y="50%" font-size="60" text-anchor="middle" font-family="sans-serif">Stand-in picture</text></svg>`
+  return `data:image/png;base64,${(await sharp(Buffer.from(svg)).png().toBuffer()).toString('base64')}`
 }
 
 globalThis.fetch = async (input, init) => {
@@ -37,7 +71,13 @@ globalThis.fetch = async (input, init) => {
   const content = body.messages?.at(-1)?.content
   const prompt = typeof content === 'string' ? content : (content ?? []).map(p => p.text ?? '').join('\n')
   await new Promise(done => setTimeout(done, 1500))
+  if (body.modalities?.includes('image')) {
+    console.log('[fake-ai] made a picture')
+    return Response.json({ choices: [{ message: { images: [{ image_url: { url: await picture(body) } }] } }], usage: { cost: 0, prompt_tokens: 0, completion_tokens: 0 } })
+  }
   if (!answers[name]) return Response.json({ error: { message: `The stand-in AI has no answer for "${name}".` } }, { status: 400 })
+  let answer
+  try { answer = answers[name](prompt) } catch (err) { return Response.json({ error: { message: err.message } }, { status: 500 }) }
   console.log(`[fake-ai] answered "${name}"`)
-  return Response.json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(answers[name](prompt)) } }], usage: { cost: 0, prompt_tokens: 0, completion_tokens: 0 } })
+  return Response.json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(answer) } }], usage: { cost: 0, prompt_tokens: 0, completion_tokens: 0 } })
 }

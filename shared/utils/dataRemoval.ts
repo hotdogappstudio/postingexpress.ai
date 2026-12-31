@@ -332,6 +332,9 @@ export const ACCOUNT_TABLES: readonly TableRule[] = [
   { table: 'brand_facts', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: products and facts' },
   { table: 'brand_rules', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: rules' },
   { table: 'brand_markets', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'Brand Brain: the markets and how the brand speaks there' },
+  { table: 'brand_posts', group: 'work', by: 'campaigns.id', onDelete: 'cascade', why: 'the posts of a campaign, for each market and network' },
+  { table: 'campaigns', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'campaigns: what the brand wants to post about, and the ideas' },
+  { table: 'brand_pictures', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'the pictures of a brand (the files are in the bucket brand-pictures)' },
   { table: 'brand_suggestions', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'what the AI read on the website of a brand and nobody answered yet' },
   { table: 'brand_ai_jobs', group: 'work', by: 'brands.id', onDelete: 'cascade', why: 'the jobs the AI did for a brand' },
   { table: 'brands', group: 'work', by: 'workspaces.id', onDelete: 'cascade', why: 'the brands of the workspace, archived ones too' },
@@ -419,11 +422,13 @@ export const OTHER_TABLES: readonly string[] = [
 /**
  * The storage buckets. `article-images` holds every picture of an account's articles and social posts, in the
  * folder `<account id>/<article id>/`: emptied at 'work'. `account-avatars` holds one picture per login, named by
- * the login's id: a team member's goes with their login at 'work', the owner's at 'all'. The other buckets are
+ * the login's id: a team member's goes with their login at 'work', the owner's at 'all'. `brand-pictures` holds the
+ * pictures of the brands, in the folder `<account id>/<brand id>/`: emptied at 'work'. The other buckets are
  * never touched: `site-reviews` and `inbox-attachments` go with the unsure tables above, `site-media` is the
  * public website's own.
  */
 export const ARTICLE_FILES_BUCKET = 'article-images'
+export const BRAND_PICTURES_BUCKET = 'brand-pictures'
 export const AVATAR_FILES_BUCKET = 'account-avatars'
 export const UNTOUCHED_BUCKETS: readonly string[] = ['site-reviews', 'inbox-attachments', 'site-media']
 

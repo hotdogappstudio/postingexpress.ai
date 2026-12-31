@@ -5,6 +5,7 @@ import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
 import { MAX_SUGGESTIONS_AT_ONCE } from './brandAi'
 import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
 import { MARKET_FORMALITY_IDS, MARKET_LANGUAGES, marketFits, type MarketCountry, type MarketLanguage } from './brandMarkets'
+import { MAX_CAMPAIGN_BRIEF, PICTURE_SHAPE_IDS, POST_NETWORK_IDS } from './campaigns'
 import { cleanCountry, isCountry } from './countries'
 import { normalizeCode } from './discounts'
 import { cleanDomain } from './domain'
@@ -62,7 +63,7 @@ export const brandSchema = z.object({
 
 // ---------- The Brand Brain (see brandBrain.ts) ----------
 /** The address a fact comes from: a web page, with http(s) in front when it was typed without. Blank: none. */
-const sourceUrl = z.string().trim().max(500, { error: 'Please keep the link under 500 characters.' }).default('')
+const linkUrl = z.string().trim().max(500, { error: 'Please keep the link under 500 characters.' })
   .transform(v => (!v || /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`))
   .refine((v) => {
     if (!v) return true
@@ -72,6 +73,7 @@ const sourceUrl = z.string().trim().max(500, { error: 'Please keep the link unde
     } catch { return false }
   }, { error: 'Please enter a link like yourshop.com/product' })
   .transform(v => v || null)
+const sourceUrl = linkUrl.default(null)
 
 export const brandBasicsSchema = brandSchema.extend({
   audience: z.string().trim().max(600, { error: 'Please keep who buys from you under 600 characters.' }).default(''),
@@ -113,6 +115,34 @@ export const brandMarketStyleSchema = z.object({
 
 /** The suggestions of the website reader the owner says yes or no to. */
 export const brandSuggestionsSchema = z.object({ ids: z.array(z.uuid()).min(1, { error: 'Please choose at least one suggestion.' }).max(MAX_SUGGESTIONS_AT_ONCE) })
+
+// ---------- Campaigns (see campaigns.ts) ----------
+const campaignBrief = z.string().trim().min(1, { error: 'Please say what you want to post about.' }).max(MAX_CAMPAIGN_BRIEF, { error: 'Please keep what you want to say under 1,500 characters.' })
+export const campaignSchema = z.object({ brandId: z.uuid({ error: 'Please choose a brand.' }), brief: campaignBrief, link: sourceUrl })
+/** A change to a campaign: only what is sent is changed. */
+export const campaignChangeSchema = z.object({
+  title: z.string().trim().min(1, { error: 'Please enter a name for the campaign.' }).max(120, { error: 'Please keep the name under 120 characters.' }).optional(),
+  brief: campaignBrief.optional(),
+  link: linkUrl.optional(),
+  /** The chosen idea by its place in the list, or null for none. */
+  idea: z.number().int().min(0).nullable().optional(),
+  pictureId: z.uuid().nullable().optional()
+}).refine(v => Object.values(v).some(x => x !== undefined), { error: 'Nothing to change.' })
+export const postText = z.string().trim().min(1, { error: 'Please write the post first.' }).max(5000, { error: 'Please keep the post under 5,000 characters.' })
+export const writePostsSchema = z.object({
+  markets: z.array(z.uuid()).min(1, { error: 'Please choose at least one market.' }).max(20).transform(v => [...new Set(v)]),
+  networks: z.array(z.enum(POST_NETWORK_IDS)).min(1, { error: 'Please choose at least one network.' }).transform(v => POST_NETWORK_IDS.filter(n => v.includes(n)))
+})
+/** A post written by a person instead of the AI. */
+export const ownPostSchema = z.object({ market: z.uuid({ error: 'Please choose at least one market.' }), network: z.enum(POST_NETWORK_IDS), text: postText })
+export const postTextSchema = z.object({ text: postText })
+export const postWishSchema = z.object({ wish: z.string().trim().max(300, { error: 'Please keep your wish under 300 characters.' }).default('') })
+export const makePictureSchema = z.object({
+  wish: z.string().trim().min(1, { error: 'Please say what the picture should show.' }).max(600, { error: 'Please keep what the picture shows under 600 characters.' }),
+  shape: z.enum(PICTURE_SHAPE_IDS).default('square'),
+  /** Keep the product of the campaign's picture and make a new place around it. */
+  fromPicture: z.boolean().default(false)
+})
 
 /** A country from our list, as its ISO code. */
 const countryCode = z.string().transform(cleanCountry).refine(isCountry, { error: 'Please choose a country from the list.' })

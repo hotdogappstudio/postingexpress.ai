@@ -235,7 +235,7 @@ const taskDev = (await load(TASK, 'task-dev', { dev: true })).default
 const taskDevOn = (await load(TASK, 'task-dev-on', { dev: true, on: true })).default
 
 const {
-  DATA_KEPT_DAYS, DATA_REMOVAL_WARNING_DAYS, DATA_REMOVAL_LEVEL, ACCOUNT_TABLES, OTHER_TABLES, ARTICLE_FILES_BUCKET, AVATAR_FILES_BUCKET, UNTOUCHED_BUCKETS,
+  DATA_KEPT_DAYS, DATA_REMOVAL_WARNING_DAYS, DATA_REMOVAL_LEVEL, ACCOUNT_TABLES, OTHER_TABLES, ARTICLE_FILES_BUCKET, AVATAR_FILES_BUCKET, BRAND_PICTURES_BUCKET, UNTOUCHED_BUCKETS,
   HELD_REASONS, removalStanding, planEndedAt, daysSince, removalDay, tablesRemovedAt, removedEmail
 } = rules
 
@@ -247,7 +247,7 @@ function newWorld() {
   const tables = Object.fromEntries([...ACCOUNT_TABLES.map(t => t.table), 'staff_accounts'].map(t => [t, []]))
   const add = (table, of, ...rows) => tables[table].push(...rows.map(r => ({ of, ...r })))
   const users = {}
-  const files = { [ARTICLE_FILES_BUCKET]: new Set(), [AVATAR_FILES_BUCKET]: new Set() }
+  const files = { [ARTICLE_FILES_BUCKET]: new Set(), [AVATAR_FILES_BUCKET]: new Set(), [BRAND_PICTURES_BUCKET]: new Set() }
   let n = 0
   const id = () => `id-${String(++n).padStart(4, '0')}`
 
@@ -294,6 +294,11 @@ function newWorld() {
     add('brand_facts', who, { id: id(), brand_id: b1, workspace_id: w1, title: 'Candle' }, { id: id(), brand_id: b2, workspace_id: w1, title: 'Soap' })
     add('brand_suggestions', who, { id: id(), brand_id: b1, workspace_id: w1, title: 'Lamp' })
     add('brand_ai_jobs', who, { id: id(), brand_id: b1, workspace_id: w1, kind: 'website' }, { id: id(), brand_id: b2, workspace_id: w1, kind: 'website' })
+    const g1 = id()
+    add('brand_pictures', who, { id: id(), brand_id: b1, workspace_id: w1, path: `${who}/${b1}/photo.jpg` })
+    files[BRAND_PICTURES_BUCKET].add(`${who}/${b1}/photo.jpg`)
+    add('campaigns', who, { id: g1, brand_id: b1, workspace_id: w1, title: 'Gift set' })
+    add('brand_posts', who, { id: id(), brand_id: b1, workspace_id: w1, campaign_id: g1, network: 'x' }, { id: id(), brand_id: b1, workspace_id: w1, campaign_id: g1, network: 'threads' })
     add('brand_rules', who, { id: id(), brand_id: b1, workspace_id: w1, text: 'cheap' })
     add('brand_markets', who, { id: id(), brand_id: b1, workspace_id: w1, country: 'HK', language: 'zh-TW' }, { id: id(), brand_id: b1, workspace_id: w1, country: 'TW', language: 'zh-TW' })
     const [c1, c2] = [id(), id()]
@@ -626,11 +631,12 @@ await test('the levels: what each may write to', () => {
   const all = tablesRemovedAt('all')
   assert.deepEqual(work, ACCOUNT_TABLES.filter(t => t.group === 'work').map(t => t.table))
   assert.deepEqual(all.filter(t => !work.includes(t)), ['profiles', 'account_settings', 'workspaces'])
-  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'sites', 'scans', 'scan_pages', 'articles', 'social_posts', 'content_readings', 'site_content_profiles', 'google_connections', 'site_connections', 'social_accounts', 'account_members']) assert.ok(work.includes(table), table)
+  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'brand_pictures', 'campaigns', 'brand_posts', 'sites', 'scans', 'scan_pages', 'articles', 'social_posts', 'content_readings', 'site_content_profiles', 'google_connections', 'site_connections', 'social_accounts', 'account_members']) assert.ok(work.includes(table), table)
   for (const t of ACCOUNT_TABLES.filter(t => t.group === 'kept' || t.group === 'unsure')) assert.ok(!all.includes(t.table), `${t.table} is never written to`)
   for (const t of ACCOUNT_TABLES) assert.ok(t.why.length > 10 && t.by, `${t.table} says why`)
   // The buckets are the ones the website itself writes to.
   assert.match(read('server/services/articles.service.ts'), new RegExp(`export const ARTICLE_BUCKET = '${ARTICLE_FILES_BUCKET}'`))
+  assert.match(read('supabase/migrations/20270223000100_campaigns.sql'), new RegExp(`values \\('${BRAND_PICTURES_BUCKET}', '${BRAND_PICTURES_BUCKET}', false`))
   assert.match(read('shared/utils/reviews.ts'), new RegExp(`export const ACCOUNT_AVATARS_BUCKET = '${AVATAR_FILES_BUCKET}'`))
   assert.deepEqual(UNTOUCHED_BUCKETS, ['site-reviews', 'inbox-attachments', 'site-media'])
   assert.equal(removedEmail('abc'), 'removed-abc@removed.invalid')
@@ -869,10 +875,10 @@ await test('level "work": exactly its tables, only the account that is due, noth
   // The log says what went (its first line is the warning email she had 14 dates ago).
   assert.deepEqual(logOf('ann'), ['data.remove_warned', 'data.remove_started', 'data.removed'])
   const done = run.done[0]
-  assert.deepEqual({ ...done, rows: undefined }, { accountId: 'ann', level: 'work', endedAt: ago(90), rows: undefined, files: 5, loginsDeleted: 1, seatsTurnedOff: 2 })
+  assert.deepEqual({ ...done, rows: undefined }, { accountId: 'ann', level: 'work', endedAt: ago(90), rows: undefined, files: 6, loginsDeleted: 1, seatsTurnedOff: 2 })
   assert.deepEqual(done.rows, {
     account_members: 2, google_connections: 1, site_connections: 2, social_accounts: 1, site_business_locations: 1, social_posts: 2, articles: 2,
-    content_readings: 1, site_content_profiles: 2, brand_profiles: 1, brand_facts: 2, brand_rules: 1, brand_markets: 2, brand_suggestions: 1, brand_ai_jobs: 2, brands: 2, mention_checks: 1, pr_outreach_drafts: 1, pr_opportunities: 2, ai_citation_sources: 2,
+    content_readings: 1, site_content_profiles: 2, brand_profiles: 1, brand_facts: 2, brand_rules: 1, brand_markets: 2, brand_suggestions: 1, brand_ai_jobs: 2, brand_pictures: 1, campaigns: 1, brand_posts: 2, brands: 2, mention_checks: 1, pr_outreach_drafts: 1, pr_opportunities: 2, ai_citation_sources: 2,
     scan_pages: 6, ai_mentions: 2, scans: 3, site_fix_status: 2, site_insights: 2, sites: 2
   })
   assert.deepEqual(world.tables[LOG].find(r => r.action === 'data.removed' && r.target_user_id === 'ann').detail.rows, done.rows)
@@ -1002,7 +1008,7 @@ await test('level "all": the same, and who the person is. The login is emptied, 
   assert.deepEqual(rowsOf('ann', 'profiles').filter(r => r.id === 'ann'), [{ of: 'ann', id: 'ann', full_name: null }])
   assert.deepEqual(rowsOf('ann', 'account_settings'), [{ of: 'ann', account_id: 'ann', business_name: '', brand_voice: '', report_recipients: [], country: 'HK', industry: 'retail', language: 'en', timezone: 'Asia/Hong_Kong' }])
   assert.deepEqual(rowsOf('ann', 'workspaces').map(r => r.name), ['My workspace'])
-  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs']) assert.deepEqual(rowsOf('ann', table), [], table)
+  for (const table of ['brands', 'brand_profiles', 'brand_facts', 'brand_rules', 'brand_markets', 'brand_suggestions', 'brand_ai_jobs', 'brand_pictures', 'campaigns', 'brand_posts']) assert.deepEqual(rowsOf('ann', table), [], table)
   const seat = rowsOf('ann', 'account_members').find(r => r.role === 'owner')
   assert.deepEqual([seat.email, seat.name], ['removed-ann@removed.invalid', null])
   assert.ok(!world.files[AVATAR_FILES_BUCKET].has('ann'))

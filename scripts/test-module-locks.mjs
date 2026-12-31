@@ -50,6 +50,7 @@ test('each tab names the modules decided for it', () => {
     ai: ['scan'],
     traffic: ['scan', 'content'],
     local: [],
+    campaigns: [],
     content: ['content'],
     social: ['social'],
     ads: [],

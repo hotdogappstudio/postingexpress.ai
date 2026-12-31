@@ -150,6 +150,39 @@ export interface BrandReading {
   last: { status: 'running' | 'done' | 'failed'; at: string; website: string; pages: number; error: string | null } | null
   suggestions: BrandSuggestion[]
 }
+/** A picture of a brand. `url` works for an hour. */
+export interface BrandPicture { id: string; url: string; width: number; height: number; source: 'upload' | 'ai' }
+export interface CampaignPost {
+  id: string
+  country: MarketCountry
+  language: MarketLanguage
+  network: PostNetwork
+  text: string
+  /** What the AI was not sure about. Blank once a person has saved the text. */
+  doubt: string
+}
+export interface CampaignSummary { id: string; title: string; brandId: string; brandName: string; pictureUrl: string | null; posts: number; createdAt: string }
+/** The last job of the AI for a campaign. `post`: the one post it writes again. `missed`: markets it wrote nothing for. */
+export interface CampaignJob { status: 'running' | 'done' | 'failed'; error: string | null; post: string | null; missed: { country: string; language: string }[] }
+/** Everything on a campaign's page (see server/services/campaigns.service.ts). */
+export interface Campaign {
+  id: string
+  title: string
+  brief: string
+  link: string | null
+  brand: { id: string; name: string; archived: boolean; facts: number }
+  picture: BrandPicture | null
+  /** The newest pictures of the brand, to choose from. */
+  pictures: BrandPicture[]
+  ideas: CampaignIdea[]
+  idea: number | null
+  markets: { id: string; country: MarketCountry; language: MarketLanguage }[]
+  posts: CampaignPost[]
+  /** What each post is checked against, also while it is being typed. */
+  rules: PostRules
+  /** `ready` false: the AI is not switched on. `left`: what is left of this month's limits. */
+  ai: { ready: boolean; left: Record<'ideas' | 'posts' | 'picture', number>; jobs: Partial<Record<'ideas' | 'posts' | 'picture', CampaignJob>> }
+}
 export interface BrandList {
   brands: Brand[]
   /** How many brands can be in use at once. Archived ones do not count. */

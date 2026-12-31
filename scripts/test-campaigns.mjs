@@ -1,0 +1,142 @@
+// Checks how posts are written and checked, without any AI: what the AI is told, what happens to its answer, and which
+// mistakes in a post are noticed.
+//   npm run test:campaigns
+import { build } from 'esbuild'
+import { pathToFileURL } from 'node:url'
+import { mkdtempSync, readdirSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import assert from 'node:assert/strict'
+
+const dir = mkdtempSync(join(tmpdir(), 'campaigns-'))
+async function load(contents, name) {
+  const outfile = join(dir, `${name}.mjs`)
+  await build({ stdin: { contents, resolveDir: process.cwd(), loader: 'ts' }, bundle: true, format: 'esm', platform: 'node', outfile, logLevel: 'error' })
+  return import(pathToFileURL(outfile).href)
+}
+Object.assign(globalThis, { phrase: s => s })
+const c = await load("export * from './shared/utils/campaigns.ts'; export { socialLength } from './shared/utils/socialNetworks.ts'; export * from './shared/utils/schemas.ts'", 'rules')
+const w = await load("export * from './server/services/ai/postWriter.ts'; export { picturePrompt, makePicture } from './server/services/ai/picture.ts'", 'writer')
+
+// ---------- Finding a word ----------
+for (const [text, word, there] of [
+  ['A cheap candle', 'cheap', true], ['A CHEAP candle', 'cheap', true], ['Cheaper than before', 'cheap', false], ['The start', 'art', false], ['start of art', 'art', true],
+  ['最便宜的蠟燭', '便宜', true], ['100% natural', '100%', true], ['ＣＨＥＡＰ', 'cheap', true], ['買cheap蠟燭', 'cheap', true], ['anything', ' ', false]
+]) assert.equal(c.hasWord(text, word), there, `${word} in "${text}"`)
+
+// ---------- Numbers ----------
+assert.deepEqual(c.numbersIn('HK$1,280 or 1 280, 2.50 and ２０ on https://a.example/999'), ['1280', '2.5', '20'])
+assert.deepEqual(c.numbersIn('1,2 and 3'), ['1', '2', '3'])
+
+// ---------- Checking a post ----------
+const rules = { neverWords: ['cheap'], keep: ['LUMI Home'], noEmoji: true, known: 'Cedar candle: 180 g, HK$ 1,280' }
+const check = (text, network = 'x', r = rules) => c.checkPost(network, text, r).map(p => [p.stop, p.text])
+assert.deepEqual(check('Our cedar candle, 180 g for $1280. Get 3.'), [], 'what is known and small counts are fine')
+assert.deepEqual(check('So cheap!'), [[true, '"cheap" is on your list of words you never use.']])
+assert.deepEqual(check('From lumi home'), [[false, 'Write "LUMI Home" exactly like this, as in your rules.']])
+assert.deepEqual(check('Now $99, 50% off'), [[false, 'Not in your facts or your brief: 99, 50. Is it right?']])
+assert.deepEqual(check('Hello 🕯️'), [[false, 'Your brand uses no emoji, and this post has one.']])
+assert.deepEqual(check('Hello 🕯️', 'x', { ...rules, noEmoji: false }), [])
+assert.equal(check('蠟'.repeat(141))[0][0], true, 'on X a Chinese character counts double')
+assert.deepEqual(check('蠟'.repeat(141), 'threads'), [])
+assert.equal(c.campaignTitle('Our new gift set. It costs $280.\nMore'), 'Our new gift set.')
+assert.equal(c.campaignTitle('新禮盒上市。只要 $280'), '新禮盒上市。')
+assert.ok([...c.campaignTitle('a'.repeat(300))].length <= 60)
+console.log('✓ forbidden words, wrong names, unknown numbers, emoji and length are noticed, in every script')
+
+// ---------- What a form may send ----------
+const id = '11111111-1111-4111-8111-111111111111'
+assert.equal(c.campaignSchema.parse({ brandId: id, brief: 'x' }).link, null)
+assert.equal(c.campaignSchema.parse({ brandId: id, brief: 'x', link: 'shop.example/a' }).link, 'https://shop.example/a')
+assert.equal(c.campaignSchema.safeParse({ brandId: id, brief: 'x', link: 'javascript:alert(1)' }).success, false)
+assert.deepEqual(c.campaignChangeSchema.parse({ idea: null }), { idea: null }, 'what is not sent does not change')
+assert.deepEqual(c.campaignChangeSchema.parse({ link: '' }), { link: null })
+assert.equal(c.campaignChangeSchema.safeParse({}).success, false)
+assert.deepEqual(c.writePostsSchema.parse({ markets: [id, id], networks: ['x', 'instagram', 'x'] }), { markets: [id], networks: ['instagram', 'x'] })
+assert.equal(c.writePostsSchema.safeParse({ markets: [id], networks: ['tiktok'] }).success, false)
+
+// ---------- What the AI is told ----------
+const market = { id: 'm', country: 'HK', language: 'zh-TW', cantonese: false, formality: 'polite', audience: '', words: '', callToAction: '私訊我們', hashtags: '', avoid: 'No snow' }
+const brain = {
+  brand: { name: 'LUMI', description: 'Candles', parts: [] }, audience: 'Couples', difference: '', howToBuy: 'By message', tones: ['calm'], emoji: 'none', voiceNotes: '', samples: ['A post we like'],
+  facts: [{ kind: 'product', title: 'Cedar candle', details: '180 g\nHK$ 280' }, { kind: 'fact', title: 'Poured in Hong Kong', details: '' }],
+  rules: [{ kind: 'never_word', text: 'cheap' }, { kind: 'never_claim', text: 'helps you sleep' }, { kind: 'keep', text: 'LUMI Home' }, { kind: 'always', text: 'Say delivery is free' }], markets: [market]
+}
+const campaign = { brief: 'The new gift set', link: 'https://lumi.example/gift', idea: { title: 'At home', angle: 'Show the table', why: '', facts: [] } }
+const prompt = w.postsPrompt(brain, market, campaign, ['instagram', 'x'])
+for (const part of ['1. Cedar candle: 180 g; HK$ 280', 'cheap', 'helps you sleep', 'LUMI Home', 'Say delivery is free', 'A post we like', '私訊我們', 'No snow', 'The new gift set', 'At home. Show the table', '- instagram: ', '- x: ', 'no spoken Cantonese', 'none at all']) assert.ok(prompt.includes(part), part)
+assert.ok(!prompt.includes('- facebook: ') && !prompt.includes('POST_NOW'))
+assert.match(w.postsPrompt(brain, { ...market, cantonese: true }, campaign, ['x']), /spoken Cantonese, 廣東話口語/)
+assert.match(w.postsPrompt(brain, market, campaign, ['x']), /About 100 characters, never more than 110/, 'half as many on X in Chinese')
+assert.match(w.postsPrompt(brain, { ...market, language: 'en' }, campaign, ['x']), /About 200 characters/)
+assert.match(w.postsPrompt(brain, { ...market, country: 'CN', language: 'zh-CN' }, campaign, ['x']), /Simplified Chinese/)
+const redo = w.postsPrompt(brain, market, campaign, ['x'], { now: 'Old text', wish: 'shorter' })
+assert.ok(redo.includes('<POST_NOW>\nOld text') && redo.includes('<OWNER_ASKS>\nshorter'))
+assert.equal(w.factLines({ facts: Array.from({ length: 200 }, () => ({ title: 'a'.repeat(100), details: 'b'.repeat(1000) })) }).length, 21, 'a very long list is cut')
+assert.match(w.picturePrompt('On a table', brain.brand, true), /exactly as it is/)
+assert.match(w.picturePrompt('On a table', brain.brand, false), /Do not show a packaged product/)
+console.log('✓ the AI gets the facts, the rules, the market and each network\'s own length')
+
+// ---------- What is done with its answer. The AI is a list of prepared answers here ----------
+const asked = [], recorded = []
+let answers = []
+Object.assign(globalThis, {
+  useRuntimeConfig: () => ({ openrouterApiKey: 'none' }), recordUsage: async (u) => { recorded.push(u) },
+  loggedFetch: async (_, __, init) => {
+    const body = JSON.parse(init.body)
+    asked.push(body)
+    const next = answers.shift()
+    return Response.json(next.images ? { choices: [{ message: next }], usage: { cost: 0.04 } } : { choices: [{ message: { content: JSON.stringify(next) } }], usage: { cost: 0.01 } })
+  }
+})
+const post = (network, text, extra = {}) => ({ network, text, hashtags: [], doubt: '', ...extra })
+answers = [{ posts: [post('X', 'Our gift set https://bad.example #one', { hashtags: ['#Lumi', 'gift set'] }), post('instagram', 'Hello', { doubt: 'Is it open?' }), post('tiktok', 'Not asked for')] }]
+let posts = await w.writePosts(brain, market, campaign, ['instagram', 'x'])
+assert.deepEqual(posts.map(p => p.network), ['instagram', 'x'], 'only what was asked for, in our order')
+assert.ok(posts[1].text.includes('https://lumi.example/gift') && !posts[1].text.includes('bad.example') && posts[1].text.includes('#Lumi'), posts[1].text)
+assert.ok(!posts[0].text.includes('http'), 'no link on Instagram')
+assert.equal(posts[0].doubt, 'Is it open?')
+assert.equal(asked.length, 1)
+
+answers = [{ posts: [post('x', 'So cheap'), post('threads', 'Fine')] }, { posts: [post('x', 'So nice')] }]
+posts = await w.writePosts(brain, market, campaign, ['threads', 'x'])
+assert.deepEqual(posts.map(p => p.text.split('\n')[0]), ['Fine', 'So nice'], 'a post that breaks a rule is asked for once more, the other stays')
+const second = asked.at(-1).messages.at(-1).content
+assert.ok(second.includes('"cheap" is on your list') && !second.includes('- threads: '))
+answers = [{ posts: [post('x', 'So cheap')] }, { posts: [post('x', 'Still cheap')] }]
+posts = await w.writePosts(brain, market, campaign, ['x'])
+assert.equal(asked.length, 5, 'not a third time')
+assert.equal(c.checkPost('x', posts[0].text, w.postRules(brain, campaign.brief))[0].stop, true, 'and then the owner is told')
+
+answers = [{ picture_shows: 'A candle', ideas: [{ title: 'One', angle: 'a', why: 'w', facts: [2, 2, 99, 0] }, { title: '', angle: 'a', why: '', facts: [] }] }]
+const made = await w.writeIdeas(brain, 'New set', 'Japanese', null)
+assert.deepEqual(made, { ideas: [{ title: 'One', angle: 'a', why: 'w', facts: ['Poured in Hong Kong'] }], shows: '' }, 'a fact that does not exist is dropped')
+assert.match(asked.at(-1).messages.at(-1).content, /Write in Japanese/)
+assert.ok(recorded.every(u => u.ok && u.section === 'content') && recorded.length === asked.length, 'every request is recorded with its cost')
+console.log('✓ links, hashtags and rules are put right by us, and a made-up fact is dropped')
+
+// ---------- Pictures ----------
+answers = [{ images: [{ image_url: { url: `data:image/png;base64,${Buffer.from('picture').toString('base64')}` } }] }, { images: [] }]
+assert.equal((await w.makePicture('Prompt', 'portrait', Buffer.from('photo'))).toString(), 'picture')
+assert.equal(asked.at(-1).image_config.aspect_ratio, '4:5')
+assert.equal(asked.at(-1).messages[0].content[1].image_url.url, `data:image/jpeg;base64,${Buffer.from('photo').toString('base64')}`)
+assert.deepEqual([recorded.at(-1).step, recorded.at(-1).costUsd, recorded.at(-1).ok], ['post_picture', 0.04, true])
+await assert.rejects(w.makePicture('Prompt', 'square', null), /no picture/)
+assert.deepEqual([recorded.at(-1).costUsd, recorded.at(-1).ok], [0.04, false], 'what a failure cost is recorded too')
+console.log('✓ a picture keeps its shape, and its cost is recorded, also when it fails')
+
+// ---------- The routes ----------
+const routes = readdirSync('server/api/campaigns', { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name))
+assert.equal(routes.length, 14)
+for (const file of routes) {
+  const text = readFileSync(file, 'utf8')
+  if (/\.get\.ts$/.test(file)) assert.match(text, /await requireMember\(event\)/, file)
+  else {
+    assert.match(text, /=> \{\r?\n {2}const ws = await requirePostEditor\(event\)/, `${file}: the permission comes first`)
+    assert.match(text, /rateLimit\(event/, file)
+  }
+}
+for (const file of ['server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts']) {
+  for (const query of readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split(/(?=\.from\('(?:campaigns|brand_posts|brand_pictures|brand_markets)'\))/).slice(1)) assert.match(query.split(/\n {2,4}(?:if|return|const) /)[0], /workspace_id/, `${file}: ${query.slice(0, 120)}`)
+}
+console.log('✓ every change asks for the permission first, and every query names the workspace')
