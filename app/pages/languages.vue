@@ -14,12 +14,6 @@ useSeoPage({
 const selectedCode = ref(languages[0]!.code)
 const selected = computed(() => languages.find(l => l.code === selectedCode.value) || languages[0]!)
 
-// Intentional two-language chat between the two mascots above the closing box: English on the left, Japanese reply on the right.
-const mascotChat = {
-  en: 'Is the post for Japan ready?',
-  jp: 'できたよ！投稿する前に、いっしょに確認しよう。'
-}
-
 const local = [
   { icon: 'chat', title: phrase('The right tone'), body: phrase('Friendly in one market, more polite in another. You choose for each one.') },
   { icon: 'pen', title: phrase('Words people really use'), body: phrase('Written for the people who read it, not word for word from English.') },
@@ -98,35 +92,6 @@ const local = [
       </div>
     </section>
 
-    <PageCta>
-      <template #above>
-        <!-- Extended empty space with two upper-body mascots leaning toward each other and chatting in English and Japanese. -->
-        <div class="mx-auto mt-12 grid max-w-4xl grid-cols-2 items-end gap-3 px-1 sm:mt-20 sm:gap-10 sm:px-6 print:hidden">
-          <!-- Left mascot: English -->
-          <div class="flex flex-col items-center">
-            <div lang="en" class="relative mb-4 max-w-[16rem] rounded-2xl border border-border bg-white px-3.5 py-2.5 text-center text-xs font-bold leading-snug text-foreground shadow-soft sm:mb-5 sm:max-w-xs sm:rounded-3xl sm:px-5 sm:py-3.5 sm:text-base">
-              <span class="mb-1 inline-block rounded-full bg-secondary px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-primary">English</span>
-              <p>{{ mascotChat.en }}</p>
-              <span class="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 border-b border-r border-border bg-white" aria-hidden="true" />
-            </div>
-            <div class="mascot-mega pointer-events-none relative aspect-[734/948] w-28 select-none [clip-path:inset(-40px_-96px_0_-96px)] sm:w-48 md:w-56 lg:w-64" aria-hidden="true">
-              <MascotPicture sizes="(min-width: 1024px) 256px, (min-width: 640px) 192px, 112px" class="absolute inset-x-0 top-0 h-auto w-full origin-bottom rotate-[7deg] [filter:drop-shadow(0_6px_14px_rgb(76_53_150_/_0.18))]" />
-            </div>
-          </div>
-
-          <!-- Right mascot: Japanese reply -->
-          <div class="flex flex-col items-center">
-            <div lang="ja" class="relative mb-4 max-w-[16rem] rounded-2xl border border-primary/25 bg-secondary px-3.5 py-2.5 text-center text-xs font-bold leading-snug text-foreground shadow-soft sm:mb-5 sm:max-w-xs sm:rounded-3xl sm:px-5 sm:py-3.5 sm:text-base">
-              <span class="mb-1 inline-block rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-primary">日本語</span>
-              <p>{{ mascotChat.jp }}</p>
-              <span class="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 border-b border-r border-primary/25 bg-secondary" aria-hidden="true" />
-            </div>
-            <div class="mascot-mega pointer-events-none relative aspect-[734/948] w-28 select-none [clip-path:inset(-40px_-96px_0_-96px)] sm:w-48 md:w-56 lg:w-64" aria-hidden="true">
-              <MascotPicture sizes="(min-width: 1024px) 256px, (min-width: 640px) 192px, 112px" class="absolute inset-x-0 top-0 h-auto w-full origin-bottom -rotate-[7deg] [filter:drop-shadow(0_6px_14px_rgb(76_53_150_/_0.18))]" />
-            </div>
-          </div>
-        </div>
-      </template>
-    </PageCta>
+    <PageCta />
   </main>
 </template>

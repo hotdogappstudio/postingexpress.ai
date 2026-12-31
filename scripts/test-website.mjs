@@ -284,8 +284,8 @@ for (const s of SITE_SLOTS) {
 // The pages that have spots show them through SitePicture and no longer name a photo themselves.
 for (const p of new Set(SITE_SLOTS.flatMap(s => s.pages))) {
   assert.ok(source(p).includes('<SitePicture '), `${p} uses SitePicture`)
-  // Decorative mascots live under /images/postingexpress-mascot*; photo spots must go through SitePicture only.
-  assert.ok(!/images\.unsplash\.com|src="\/images\/(?!postingexpress-mascot)/.test(source(p)), `${p} names no photo of its own`)
+  // Photo spots must go through SitePicture only.
+  assert.ok(!/images\.unsplash\.com|src="\/images\//.test(source(p)), `${p} names no photo of its own`)
   // Every spot a page shows is on the list, and listed for that page.
   for (const [, id] of source(p).matchAll(/['"]((?:person|home-photo)-[a-z0-9-]+)['"]/g)) assert.ok(siteSlot(id)?.pages.includes(p), `${id} is listed for ${p}`)
 }

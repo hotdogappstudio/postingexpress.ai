@@ -55,8 +55,6 @@ const kindLabel = { answers: phrase('Answers'), training: phrase('AI training'),
 <template>
   <main>
     <section class="dots relative border-b border-border/70 px-4 py-14">
-      <!-- The mascot looks over the line under this top part, beside the words. -->
-      <MascotPeek class="bottom-0 right-4 w-14 sm:right-8 lg:right-6 lg:w-20" />
       <div class="mx-auto max-w-3xl text-center">
         <NuxtLinkLocale to="/tools" class="text-xs font-bold text-primary">{{ tx('Free tools') }}</NuxtLinkLocale>
         <TextParts tag="h1" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl" :text="tx('AI crawler {mark} checker')"><template #mark><span class="squiggle">robots.txt</span></template></TextParts>

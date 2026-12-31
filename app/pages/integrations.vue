@@ -176,18 +176,6 @@ useSeoPage({
       </div>
     </section>
 
-    <PageCta>
-      <template #above>
-        <!-- Extended empty space with two still upper-body mascots (builder and doctor) ready to work above the closing box. -->
-        <div class="mx-auto mt-16 flex max-w-4xl items-end justify-center gap-4 px-2 sm:mt-24 sm:gap-12 lg:gap-16 print:hidden">
-          <div class="mascot-mega pointer-events-none relative aspect-[658/910] w-36 select-none [clip-path:inset(-40px_-40px_0_-40px)] sm:w-56 md:w-64 lg:w-72" aria-hidden="true">
-            <MascotPicture look="builder" sizes="(min-width: 1024px) 288px, (min-width: 768px) 256px, (min-width: 640px) 224px, 144px" class="absolute inset-x-0 top-0 h-auto w-full [filter:drop-shadow(0_8px_16px_rgb(76_53_150_/_0.18))]" />
-          </div>
-          <div class="mascot-mega pointer-events-none relative aspect-[650/968] w-36 select-none [clip-path:inset(-40px_-40px_0_-40px)] sm:w-56 md:w-64 lg:w-72" aria-hidden="true">
-            <MascotPicture look="doctor" sizes="(min-width: 1024px) 288px, (min-width: 768px) 256px, (min-width: 640px) 224px, 144px" class="absolute inset-x-0 top-0 h-auto w-full [filter:drop-shadow(0_8px_16px_rgb(76_53_150_/_0.18))]" />
-          </div>
-        </div>
-      </template>
-    </PageCta>
+    <PageCta />
   </main>
 </template>

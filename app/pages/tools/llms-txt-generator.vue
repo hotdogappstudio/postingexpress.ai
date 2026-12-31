@@ -42,8 +42,6 @@ const input = 'h-11 w-full rounded-xl border border-border bg-white px-3.5 text-
 <template>
   <main>
     <section class="dots relative border-b border-border/70 px-4 py-14">
-      <!-- The mascot looks over the line under this top part, beside the words. -->
-      <MascotPeek class="bottom-0 left-4 w-14 sm:left-8 lg:left-6 lg:w-20" />
       <div class="mx-auto max-w-3xl text-center">
         <NuxtLinkLocale to="/tools" class="text-xs font-bold text-primary">{{ tx('Free tools') }}</NuxtLinkLocale>
         <TextParts tag="h1" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl" :text="tx('{mark} generator')"><template #mark><span class="squiggle">llms.txt</span></template></TextParts>

@@ -147,9 +147,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">{{ tx('Our actual SEO & GEO scores') }}</h2>
           <p class="mt-4 text-lg text-muted-foreground">{{ tx('This is a full scan of our sister website, seoexpress.ai — Google (SEO) {seo}/100 and AI (GEO) {geo}/100. We use SEOExpress.ai to scan and improve our own web SEO and GEO results.', { seo: ownReport.scores.seo, geo: ownReport.scores.geo }) }}</p>
         </div>
-        <!-- On wide screens the mascot looks over the top of the first box, left of the words above. -->
         <div class="relative mt-10">
-          <MascotPeek class="left-2 top-0 hidden w-32 lg:block xl:left-6 xl:w-36" sizes="(min-width: 1280px) 144px, 128px" :delay="1" />
           <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div v-for="(c, i) in callouts" :key="c.title" class="flex gap-3 rounded-2xl border border-border bg-white p-4 shadow-soft">
               <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-white">{{ i + 1 }}</span>
@@ -259,9 +257,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <div class="mx-auto max-w-3xl">
         <h2 class="text-center text-3xl font-extrabold tracking-tight sm:text-4xl">{{ tx('Questions about the trial') }}</h2>
         <div class="mt-8 space-y-3">
-          <!-- On wide screens the mascot leans out from the left side of the question that is open. -->
           <div v-for="(f, i) in shownFaqs" :key="f.q" class="relative">
-            <MascotPeek v-if="openFaq === i" from="left" class="left-0 top-0 hidden w-[4.5rem] lg:block" :delay="0.2" />
             <div class="overflow-hidden rounded-3xl border border-border bg-cream">
               <button type="button" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[17px] font-bold" :aria-expanded="openFaq === i" @click="openFaq = openFaq === i ? -1 : i">
                 {{ tx(f.q) }}

@@ -76,16 +76,7 @@ const posts = homeSamplePosts[1]!
 
     <!-- ================= The five steps ================= -->
     <section class="px-4 py-16">
-      <!-- On wide screens the mascot pops straight out horizontally from behind the right side of the first step. -->
       <div class="relative mx-auto max-w-5xl">
-        <MascotPeek
-          from="right"
-          flat
-          :rise="70"
-          :every="22"
-          sizes="(min-width: 1536px) 176px, (min-width: 1440px) 144px, 96px"
-          class="top-14 hidden w-24 xl:block min-[1440px]:top-9 min-[1440px]:w-36 2xl:top-7 2xl:w-44"
-        />
         <ol class="relative z-10 space-y-5">
           <li v-for="(s, i) in steps" :key="s.title" class="grid gap-6 rounded-3xl border border-border bg-white p-6 shadow-soft sm:p-8 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-7">

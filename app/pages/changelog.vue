@@ -69,8 +69,6 @@ const releases = [
 <template>
   <main>
     <section class="dots relative border-b border-border/70 px-4 py-14">
-      <!-- The mascot looks over the line under this top part, beside the words. -->
-      <MascotPeek class="bottom-0 left-4 w-14 sm:left-8 lg:left-6 lg:w-20" />
       <div class="mx-auto max-w-3xl text-center">
         <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{{ tx('Changelog') }}</span>
         <TextParts tag="h1" class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl" :text="tx('What is {mark}')"><template #mark><span class="squiggle">{{ tx('new') }}</span></template></TextParts>

@@ -109,7 +109,6 @@
     "test:internal-links": "node scripts/test-internal-link-find.mjs",
     "test:generators": "node scripts/test-generators.mjs",
     "check:learn": "node scripts/check-learn-links.mjs",
-    "check:mascots": "node scripts/check-mascots.mjs",
     "check:inbox-translate": "node --env-file=.env scripts/check-inbox-translate.mjs"
   },
   "dependencies": {

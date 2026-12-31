@@ -21,19 +21,13 @@ useSeoPage({ path: '/faq', jsonLd: () => [faqLd(groups.value.flatMap(g => g.item
   <main>
     <section class="border-b border-border/70 bg-white px-4 pb-14 pt-10 sm:pb-20 sm:pt-16">
       <div class="mx-auto max-w-3xl">
-        <!-- Still upper-body mascot sitting on the left above the heading. -->
-        <div class="flex items-end justify-center gap-4 px-2 sm:gap-8 sm:px-4">
-          <div class="mascot-mega pointer-events-none relative aspect-[734/948] w-28 shrink-0 select-none [clip-path:inset(-40px_-40px_0_-40px)] sm:w-44 md:w-48 print:hidden" aria-hidden="true">
-            <MascotPicture sizes="(min-width: 768px) 192px, (min-width: 640px) 176px, 112px" class="absolute inset-x-0 top-0 h-auto w-full [filter:drop-shadow(0_6px_14px_rgb(76_53_150_/_0.18))]" />
-          </div>
-          <div class="min-w-0 pb-5 text-left sm:pb-10">
-            <p class="text-lg font-extrabold tracking-wide text-primary sm:text-2xl">{{ t('faqEyebrow') }}</p>
-            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl sm:leading-[1.1]">
-              {{ t('faqTitle') }}
-            </h1>
-          </div>
+        <div class="text-center">
+          <p class="text-lg font-extrabold tracking-wide text-primary sm:text-2xl">{{ t('faqEyebrow') }}</p>
+          <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl sm:leading-[1.1]">
+            {{ t('faqTitle') }}
+          </h1>
         </div>
-        <div class="relative z-10 space-y-8 pt-8">
+        <div class="relative z-10 space-y-8 pt-10">
           <div v-for="(group, g) in groups" :key="group.id">
             <h2 class="mb-3 text-xl font-extrabold sm:text-2xl">{{ group.title }}</h2>
             <div class="space-y-3">

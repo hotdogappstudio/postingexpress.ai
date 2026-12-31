@@ -114,23 +114,6 @@ onMounted(async () => {
       </div>
     </section>
 
-    <PageCta :title="tx('Your next post starts with one idea')" :body="tx('Tell us what is new in your business, and get posts for every market you sell to. You approve each one.')">
-      <!-- The mascot says thank you only once there is a review to be thankful for. -->
-      <template v-if="summary.count" #above>
-        <!-- Extended empty space with a large upper-body mascot speaking a 5-star thank-you bubble above the purple box. -->
-        <div class="mx-auto mt-12 flex flex-col items-center px-2 sm:mt-20 print:hidden">
-          <div class="relative mb-5 max-w-sm rounded-3xl border border-border bg-white px-7 py-5 text-center shadow-soft sm:mb-6 sm:max-w-lg sm:px-10 sm:py-6">
-            <div class="flex items-center justify-center gap-1.5" aria-hidden="true">
-              <AppIcon v-for="n in 5" :key="n" name="star" filled class="h-6 w-6 text-amber-400 sm:h-8 sm:w-8" />
-            </div>
-            <p class="mt-2.5 text-base font-extrabold leading-snug text-foreground sm:text-2xl">{{ tx('Thank you for giving us a 5-star review!') }}</p>
-            <span class="absolute -bottom-2.5 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b border-r border-border bg-white" aria-hidden="true" />
-          </div>
-          <div class="mascot-mega pointer-events-none relative aspect-[734/948] w-[58%] select-none [clip-path:inset(-40px_-96px_0_-96px)] sm:w-[46%] print:hidden" aria-hidden="true">
-            <MascotPicture sizes="(min-width: 1024px) 470px, 58vw" class="absolute inset-x-0 top-0 h-auto w-full [filter:drop-shadow(0_6px_14px_rgb(76_53_150_/_0.18))]" />
-          </div>
-        </div>
-      </template>
-    </PageCta>
+    <PageCta :title="tx('Your next post starts with one idea')" :body="tx('Tell us what is new in your business, and get posts for every market you sell to. You approve each one.')" />
   </main>
 </template>
