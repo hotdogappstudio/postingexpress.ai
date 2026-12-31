@@ -1,10 +1,10 @@
 /**
- * Whether the Christmas promotion (shared/utils/xmas.ts) is on, for pages and components: the red bar at the top, the
- * snow, the mascot's hat and scarf, and the pop-up of the free check all ask here.
+ * Whether the Christmas promotion (shared/utils/xmas.ts) is on, for pages and components: the snow,
+ * the mascot's hat and scarf, and the pop-up of the free check all ask here.
  *
  * `now` is the clock they go by. It starts as the server's clock at the moment the page was made, so the browser
  * first draws exactly what the server drew. Once the page is there the browser's own clock takes over and ticks
- * every second: that moves the countdown, and switches everything off in a page that is left open past the end.
+ * every second: that switches everything off in a page that is left open past the end.
  */
 let ticking = false
 

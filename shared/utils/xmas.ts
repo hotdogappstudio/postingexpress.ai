@@ -1,7 +1,7 @@
 /**
  * The Christmas promotion of 2026: the code XMAS50 for 50% off the first month of a plan, and the public website
- * dressed up for it: the red bar at the top with the code and a countdown, snow, a hat and a scarf on the mascot,
- * and 50% instead of 10% in the pop-up of the free check (shared/utils/scanLeadOffer.ts).
+ * dressed up for it: snow, a hat and a scarf on the mascot, and 50% instead of 10% in the pop-up of the free check (shared/utils/scanLeadOffer.ts).
+ * The banner at the top with the code and a countdown was taken away by the owner on 31 December 2026.
  *
  * All of it is on until XMAS_ENDS_AT and goes back to normal by itself at that moment: nothing has to be changed or
  * put live again on the day. The code is a row of `discount_codes` with the same last moment (made in

@@ -27,27 +27,6 @@ watch(() => route.fullPath, () => {
   shareOpen.value = false
 })
 
-// ---------- The Christmas promotion ----------
-// While it is on (shared/utils/xmas.ts) the strip above the bar is a festive green Christmas banner and shows the
-// promotion: the golden code button that copies it, and the time left. At the end it turns back into the usual strip
-// by itself.
-const { on: xmas, now: xmasNow } = useXmas()
-const xmasLine = computed(() => tx('X\'mas Promotion: get {percent}% off the 1st month of your subscription! Enter code: {code}', { percent: XMAS_PERCENT }))
-const xmasEnds = computed(() => {
-  const { days, clock } = xmasCountdown(xmasNow.value)
-  return days > 1 ? tx('Ends in {days} days {time}', { days, time: clock })
-    : days === 1 ? tx('Ends in {days} day {time}', { days, time: clock })
-      : tx('Ends in {time}', { time: clock })
-})
-const xmasCopied = ref(false)
-async function copyXmasCode() {
-  try {
-    await navigator.clipboard.writeText(XMAS_CODE)
-    xmasCopied.value = true
-    setTimeout(() => { xmasCopied.value = false }, 1500)
-  } catch { /* The code is written on the button: it can still be read and typed. */ }
-}
-
 // The menu on phones scrolls by itself, so it may be no taller than the screen below the bar. How much that is
 // depends on whether the announcement strip above the bar is still on screen, so it is measured as the menu opens.
 const menuHeight = ref<string>()
@@ -117,46 +96,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- The Christmas promotion: green festive banner (~1.2× height) with pine garland, gifts, golden code button and countdown. -->
-  <div v-if="xmas" class="relative overflow-hidden border-b border-amber-300/35 bg-gradient-to-r from-[#144e26] via-[#175429] to-[#135028] px-4 py-2.5 text-center text-[14px] font-semibold leading-snug text-white sm:py-3 sm:text-[15px]">
-    <img src="/images/xmas-banner-left.webp" width="228" height="140" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute inset-y-0 left-0 h-full w-auto max-w-none select-none opacity-40 sm:opacity-80 lg:opacity-100">
-    <img src="/images/xmas-banner-right.webp" width="228" height="140" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute inset-y-0 right-0 h-full w-auto max-w-none select-none opacity-40 sm:opacity-80 lg:opacity-100">
-    <svg class="pointer-events-none absolute inset-0 h-full w-full select-none" viewBox="0 0 1440 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="xmas-bar-gold" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
-        </radialGradient>
-        <g id="xmas-bar-flake" stroke="#e2f7eb" stroke-width="1.5" stroke-linecap="round" fill="none">
-          <path d="M0-22V22M-19-11L19 11M-19 11L19-11" />
-          <path d="M-5-16L0-11L5-16M-5 16L0 11L5 16M-16-4L-10-6L-11-12M16 4L10 6L11 12M-16 4L-10 6L-11 12M16-4L10-6L11 12" />
-        </g>
-      </defs>
-      <use href="#xmas-bar-flake" transform="translate(260 12) scale(1.2) rotate(15)" opacity="0.17" />
-      <use href="#xmas-bar-flake" transform="translate(490 48) scale(1.1) rotate(-18)" opacity="0.13" />
-      <use href="#xmas-bar-flake" transform="translate(940 8) scale(1.3) rotate(10)" opacity="0.15" />
-      <use href="#xmas-bar-flake" transform="translate(1165 46) scale(1.0) rotate(-22)" opacity="0.17" />
-      <circle cx="225" cy="14" r="9" fill="url(#xmas-bar-gold)" opacity="0.6" />
-      <circle cx="325" cy="44" r="6" fill="url(#xmas-bar-gold)" opacity="0.45" />
-      <circle cx="1115" cy="16" r="9" fill="url(#xmas-bar-gold)" opacity="0.6" />
-      <circle cx="1210" cy="42" r="6" fill="url(#xmas-bar-gold)" opacity="0.5" />
-    </svg>
-    <div class="relative z-10 mx-auto flex min-h-[30px] max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 [text-shadow:0_1px_2px_rgb(0_0_0_/_0.35)]">
-      <TextParts tag="span" :text="xmasLine">
-        <template #code>
-          <button
-            type="button"
-            class="mx-1 inline-flex items-center gap-1.5 rounded-md border border-amber-200/90 bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 px-2.5 py-0.5 align-middle text-[14px] font-extrabold tracking-wider text-emerald-950 shadow-[0_1px_6px_rgba(251,191,36,0.45)] transition hover:from-amber-200 hover:via-amber-300 hover:to-amber-400 sm:text-[15px] [text-shadow:none]"
-            :aria-label="tx('Copy the code {code}', { code: XMAS_CODE })"
-            :title="xmasCopied ? tx('Copied') : tx('Copy the code {code}', { code: XMAS_CODE })"
-            @click="copyXmasCode"
-          >{{ XMAS_CODE }}<AppIcon :name="xmasCopied ? 'check' : 'copy'" class="h-3.5 w-3.5" /></button>
-        </template>
-      </TextParts>
-      <span class="whitespace-nowrap text-[14px] font-extrabold tabular-nums text-amber-200 sm:ml-1.5 sm:text-[15px]" role="timer">{{ xmasEnds }}</span>
-    </div>
-  </div>
-  <div v-else class="bg-primary px-4 py-2 text-center text-[13px] font-medium text-white">
+  <div class="bg-primary px-4 py-2 text-center text-[13px] font-medium text-white">
     {{ SEO_FEATURES_LIVE ? tx('Choose from {count} languages for your articles', { count: languages.length.toLocaleString(uiTag()) }) : tx('Social media posts in the languages of Asia') }}
     <NuxtLinkLocale to="/languages" class="ml-1 font-bold underline underline-offset-2">{{ tx('See languages') }}</NuxtLinkLocale>
   </div>
