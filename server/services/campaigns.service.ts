@@ -1,24 +1,24 @@
 import type { H3Event } from 'h3'
 import { BRAND_AI_LIMITS } from '../../shared/utils/brandAi'
-import { campaignTitle, correctReport, MAX_CAMPAIGN_PHOTOS, MAX_POSTS_AT_ONCE, type CampaignIdea, type PictureShape, type PostNetwork, type ProductReport } from '../../shared/utils/campaigns'
+import { CAMPAIGN_TYPE_IDS, campaignTitle, correctReport, offerOver, MAX_CAMPAIGN_PHOTOS, MAX_POSTS_AT_ONCE, type CampaignIdea, type CampaignType, type PictureShape, type PostNetwork, type ProductReport } from '../../shared/utils/campaigns'
 import { AI_JOB_COLUMNS, aiNotReady, aiReady, aiUsed, runAiJob, SayToCustomer, startAiJob, type AiJobRow } from './ai/jobs'
 import { makePicture, picturePrompt } from './ai/picture'
-import { ownerWords, postRules, writeIdeas, writePosts } from './ai/postWriter'
+import { ownerWords, postRules, promotes, writeIdeas, writePosts } from './ai/postWriter'
 import { readProduct } from './ai/productReader'
 import { brandInUse, getBrain } from './brandBrain.service'
 import { brandNotFound, workspaceId } from './brands.service'
 import { addPicture, cleanPicture, PICTURE_COLUMNS, pictureOf, readPicture, removeFile, removePicture, requireRoomForPicture, storePicture, withAddresses, type PictureRow } from './brandPictures.service'
 
 /**
- * Campaigns and their posts (supabase/migrations/20270223000100_campaigns.sql, and 20270225000100_campaign_product.sql for the photos). The same rules as
+ * Campaigns and their posts (supabase/migrations/20270223000100_campaigns.sql, 20270225000100_campaign_product.sql for the photos, 20270226000100_campaign_offer.sql for the offer). The same rules as
  * brandBrain.service.ts: callers check the permission, and every read and write names the workspace of the person who
  * asks, so the campaign of another account is simply "not found". Nothing here sends a post anywhere.
  */
 
-interface CampaignRow { id: string; brand_id: string; title: string; brief: string; confirmed: string; product: ProductReport | null; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null }
-interface PostRow { id: string; market_id: string | null; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string; approved_at: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null }
-const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, confirmed, product, link, picture_id, ideas, idea'
-const POST_COLUMNS = 'id, market_id, country, language, network, text, doubt, updated_at, approved_at, planned_at, posted_at, posted_link'
+interface CampaignRow { id: string; brand_id: string; title: string; brief: string; confirmed: string; product: ProductReport | null; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null; offer: string; offer_ends: string | null }
+interface PostRow { id: string; market_id: string | null; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string; approved_at: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null; promotes: boolean }
+const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, confirmed, product, link, picture_id, ideas, idea, offer, offer_ends'
+const POST_COLUMNS = 'id, market_id, country, language, network, text, doubt, updated_at, approved_at, planned_at, posted_at, posted_link, promotes'
 const PHOTO_COLUMNS = `brand_pictures!campaign_photos_picture_id_brand_id_fkey(${PICTURE_COLUMNS})`
 const photoRows = (data: unknown) => (data as { brand_pictures: PictureRow | PictureRow[] }[]).flatMap(r => r.brand_pictures)
 /** Pictures of the brand shown to choose from. */
@@ -103,9 +103,9 @@ export async function getCampaign(event: H3Event, ws: Workspace, id: string): Pr
   for (const [kind, answer] of [['product', productJob], ['ideas', ideasJob], ['posts', postsJob], ['picture', pictureJob]] as const) if (answer.data) jobs[kind] = toJob(answer.data as AiJobRow)
   return {
     id: c.id, title: c.title, brief: c.brief, link: c.link, brand: { id: brain.brand.id, name: brain.brand.name, archived: !!brain.brand.archivedAt, facts: brain.facts.length },
-    picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown, photos: product.flatMap(p => all.find(a => a.id === p.id) ?? []), product: c.product, confirmed: c.confirmed, ideas: c.ideas, idea: c.idea,
+    picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown, photos: product.flatMap(p => all.find(a => a.id === p.id) ?? []), product: c.product, confirmed: c.confirmed, ideas: c.ideas, idea: c.idea, offer: c.offer ? { text: c.offer, ends: c.offer_ends } : null,
     markets: brain.markets.map(m => ({ id: m.id, country: m.country, language: m.language })),
-    posts: (posts.data as PostRow[]).map(p => ({ id: p.id, country: p.country, language: p.language, network: p.network, text: p.text, doubt: p.doubt, version: p.updated_at, approvedAt: p.approved_at, plannedAt: p.planned_at, postedAt: p.posted_at, postedLink: p.posted_link })),
+    posts: (posts.data as PostRow[]).map(p => ({ id: p.id, country: p.country, language: p.language, network: p.network, text: p.text, doubt: p.doubt, version: p.updated_at, approvedAt: p.approved_at, plannedAt: p.planned_at, postedAt: p.posted_at, postedLink: p.posted_link, promotes: p.promotes })),
     rules: postRules(brain, ownerWords(c)),
     ai: { ready: aiReady(event), left: { product: Math.max(0, BRAND_AI_LIMITS.product - productsUsed), ideas: Math.max(0, BRAND_AI_LIMITS.ideas - ideasUsed), posts: Math.max(0, BRAND_AI_LIMITS.posts - postsUsed), picture: Math.max(0, BRAND_AI_LIMITS.picture - picturesUsed) }, jobs }
   }
@@ -125,6 +125,7 @@ export async function addCampaign(event: H3Event, ws: Workspace, input: { brandI
 export async function changeCampaign(event: H3Event, ws: Workspace, id: string, input: { title?: string; brief?: string; link?: string | null; confirmed?: string; product?: Parameters<typeof correctReport>[1]; idea?: number | null; pictureId?: string | null }): Promise<void> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
   if (input.pictureId) await pictureOf(event, brand, input.pictureId)
+  if (typeof input.idea === 'number' && promotes(campaign.ideas[input.idea])) requireOffer(campaign)
   const { pictureId, product, ...rest } = input
   if (product && !campaign.product) throw createError({ statusCode: 409, message: 'There is no report yet. Please refresh the page.' })
   await saveCampaign(event, campaign, brand, {
@@ -221,18 +222,47 @@ export async function startPicture(event: H3Event, ws: Workspace, id: string, in
   return { title: campaign.title }
 }
 
+// ---------- The offer ----------
+
+/** Over in every country we write for: the clocks of Thailand, Vietnam and Jakarta are the last. */
+const offerGone = (c: CampaignRow) => !c.offer || offerOver(c.offer_ends, 'TH', Date.now())
+function requireOffer(c: CampaignRow): void {
+  if (!c.offer) throw createError({ statusCode: 409, message: 'Confirm your offer first. A promotional post needs one.' })
+  if (offerGone(c)) throw createError({ statusCode: 409, message: 'Your offer has ended. Confirm a new one first.' })
+}
+
+/** Callers have checked that the person may approve posts. The OK of promotional posts goes when the offer changes (campaign_offer_changed). */
+export async function confirmOffer(event: H3Event, ws: Workspace, id: string, offer: { text: string; ends: string | null }): Promise<{ title: string }> {
+  const { campaign, brand } = await campaignInUse(event, ws, id)
+  if (offerOver(offer.ends, 'TH', Date.now())) throw createError({ statusCode: 422, message: 'The last day of the offer is over already.' })
+  await saveCampaign(event, campaign, brand, { offer: offer.text, offer_ends: offer.ends, offer_confirmed_at: new Date().toISOString(), offer_confirmed_by: ws.user.id })
+  return { title: campaign.title }
+}
+
+export async function removeOffer(event: H3Event, ws: Workspace, id: string): Promise<{ title: string }> {
+  const { campaign, brand } = await campaignInUse(event, ws, id)
+  // A promotional idea cannot stay chosen without its offer.
+  await saveCampaign(event, campaign, brand, { offer: '', offer_ends: null, offer_confirmed_at: null, offer_confirmed_by: null, ...(promotes(briefOf(campaign).idea) ? { idea: null } : {}) })
+  return { title: campaign.title }
+}
+
 // ---------- Ideas ----------
 
-export async function startIdeas(event: H3Event, ws: Workspace, id: string): Promise<{ title: string }> {
+/** One idea of each kind, or only of one: then the others stay. A promotional one only with an offer. */
+export async function startIdeas(event: H3Event, ws: Workspace, id: string, type: CampaignType | null): Promise<{ title: string }> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
   requireSubject(campaign)
+  if (type === 'promotional') requireOffer(campaign)
+  const types = type ? [type] : CAMPAIGN_TYPE_IDS.filter(t => t !== 'promotional' || !offerGone(campaign))
+  const before = type ? campaign.ideas.find(i => i.type === type) : undefined
   const brain = await getBrain(event, ws, brand.id)
   const language = uiLanguage(requestUiLanguage(event))?.name ?? 'English'
   const picture = campaign.picture_id ? (await withAddresses([await pictureOf(event, brand, campaign.picture_id)]))[0]?.url ?? null : null
   const job = await startAiJob(event, brand, 'ideas', { campaign: campaign.id })
   runAiJob(event, job, { accountId: ws.accountId, feature: 'post_ideas' }, async () => {
-    const { ideas, shows } = await writeIdeas(brain, campaign, language, picture)
-    if (!ideas.length) throw new Error('The AI gave no idea we could use.')
+    const { ideas: made, shows } = await writeIdeas(brain, campaign, language, picture, types, before ? `${before.title}. ${before.angle}` : '')
+    if (!made.length) throw new Error('The AI gave no idea we could use.')
+    const ideas = type ? CAMPAIGN_TYPE_IDS.flatMap(t => (t === type ? made : campaign.ideas.filter(i => i.type === t))) : made
     const { error } = await useAdminSupabase().rpc('finish_campaign_ideas', { p_job: job.id, p_campaign: campaign.id, p_ideas: ideas, p_shows: shows })
     if (error) throw new Error(error.message)
   })
@@ -241,7 +271,7 @@ export async function startIdeas(event: H3Event, ws: Workspace, id: string): Pro
 
 // ---------- Posts ----------
 
-const briefOf = (c: CampaignRow) => ({ brief: c.brief, confirmed: c.confirmed, product: c.product, link: c.link, idea: c.idea === null ? null : c.ideas[c.idea] ?? null })
+const briefOf = (c: CampaignRow) => ({ brief: c.brief, confirmed: c.confirmed, product: c.product, offer: c.offer, offer_ends: c.offer_ends, link: c.link, idea: c.idea === null ? null : c.ideas[c.idea] ?? null })
 
 /** Writes the posts that are not there yet, one request to the AI for each market. */
 export async function startPosts(event: H3Event, ws: Workspace, id: string, input: { markets: string[]; networks: PostNetwork[] }): Promise<{ title: string; count: number }> {
@@ -251,6 +281,11 @@ export async function startPosts(event: H3Event, ws: Workspace, id: string, inpu
   const brain = await getBrain(event, ws, brand.id)
   const markets = brain.markets.filter(m => input.markets.includes(m.id))
   if (markets.length !== input.markets.length) throw marketGone()
+  const about = briefOf(campaign)
+  if (promotes(about.idea)) {
+    requireOffer(campaign)
+    if (markets.some(m => offerOver(campaign.offer_ends, m.country, Date.now()))) throw createError({ statusCode: 409, message: 'Your offer has ended. Confirm a new one first.' })
+  }
   const { data: there, error } = await useAdminSupabase(event).from('brand_posts').select('country, language, network').eq('campaign_id', campaign.id).eq('workspace_id', brand.workspace)
   if (error) dbError(error, 'load posts')
   const work = markets.map(market => ({ market, networks: input.networks.filter(n => !there!.some(p => p.country === market.country && p.language === market.language && p.network === n)) })).filter(w => w.networks.length)
@@ -260,7 +295,7 @@ export async function startPosts(event: H3Event, ws: Workspace, id: string, inpu
   const left = BRAND_AI_LIMITS.posts - await aiUsed(event, brand.workspace, 'posts')
   if (left > 0 && count > left) throw sayError(429, 'You have {left} posts left this month, and this would write {count}. Choose fewer markets or networks.', { left, count })
 
-  const job = await startAiJob(event, brand, 'posts', { campaign: campaign.id }, count)
+  const job = await startAiJob(event, brand, 'posts', { campaign: campaign.id, promotes: promotes(about.idea) }, count)
   runAiJob(event, job, { accountId: ws.accountId, feature: 'posts' }, async () => {
     const limit = createLimit(3)
     const problems: unknown[] = []
@@ -268,7 +303,7 @@ export async function startPosts(event: H3Event, ws: Workspace, id: string, inpu
     const written = await Promise.all(work.map(w => limit(async () => {
       const { country, language } = w.market
       try {
-        const posts = await writePosts(brain, w.market, briefOf(campaign), w.networks)
+        const posts = await writePosts(brain, w.market, about, w.networks)
         if (posts.length < w.networks.length) missed.push({ country, language })
         return posts.map(p => ({ country, language, ...p }))
       } catch (err) {
@@ -331,9 +366,11 @@ export async function startRewrite(event: H3Event, ws: Workspace, id: string, po
   const brain = await getBrain(event, ws, brand.id)
   const market = brain.markets.find(m => m.country === post.country && m.language === post.language)
   if (!market) throw createError({ statusCode: 409, message: 'Your brand no longer has this market. Add it again in the Brand Brain to have this post written.' })
-  const job = await startAiJob(event, brand, 'posts', { campaign: campaign.id, post: post.id })
+  const about = briefOf(campaign)
+  if (promotes(about.idea)) requireOffer(campaign)
+  const job = await startAiJob(event, brand, 'posts', { campaign: campaign.id, post: post.id, promotes: promotes(about.idea) })
   runAiJob(event, job, { accountId: ws.accountId, feature: 'posts' }, async () => {
-    const [made] = await writePosts(brain, market, briefOf(campaign), [post.network], { now: post.text, wish })
+    const [made] = await writePosts(brain, market, about, [post.network], { now: post.text, wish })
     if (!made) throw new Error('The AI gave no post we could use.')
     const { error } = await useAdminSupabase().rpc('finish_post_rewrite', { p_job: job.id, p_post: post.id, p_was: post.text, p_text: made.text, p_doubt: made.doubt })
     if (error) throw new Error(error.message)

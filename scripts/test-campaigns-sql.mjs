@@ -13,7 +13,8 @@ if (!url || url.includes('YOUR-')) {
   process.exit(1)
 }
 const file = name => readFile(new URL(`../supabase/migrations/${name}.sql`, import.meta.url), 'utf8')
-const [body, photosBody] = [await file('20270223000100_campaigns'), await file('20270225000100_campaign_product')]
+const [body, photosBody, offerBody] = [await file('20270223000100_campaigns'), await file('20270225000100_campaign_product'), await file('20270226000100_campaign_offer')]
+const staysBody = await file('20270226000200_campaign_idea_stays')
 const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
 class Rollback extends Error {}
 const TABLES = ['brand_pictures', 'campaigns', 'campaign_photos', 'brand_posts']
@@ -29,6 +30,11 @@ try {
       await tx.unsafe(photosBody)
       console.log('✓ the migration with the photos runs')
     }
+    if (!(await tx`select 1 from information_schema.columns where table_schema = 'public' and table_name = 'campaigns' and column_name = 'offer'`).length) {
+      await tx.unsafe(offerBody)
+      console.log('✓ the migration with the offer runs')
+    }
+    await tx.unsafe(staysBody)
     const fails = async (fn) => {
       try { await tx.savepoint(fn) } catch (err) { return err }
       return assert.fail('this should have been refused')
@@ -150,6 +156,45 @@ try {
     assert.deepEqual({ ...await named() }, { title: 'Cedar candle', what: 'Another name' }, 'and only once')
     await addPhoto(bens, bensGift, bensPic)
     console.log('✓ five photos at most, always of the same brand, and the report is saved once')
+
+    // ---------- The offer ----------
+    assert.equal((await fails(s => s`update public.campaigns set offer = '20% off' where id = ${gift}`)).code, '23514', 'no offer without its confirmation')
+    assert.equal((await fails(s => s`update public.campaigns set offer_ends = '2027-01-15' where id = ${gift}`)).code, '23514', 'no last day without an offer')
+    await tx`update public.campaigns set offer = '20% off', offer_confirmed_at = now(), offer_confirmed_by = ${ana} where id = ${gift}`
+    await tx`delete from public.brand_posts where campaign_id = ${gift}`
+    const [promoJob] = await tx`select * from public.start_brand_ai_job(${anas}, ${lumi}, 'posts', 1, 50, ${tx.json({ campaign: gift, promotes: true })})`
+    await tx`select public.finish_campaign_posts(${promoJob.id}, ${gift}, ${tx.json([{ country: 'JP', language: 'ja', network: 'x', text: '20% off' }])}, '[]')`
+    const [plainJob] = await start(lumi, 'posts')
+    await tx`select public.finish_campaign_posts(${plainJob.id}, ${gift}, ${tx.json([{ country: 'JP', language: 'ja', network: 'threads', text: 'Hello' }])}, '[]')`
+    const approveAll = () => tx`update public.brand_posts set approved_at = now(), approved_by = ${ana} where campaign_id = ${gift}`
+    const oks = async () => (await tx`select network, promotes, approved_at is not null as ok from public.brand_posts where campaign_id = ${gift} order by network`).map(r => [r.network, r.promotes, r.ok])
+    await approveAll()
+    assert.deepEqual(await oks(), [['threads', false, true], ['x', true, true]], 'a post knows that it came from a promotional idea')
+    await tx`update public.campaigns set offer_confirmed_at = now() where id = ${gift}`
+    assert.deepEqual((await oks())[1], ['x', true, true], 'the same offer confirmed again changes nothing')
+    await tx`update public.campaigns set offer_ends = '2027-01-15' where id = ${gift}`
+    assert.deepEqual(await oks(), [['threads', false, true], ['x', true, false]], 'another last day: only the promotional post needs a new OK')
+    await approveAll()
+    await tx`update public.brand_posts set posted_at = now() where campaign_id = ${gift} and network = 'x'`
+    await tx`update public.campaigns set offer = '', offer_ends = null, offer_confirmed_at = null, offer_confirmed_by = null where id = ${gift}`
+    assert.deepEqual(await oks(), [['threads', false, true], ['x', true, true]], 'what is out stays as it was')
+    await tx`update public.brand_posts set posted_at = null where campaign_id = ${gift}`
+    const [againJob] = await start(lumi, 'posts')
+    const [{ id: promoPost }] = await tx`select id from public.brand_posts where campaign_id = ${gift} and network = 'x'`
+    await tx`select public.finish_post_rewrite(${againJob.id}, ${promoPost}, '20% off', 'No offer', '')`
+    assert.deepEqual((await oks())[1], ['x', false, false], 'written again from another idea: it needs the offer no more')
+    console.log('✓ an OK for a promotional post goes when the offer changes, and only that one')
+
+    // ---------- A chosen idea that stays in the list stays chosen ----------
+    const idea = (type, title) => ({ type, title, angle: 'a', why: '', facts: [] })
+    const chosen = async () => (await tx`select idea from public.campaigns where id = ${gift}`)[0].idea
+    await tx`update public.campaigns set ideas = ${tx.json([idea('introduction', 'One'), idea('promotional', 'Deal')])}, idea = 1 where id = ${gift}`
+    for (const [list, want] of [[[idea('introduction', 'One'), idea('lifestyle', 'Home'), idea('promotional', 'Deal')], 2], [[idea('promotional', 'Deal two')], null]]) {
+      const [j] = await start(lumi, 'ideas')
+      await finishIdeas(j.id, gift, list)
+      assert.equal(await chosen(), want)
+    }
+    console.log('✓ another idea of one kind leaves the chosen one alone')
 
     // ---------- What a customer's own session can reach ----------
     const seen = async (role, id, table) => {

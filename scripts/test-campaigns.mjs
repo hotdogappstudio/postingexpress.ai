@@ -114,9 +114,10 @@ posts = await w.writePosts(brain, market, campaign, ['x'])
 assert.equal(asked.length, 5, 'not a third time')
 assert.equal(c.checkPost('x', posts[0].text, w.postRules(brain, campaign.brief))[0].stop, true, 'and then the owner is told')
 
-answers = [{ picture_shows: 'A candle', ideas: [{ title: 'One', angle: 'a', why: 'w', facts: [2, 2, 99, 0] }, { title: '', angle: 'a', why: '', facts: [] }] }]
-const made = await w.writeIdeas(brain, { brief: 'New set', confirmed: '', product: null }, 'Japanese', null)
-assert.deepEqual(made, { ideas: [{ title: 'One', angle: 'a', why: 'w', facts: ['Poured in Hong Kong'] }], shows: '' }, 'a fact that does not exist is dropped')
+answers = [{ picture_shows: 'A candle', ideas: [{ type: 'promotional', title: 'Half price', angle: 'a', why: 'w', facts: [] }, { type: 'Lifestyle', title: 'Two', angle: 'b', why: '', facts: [] }, { type: 'introduction', title: 'One', angle: 'a', why: 'w', facts: [2, 2, 99, 0] }, { type: 'introduction', title: 'Again', angle: 'a', why: '', facts: [] }, { type: 'educational', title: '', angle: 'a', why: '', facts: [] }] }]
+const made = await w.writeIdeas(brain, { brief: 'New set', confirmed: '', product: null, offer: '', offer_ends: null }, 'Japanese', null, ['introduction', 'educational', 'lifestyle'])
+assert.deepEqual(made, { ideas: [{ type: 'introduction', title: 'One', angle: 'a', why: 'w', facts: ['Poured in Hong Kong'] }, { type: 'lifestyle', title: 'Two', angle: 'b', why: '', facts: [] }], shows: '' }, 'one of each kind in our order; a fact that does not exist, and a promotion nobody asked for, are dropped')
+assert.ok(!asked.at(-1).messages.at(-1).content.includes('- promotional: '))
 assert.match(asked.at(-1).messages.at(-1).content, /Write in Japanese/)
 assert.ok(recorded.every(u => u.ok && u.section === 'content') && recorded.length === asked.length, 'every request is recorded with its cost')
 console.log('✓ links, hashtags and rules are put right by us, and a made-up fact is dropped')
@@ -147,6 +148,33 @@ assert.deepEqual(loud('250 ml'), [], 'what the owner confirms is known')
 assert.match(c.checkPost('x', '250 ml', w.postRules(brain, w.ownerWords({ ...about, confirmed: '' })))[0].text, /250/, 'what is only read on the photo is not')
 console.log('✓ what is seen and what is known are never mixed, and made-up numbers are dropped')
 
+// ---------- The four kinds, and the offer ----------
+const deal = { ...campaign, offer: 'Buy two, get one free', offer_ends: '2027-01-15' }
+const kindOf = (type, more = {}) => w.postsPrompt(brain, market, { ...deal, ...more, idea: { type, title: 'T', angle: 'A', why: '', facts: [] } }, ['x'])
+assert.match(kindOf('promotional'), /<BRIEF>[\s\S]*OFFER, confirmed by the owner: Buy two, get one free Last day: 2027-01-15\.[\s\S]*<\/BRIEF>/)
+for (const type of ['introduction', 'educational', 'lifestyle']) assert.ok(!kindOf(type).includes('Buy two') && kindOf(type).includes('name no offer'), `${type}: no word of the offer`)
+assert.ok(!w.postsPrompt(brain, market, deal, ['x']).includes('Buy two'), 'nor without an idea')
+assert.ok(!kindOf('lifestyle').includes('common knowledge about') && kindOf('educational').includes('common knowledge about'), 'common knowledge only where it is allowed')
+assert.match(w.ideasPrompt(brain, deal, 'English', false, c.CAMPAIGN_TYPE_IDS), /- promotional: [\s\S]*/)
+assert.ok(w.ideasPrompt(brain, deal, 'English', false, c.CAMPAIGN_TYPE_IDS).includes('Buy two') && !w.ideasPrompt(brain, deal, 'English', false, ['lifestyle']).includes('Buy two'))
+answers = [{ posts: [post('x', 'Cedar smells of wood.'), post('threads', 'Trim the wick.', { doubt: 'How long?' })] }]
+posts = await w.writePosts(brain, market, { ...campaign, idea: { type: 'educational', title: 'T', angle: 'A', why: '', facts: [] } }, ['threads', 'x'])
+assert.deepEqual(posts.map(p => p.doubt), ['How long?', 'Is what this post explains right?'], 'an educational post always asks for a look, so "Approve all" leaves it out')
+
+assert.equal(c.offerOver(null, 'HK', Date.parse('2099-01-01T00:00:00Z')), false)
+assert.deepEqual([c.offerOver('2027-01-15', 'HK', Date.parse('2027-01-15T15:59:59Z')), c.offerOver('2027-01-15', 'HK', Date.parse('2027-01-15T16:00:00Z'))], [false, true], 'the last day ends at midnight in Hong Kong')
+assert.deepEqual(['JP', 'HK', 'TH'].map(x => c.offerOver('2027-01-15', x, Date.parse('2027-01-15T15:30:00Z'))), [true, false, false], 'and an hour earlier in Japan')
+const promo = { promotes: true, country: 'HK', plannedAt: null }, at = Date.parse('2027-01-10T00:00:00Z')
+const stops = (p, offer, now = at) => c.offerChecks(p, offer, now).map(x => x.stop)
+assert.deepEqual([stops(promo, { ends: '2027-01-15' }), stops(promo, { ends: null }), stops({ ...promo, promotes: false }, null)], [[], [], []])
+for (const [what, got] of [['no offer', stops(promo, null)], ['an offer that is over', stops(promo, { ends: '2027-01-15' }, Date.parse('2027-01-16T00:00:00Z'))], ['planned too late', stops({ ...promo, plannedAt: '2027-01-16T02:00:00Z' }, { ends: '2027-01-15' })]]) assert.deepEqual(got, [true], what)
+assert.equal(c.campaignOfferSchema.safeParse({ text: '20% off', ends: '' }).success, false, 'no offer without the tick')
+assert.equal(c.campaignOfferSchema.safeParse({ text: '20% off', ends: '2027-02-30', confirmed: true }).success, false)
+assert.deepEqual(c.campaignOfferSchema.parse({ text: ' 20% off ', confirmed: true }), { text: '20% off', ends: null, confirmed: true })
+assert.deepEqual([c.campaignIdeasSchema.parse({}).type, c.campaignIdeasSchema.safeParse({ type: 'viral' }).success], [null, false])
+assert.equal(c.campaignChangeSchema.parse({ title: 'x', offer: '90% off' }).offer, undefined, 'an offer cannot come in by the side door')
+console.log('✓ a promotion needs a confirmed offer that is still running, and no other kind names it')
+
 // ---------- Pictures ----------
 answers = [{ images: [{ image_url: { url: `data:image/png;base64,${Buffer.from('picture').toString('base64')}` } }] }, { images: [] }]
 assert.equal((await w.makePicture('Prompt', 'portrait', Buffer.from('photo'))).toString(), 'picture')
@@ -159,12 +187,13 @@ console.log('✓ a picture keeps its shape, and its cost is recorded, also when 
 
 // ---------- The routes ----------
 const routes = readdirSync('server/api/campaigns', { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name))
-assert.equal(routes.length, 17)
+assert.equal(routes.length, 19)
 for (const file of routes) {
   const text = readFileSync(file, 'utf8')
   if (/\.get\.ts$/.test(file)) assert.match(text, /await requireMember\(event\)/, file)
   else {
-    assert.match(text, /=> \{\r?\n {2}const ws = await requirePostEditor\(event\)/, `${file}: the permission comes first`)
+    // Confirming an offer is an approval: it needs that power.
+    assert.match(text, /[\\/]offer[\\/]/.test(file) ? /=> \{\r?\n {2}const ws = await requirePostApprover\(event\)/ : /=> \{\r?\n {2}const ws = await requirePostEditor\(event\)/, `${file}: the permission comes first`)
     assert.match(text, /rateLimit\(event/, file)
   }
 }

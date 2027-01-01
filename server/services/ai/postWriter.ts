@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { BRAND_TONES } from '../../../shared/utils/brandBrain'
 import { MARKET_FORMALITY } from '../../../shared/utils/brandMarkets'
-import { checkPost, POST_NETWORK_STYLE, type CampaignIdea, type PostNetwork, type PostRules, type ProductReport } from '../../../shared/utils/campaigns'
+import { CAMPAIGN_TYPES, checkPost, POST_NETWORK_STYLE, type CampaignType, type CampaignIdea, type PostNetwork, type PostRules, type ProductReport } from '../../../shared/utils/campaigns'
 import { countryName } from '../../../shared/utils/countries'
 import { composeSocialPost, socialNetwork } from '../../../shared/utils/socialNetworks'
 import { UI_LANGUAGES } from '../../../shared/utils/uiLanguages'
@@ -14,7 +14,7 @@ import { chat } from './openrouter'
  */
 
 /** What a campaign is about: the owner's words, what they confirmed about the product, and the report on its photos. */
-export interface CampaignSubject { brief: string; confirmed: string; product: ProductReport | null }
+export interface CampaignSubject { brief: string; confirmed: string; product: ProductReport | null; offer: string; offer_ends: string | null }
 export interface CampaignBrief extends CampaignSubject { link: string | null; idea: CampaignIdea | null }
 /** A post that is written again: how it is now, and what the owner wants changed (blank: just another version). */
 export interface PostChange { now: string; wish: string }
@@ -35,7 +35,9 @@ export function factLines(brain: BrandBrain): string[] {
 }
 
 /** What the owner said about this campaign: true, like a fact. */
-export const ownerWords = (c: Pick<CampaignSubject, 'brief' | 'confirmed'>) => [c.brief, c.confirmed].filter(Boolean).join('\n')
+export const ownerWords = (c: Pick<CampaignSubject, 'brief' | 'confirmed' | 'offer' | 'offer_ends'>) => [c.brief, c.confirmed, c.offer, c.offer_ends].filter(Boolean).join('\n')
+const offerText = (c: CampaignSubject) => `\nOFFER, confirmed by the owner: ${c.offer}${c.offer_ends ? ` Last day: ${c.offer_ends}.` : ' It has no last day.'}`
+const NO_OFFER = 'This is no promotion: name no offer, discount, gift or deadline.'
 
 /** Everything a number in a post may come from. `brief`: see ownerWords. */
 export const knownText = (brain: BrandBrain, brief: string) =>
@@ -48,7 +50,7 @@ export const postRules = (brain: BrandBrain, brief: string): PostRules => ({
 
 export const RULES = [
   'You write social media posts for a small business.',
-  'Truth comes first. Say only what is written under FACTS, BRAND and BRIEF. Never invent or guess an ingredient, a material, an origin, a size, a price, a discount, a date, an award, a certificate, a number, a result, a customer or a quote. When something is not written there, leave it out.',
+  'Truth comes first. Say only what is written under FACTS, BRAND and BRIEF. Never invent or guess an ingredient, a material, an origin, a size, a price, a discount, a date, an award, a certificate, a number, a result, a customer or a quote. When something is not written there, leave it out. The only exception is common knowledge, where the task allows it.',
   'What a picture seems to show, and what stands under PRODUCT_PHOTOS, is not a fact. You may describe what anyone can see, such as a colour, a shape or the scene, never what a product is made of, contains or does.',
   'Never promise a health, beauty or money result.',
   'Do not write about what people of a country are like. Use only what MARKET says.',
@@ -98,14 +100,18 @@ ${[
 
 const ideasSchema = z.object({
   picture_shows: z.string(),
-  ideas: z.array(z.object({ title: z.string(), angle: z.string(), why: z.string(), facts: z.array(z.number()) }))
+  ideas: z.array(z.object({ type: z.string(), title: z.string(), angle: z.string(), why: z.string(), facts: z.array(z.number()) }))
 })
 
-export function ideasPrompt(brain: BrandBrain, subject: CampaignSubject, language: string, picture: boolean) {
+export function ideasPrompt(brain: BrandBrain, subject: CampaignSubject, language: string, picture: boolean, types: readonly CampaignType[], not = '') {
   return `${brandText(brain)}
-${subjectText(subject)}
+${subjectText(subject, types.includes('promotional') ? offerText(subject) : '')}
 
-Suggest 3 different ideas for one social media post about the BRIEF${subject.product ? ' and the product in PRODUCT_PHOTOS' : ''}. Write in ${language}, in short and plain sentences.
+Suggest one idea for a social media post about the BRIEF${subject.product ? ' and the product in PRODUCT_PHOTOS' : ''} for each of these kinds:
+${CAMPAIGN_TYPES.filter(t => types.includes(t.id)).map(t => `- ${t.id}: ${t.ai}${t.id === 'promotional' ? '' : ` ${NO_OFFER}`}`).join('\n')}
+${not ? `\nClearly different from this idea, which the owner has seen: ${not}\n` : ''}
+Write in ${language}, in short and plain sentences.
+- type: the kind, exactly as written above.
 - title: a name for the idea, at most 60 letters.
 - angle: what the post would say and show, in one or two sentences.
 - why: why this is worth posting for this business, in one sentence, from what is written above. No statistics and no trends: you do not know them.
@@ -113,17 +119,18 @@ Suggest 3 different ideas for one social media post about the BRIEF${subject.pro
 - picture_shows: ${picture ? 'what you can see in the attached picture, in one or two sentences, without guessing what it is made of.' : 'leave it empty, there is no picture.'}`
 }
 
-export async function writeIdeas(brain: BrandBrain, subject: CampaignSubject, language: string, pictureUrl: string | null): Promise<{ ideas: CampaignIdea[]; shows: string }> {
+export async function writeIdeas(brain: BrandBrain, subject: CampaignSubject, language: string, pictureUrl: string | null, types: readonly CampaignType[], not = ''): Promise<{ ideas: CampaignIdea[]; shows: string }> {
   const { data } = await chat({
-    model: BRAND_MODELS.writer, system: RULES, prompt: ideasPrompt(brain, subject, language, !!pictureUrl), images: pictureUrl ? [pictureUrl] : undefined,
+    model: BRAND_MODELS.writer, system: RULES, prompt: ideasPrompt(brain, subject, language, !!pictureUrl, types, not), images: pictureUrl ? [pictureUrl] : undefined,
     schema: ideasSchema, schemaName: 'ideas', temperature: 0.8, maxTokens: 3000, reasoning: 'low', tries: 2, usage: { section: 'content', step: 'post_ideas' }
   })
   const facts = factLines(brain)
-  const ideas = data.ideas.slice(0, 3).map(i => ({
-    title: i.title.trim().slice(0, 120), angle: i.angle.trim().slice(0, 600), why: i.why.trim().slice(0, 400),
+  // One of each kind that was asked for, in our order. Any other is dropped: a promotion nobody confirmed, above all.
+  const ideas = types.flatMap(type => data.ideas.filter(i => i.type.trim().toLowerCase() === type && i.title.trim() && i.angle.trim()).slice(0, 1).map(i => ({ type, i }))).map(({ type, i }) => ({
+    type, title: i.title.trim().slice(0, 120), angle: i.angle.trim().slice(0, 600), why: i.why.trim().slice(0, 400),
     // Kept as words, not as numbers: the list of facts may change later. A number that is on no line is dropped.
     facts: [...new Set(i.facts)].map(n => facts[n - 1]).filter(f => f !== undefined).map(f => f.slice(0, 200))
-  })).filter(i => i.title && i.angle)
+  }))
   return { ideas, shows: pictureUrl ? data.picture_shows.trim().slice(0, 600) : '' }
 }
 
@@ -146,15 +153,21 @@ function lengthText(id: PostNetwork, language: string): string {
   return `About ${aim} characters, never more than ${id === 'x' ? Math.round(aim * 1.1) : Math.round(n.limit * 0.8)}.`
 }
 
+/** Posts from such an idea need the offer. */
+export const promotes = (idea: CampaignIdea | null | undefined): boolean => idea?.type === 'promotional'
+/** An educational post may hold common knowledge, which no fact of the brand proves: a person always looks at it. */
+const CHECK_KNOWLEDGE = 'Is what this post explains right?'
+
 export function postsPrompt(brain: BrandBrain, market: BrandMarket, campaign: CampaignBrief, networks: readonly PostNetwork[], change: PostChange | null = null, fix = '') {
   const part = (label: string, text: string) => (text.trim() ? `\n${label}: ${text.trim()}` : '')
+  const kind = CAMPAIGN_TYPES.find(t => t.id === campaign.idea?.type)
   return `${brandText(brain)}
 <MARKET>
 Country: ${countryName(market.country)}
 How to speak: ${MARKET_FORMALITY.find(f => f.id === market.formality)!.label}${part('Customers here', market.audience)}${part('Local words to use', market.words)}${part('How a post ends', market.callToAction)}${part('Hashtags the owner likes', market.hashtags)}${part('Never say or show here', market.avoid)}
 </MARKET>
-${subjectText(campaign, campaign.idea ? `\nThe idea that was chosen: ${campaign.idea.title}. ${campaign.idea.angle}` : '')}
-
+${subjectText(campaign, `${promotes(campaign.idea) ? offerText(campaign) : ''}${campaign.idea ? `\nThe idea that was chosen: ${campaign.idea.title}. ${campaign.idea.angle}` : ''}`)}
+${kind ? `\nThe kind of post: ${kind.ai}${kind.id === 'promotional' ? '' : ` ${NO_OFFER}`}\n` : ''}
 Write one post for each of these networks:
 ${networks.map(id => `- ${id}: ${POST_NETWORK_STYLE[id]} ${lengthText(id, market.language)} Up to ${socialNetwork(id).hashtags} hashtags.`).join('\n')}
 
@@ -181,7 +194,7 @@ export async function writePosts(brain: BrandBrain, market: BrandMarket, campaig
       const post = data.posts.find(p => p.network.trim().toLowerCase() === network)
       if (!post?.text.trim()) return []
       const text = composeSocialPost(network, { text: post.text, hashtags: post.hashtags, link: campaign.link })
-      return text ? [{ network, text, doubt: post.doubt.trim().slice(0, 400) }] : []
+      return text ? [{ network, text, doubt: post.doubt.trim().slice(0, 400) || (campaign.idea?.type === 'educational' ? CHECK_KNOWLEDGE : '') }] : []
     })
   }
   const broken = (posts: readonly WrittenPost[]) => posts.flatMap(p => checkPost(p.network, p.text, rules).filter(c => c.stop).map(c => ({ network: p.network, text: c.text })))

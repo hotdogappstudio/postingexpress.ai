@@ -1,4 +1,5 @@
 import { fillPhrase, phrase, type PhraseValues } from './phrases'
+import type { MarketCountry } from './brandMarkets'
 import { socialNetwork, socialPostProblem } from './socialNetworks'
 
 /**
@@ -29,7 +30,40 @@ export const MAX_BRAND_PICTURES = 200
 /** Posts one press of "Write" makes at most: 10 markets on 4 networks. */
 export const MAX_POSTS_AT_ONCE = 40
 
-export interface CampaignIdea { title: string; angle: string; why: string; facts: string[] }
+/** The four kinds of campaign, one idea for each. `ai`: what the AI is told about it. */
+export const CAMPAIGN_TYPES = [
+  { id: 'introduction', label: phrase('Product introduction'), about: phrase('What the product is, and why people may like it.'),
+    ai: 'Introduce the product: what it is, what anyone can see of it, and why people may like it, from the FACTS.' },
+  { id: 'educational', label: phrase('Educational'), about: phrase('Teaches one useful thing about this kind of product.'),
+    ai: 'Teach one useful thing about this kind of product, such as how to choose, use or look after it. Start from the FACTS. Here, and only here, common knowledge about this kind of product or ingredient in general is allowed, without numbers and as "commonly used for", never as a promise and never as something this very product does or contains.' },
+  { id: 'lifestyle', label: phrase('Lifestyle'), about: phrase('Shows the product in a moment of everyday life.'),
+    ai: 'Show how the product fits into a moment of an ordinary day. It is a scene, not a claim. No customer, quote or story that is told as if it really happened.' },
+  { id: 'promotional', label: phrase('Promotional'), about: phrase('Presents an offer that you have confirmed.'),
+    ai: 'Present the OFFER exactly as the owner confirmed it. Add no discount, price, gift, condition, deadline or shortage that is not in it.' }
+] as const
+export type CampaignType = (typeof CAMPAIGN_TYPES)[number]['id']
+export const CAMPAIGN_TYPE_IDS = CAMPAIGN_TYPES.map(t => t.id) as [CampaignType, ...CampaignType[]]
+
+// ---------- The offer of a promotional campaign ----------
+
+export const MAX_OFFER = 300
+/** Hours ahead of UTC. None of these countries changes its clocks. Indonesia: Jakarta. */
+const CLOCK: Record<MarketCountry, number> = { HK: 8, TW: 8, CN: 8, JP: 9, KR: 9, SG: 8, MY: 8, TH: 7, VN: 7, ID: 7, PH: 8 }
+/** Is the last day of an offer ('2027-01-15') over at that moment, in that country? An offer without one never ends. */
+export const offerOver = (ends: string | null, country: MarketCountry, at: number): boolean =>
+  !!ends && at >= Date.parse(`${ends}T00:00:00Z`) + (24 - CLOCK[country]) * 3600_000
+
+/** What is wrong with a promotional post because of its offer. Such a post cannot be approved. */
+export function offerChecks(post: { promotes: boolean; country: MarketCountry; plannedAt: string | null }, offer: { ends: string | null } | null, now: number, say: Say = fillPhrase): PostCheck[] {
+  if (!post.promotes) return []
+  if (!offer) return [{ stop: true, text: say(phrase('This post is about an offer that is not confirmed any more.')) }]
+  if (offerOver(offer.ends, post.country, now)) return [{ stop: true, text: say(phrase('The offer in this post has ended.')) }]
+  if (post.plannedAt && offerOver(offer.ends, post.country, Date.parse(post.plannedAt))) return [{ stop: true, text: say(phrase('This post is planned for after the last day of the offer.')) }]
+  return []
+}
+
+/** `type` is missing in ideas from before the four kinds (1 January 2027). */
+export interface CampaignIdea { type?: CampaignType; title: string; angle: string; why: string; facts: string[] }
 
 /**
  * What the AI wrote about the photos of a product (server/services/ai/productReader.ts). `known` holds lines of the

@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { checkPost, type PostNetwork } from '../../shared/utils/campaigns'
+import { checkPost, offerChecks, offerOver, type PostNetwork } from '../../shared/utils/campaigns'
 import { approvalStops } from '../../shared/utils/postPlan'
 import { scheduleProblem } from '../../shared/utils/socialNetworks'
 import { ownerWords, postRules } from './ai/postWriter'
@@ -16,11 +16,11 @@ import { workspaceId } from './brands.service'
 type One<T> = T | T[] | null
 interface Row {
   id: string; brand_id: string; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string
-  approved_at: string | null; approved_picture: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null
-  campaigns: One<{ id: string; title: string; brief: string; confirmed: string; brand_pictures: One<PictureRow> }>; brands: One<{ name: string }>
+  approved_at: string | null; approved_picture: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null; promotes: boolean
+  campaigns: One<{ id: string; title: string; brief: string; confirmed: string; offer: string; offer_ends: string | null; brand_pictures: One<PictureRow> }>; brands: One<{ name: string }>
 }
-const COLUMNS = 'id, brand_id, country, language, network, text, doubt, updated_at, approved_at, approved_picture, planned_at, posted_at, posted_link, '
-  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, confirmed, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source)), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
+const COLUMNS = 'id, brand_id, country, language, network, text, doubt, updated_at, approved_at, approved_picture, planned_at, posted_at, posted_link, promotes, '
+  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, confirmed, offer, offer_ends, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source)), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
 /** Posts one list shows at most. */
 const LIST_LIMIT = 300
 
@@ -40,8 +40,8 @@ async function toPosts(event: H3Event, ws: Workspace, rows: readonly Row[]): Pro
     const c = campaigns.get(one(r.campaigns)!.id)!
     return {
       id: r.id, campaignId: c.id, campaign: c.title, brand: one(r.brands)!.name, country: r.country, language: r.language, network: r.network,
-      text: r.text, doubt: r.doubt, picture: shown.get(one(c.brand_pictures)?.id ?? '') ?? null, checks: checkPost(r.network, r.text, rules.get(c.id)!, sayFor(event)),
-      version: r.updated_at, approvedAt: r.approved_at, plannedAt: r.planned_at, postedAt: r.posted_at, postedLink: r.posted_link
+      text: r.text, doubt: r.doubt, picture: shown.get(one(c.brand_pictures)?.id ?? '') ?? null, checks: [...offerChecks({ promotes: r.promotes, country: r.country, plannedAt: r.planned_at }, c.offer ? { ends: c.offer_ends } : null, Date.now(), sayFor(event)), ...checkPost(r.network, r.text, rules.get(c.id)!, sayFor(event))],
+      version: r.updated_at, approvedAt: r.approved_at, plannedAt: r.planned_at, postedAt: r.posted_at, postedLink: r.posted_link, promotes: r.promotes
     }
   })
 }
@@ -141,7 +141,8 @@ export async function planPosts(event: H3Event, ws: Workspace, ids: readonly str
     const problem = scheduleProblem(Date.parse(at), Date.now(), sayFor(event))
     if (problem) throw createError({ statusCode: 422, message: problem })
   }
-  const { workspace } = await openPosts(event, ws, ids)
+  const { workspace, rows } = await openPosts(event, ws, ids)
+  if (at && rows.some(r => r.promotes && offerOver(one(r.campaigns)!.offer_ends, r.country, Date.parse(at)))) throw createError({ statusCode: 422, message: 'The offer has ended by then. Choose an earlier time.' })
   const { data, error } = await useAdminSupabase(event).from('brand_posts').update({ planned_at: at }).in('id', [...ids]).eq('workspace_id', workspace).is('posted_at', null).select('id')
   if (error) dbError(error, 'plan posts')
   if (!data!.length) throw alreadyPosted()

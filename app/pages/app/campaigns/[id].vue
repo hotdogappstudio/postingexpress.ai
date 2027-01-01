@@ -2,8 +2,8 @@
 definePageMeta({ layout: 'app', middleware: 'auth' })
 
 // One campaign, from what it is about to the finished drafts: the brief, the product and its photos
-// (components/dash/CampaignProduct.vue), the picture (components/dash/CampaignPicture.vue),
-// the idea, which markets and networks, and the posts (components/dash/CampaignPost.vue).
+// (components/dash/CampaignProduct.vue), the picture (components/dash/CampaignPicture.vue), the idea
+// (components/dash/CampaignIdeas.vue), which markets and networks, and the posts (components/dash/CampaignPost.vue).
 const route = useRoute()
 const id = String(route.params.id)
 const base = `/api/campaigns/${encodeURIComponent(id)}`
@@ -69,12 +69,6 @@ async function removeCampaign() {
 /** Is there anything to write about: words of the owner, or the report on the photos? */
 const subject = computed(() => !!(data.value?.brief || data.value?.confirmed || data.value?.product))
 
-// ---------- 4. The idea ----------
-const suggest = () => {
-  if (data.value?.ideas.length && !confirm(tx('New ideas take the place of these. Continue?'))) return
-  return run('ideas', () => $fetch(`${base}/ideas`, { method: 'POST' }), '')
-}
-
 // ---------- 5. Which posts ----------
 const marketName = (m: { country: string; language: string }) => `${countryLabel(m.country)} · ${marketLanguageName(m.language)}`
 const chosen = reactive({ markets: data.value?.markets.map(m => m.id) ?? [], networks: [...POST_NETWORK_IDS] as PostNetwork[] })
@@ -107,7 +101,7 @@ const groups = computed(() => {
 // ---------- The OK and the day for several posts at once ----------
 const openPosts = computed(() => data.value?.posts.filter(p => !p.postedAt) ?? [])
 const waiting = computed(() => openPosts.value.filter(p => !p.approvedAt))
-const clean = computed(() => waiting.value.filter(p => !typed.has(p.id) && cleanPost(p.network, checkPost(p.network, p.text, data.value!.rules), p.doubt, !!data.value!.picture)))
+const clean = computed(() => waiting.value.filter(p => !typed.has(p.id) && cleanPost(p.network, [...offerChecks(p, data.value!.offer, Date.now()), ...checkPost(p.network, p.text, data.value!.rules)], p.doubt, !!data.value!.picture)))
 const planning = ref(false)
 const planTime = ref('')
 async function planAll() {
@@ -121,7 +115,8 @@ async function planAll() {
 const typed = reactive(new Set<string>())
 const onTyped = (post: string, is: boolean) => { if (is) typed.add(post); else typed.delete(post) }
 const productTyped = ref(false)
-const unsaved = computed(() => editing.value || productTyped.value || typed.size > 0 || (own.open && !!own.text.trim()))
+const offerTyped = ref(false)
+const unsaved = computed(() => editing.value || productTyped.value || offerTyped.value || typed.size > 0 || (own.open && !!own.text.trim()))
 onBeforeRouteLeave(() => !unsaved.value || busy.value === 'remove' || confirm(tx('You have changes that are not saved. Leave this page?')))
 
 const field = 'mt-1.5 w-full rounded-xl border border-border bg-cream/50 px-3.5 text-sm outline-none focus:border-primary disabled:opacity-70'
@@ -185,25 +180,7 @@ const spinner = 'h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-prim
       <DashCampaignPicture :campaign="data" :base="base" :may-post="mayPost" :busy="busy" :run="run" />
 
       <!-- 4 -->
-      <DashCard v-if="data.ai.ready || data.ideas.length" :title="tx('4. The idea')" :subtitle="tx('Optional. Without one, the posts follow what you wrote above.')">
-        <p v-if="jobs.ideas?.status === 'failed'" role="alert" class="mb-3 text-sm font-semibold text-rose-600">{{ tx(jobs.ideas.error ?? 'Something went wrong while the AI was working. Please try again.') }}</p>
-        <p v-if="running('ideas')" class="flex items-center gap-3 text-sm text-muted-foreground"><span :class="spinner" aria-hidden="true" />{{ tx('Thinking of ideas… This takes about half a minute.') }}</p>
-        <template v-else>
-          <fieldset v-if="data.ideas.length" :disabled="!mayPost || !!busy" class="mb-4 grid gap-3 lg:grid-cols-3">
-            <legend class="sr-only">{{ tx('4. The idea') }}</legend>
-            <label v-for="(idea, i) in data.ideas" :key="i" class="flex cursor-pointer flex-col rounded-2xl border bg-white p-4 text-sm transition [overflow-wrap:anywhere] focus-within:ring-2 focus-within:ring-primary/40" :class="data.idea === i ? 'border-primary !bg-secondary' : 'border-border hover:border-primary'">
-              <span class="flex items-start gap-2 font-bold"><input type="radio" name="idea" class="mt-0.5 h-4 w-4 shrink-0 accent-primary" :checked="data.idea === i" @change="change('idea', { idea: i }, '')">{{ idea.title }}</span>
-              <span class="mt-2">{{ idea.angle }}</span>
-              <span class="mt-2 text-xs text-muted-foreground">{{ idea.why }}</span>
-              <span v-if="idea.facts.length" class="mt-2 text-xs text-muted-foreground"><span class="font-semibold text-foreground">{{ tx('Uses from your facts') }}</span>: {{ idea.facts.join(' · ') }}</span>
-            </label>
-          </fieldset>
-          <div v-if="mayPost" class="flex flex-wrap items-center gap-2">
-            <button v-if="data.ai.ready" type="button" :disabled="!!busy || !data.ai.left.ideas || !subject" :class="second" @click="suggest"><AppIcon name="sparkle" class="h-4 w-4" />{{ data.ideas.length ? tx('Suggest 3 other ideas') : tx('Suggest 3 ideas') }}</button>
-            <button v-if="data.idea !== null" type="button" :disabled="!!busy" :class="plain" @click="change('idea', { idea: null }, '')">{{ tx('Use no idea') }}</button>
-          </div>
-        </template>
-      </DashCard>
+      <DashCampaignIdeas v-if="data.ai.ready || data.ideas.length" :campaign="data" :base="base" :may-post="mayPost" :subject="subject" :busy="busy" :run="run" @typed="offerTyped = $event" />
 
       <!-- 5 -->
       <DashCard v-if="mayPost" :title="tx('5. Write the posts')">

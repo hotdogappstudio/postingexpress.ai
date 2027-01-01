@@ -40,8 +40,8 @@ const answers = {
     const brief = prompt.match(/<BRIEF>\n([\s\S]*?)\n<\/BRIEF>/)[1].slice(0, 60)
     return {
       picture_shows: 'A picture, seen by the stand-in AI.',
-      // Fact 99 does not exist on purpose: it must be left out.
-      ideas: ['Show it at home', 'Who made it', 'A small gift'].map((title, i) => ({ title, angle: `Stand-in idea ${i + 1} about: ${brief}`, why: 'It says something true about the shop.', facts: [i + 1, 99] }))
+      // Fact 99 does not exist on purpose: it must be left out. So must a promotion when none was asked for.
+      ideas: [['introduction', 'Meet the product'], ['educational', 'How to choose one'], ['lifestyle', 'Show it at home'], ['promotional', prompt.includes('OFFER, confirmed') ? 'Tell them about the offer' : 'INVENTED OFFER']].map(([type, title], i) => ({ type, title: prompt.includes('which the owner has seen') ? `${title}, another way` : title, angle: `Stand-in idea ${i + 1} about: ${brief}`, why: 'It says something true about the shop.', facts: [i + 1, 99] }))
     }
   },
   posts(prompt) {
@@ -49,13 +49,14 @@ const answers = {
     const country = prompt.match(/^Country: (.*)$/m)[1]
     const never = prompt.match(/Words that are never used:\n- (.+)/)?.[1]
     const again = prompt.includes('Your last version broke a rule')
+    const offer = prompt.match(/^OFFER, confirmed by the owner: (.*)$/m)?.[1]
     const wish = prompt.match(/<OWNER_ASKS>\n(.*)\n/)?.[1]
     if (country === 'Vietnam') throw new Error('The stand-in AI fails for Vietnam on purpose.')
     return {
       posts: networks.map(network => ({
         network, hashtags: ['StandIn', country.replace(/\s/g, '')],
         // The first try on Facebook uses a forbidden word, and X names a price nobody gave: both must be noticed.
-        text: `Stand-in post for ${network} in ${country}.${wish ? ` Asked for: ${wish}.` : ''}${network === 'facebook' && never && !again && never !== '(none)' ? ` So ${never}!` : ''}${network === 'x' ? ' Only $999.' : ''}`,
+        text: `Stand-in post for ${network} in ${country}.${wish ? ` Asked for: ${wish}.` : ''}${network === 'facebook' && never && !again && never !== '(none)' ? ` So ${never}!` : ''}${network === 'x' ? ' Only $999.' : ''}${offer ? ` ${offer}` : ''}`,
         doubt: network === 'threads' ? 'Is the shop open on Friday?' : ''
       }))
     }

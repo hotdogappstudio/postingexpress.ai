@@ -22,7 +22,8 @@ onBeforeUnmount(() => emit('typed', false))
 watch(() => props.post.text, (now, before) => { if (text.value === before) text.value = now })
 
 const length = computed(() => socialLength(props.post.network, text.value))
-const checks = computed(() => checkPost(props.post.network, text.value, props.campaign.rules, tx))
+const now = useNow()
+const checks = computed(() => [...offerChecks(props.post, props.campaign.offer, now.value, tx), ...checkPost(props.post.network, text.value, props.campaign.rules, tx)])
 const noPicture = computed(() => props.post.network === 'instagram' && !props.campaign.picture)
 const stops = computed(() => approvalStops(props.post.network, checks.value, !!props.campaign.picture, tx))
 /** What was only something to look at is settled by the OK, until the text changes. */
@@ -61,7 +62,7 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
 <template>
   <article class="flex flex-col rounded-2xl border border-border bg-white p-4">
     <header class="flex items-center justify-between gap-2">
-      <h3 class="text-sm font-bold">{{ name }}</h3>
+      <h3 class="text-sm font-bold">{{ name }} <span v-if="post.promotes" class="ml-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 align-middle text-[11px] font-bold text-amber-900">{{ tx('Promotional') }}</span></h3>
       <span class="text-xs tabular-nums" :class="length > limit ? 'font-bold text-rose-600' : 'text-muted-foreground'">{{ length.toLocaleString(uiTag()) }} / {{ limit.toLocaleString(uiTag()) }}</span>
     </header>
 
@@ -71,7 +72,7 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
 
     <ul v-if="!post.postedAt && (shownChecks.length || (post.doubt && !dirty && !post.approvedAt) || noPicture || (dirty && post.approvedAt))" class="mt-2 space-y-1 text-xs [overflow-wrap:anywhere]">
       <li v-for="c in shownChecks" :key="c.text" :class="c.stop ? 'font-semibold text-rose-600' : 'text-amber-800'">{{ c.text }}</li>
-      <li v-if="noPicture" class="text-amber-800">{{ tx('Instagram needs a picture. Add one in part 2.') }}</li>
+      <li v-if="noPicture" class="text-amber-800">{{ tx('Instagram needs a picture. Add one in part 3.') }}</li>
       <li v-if="dirty && post.approvedAt" class="text-amber-800">{{ tx('A changed post needs an OK again.') }}</li>
       <li v-if="post.doubt && !dirty && !post.approvedAt" class="text-amber-800">{{ tx('The AI asks you to check: {text}', { text: post.doubt }) }}</li>
     </ul>

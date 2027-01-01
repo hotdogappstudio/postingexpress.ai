@@ -166,6 +166,8 @@ export interface CampaignPost {
   plannedAt: string | null
   postedAt: string | null
   postedLink: string | null
+  /** Written from a promotional idea: it needs the campaign's offer (see offerChecks). */
+  promotes: boolean
 }
 /** A post outside its campaign's page: in Approvals and in the calendar. `checks`: what is wrong with it, in the reader's language. */
 export interface PlannedPost extends CampaignPost { campaignId: string; campaign: string; brand: string; picture: BrandPicture | null; checks: PostCheck[] }
@@ -199,6 +201,8 @@ export interface Campaign {
   confirmed: string
   ideas: CampaignIdea[]
   idea: number | null
+  /** The offer a person has confirmed. `ends`: its last day, or null. */
+  offer: { text: string; ends: string | null } | null
   markets: { id: string; country: MarketCountry; language: MarketLanguage }[]
   posts: CampaignPost[]
   /** What each post is checked against, also while it is being typed. */

@@ -5,7 +5,7 @@ import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
 import { MAX_SUGGESTIONS_AT_ONCE } from './brandAi'
 import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
 import { MARKET_FORMALITY_IDS, MARKET_LANGUAGES, marketFits, type MarketCountry, type MarketLanguage } from './brandMarkets'
-import { MAX_CAMPAIGN_BRIEF, MAX_CONFIRMED, MAX_REPORT_LINES, PICTURE_SHAPE_IDS, POST_NETWORK_IDS } from './campaigns'
+import { CAMPAIGN_TYPE_IDS, MAX_CAMPAIGN_BRIEF, MAX_CONFIRMED, MAX_OFFER, MAX_REPORT_LINES, PICTURE_SHAPE_IDS, POST_NETWORK_IDS } from './campaigns'
 import { cleanCountry, isCountry } from './countries'
 import { normalizeCode } from './discounts'
 import { cleanDomain } from './domain'
@@ -138,6 +138,14 @@ export const campaignChangeSchema = z.object({
   idea: z.number().int().min(0).nullable().optional(),
   pictureId: z.uuid().nullable().optional()
 }).refine(v => Object.values(v).some(x => x !== undefined), { error: 'Nothing to change.' })
+/** Which idea the AI is asked for. Null: one of each kind. */
+export const campaignIdeasSchema = z.object({ type: z.enum(CAMPAIGN_TYPE_IDS).nullable().default(null) })
+/** An offer counts only with the tick of the person who confirms it. */
+export const campaignOfferSchema = z.object({
+  text: z.string().trim().min(1, { error: 'Please write what the offer is.' }).max(MAX_OFFER, { error: 'Please keep the offer under 300 characters.' }),
+  ends: z.string().trim().default('').refine(v => !v || isDay(v), { error: 'Please pick a valid date.' }).transform(v => v || null),
+  confirmed: z.literal(true, { error: 'Please tick that this offer is real.' })
+})
 export const postText = z.string().trim().min(1, { error: 'Please write the post first.' }).max(5000, { error: 'Please keep the post under 5,000 characters.' })
 export const writePostsSchema = z.object({
   markets: z.array(z.uuid()).min(1, { error: 'Please choose at least one market.' }).max(20).transform(v => [...new Set(v)]),
