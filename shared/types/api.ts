@@ -170,7 +170,7 @@ export interface CampaignPost {
   promotes: boolean
 }
 /** A post outside its campaign's page: in Approvals and in the calendar. `checks`: what is wrong with it, in the reader's language. */
-export interface PlannedPost extends CampaignPost { campaignId: string; campaign: string; brand: string; picture: BrandPicture | null; checks: PostCheck[] }
+export interface PlannedPost extends CampaignPost { campaignId: string; campaign: string; brand: string; link: string | null; picture: BrandPicture | null; checks: PostCheck[] }
 export interface PostCalendar { posts: PlannedPost[]; open: PlannedPost[] }
 export interface PostSummary {
   posts: number

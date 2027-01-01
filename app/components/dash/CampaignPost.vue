@@ -27,7 +27,7 @@ const length = computed(() => socialLength(props.post.network, text.value))
 const now = useNow()
 const checks = computed(() => [...offerChecks(props.post, props.campaign.offer, now.value, tx), ...checkPost(props.post.network, text.value, props.campaign.rules, tx)])
 const picture = computed(() => pictureFor(props.campaign, props.post.network))
-const noPicture = computed(() => props.post.network === 'instagram' && !picture.value)
+const noPicture = computed(() => needsPicture(props.post.network) && !picture.value)
 const stops = computed(() => approvalStops(props.post.network, checks.value, !!picture.value, tx))
 /** What was only something to look at is settled by the OK, until the text changes. */
 const shownChecks = computed(() => checks.value.filter(c => c.stop || dirty.value || !props.post.approvedAt))
@@ -49,16 +49,6 @@ async function rewrite(tweak: PostTweak | null = null) {
   if (await props.run(props.post.id, () => $fetch(`${at.value}/rewrite`, { method: 'POST', body: { wish: wish.text, tweak } }), '')) Object.assign(wish, { open: false, text: '' })
 }
 
-const copied = ref(false)
-const copyFailed = ref(false)
-async function copy() {
-  copyFailed.value = false
-  try {
-    await navigator.clipboard.writeText(text.value)
-    copied.value = true
-    setTimeout(() => { copied.value = false }, 2500)
-  } catch { copyFailed.value = true }
-}
 const quick = 'inline-flex h-8 items-center rounded-full border border-border bg-white px-3 text-xs font-semibold hover:border-primary hover:text-primary disabled:opacity-60'
 const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold hover:bg-muted disabled:opacity-60'
 </script>
@@ -76,11 +66,10 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
 
     <ul v-if="!post.postedAt && (shownChecks.length || (post.doubt && !dirty && !post.approvedAt) || noPicture || (dirty && post.approvedAt))" class="mt-2 space-y-1 text-xs [overflow-wrap:anywhere]">
       <li v-for="c in shownChecks" :key="c.text" :class="c.stop ? 'font-semibold text-rose-600' : 'text-amber-800'">{{ c.text }}</li>
-      <li v-if="noPicture" class="text-amber-800">{{ tx('Instagram needs a picture. Add one in part 3.') }}</li>
+      <li v-if="noPicture" class="text-amber-800">{{ tx('{network} needs a picture. Add one in part 3.', { network: name }) }}</li>
       <li v-if="dirty && post.approvedAt" class="text-amber-800">{{ tx('A changed post needs an OK again.') }}</li>
       <li v-if="post.doubt && !dirty && !post.approvedAt" class="text-amber-800">{{ doubtText(post.doubt, tx) }}</li>
     </ul>
-    <p v-if="copyFailed" role="alert" class="mt-2 text-xs font-semibold text-rose-600">{{ tx('Your browser did not allow copying. Select the text and copy it yourself.') }}</p>
 
     <form v-if="wish.open" class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-muted/40 p-3" novalidate @submit.prevent="rewrite()">
       <div role="group" :aria-label="tx('Tone')" class="flex w-full flex-wrap items-center gap-1.5"><span class="mr-1 text-xs font-bold text-muted-foreground">{{ tx('Tone') }}</span>
@@ -99,7 +88,7 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
         <button type="button" :disabled="!!busy" :class="small" class="text-muted-foreground" @click="text = post.text">{{ tx('Undo') }}</button>
       </template>
       <template v-else>
-        <button type="button" :class="small" @click="copy"><AppIcon :name="copied ? 'check' : 'copy'" class="h-3.5 w-3.5" />{{ copied ? tx('Copied') : tx('Copy') }}</button>
+        <DashCopyPost :network="post.network" :text="text" :link="campaign.link" />
         <button v-if="mayChange && campaign.ai.ready && !wish.open" type="button" :disabled="!!busy || job?.status === 'running' || !campaign.ai.left.posts" :class="small" @click="wish.open = true"><AppIcon name="refresh" class="h-3.5 w-3.5" />{{ tx('Write again') }}</button>
         <button v-if="mayPost" type="button" :disabled="!!busy" :class="small" class="text-muted-foreground" @click="remove">{{ tx('Delete') }}</button>
       </template>

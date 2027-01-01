@@ -1,5 +1,5 @@
 import { fillPhrase, phrase, type PhraseValues } from './phrases'
-import type { PostCheck, PostNetwork } from './campaigns'
+import { needsPicture, postNetworkName, type PostCheck, type PostNetwork } from './campaigns'
 
 /**
  * The owner's OK and the calendar (supabase/migrations/20270224000100_post_plan.sql, server/services/postPlan.service.ts).
@@ -30,7 +30,7 @@ type Say = (english: string, values?: PhraseValues) => string
 /** Why a post cannot be approved as it is. Empty: it can. The server asks the same. */
 export function approvalStops(network: PostNetwork, checks: readonly PostCheck[], hasPicture: boolean, say: Say = fillPhrase): string[] {
   const stops = checks.filter(c => c.stop).map(c => c.text)
-  if (network === 'instagram' && !hasPicture) stops.push(say(phrase('Instagram needs a picture. Add one to the campaign.')))
+  if (needsPicture(network) && !hasPicture) stops.push(say(phrase('{network} needs a picture. Add one to the campaign.'), { network: postNetworkName(network) }))
   return stops
 }
 

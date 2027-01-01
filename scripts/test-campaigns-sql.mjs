@@ -18,6 +18,7 @@ const staysBody = await file('20270226000200_campaign_idea_stays')
 const networkBody = await file('20270227000100_network_pictures')
 const templateBody = await file('20270228000100_campaign_templates')
 const rightsBody = await file('20270228000200_account_delete_with_pictures')
+const moreBody = await file('20270301000100_linkedin_pinterest')
 const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
 class Rollback extends Error {}
 const TABLES = ['brand_pictures', 'campaigns', 'campaign_photos', 'campaign_network_pictures', 'campaign_templates', 'brand_posts']
@@ -47,6 +48,7 @@ try {
       console.log('✓ the migration with the templates runs')
     }
     await tx.unsafe(rightsBody)
+    await tx.unsafe(moreBody)
     const fails = async (fn) => {
       try { await tx.savepoint(fn) } catch (err) { return err }
       return assert.fail('this should have been refused')

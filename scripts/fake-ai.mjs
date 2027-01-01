@@ -49,7 +49,7 @@ const answers = {
     return { hashtags: [`never${prompt.match(/Words that are never used:\n- (.+)/)?.[1] ?? ''}`, 'OtherOne', 'OtherTwo'] }
   },
   posts(prompt) {
-    const networks = [...prompt.matchAll(/^- (instagram|facebook|threads|x): /gm)].map(m => m[1])
+    const networks = [...prompt.matchAll(/^- (instagram|facebook|threads|x|linkedin|pinterest): /gm)].map(m => m[1])
     const country = prompt.match(/^Country: (.*)$/m)[1]
     const never = prompt.match(/Words that are never used:\n- (.+)/)?.[1]
     const again = prompt.includes('Your last version broke a rule')
@@ -60,7 +60,7 @@ const answers = {
       posts: networks.map(network => ({
         network, hashtags: ['StandIn', country.replace(/\s/g, '')],
         // The first try on Facebook uses a forbidden word, and X names a price nobody gave: both must be noticed.
-        text: `Stand-in post for ${network} in ${country}.${wish ? ` Asked for: ${wish}.` : ''}${network === 'facebook' && never && !again && never !== '(none)' ? ` So ${never}!` : ''}${network === 'x' ? ' Only $999.' : ''}${offer ? ` ${offer}` : ''}`,
+        text: `${network === 'pinterest' ? `Stand-in title for ${country}\n\n` : ''}Stand-in post for ${network} in ${country}.${wish ? ` Asked for: ${wish}.` : ''}${network === 'facebook' && never && !again && never !== '(none)' ? ` So ${never}!` : ''}${network === 'x' ? ' Only $999.' : ''}${offer ? ` ${offer}` : ''}`,
         doubt: network === 'threads' ? 'Is the shop open on Friday?' : ''
       }))
     }

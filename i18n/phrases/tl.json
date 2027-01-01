@@ -7543,5 +7543,18 @@
   "This post was copied from a template. Check that everything in it is still right.": "Kinopya ang post na ito mula sa template. Tiyaking tama pa rin ang lahat ng nandito.",
   "Please enter a name for the template.": "Maglagay ng pangalan para sa template.",
   "You can keep up to {limit} templates. Delete one to save another.": "Hanggang {limit} template ang puwede mong itago. Magbura ng isa para makapag-save ng iba.",
-  "This template is no longer there. Please refresh the page.": "Wala na ang template na ito. Paki-refresh ang page."
+  "This template is no longer there. Please refresh the page.": "Wala na ang template na ito. Paki-refresh ang page.",
+  "For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.": "Para sa lahat ng post ng campaign na ito. Puwede mong bigyan ng sariling larawan ang isang network sa bahagi 6. Kailangan ng Instagram at Pinterest ng larawan.",
+  "{network} needs a picture. Add one in part 3.": "Kailangan ng {network} ng larawan. Magdagdag sa bahagi 3.",
+  "Copy the title": "Kopyahin ang pamagat",
+  "Copy the link": "Kopyahin ang link",
+  "Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Isinulat para sa Instagram, mga Facebook Page, Threads, X, LinkedIn at Pinterest",
+  "From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.": "Mula sa isang ideya, para sa Instagram, mga Facebook Page, Threads, X, LinkedIn at Pinterest.",
+  "Extra tall": "Mas mahabang patayo",
+  "The first line is the title of the pin. It may have {limit} characters: shorten it a little.": "Ang unang linya ang pamagat ng pin. Hanggang {limit} character lang ito: iklian nang kaunti.",
+  "{network} needs a picture. Add one to the campaign.": "Kailangan ng {network} ng larawan. Magdagdag sa campaign.",
+  "It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.": "Sumusulat ito para sa Instagram, mga Facebook Page, Threads, X, LinkedIn at Pinterest. Sa ngayon, kokopyahin mo ang bawat post at ikaw mismo ang magpa-publish. Paparating pa lang ang direktang pag-post sa Instagram, mga Facebook Page, Threads at X.",
+  "6 networks": "6 na network",
+  "Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Instagram, mga Facebook Page, Threads, X, LinkedIn at Pinterest",
+  "Automatic posting: coming soon": "Awtomatikong pag-post: paparating na"
 }

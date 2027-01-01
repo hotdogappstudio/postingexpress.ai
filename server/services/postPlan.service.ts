@@ -17,10 +17,10 @@ type One<T> = T | T[] | null
 interface Row {
   id: string; brand_id: string; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string
   approved_at: string | null; approved_picture: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null; promotes: boolean
-  campaigns: One<{ id: string; title: string; brief: string; confirmed: string; offer: string; offer_ends: string | null; brand_pictures: One<PictureRow>; campaign_network_pictures: { network: PostNetwork; brand_pictures: One<PictureRow> }[] }>; brands: One<{ name: string }>
+  campaigns: One<{ id: string; title: string; brief: string; link: string | null; confirmed: string; offer: string; offer_ends: string | null; brand_pictures: One<PictureRow>; campaign_network_pictures: { network: PostNetwork; brand_pictures: One<PictureRow> }[] }>; brands: One<{ name: string }>
 }
 const COLUMNS = 'id, brand_id, country, language, network, text, doubt, updated_at, approved_at, approved_picture, planned_at, posted_at, posted_link, promotes, '
-  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, confirmed, offer, offer_ends, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source), campaign_network_pictures!campaign_network_pictures_campaign_id_brand_id_fkey(network, brand_pictures!campaign_network_pictures_picture_id_brand_id_fkey(id, path, width, height, source))), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
+  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, link, confirmed, offer, offer_ends, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source), campaign_network_pictures!campaign_network_pictures_campaign_id_brand_id_fkey(network, brand_pictures!campaign_network_pictures_picture_id_brand_id_fkey(id, path, width, height, source))), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
 /** Posts one list shows at most. */
 const LIST_LIMIT = 300
 
@@ -44,7 +44,7 @@ async function toPosts(event: H3Event, ws: Workspace, rows: readonly Row[]): Pro
   return rows.map((r) => {
     const c = campaigns.get(one(r.campaigns)!.id)!
     return {
-      id: r.id, campaignId: c.id, campaign: c.title, brand: one(r.brands)!.name, country: r.country, language: r.language, network: r.network,
+      id: r.id, campaignId: c.id, campaign: c.title, brand: one(r.brands)!.name, link: c.link, country: r.country, language: r.language, network: r.network,
       text: r.text, doubt: r.doubt, picture: shown.get(pictureRow(r)?.id ?? '') ?? null, checks: [...offerChecks({ promotes: r.promotes, country: r.country, plannedAt: r.planned_at }, c.offer ? { ends: c.offer_ends } : null, Date.now(), sayFor(event)), ...checkPost(r.network, r.text, rules.get(c.id)!, sayFor(event))],
       version: r.updated_at, approvedAt: r.approved_at, plannedAt: r.planned_at, postedAt: r.posted_at, postedLink: r.posted_link, promotes: r.promotes
     }

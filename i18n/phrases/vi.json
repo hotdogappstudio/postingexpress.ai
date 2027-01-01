@@ -7543,5 +7543,18 @@
   "This post was copied from a template. Check that everything in it is still right.": "Bài đăng này được sao chép từ mẫu. Hãy kiểm tra xem mọi thứ còn đúng không.",
   "Please enter a name for the template.": "Vui lòng nhập tên cho mẫu.",
   "You can keep up to {limit} templates. Delete one to save another.": "Bạn có thể giữ tối đa {limit} mẫu. Hãy xóa một mẫu để lưu mẫu khác.",
-  "This template is no longer there. Please refresh the page.": "Mẫu này không còn nữa. Vui lòng tải lại trang."
+  "This template is no longer there. Please refresh the page.": "Mẫu này không còn nữa. Vui lòng tải lại trang.",
+  "For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.": "Dùng cho mọi bài đăng của chiến dịch này. Bạn có thể chọn ảnh riêng cho từng mạng ở phần 6. Instagram và Pinterest cần có ảnh.",
+  "{network} needs a picture. Add one in part 3.": "{network} bắt buộc có ảnh. Hãy thêm ảnh ở phần 3.",
+  "Copy the title": "Sao chép tiêu đề",
+  "Copy the link": "Sao chép liên kết",
+  "Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Viết cho Instagram, Trang Facebook, Threads, X, LinkedIn và Pinterest",
+  "From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.": "Từ một ý tưởng, cho Instagram, Trang Facebook, Threads, X, LinkedIn và Pinterest.",
+  "Extra tall": "Dọc dài hơn",
+  "The first line is the title of the pin. It may have {limit} characters: shorten it a little.": "Dòng đầu tiên là tiêu đề của ghim, tối đa {limit} ký tự. Hãy rút ngắn một chút.",
+  "{network} needs a picture. Add one to the campaign.": "{network} bắt buộc có ảnh. Hãy thêm ảnh vào chiến dịch.",
+  "It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.": "PostingExpress.ai viết cho Instagram, Trang Facebook, Threads, X, LinkedIn và Pinterest. Hiện nay bạn sao chép từng bài và tự đăng. Tính năng đăng thẳng lên Instagram, Trang Facebook, Threads và X sắp ra mắt.",
+  "6 networks": "6 mạng xã hội",
+  "Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Instagram, Trang Facebook, Threads, X, LinkedIn và Pinterest",
+  "Automatic posting: coming soon": "Tự động đăng: sắp ra mắt"
 }

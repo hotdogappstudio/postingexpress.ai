@@ -7,7 +7,7 @@ useSeoPage({ path: '/pricing' })
 const included = [
   { icon: 'tag', title: phrase('Your brand in one place'), body: phrase('Products, facts, tone and rules, filled in by hand or from your website.') },
   { icon: 'globe', title: phrase('Your markets'), body: phrase('A language and a style for each country you sell to.') },
-  { icon: 'pen', title: phrase('Posts and pictures'), body: phrase('From one idea, for Instagram, Facebook Pages, Threads and X.') },
+  { icon: 'pen', title: phrase('Posts and pictures'), body: phrase('From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.') },
   { icon: 'check', title: phrase('Approvals'), body: phrase('Every post waits for your OK.') },
   { icon: 'calendar', title: phrase('Calendar'), body: phrase('See what goes out on which day.') },
   { icon: 'users', title: phrase('Your team'), body: phrase('Invite people and choose what each of them may do.') }

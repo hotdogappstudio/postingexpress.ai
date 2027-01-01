@@ -20,7 +20,7 @@ const others = computed(() => props.campaign.pictures.filter(p => p.id !== pictu
 const choosing = ref(!props.network)
 const title = computed(() => props.network ? tx('Picture for {network}', { network: name.value }) : tx('3. The picture'))
 const subtitle = computed(() => {
-  if (!props.network) return tx('For all posts of this campaign. You can give a network its own picture in part 6. Instagram needs one.')
+  if (!props.network) return tx('For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.')
   return own.value ? tx('Only {network} uses this picture.', { network: name.value }) : tx('The same as the campaign, until you choose another one for {network}.', { network: name.value })
 })
 

@@ -15,17 +15,6 @@ const checks = computed(() => props.post.checks.filter(c => c.stop || !props.pos
 const more = computed(() => stops.value.filter(s => !props.post.checks.some(c => c.text === s)))
 /** The same picture, but the browser saves it instead of showing it. */
 const pictureFile = computed(() => props.post.picture ? `${props.post.picture.url}&download=${encodeURIComponent(`${props.post.network}.jpg`)}` : '')
-
-const copied = ref(false)
-const copyFailed = ref(false)
-async function copy() {
-  copyFailed.value = false
-  try {
-    await navigator.clipboard.writeText(props.post.text)
-    copied.value = true
-    setTimeout(() => { copied.value = false }, 2500)
-  } catch { copyFailed.value = true }
-}
 const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold hover:bg-muted disabled:opacity-60'
 </script>
 
@@ -47,10 +36,9 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
       <li v-for="m in more" :key="m" class="text-amber-800">{{ m }}</li>
       <li v-if="post.doubt && !post.approvedAt" class="text-amber-800">{{ doubtText(post.doubt, tx) }}</li>
     </ul>
-    <p v-if="copyFailed" role="alert" class="mt-2 text-xs font-semibold text-rose-600">{{ tx('Your browser did not allow copying. Select the text and copy it yourself.') }}</p>
 
     <div class="my-3 flex flex-wrap items-center gap-1">
-      <button type="button" :class="small" @click="copy"><AppIcon :name="copied ? 'check' : 'copy'" class="h-3.5 w-3.5" />{{ copied ? tx('Copied') : tx('Copy the text') }}</button>
+      <DashCopyPost :network="post.network" :text="post.text" :link="post.link" />
       <a v-if="pictureFile" :href="pictureFile" :class="small"><AppIcon name="download" class="h-3.5 w-3.5" />{{ tx('Save the picture') }}</a>
       <NuxtLink :to="`/app/campaigns/${post.campaignId}`" :class="small"><AppIcon name="pen" class="h-3.5 w-3.5" />{{ tx('Change') }}</NuxtLink>
     </div>

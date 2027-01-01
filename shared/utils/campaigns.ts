@@ -7,17 +7,32 @@ import { socialNetwork, socialPostProblem } from './socialNetworks'
  * The tables are in supabase/migrations/20270223000100_campaigns.sql, the AI's part in server/services/ai/postWriter.ts.
  */
 
-/** The networks of the first release (docs/PRODUCT_REQUIREMENTS.md, section 8), in the order shown. */
-export const POST_NETWORK_IDS = ['instagram', 'facebook', 'threads', 'x'] as const
+/** The networks a campaign can write for, in the order shown. The same list is in the database (20270301000100_linkedin_pinterest.sql). */
+export const POST_NETWORK_IDS = ['instagram', 'facebook', 'threads', 'x', 'linkedin', 'pinterest'] as const
 export type PostNetwork = (typeof POST_NETWORK_IDS)[number]
+/** Chosen in a new campaign: the networks of the first release. The others cost posts too, so a person adds them. */
+export const FIRST_POST_NETWORKS: readonly PostNetwork[] = ['instagram', 'facebook', 'threads', 'x']
 export const postNetworkName = (id: PostNetwork): string => socialNetwork(id).name
+/** Instagram and Pinterest take no post without a picture. */
+export const needsPicture = (id: PostNetwork): boolean => socialNetwork(id).picture === 'required'
 
 /** What the AI is told about each network. How long a post may be and where a link goes: socialNetworks.ts. */
 export const POST_NETWORK_STYLE: Record<PostNetwork, string> = {
   instagram: 'An Instagram caption. The first line must make people stop. Short lines with line breaks. A link cannot be clicked there, so never write one.',
   facebook: 'A Facebook Page post. A clear first line, then 2 to 4 short paragraphs.',
   threads: 'A Threads post. One idea, like a person talking. It may end with a question.',
-  x: 'A post on X. One or two short sentences.'
+  x: 'A post on X. One or two short sentences.',
+  linkedin: 'A LinkedIn post of the business. A clear first line, then 3 to 5 short paragraphs around one useful point for people at work. Professional but human, without boasting.',
+  pinterest: 'A Pinterest pin. The first line is its title: at most 90 characters, with the words people search for. Then an empty line, then 2 or 3 plain sentences that describe it, again with the words people search for.'
+}
+
+/** The most characters the title of a pin may have (help.pinterest.com, January 2027). */
+export const MAX_PIN_TITLE = 100
+/** A pin has a box for its title and one for its text. The title is the first line, when more lines follow. */
+export function pinParts(text: string): { title: string; body: string } {
+  const [first, ...rest] = text.trim().split('\n')
+  const body = rest.join('\n').trim()
+  return body ? { title: first!.trim(), body } : { title: '', body: first! }
 }
 
 export const MAX_CAMPAIGN_BRIEF = 1500
@@ -27,7 +42,7 @@ export const MAX_CONFIRMED = 1000
 export const MAX_CAMPAIGN_PHOTOS = 5
 /** Pictures a brand can keep. */
 export const MAX_BRAND_PICTURES = 200
-/** Posts one press of "Write" makes at most: 10 markets on 4 networks. */
+/** Posts one press of "Write" makes at most, such as 10 markets on 4 networks. */
 export const MAX_POSTS_AT_ONCE = 40
 
 /** Templates an account can keep. */
@@ -50,7 +65,7 @@ export type PostTweak = (typeof POST_TONES)[number]['id'] | 'hashtags'
 export const POST_TWEAK_IDS: [PostTweak, ...PostTweak[]] = ['hashtags', ...POST_TONES.map(t => t.id)]
 
 /** The shape a new picture for a network starts with. The person can choose another. */
-export const NETWORK_SHAPE: Record<PostNetwork, PictureShape> = { instagram: 'portrait', facebook: 'square', threads: 'portrait', x: 'wide' }
+export const NETWORK_SHAPE: Record<PostNetwork, PictureShape> = { instagram: 'portrait', facebook: 'square', threads: 'portrait', x: 'wide', linkedin: 'square', pinterest: 'pin' }
 /** The picture the posts of a network go out with: its own, or the campaign's. */
 export const pictureFor = <T>(campaign: { picture: T | null; networkPictures: Partial<Record<PostNetwork, T>> }, network: PostNetwork): T | null => campaign.networkPictures[network] ?? campaign.picture
 
@@ -121,6 +136,8 @@ export function correctReport(now: ProductReport, change: Pick<ProductReport, 'w
 export const PICTURE_SHAPES = [
   { id: 'square', label: phrase('Square'), ratio: '1:1' },
   { id: 'portrait', label: phrase('Tall'), ratio: '4:5' },
+  // What Pinterest asks for. Instagram would cut it.
+  { id: 'pin', label: phrase('Extra tall'), ratio: '2:3' },
   { id: 'wide', label: phrase('Wide'), ratio: '16:9' }
 ] as const
 export type PictureShape = (typeof PICTURE_SHAPES)[number]['id']
@@ -169,6 +186,7 @@ export function checkPost(network: PostNetwork, text: string, rules: PostRules, 
   const found: PostCheck[] = []
   const long = socialPostProblem(network, text, say)
   if (long) found.push({ stop: true, text: long })
+  if (network === 'pinterest' && [...pinParts(text).title].length > MAX_PIN_TITLE) found.push({ stop: true, text: say(phrase('The first line is the title of the pin. It may have {limit} characters: shorten it a little.'), { limit: MAX_PIN_TITLE }) })
   for (const word of rules.neverWords) if (hasWord(text, word)) found.push({ stop: true, text: say(phrase('"{word}" is on your list of words you never use.'), { word }) })
   for (const name of rules.keep) if (!text.includes(name) && hasWord(text, name)) found.push({ stop: false, text: say(phrase('Write "{name}" exactly like this, as in your rules.'), { name }) })
   const known = new Set(numbersIn(rules.known))

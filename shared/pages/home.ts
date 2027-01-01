@@ -34,8 +34,8 @@ export const homeText: PageTextDef = {
         pageLine('langLabel', 'Small line above the moving row of languages', 'Speak to your customers in'),
         pageLine('statLanguages', 'First box: large words', '{languages} languages', { help: '{languages} is counted from the languages of the website.' }),
         pageLine('statLanguagesText', 'First box: line under them', 'From Japanese and Korean to Thai and Vietnamese'),
-        pageLine('statNetworks', 'Second box: large words', '4 networks first'),
-        pageLine('statNetworksText', 'Second box: line under them', 'Instagram, Facebook Pages, Threads and X')
+        pageLine('statNetworks', 'Second box: large words', '6 networks'),
+        pageLine('statNetworksText', 'Second box: line under them', 'Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest')
       ]
     },
     {
@@ -78,7 +78,7 @@ export const homeText: PageTextDef = {
           { q: 'What do I get?', a: 'Posts written for each country and social network you choose, all in one dashboard where you can edit and approve them.' },
           { q: 'Will anything be posted without my OK?', a: 'No. Every post waits until you approve it.' },
           { q: 'Is it just translation?', a: 'No. Each post is written again for the people in that market, in the tone and words they use. The facts about your product stay the same.' },
-          { q: 'Which social networks can I use?', a: 'It writes for Instagram, Facebook Pages, Threads and X. Today you copy each post and publish it yourself. Posting straight to your accounts is coming.' },
+          { q: 'Which social networks can I use?', a: 'It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.' },
           { q: 'Could the AI get facts about my products wrong?', a: 'It is told to use only the facts you give it. AI can still make mistakes, so you check every post before it goes out.' },
           { q: 'Do I need design or tech skills?', a: 'No. If you can write a message, you can use PostingExpress.ai.' }
         ])

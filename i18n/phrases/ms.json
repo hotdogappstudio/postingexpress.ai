@@ -7543,5 +7543,18 @@
   "This post was copied from a template. Check that everything in it is still right.": "Hantaran ini disalin daripada templat. Pastikan semuanya masih betul.",
   "Please enter a name for the template.": "Sila masukkan nama untuk templat.",
   "You can keep up to {limit} templates. Delete one to save another.": "Anda boleh menyimpan sehingga {limit} templat. Padam satu untuk menyimpan yang lain.",
-  "This template is no longer there. Please refresh the page.": "Templat ini sudah tiada. Sila muat semula halaman."
+  "This template is no longer there. Please refresh the page.": "Templat ini sudah tiada. Sila muat semula halaman.",
+  "For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.": "Untuk semua hantaran kempen ini. Anda boleh memberi gambar tersendiri kepada sesuatu rangkaian di bahagian 6. Instagram dan Pinterest memerlukan gambar.",
+  "{network} needs a picture. Add one in part 3.": "{network} memerlukan gambar. Tambah di bahagian 3.",
+  "Copy the title": "Salin tajuk",
+  "Copy the link": "Salin pautan",
+  "Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Ditulis untuk Instagram, Halaman Facebook, Threads, X, LinkedIn dan Pinterest",
+  "From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.": "Daripada satu idea, untuk Instagram, Halaman Facebook, Threads, X, LinkedIn dan Pinterest.",
+  "Extra tall": "Lebih tinggi",
+  "The first line is the title of the pin. It may have {limit} characters: shorten it a little.": "Baris pertama ialah tajuk pin. Had tajuk ialah {limit} aksara: pendekkan sedikit.",
+  "{network} needs a picture. Add one to the campaign.": "{network} memerlukan gambar. Tambah satu pada kempen.",
+  "It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.": "Ia menulis untuk Instagram, Halaman Facebook, Threads, X, LinkedIn dan Pinterest. Buat masa ini, anda menyalin setiap hantaran dan menyiarkannya sendiri. Penyiaran terus ke Instagram, Halaman Facebook, Threads dan X akan datang.",
+  "6 networks": "6 rangkaian",
+  "Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Instagram, Halaman Facebook, Threads, X, LinkedIn dan Pinterest",
+  "Automatic posting: coming soon": "Penyiaran automatik: akan datang"
 }

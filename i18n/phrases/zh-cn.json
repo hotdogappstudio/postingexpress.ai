@@ -7543,5 +7543,18 @@
   "This post was copied from a template. Check that everything in it is still right.": "这条帖子是从模板复制的。请确认内容是否仍然正确。",
   "Please enter a name for the template.": "请输入模板名称。",
   "You can keep up to {limit} templates. Delete one to save another.": "您最多可以保留 {limit} 个模板。请先删除一个再保存。",
-  "This template is no longer there. Please refresh the page.": "这个模板已不存在。请刷新页面。"
+  "This template is no longer there. Please refresh the page.": "这个模板已不存在。请刷新页面。",
+  "For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.": "用于这个活动的所有帖子。您可以在第 6 部分为某个平台换上专属图片。Instagram 和 Pinterest 一定要有图片。",
+  "{network} needs a picture. Add one in part 3.": "{network} 必须有图片。请在第 3 部分添加一张。",
+  "Copy the title": "复制标题",
+  "Copy the link": "复制链接",
+  "Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "为 Instagram、Facebook Pages、Threads、X、LinkedIn 和 Pinterest 撰写",
+  "From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.": "从一个想法开始，为 Instagram、Facebook Pages、Threads、X、LinkedIn 和 Pinterest 撰写。",
+  "Extra tall": "加长竖版",
+  "The first line is the title of the pin. It may have {limit} characters: shorten it a little.": "第一行是 Pin 的标题，最多 {limit} 个字符，请稍微缩短。",
+  "{network} needs a picture. Add one to the campaign.": "{network} 必须有图片。请在活动中添加一张。",
+  "It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.": "它为 Instagram、Facebook Pages、Threads、X、LinkedIn 和 Pinterest 撰写帖子。目前需要你复制每篇帖子，自行发布。直接发布到 Instagram、Facebook Pages、Threads 和 X 的功能会在以后推出。",
+  "6 networks": "6 个平台",
+  "Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Instagram、Facebook Pages、Threads、X、LinkedIn 和 Pinterest",
+  "Automatic posting: coming soon": "自动发布：即将推出"
 }

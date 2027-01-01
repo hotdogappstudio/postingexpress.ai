@@ -193,6 +193,20 @@ const own = { picture: 'campaign', networkPictures: { x: 'wide' } }
 assert.deepEqual([c.pictureFor(own, 'x'), c.pictureFor(own, 'instagram'), c.pictureFor({ picture: null, networkPictures: {} }, 'x')], ['wide', 'campaign', null])
 console.log('✓ other hashtags never touch the text, and a network without its own picture has the campaign\'s')
 
+// ---------- LinkedIn and Pinterest ----------
+assert.deepEqual(c.pinParts('Cedar candle gift\n\nPoured by hand.\n\n#Candle'), { title: 'Cedar candle gift', body: 'Poured by hand.\n\n#Candle' })
+assert.deepEqual(c.pinParts(' Only one line '), { title: '', body: 'Only one line' }, 'one line is the text, not the title')
+assert.equal(check(`${'a'.repeat(101)}\n\nText`, 'pinterest')[0][0], true, 'a title the network does not take stops the post')
+assert.deepEqual([check(`${'a'.repeat(100)}\n\nText`, 'pinterest'), check('a'.repeat(101), 'pinterest'), check(`${'a'.repeat(101)}\n\nText`, 'linkedin')], [[], [], []])
+answers = [{ posts: [post('linkedin', 'For your team'), post('pinterest', 'Cedar candle gift\n\nPoured by hand.', { hashtags: ['candle'] })] }]
+posts = await w.writePosts(brain, market, campaign, ['linkedin', 'pinterest'])
+assert.ok(posts[0].text.endsWith('https://lumi.example/gift'), 'the link stands in a LinkedIn post')
+assert.equal(posts[1].text, 'Cedar candle gift\n\nPoured by hand.\n\n#candle', 'a pin has its own box for the link')
+assert.ok(c.FIRST_POST_NETWORKS.every(n => c.POST_NETWORK_IDS.includes(n)) && !c.FIRST_POST_NETWORKS.includes('pinterest'), 'a person adds the new ones')
+const sqlList = readFileSync('supabase/migrations/20270301000100_linkedin_pinterest.sql', 'utf8').match(/network in \(([^)]*)\)/g)
+assert.deepEqual(sqlList.map(l => [...l.matchAll(/'(\w+)'/g)].map(m => m[1])), [[...c.POST_NETWORK_IDS], [...c.POST_NETWORK_IDS]], 'the database takes the same networks')
+console.log('✓ a pin has a title that fits and no link in its text, and LinkedIn has the link')
+
 // ---------- Templates ----------
 assert.equal(c.doubtText(c.COPIED_POST), c.COPIED_POST, 'not as if the AI had asked')
 assert.equal(c.doubtText('Is it open?'), 'The AI asks you to check: Is it open?')

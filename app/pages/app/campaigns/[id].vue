@@ -82,7 +82,7 @@ const marketName = (m: { country: string; language: string }) => `${countryLabel
 // A campaign from a template starts with the markets and networks of the template, as far as they are still there.
 const from = data.value?.writeFor
 const fromMarkets = data.value?.markets.filter(m => from?.markets.some(x => x.country === m.country && x.language === m.language)) ?? []
-const chosen = reactive({ markets: (fromMarkets.length ? fromMarkets : data.value?.markets ?? []).map(m => m.id), networks: [...(from?.networks.length ? from.networks : POST_NETWORK_IDS)] as PostNetwork[] })
+const chosen = reactive({ markets: (fromMarkets.length ? fromMarkets : data.value?.markets ?? []).map(m => m.id), networks: [...(from?.networks.length ? from.networks : FIRST_POST_NETWORKS)] as PostNetwork[] })
 const has = (m: { country: string; language: string }, network: PostNetwork) => !!data.value?.posts.some(p => p.country === m.country && p.language === m.language && p.network === network)
 const toWrite = computed(() => data.value?.markets.filter(m => chosen.markets.includes(m.id)).reduce((n, m) => n + chosen.networks.filter(x => !has(m, x)).length, 0) ?? 0)
 const write = () => run('posts', () => $fetch(`${base}/posts`, { method: 'POST', body: chosen }), '')

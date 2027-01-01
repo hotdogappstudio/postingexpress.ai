@@ -35,6 +35,7 @@ assert.deepEqual(p.approvalStops('x', [look], false), [], 'something to look at 
 assert.deepEqual(p.approvalStops('x', [stop, look], false), ['Bad word'])
 assert.equal(p.approvalStops('instagram', [], false).length, 1, 'Instagram needs a picture')
 assert.equal(p.approvalStops('instagram', [], true).length, 0)
+assert.deepEqual(['facebook', 'threads', 'x', 'linkedin', 'pinterest'].map(n => p.approvalStops(n, [], false)), [[], [], [], [], ['Pinterest needs a picture. Add one to the campaign.']])
 assert.equal(p.cleanPost('x', [], '', false), true)
 for (const [what, clean] of [['a number', p.cleanPost('x', [look], '', true)], ['a doubt of the AI', p.cleanPost('x', [], 'Is it open?', true)], ['no picture', p.cleanPost('instagram', [], '', false)], ['a bad word', p.cleanPost('x', [stop], '', true)]]) assert.equal(clean, false, `"Approve all" leaves out: ${what}`)
 console.log('✓ a post with a broken rule cannot be approved, and "Approve all" leaves out what needs a look')

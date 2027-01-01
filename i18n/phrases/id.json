@@ -7543,5 +7543,18 @@
   "This post was copied from a template. Check that everything in it is still right.": "Postingan ini disalin dari templat. Periksa apakah semuanya masih benar.",
   "Please enter a name for the template.": "Masukkan nama untuk templat.",
   "You can keep up to {limit} templates. Delete one to save another.": "Anda bisa menyimpan hingga {limit} templat. Hapus satu untuk menyimpan yang lain.",
-  "This template is no longer there. Please refresh the page.": "Templat ini sudah tidak ada. Muat ulang halaman ini."
+  "This template is no longer there. Please refresh the page.": "Templat ini sudah tidak ada. Muat ulang halaman ini.",
+  "For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.": "Untuk semua postingan kampanye ini. Anda bisa memberi gambar tersendiri untuk tiap jaringan di bagian 6. Instagram dan Pinterest memerlukan gambar.",
+  "{network} needs a picture. Add one in part 3.": "{network} membutuhkan gambar. Tambahkan di bagian 3.",
+  "Copy the title": "Salin judul",
+  "Copy the link": "Salin tautan",
+  "Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Ditulis untuk Instagram, Halaman Facebook, Threads, X, LinkedIn, dan Pinterest",
+  "From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.": "Dari satu ide, untuk Instagram, Halaman Facebook, Threads, X, LinkedIn, dan Pinterest.",
+  "Extra tall": "Lebih tinggi",
+  "The first line is the title of the pin. It may have {limit} characters: shorten it a little.": "Baris pertama adalah judul pin. Batasnya {limit} karakter: persingkat sedikit.",
+  "{network} needs a picture. Add one to the campaign.": "{network} membutuhkan gambar. Tambahkan ke kampanye.",
+  "It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.": "PostingExpress.ai menulis untuk Instagram, Halaman Facebook, Threads, X, LinkedIn, dan Pinterest. Saat ini Anda menyalin setiap postingan dan menayangkannya sendiri. Fitur posting langsung ke Instagram, Halaman Facebook, Threads, dan X akan hadir nanti.",
+  "6 networks": "6 media sosial",
+  "Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Instagram, Halaman Facebook, Threads, X, LinkedIn, dan Pinterest",
+  "Automatic posting: coming soon": "Posting otomatis: segera hadir"
 }

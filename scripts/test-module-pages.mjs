@@ -321,7 +321,7 @@ test('home page: it is about social posts, and names no plan, price or module', 
   assert.doesNotMatch(words, /\d[\d,]*\+|\d+%/)
   const page = read('app/pages/index.vue')
   assert.match(page, /id="start"/, 'the price cards lead to it')
-  assert.match(page, /statNetworksText'\) \}\}\s*<span[^>]*>\{\{ tx\('Coming soon'\) \}\}/, 'posting to the networks is not open yet, and says so')
+  assert.match(page, /statNetworksText'\) \}\}\s*<span[^>]*>\{\{ tx\('Automatic posting: coming soon'\) \}\}/, 'posting to the networks is not open yet, and says so')
 })
 
 test('the module lines do not speak of the old plans, of extra credits, or with exclamation marks', () => {

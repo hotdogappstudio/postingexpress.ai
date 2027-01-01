@@ -46,7 +46,7 @@ export const faqText: PageTextDef = {
         pageLine('postingTitle', 'Heading', 'Approving and posting'),
         pageList('postingFaqs', 'Questions and answers', 'question', columns, [
           { q: 'Will anything be posted without my OK?', a: 'No. Every post waits until you approve it.' },
-          { q: 'Which social networks can I use?', a: 'It writes for Instagram, Facebook Pages, Threads and X. Today you copy each post and publish it yourself. Posting straight to your accounts is coming.' },
+          { q: 'Which social networks can I use?', a: 'It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.' },
           { q: 'Can my team help?', a: 'Yes. Invite people under Settings and choose what each of them may do. For example, one person writes and you approve.' }
         ])
       ]

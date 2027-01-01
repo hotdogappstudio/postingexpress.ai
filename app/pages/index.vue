@@ -103,7 +103,7 @@ const colour = 'bg-gradient-to-r from-violet-700 via-primary to-fuchsia-500 bg-c
           <p class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{{ t('statNetworks') }}</p>
           <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-muted-foreground sm:text-base">
             {{ t('statNetworksText') }}
-            <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">{{ tx('Coming soon') }}</span>
+            <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">{{ tx('Automatic posting: coming soon') }}</span>
           </p>
         </div>
       </div>

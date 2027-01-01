@@ -7543,5 +7543,18 @@
   "This post was copied from a template. Check that everything in it is still right.": "โพสต์นี้คัดลอกมาจากเทมเพลต โปรดตรวจสอบว่าทุกอย่างยังถูกต้อง",
   "Please enter a name for the template.": "โปรดใส่ชื่อเทมเพลต",
   "You can keep up to {limit} templates. Delete one to save another.": "คุณเก็บเทมเพลตได้สูงสุด {limit} รายการ ลบหนึ่งรายการก่อนบันทึกใหม่",
-  "This template is no longer there. Please refresh the page.": "ไม่มีเทมเพลตนี้แล้ว โปรดรีเฟรชหน้านี้"
+  "This template is no longer there. Please refresh the page.": "ไม่มีเทมเพลตนี้แล้ว โปรดรีเฟรชหน้านี้",
+  "For all posts of this campaign. You can give a network its own picture in part 6. Instagram and Pinterest need one.": "ใช้กับทุกโพสต์ของแคมเปญนี้ คุณเลือกรูปเฉพาะให้แต่ละเครือข่ายได้ในส่วนที่ 6 Instagram และ Pinterest ต้องมีรูปภาพ",
+  "{network} needs a picture. Add one in part 3.": "{network} ต้องมีรูปภาพ เพิ่มได้ในส่วนที่ 3",
+  "Copy the title": "คัดลอกชื่อเรื่อง",
+  "Copy the link": "คัดลอกลิงก์",
+  "Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "เขียนสำหรับ Instagram, เพจ Facebook, Threads, X, LinkedIn และ Pinterest",
+  "From one idea, for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest.": "จากไอเดียเดียว สำหรับ Instagram, เพจ Facebook, Threads, X, LinkedIn และ Pinterest",
+  "Extra tall": "แนวตั้งสูงพิเศษ",
+  "The first line is the title of the pin. It may have {limit} characters: shorten it a little.": "บรรทัดแรกคือชื่อของพิน ใส่ได้ไม่เกิน {limit} ตัวอักษร โปรดทำให้สั้นลงอีกนิด",
+  "{network} needs a picture. Add one to the campaign.": "{network} ต้องมีรูปภาพ เพิ่มรูปภาพในแคมเปญ",
+  "It writes for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest. Today you copy each post and publish it yourself. Posting straight to Instagram, Facebook Pages, Threads and X is coming.": "เขียนโพสต์สำหรับ Instagram, เพจ Facebook, Threads, X, LinkedIn และ Pinterest ตอนนี้คุณคัดลอกแต่ละโพสต์ไปเผยแพร่เอง ส่วนการโพสต์ตรงไปที่ Instagram, เพจ Facebook, Threads และ X กำลังจะมา",
+  "6 networks": "6 โซเชียล",
+  "Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest": "Instagram, เพจ Facebook, Threads, X, LinkedIn และ Pinterest",
+  "Automatic posting: coming soon": "โพสต์อัตโนมัติ: เร็วๆ นี้"
 }

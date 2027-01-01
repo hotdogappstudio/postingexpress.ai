@@ -19,7 +19,7 @@ const steps = [
     icon: 'pen',
     title: phrase('Give it one idea'),
     body: phrase('A new product, an offer or an event. Add your own photo, or let the AI make a picture. You get a separate post for each market and each social network.'),
-    bullets: [phrase('No idea today? Ask the AI for some'), phrase('Written for Instagram, Facebook Pages, Threads and X'), phrase('Change any word, or ask for a new version')]
+    bullets: [phrase('No idea today? Ask the AI for some'), phrase('Written for Instagram, Facebook Pages, Threads, X, LinkedIn and Pinterest'), phrase('Change any word, or ask for a new version')]
   },
   {
     icon: 'check',

@@ -174,7 +174,7 @@ Do not assume every platform is available or equally relevant in every market. P
 
 This is a planning list only. Validate local relevance, API access and publishing capabilities separately. China requires a distinct integration and operating strategy.
 
-**First networks (decided on 31 December 2026):** Instagram, Facebook Pages, Threads and X. LinkedIn and TikTok follow in stage 2. Every other network starts as "copy the post and publish it yourself". A network is opened only after its official rules and prices were checked and one real test post went out.
+**First networks (decided on 31 December 2026):** Instagram, Facebook Pages, Threads and X. Since 1 January 2027 campaigns also write for LinkedIn and Pinterest, to copy by hand. TikTok follows in stage 2, with video. Every other network starts as "copy the post and publish it yourself". A network is opened only after its official rules and prices were checked and one real test post went out.
 
 ## 9. Product principles
 - Human approval before publishing by default.
