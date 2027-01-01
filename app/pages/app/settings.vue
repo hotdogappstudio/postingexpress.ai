@@ -11,8 +11,20 @@ const { can, isOwner, member } = useCan()
 const notice = ref('')
 const error = ref('')
 const busy = ref('')
+// Which button the message answers. The page is long, so these three boxes show it under their own button; the
+// message of any other button is shown at the top.
+const answered = ref('')
+const CARDS_WITH_ANSWER = ['name', 'prefs', 'password']
+const answerOnTop = computed(() => !CARDS_WITH_ANSWER.includes(answered.value))
+/** Something typed in a box is not right: nothing was sent. */
+function refuse(key: string, message: string) {
+  answered.value = key
+  notice.value = ''
+  error.value = message
+}
 async function run(key: string, fn: () => Promise<unknown>, done: string) {
   busy.value = key
+  answered.value = key
   error.value = ''
   notice.value = ''
   try {
@@ -34,7 +46,7 @@ const languageHint = computed(() => !SEO_FEATURES_LIVE ? tx('The dashboard and t
 const name = ref(account.value?.name ?? '')
 const saveName = () => {
   const parsed = updateAccountSchema.safeParse({ name: name.value })
-  if (!parsed.success) { error.value = tx(parsed.error.issues[0]!.message); return }
+  if (!parsed.success) return refuse('name', tx(parsed.error.issues[0]!.message))
   return run('name', async () => { await $fetch('/api/account', { method: 'PATCH', body: parsed.data }); await auth.refresh() }, tx('Your name was saved.'))
 }
 const myPermissions = computed(() => PERMISSION_ITEMS.filter(i => can(i.id)))
@@ -141,7 +153,7 @@ const canEditPrefs = computed(() => can('settings.edit'))
 function savePrefs() {
   const list = recipients.value.split(/[\s,;]+/).filter(Boolean)
   const parsed = settingsSchema.safeParse({ ...prefs, reportRecipients: list })
-  if (!parsed.success) { error.value = tx(parsed.error.issues[0]!.message); return }
+  if (!parsed.success) return refuse('prefs', tx(parsed.error.issues[0]!.message))
   return run('prefs', async () => {
     const updated = await $fetch<AccountSettings>('/api/settings', { method: 'PATCH', body: parsed.data })
     Object.assign(prefs, updated, { language: articleLanguageCode(updated.language) })
@@ -156,10 +168,10 @@ const showPassword = ref(false)
 // People who only log in with Google, Facebook, LINE... have no password yet, so there is no current one to ask for.
 const hasPassword = computed(() => auth.me.value?.hasPassword ?? true)
 async function changePassword() {
-  if (hasPassword.value && !currentPassword.value) { error.value = tx('Please enter your current password.'); return }
+  if (hasPassword.value && !currentPassword.value) return refuse('password', tx('Please enter your current password.'))
   const parsed = changePasswordSchema.safeParse({ password: newPassword.value, current: hasPassword.value ? currentPassword.value : undefined })
-  if (!parsed.success) { error.value = tx(parsed.error.issues[0]!.message); return }
-  if (newPassword.value !== confirmPassword.value) { error.value = tx("The two passwords don't match. Please type the same password twice."); return }
+  if (!parsed.success) return refuse('password', tx(parsed.error.issues[0]!.message))
+  if (newPassword.value !== confirmPassword.value) return refuse('password', tx("The two passwords don't match. Please type the same password twice."))
   if (await run('password', () => $fetch('/api/account/password', { method: 'POST', body: parsed.data }), tx('Your password was changed.'))) {
     currentPassword.value = ''
     newPassword.value = ''
@@ -182,8 +194,8 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
   <div v-if="account && member">
     <DashPageHeader hub="settings" :description="SEO_FEATURES_LIVE ? tx('Manage your profile, team, websites and preferences. Your plan and payment are in Plan & billing.') : tx('Manage your profile, team and preferences. Your plan and payment are in Plan & billing.')" />
 
-    <p v-if="notice" role="status" class="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ notice }}</p>
-    <p v-if="error" role="alert" class="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">{{ error }}</p>
+    <p v-if="notice && answerOnTop" role="status" class="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ notice }}</p>
+    <p v-if="error && answerOnTop" role="alert" class="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-600">{{ error }}</p>
 
     <div class="space-y-6">
       <!-- Profile -->
@@ -197,6 +209,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
             <span v-if="busy === 'name'" class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />{{ tx('Save') }}
           </button>
         </form>
+        <DashCardAnswer v-if="answered === 'name'" :notice="notice" :error="error" />
         <!-- The language this person reads the website and their emails in. Each team member picks their own for the
              dashboard. New scan reports are written in the account owner's language (one company language). -->
         <label v-if="uiLanguageChoices.length > 1" class="mt-4 block max-w-md">
@@ -323,6 +336,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
             <span v-if="!canEditPrefs" class="text-xs text-muted-foreground">{{ tx('Ask the account owner if these need to change.') }}</span>
           </div>
         </form>
+        <DashCardAnswer v-if="answered === 'prefs'" :notice="notice" :error="error" />
       </DashCard>
 
       <!-- Security -->
@@ -353,6 +367,7 @@ const fmtWhen = (d: string) => new Date(d).toLocaleString(uiTag(), { day: 'numer
             <span v-if="busy === 'password'" class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />{{ tx('Change password') }}
           </button>
         </form>
+        <DashCardAnswer v-if="answered === 'password'" :notice="notice" :error="error" />
         <button type="button" class="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-bold hover:bg-muted" @click="signOutEverywhere"><AppIcon name="logout" class="h-4 w-4" />{{ tx('Sign out of all devices') }}</button>
       </DashCard>
 
