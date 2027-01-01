@@ -3,6 +3,8 @@
 // articles on their own websites.
 export default defineEventHandler((event) => {
   setResponseHeader(event, 'X-Content-Type-Options', 'nosniff')
+  // Until launch no search engine may list any page (shared/utils/searchHidden.ts).
+  if (SITE_HIDDEN_FROM_SEARCH) setResponseHeader(event, 'X-Robots-Tag', 'noindex, nofollow')
   // The admin route rules in nuxt.config.ts match the address as written, and pages also open as /Admin or with an
   // encoded slash. Here the same "never keep a copy, never list it" holds for every way of writing it.
   let path = event.path.split('?')[0]!

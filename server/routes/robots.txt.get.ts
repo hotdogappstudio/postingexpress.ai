@@ -6,6 +6,11 @@ const PRIVATE = ['/app', '/admin', '/dashboard', '/api/', '/login', '/scan', '/j
 const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'Meta-ExternalAgent']
 
 export default defineEventHandler((event) => {
+  setResponseHeaders(event, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=3600' })
+  // Before launch: search engines may open the pages, where they read "do not list me" (shared/utils/searchHidden.ts).
+  if (SITE_HIDDEN_FROM_SEARCH) {
+    return ['User-agent: *', 'Allow: /', 'Disallow: /api/', '', ...AI_CRAWLERS.map(ua => `User-agent: ${ua}\nDisallow: /\n`)].join('\n')
+  }
   const site = publicSiteUrl(event)
   const disallow = PRIVATE.map(p => `Disallow: ${p}`).join('\n')
   const body = [
@@ -19,6 +24,5 @@ export default defineEventHandler((event) => {
     `# AI-readable site summary: ${site}/llms.txt`,
     ''
   ].join('\n')
-  setResponseHeaders(event, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=3600' })
   return body
 })

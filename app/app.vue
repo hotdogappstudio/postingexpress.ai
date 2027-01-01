@@ -11,7 +11,8 @@ const isPrivate = computed(() => PRIVATE.some(p => route.path === p || route.pat
 // can be opened to check its translation, and search engines are told not to list those pages.
 const { locale } = useI18n()
 const languageTag = computed(() => uiLanguageTag(locale.value))
-const isUnlisted = computed(() => isPrivate.value || !isLiveUiLanguage(languageOfPath(route.path) ?? UI_LANGUAGE_DEFAULT))
+// Until launch that goes for every page (shared/utils/searchHidden.ts).
+const isUnlisted = computed(() => SITE_HIDDEN_FROM_SEARCH || isPrivate.value || !isLiveUiLanguage(languageOfPath(route.path) ?? UI_LANGUAGE_DEFAULT))
 
 // The extra font of a language whose letters the website's own font does not have (see UI_LANGUAGE_FONTS). Only
 // pages in such a language load it, and the stylesheet is non-blocking so it does not delay first paint.

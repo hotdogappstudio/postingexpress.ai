@@ -99,6 +99,26 @@ console.log('✓ the public pages, their search titles and the new dashboard pag
 // ---------- What Google and AI assistants are told ----------
 for (const file of ['server/routes/sitemap.xml.get.ts', 'server/routes/llms-full.txt.get.ts']) assert.match(read(file), /SEO_FEATURES_LIVE|seoPageClosed/, file)
 
+// ---------- Until launch no search engine lists the website (shared/utils/searchHidden.ts) ----------
+const { SITE_HIDDEN_FROM_SEARCH } = await load("export * from './shared/utils/searchHidden.ts'", 'hidden')
+assert.equal(SITE_HIDDEN_FROM_SEARCH, true, 'on until the owner says the website may be found')
+const setHeader = (e, k, v) => { e.sent[k] = v }
+Object.assign(globalThis, { setResponseHeader: setHeader, setResponseHeaders: (e, all) => Object.entries(all).forEach(([k, v]) => setHeader(e, k, v)), publicSiteUrl: () => 'https://site.example' })
+const { default: headers } = await load("export { default } from './server/middleware/00.headers.ts'", 'headers')
+const { default: robots } = await load("export { default } from './server/routes/robots.txt.get.ts'", 'robots')
+const answer = (fn, path, hidden) => { globalThis.SITE_HIDDEN_FROM_SEARCH = hidden; const e = { path, sent: {} }; const body = fn(e); return { body, ...e.sent } }
+for (const path of ['/', '/jp/pricing', '/login', '/app', '/embed/x', '/sitemap.xml', '/admin']) assert.equal(answer(headers, path, true)['X-Robots-Tag'], 'noindex, nofollow', path)
+for (const path of ['/', '/jp/pricing']) assert.equal(answer(headers, path, false)['X-Robots-Tag'], undefined, `${path} can be found after launch`)
+assert.equal(answer(headers, '/Admin/x', false)['X-Robots-Tag'], 'noindex, nofollow', 'the staff area never')
+const shut = answer(robots, '/robots.txt', true)
+assert.match(shut.body, /^User-agent: \*\nAllow: \/\nDisallow: \/api\/\n\n/, 'Google may come in, or it never reads "do not list me"')
+assert.match(shut.body, /User-agent: GPTBot\nDisallow: \/\n/)
+assert.doesNotMatch(shut.body, /Sitemap/)
+assert.match(shut['Content-Type'], /text\/plain/)
+assert.match(answer(robots, '/robots.txt', false).body, /Sitemap: https:\/\/site\.example\/sitemap\.xml/)
+assert.match(read('app/app.vue'), /isUnlisted = computed\(\(\) => SITE_HIDDEN_FROM_SEARCH \|\|/)
+console.log('✓ until launch every page tells search engines not to list it, and one switch turns that back')
+
 // ---------- New code does not lean on the closed parts, and the owner's list names every one of them ----------
 for (const file of [...files('server/api/brands'), 'server/services/brands.service.ts', 'server/services/brandBrain.service.ts', 'server/services/brandMarkets.service.ts', 'server/services/brandReading.service.ts', ...files('server/services/ai'), 'shared/utils/brandBrain.ts', 'app/components/dash/SocialHome.vue', 'app/components/dash/BrandProgress.vue', ...files('app/pages/app/brands'), ...files('server/api/campaigns'), 'server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts', 'shared/utils/campaigns.ts', 'app/components/dash/CampaignPicture.vue', 'app/components/dash/CampaignProduct.vue', 'app/components/dash/CampaignIdeas.vue', 'app/components/dash/CampaignPost.vue', 'app/components/dash/CampaignPosts.vue', 'app/components/dash/PostsToolbar.vue', 'app/components/dash/CampaignTemplates.vue', 'server/services/campaignTemplates.service.ts', ...files('app/pages/app/campaigns'), ...files('server/api/posts'), 'server/services/postPlan.service.ts', 'shared/utils/postPlan.ts', 'app/components/dash/PostPlan.vue', 'app/components/dash/PlannedPost.vue', 'app/pages/app/approvals.vue', 'app/pages/app/calendar.vue']) {
   const text = read(file)
