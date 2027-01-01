@@ -1,4 +1,4 @@
-import { metaSubscribeNowEventId } from '../../shared/utils/meta'
+import { metaSubscribeNowEventId } from '#shared/utils/meta'
 
 /**
  * Meta Pixel helpers. The base Pixel (PageView) is loaded in app.vue; conversion events are fired from

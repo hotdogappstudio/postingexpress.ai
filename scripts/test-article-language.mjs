@@ -18,7 +18,7 @@ await build({
     `,
     resolveDir: process.cwd(), loader: 'ts'
   },
-  bundle: true, platform: 'node', format: 'cjs', outfile,
+  bundle: true, platform: 'node', format: 'cjs', outfile, alias: { '#shared': './shared' },
   plugins: [{
     name: 'offline',
     setup(build) {

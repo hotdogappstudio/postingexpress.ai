@@ -1,7 +1,7 @@
 import { Extension, Mark, Node } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
-import { BROADCAST_COLORS, BROADCAST_HIGHLIGHT, BROADCAST_SIZES, isBroadcastLink, isBroadcastPictureAddress } from '../../shared/utils/broadcast'
-import type { BroadcastColor, BroadcastSize } from '../../shared/utils/broadcast'
+import { BROADCAST_COLORS, BROADCAST_HIGHLIGHT, BROADCAST_SIZES, isBroadcastLink, isBroadcastPictureAddress } from '#shared/utils/broadcast'
+import type { BroadcastColor, BroadcastSize } from '#shared/utils/broadcast'
 
 /**
  * What the text box of a broadcast (app/components/admin/BroadcastTextEditor.vue) can hold: paragraphs on the

@@ -2,7 +2,7 @@
 // The labels stay in English here, marked with phrase(). The page that shows one puts it in the reader's language
 // with tx(). The server reads this file too (server/routes/llms.txt.get.ts, always English), so phrase() is
 // brought in by hand here instead of automatically, and nothing in this file may need a page to work.
-import { phrase } from '../../shared/utils/phrases'
+import { phrase } from '#shared/utils/phrases'
 
 export type LearnLevel = 'beginner' | 'intermediate' | 'advanced'
 export type LearnTopic = 'basics' | 'geo' | 'technical' | 'content' | 'local' | 'ecommerce' | 'asia' | 'measurement'

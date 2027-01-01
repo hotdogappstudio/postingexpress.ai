@@ -1,5 +1,5 @@
-import { defaultArticleLanguage } from '../../shared/utils/articleLanguage'
-import { phrase } from '../../shared/utils/phrases'
+import { defaultArticleLanguage } from '#shared/utils/articleLanguage'
+import { phrase } from '#shared/utils/phrases'
 
 export interface Language {
   code: string

@@ -33,7 +33,7 @@ await build({ entryPoints: ['server/services/admin/broadcastCover.ts'], bundle: 
 const { broadcastCoverJpeg, broadcastPictureCopy } = await import(pathToFileURL(coverOut).href)
 // What the text box of a broadcast can hold. Inside the project too, so Node can find the editor it is built on.
 const boxOut = join(process.cwd(), 'node_modules', '.cache', 'broadcast-editor.mjs')
-await build({ entryPoints: ['app/utils/broadcastEditor.ts'], bundle: true, format: 'esm', platform: 'node', outfile: boxOut, external: ['@tiptap/*', 'vue'], logLevel: 'error' })
+await build({ entryPoints: ['app/utils/broadcastEditor.ts'], bundle: true, format: 'esm', platform: 'node', outfile: boxOut, alias: { '#shared': './shared' }, external: ['@tiptap/*', 'vue'], logLevel: 'error' })
 const { broadcastEditorExtensions } = await import(pathToFileURL(boxOut).href)
 const { Editor, getSchema } = await import('@tiptap/vue-3')
 
