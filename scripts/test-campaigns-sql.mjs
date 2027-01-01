@@ -15,9 +15,12 @@ if (!url || url.includes('YOUR-')) {
 const file = name => readFile(new URL(`../supabase/migrations/${name}.sql`, import.meta.url), 'utf8')
 const [body, photosBody, offerBody] = [await file('20270223000100_campaigns'), await file('20270225000100_campaign_product'), await file('20270226000100_campaign_offer')]
 const staysBody = await file('20270226000200_campaign_idea_stays')
+const networkBody = await file('20270227000100_network_pictures')
+const templateBody = await file('20270228000100_campaign_templates')
+const rightsBody = await file('20270228000200_account_delete_with_pictures')
 const sql = postgres(url, { ssl: 'require', max: 1, onnotice: () => {} })
 class Rollback extends Error {}
-const TABLES = ['brand_pictures', 'campaigns', 'campaign_photos', 'brand_posts']
+const TABLES = ['brand_pictures', 'campaigns', 'campaign_photos', 'campaign_network_pictures', 'campaign_templates', 'brand_posts']
 
 try {
   await sql.begin(async (tx) => {
@@ -35,6 +38,15 @@ try {
       console.log('✓ the migration with the offer runs')
     }
     await tx.unsafe(staysBody)
+    if (!(await tx`select to_regclass('public.campaign_network_pictures') is not null as applied`)[0].applied) {
+      await tx.unsafe(networkBody)
+      console.log('✓ the migration with the pictures of a network runs')
+    }
+    if (!(await tx`select to_regclass('public.campaign_templates') is not null as applied`)[0].applied) {
+      await tx.unsafe(templateBody)
+      console.log('✓ the migration with the templates runs')
+    }
+    await tx.unsafe(rightsBody)
     const fails = async (fn) => {
       try { await tx.savepoint(fn) } catch (err) { return err }
       return assert.fail('this should have been refused')
@@ -196,6 +208,61 @@ try {
     }
     console.log('✓ another idea of one kind leaves the chosen one alone')
 
+    // ---------- A picture of its own for one network ----------
+    const [wide, tall, other] = [await picture(anas, lumi, 'a/wide.jpg'), await picture(anas, lumi, 'a/tall.jpg'), await picture(anas, lumi, 'a/other.jpg')]
+    const ofNetwork = (pic, network = 'x', db = tx) => db`insert into public.campaign_network_pictures (campaign_id, network, picture_id, brand_id, workspace_id) values (${gift}, ${network}, ${pic}, ${lumi}, ${anas}) on conflict (campaign_id, network) do update set picture_id = excluded.picture_id`
+    const okOf = async () => (await oks()).map(r => r[2])
+    for (const [what, change, want] of [
+      ['a picture for X', () => ofNetwork(wide), [true, false]],
+      ['the same one again', () => ofNetwork(wide), [true, true]],
+      ['another one for X', () => ofNetwork(tall), [true, false]],
+      ['another picture of the campaign', () => tx`update public.campaigns set picture_id = ${other} where id = ${gift}`, [false, true]],
+      ['its file is deleted', () => tx`delete from public.brand_pictures where id = ${tall}`, [true, false]]
+    ]) {
+      await approveAll()
+      await change()
+      assert.deepEqual(await okOf(), want, `${what}: threads, x`)
+    }
+    assert.equal((await fails(s => ofNetwork(wide, 'tiktok', s))).code, '23514')
+    await ofNetwork(wide)
+    await tx`insert into public.campaign_network_pictures (campaign_id, network, picture_id, brand_id, workspace_id) select ${bensGift}, 'x', id, brand_id, workspace_id from public.brand_pictures where brand_id = ${bensBrand} limit 1`
+    console.log('✓ another picture for one network takes away the OK of that network only')
+
+    // ---------- Templates ----------
+    await tx`insert into public.brand_markets (brand_id, workspace_id, country, language) values (${lumi}, ${anas}, 'JP', 'ja') on conflict do nothing`
+    await tx`delete from public.campaign_photos where campaign_id = ${gift}`
+    const keptPhotos = [await picture(anas, lumi, 'a/t1.jpg'), await picture(anas, lumi, 'a/t2.jpg'), await picture(anas, lumi, 'a/t3.jpg')]
+    for (const pic of keptPhotos) await addPhoto(anas, gift, pic)
+    await tx`update public.campaigns set brief = 'Weekly', link = 'https://lumi.example/a', confirmed = '180 g', picture_id = ${keptPhotos[0]}, offer = '20% off', offer_ends = '2027-01-15', offer_confirmed_at = now(), offer_confirmed_by = ${ana},
+      ideas = ${tx.json([idea('introduction', 'One'), idea('lifestyle', 'Home')])}, idea = 1 where id = ${gift}`
+    await approveAll()
+    await tx`update public.brand_posts set planned_at = now() + interval '1 day' where campaign_id = ${gift}`
+    const keep = (space, camp, limit = 50, db = tx) => db`select public.save_campaign_template(${space}, ${camp}, 'Weekly special', ${limit}, ${ana}) as id`
+    const useIt = (space, template, posts = true, db = tx) => db`select public.use_campaign_template(${space}, ${template}, 'This week', 'This week', null, ${posts}, 'Look again', ${ana}) as id`
+    const [{ id: weekly }] = await keep(anas, gift)
+    assert.match((await fails(s => keep(anas, gift, 1, s))).message, /templates_full/)
+    assert.match((await fails(s => keep(bens, gift, 50, s))).message, /no_campaign/, 'not the campaign of another account')
+    assert.match((await fails(s => useIt(bens, weekly, true, s))).message, /no_template/, 'nor its template')
+    // The campaign changes, and a photo is deleted: the template stays as it was, without that photo.
+    await tx`update public.campaigns set brief = 'Changed', picture_id = null where id = ${gift}`
+    await tx`delete from public.brand_pictures where id = ${keptPhotos[1]}`
+    const [{ id: fresh }] = await useIt(anas, weekly)
+    const [f] = await tx`select title, brief, link, confirmed, picture_id, ideas, idea, offer, offer_ends, offer_confirmed_at, write_for, created_by from public.campaigns where id = ${fresh}`
+    assert.deepEqual([f.title, f.brief, f.link, f.confirmed, f.picture_id, f.ideas.map(i => i.title), f.idea], ['This week', 'This week', null, '180 g', keptPhotos[0], ['Home'], 0])
+    assert.deepEqual([f.offer, f.offer_ends, f.offer_confirmed_at, f.created_by], ['', null, null, ana], 'an offer is never carried over')
+    assert.deepEqual([f.write_for.markets, [...f.write_for.networks].sort()], [[{ country: 'JP', language: 'ja' }], ['threads', 'x']])
+    assert.deepEqual((await tx`select picture_id from public.campaign_photos where campaign_id = ${fresh} order by position`).map(r => r.picture_id), [keptPhotos[0], keptPhotos[2]])
+    assert.deepEqual((await tx`select network, picture_id from public.campaign_network_pictures where campaign_id = ${fresh}`).map(r => [r.network, r.picture_id]), [['x', wide]])
+    assert.deepEqual((await tx`select network, doubt, approved_at, planned_at, posted_at from public.brand_posts where campaign_id = ${fresh} order by network`).map(r => [r.network, r.doubt, r.approved_at, r.planned_at, r.posted_at]), [['threads', 'Look again', null, null, null], ['x', 'Look again', null, null, null]], 'copied posts have no OK and no day')
+    assert.equal((await tx`select 1 from public.brand_posts where campaign_id = ${(await useIt(anas, weekly, false))[0].id}`).length, 0)
+    await tx`update public.campaigns set ideas = ${tx.json([idea('promotional', 'Deal')])}, idea = 0 where id = ${gift}`
+    const [{ id: promoTemplate }] = await keep(anas, gift)
+    assert.equal((await tx`select idea from public.campaigns where id = ${(await useIt(anas, promoTemplate))[0].id}`)[0].idea, null, 'a promotional idea waits for a new offer')
+    await tx`delete from public.brand_markets where brand_id = ${lumi} and country = 'JP'`
+    assert.equal((await tx`select 1 from public.brand_posts where campaign_id = ${(await useIt(anas, weekly))[0].id}`).length, 0, 'no post for a market the brand no longer has')
+    await keep(bens, bensGift)
+    console.log('✓ a template is a copy, and never carries an offer, an OK or a day')
+
     // ---------- What a customer's own session can reach ----------
     const seen = async (role, id, table) => {
       let brands
@@ -218,6 +285,13 @@ try {
     for (const call of [`add_campaign_photo('${ana}', '${ana}', '${ana}')`, `finish_campaign_product('${ana}', '${ana}', '{}', '')`, `finish_campaign_ideas('${ana}', '${ana}', '[]', '')`, `finish_campaign_posts('${ana}', '${ana}', '[]', '[]')`, `finish_post_rewrite('${ana}', '${ana}', '', '', '')`, `finish_brand_picture('${ana}', '', 1, 1)`, `close_brand_ai_job('${ana}', 'posts', 1, '{}')`]) {
       assert.equal((await fails(async (s) => { await become(s, 'authenticated', ben); await s.unsafe(`select public.${call}`) })).code, '42501', call)
     }
+    // The login service deletes accounts with few rights of its own, and a test may not take its role. So: what runs
+    // along with the delete must bring its own rights, with a fixed search path.
+    const withRights = await tx`select proname from pg_proc where pronamespace = 'public'::regnamespace
+      and proname in ('network_picture_changed', 'campaign_picture_changed')
+      and prosecdef and array_to_string(proconfig, ',') like '%search_path=%'`
+    if (withRights.length !== 2) throw new Error('an account with pictures cannot be deleted by the login service')
+    await tx`update public.campaigns set picture_id = (select id from public.brand_pictures where brand_id = ${bensBrand} limit 1) where id = ${bensGift}`
     await tx`delete from auth.users where id = ${ben}`
     for (const table of TABLES) assert.equal((await tx.unsafe(`select 1 from public.${table} where brand_id = '${bensBrand}'`)).length, 0, table)
     console.log('✓ each account reaches only its own campaigns, only the server can change one, and they go with the account')

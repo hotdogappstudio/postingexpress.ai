@@ -45,7 +45,7 @@ const small = 'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs fo
     <ul v-if="!post.postedAt && (checks.length || more.length || (post.doubt && !post.approvedAt))" class="mt-3 space-y-1 text-xs [overflow-wrap:anywhere]">
       <li v-for="c in checks" :key="c.text" :class="c.stop ? 'font-semibold text-rose-600' : 'text-amber-800'">{{ c.text }}</li>
       <li v-for="m in more" :key="m" class="text-amber-800">{{ m }}</li>
-      <li v-if="post.doubt && !post.approvedAt" class="text-amber-800">{{ tx('The AI asks you to check: {text}', { text: post.doubt }) }}</li>
+      <li v-if="post.doubt && !post.approvedAt" class="text-amber-800">{{ doubtText(post.doubt, tx) }}</li>
     </ul>
     <p v-if="copyFailed" role="alert" class="mt-2 text-xs font-semibold text-rose-600">{{ tx('Your browser did not allow copying. Select the text and copy it yourself.') }}</p>
 

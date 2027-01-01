@@ -6,7 +6,7 @@ useSeoMeta({ title: tx('Campaigns — PostingExpress.ai'), robots: 'noindex' })
 // Everything else is done on the campaign's own page (campaigns/[id].vue).
 const { can } = useCan()
 const mayPost = computed(() => can('social.post'))
-const [{ data, error: loadError, refresh }, { data: brandData, error: brandError }] = await Promise.all([useFetch<CampaignSummary[]>('/api/campaigns'), useBrandList()])
+const [{ data, error: loadError, refresh }, { data: brandData, error: brandError }, { data: templates, error: templateError, refresh: refreshTemplates }] = await Promise.all([useFetch<CampaignSummary[]>('/api/campaigns'), useBrandList(), useFetch<CampaignTemplate[]>('/api/campaigns/templates')])
 const brands = computed(() => brandData.value?.brands.filter(b => !b.archivedAt) ?? [])
 
 const adding = ref(false)
@@ -113,6 +113,9 @@ const label = 'text-xs font-bold text-muted-foreground'
           </div>
         </form>
       </DashCard>
+
+      <p v-if="templateError" role="alert" class="text-sm font-semibold text-rose-600">{{ tx('We could not load your templates. Please refresh the page.') }}</p>
+      <DashCampaignTemplates v-else-if="templates?.length" :templates="templates" :may-post="mayPost" @changed="refreshTemplates()" />
 
       <DashCard :title="tx('Your campaigns')">
         <ul v-if="data.length" class="divide-y divide-border">

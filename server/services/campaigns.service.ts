@@ -1,25 +1,27 @@
 import type { H3Event } from 'h3'
 import { BRAND_AI_LIMITS } from '../../shared/utils/brandAi'
-import { CAMPAIGN_TYPE_IDS, campaignTitle, correctReport, offerOver, MAX_CAMPAIGN_PHOTOS, MAX_POSTS_AT_ONCE, type CampaignIdea, type CampaignType, type PictureShape, type PostNetwork, type ProductReport } from '../../shared/utils/campaigns'
+import { CAMPAIGN_TYPE_IDS, campaignTitle, correctReport, offerOver, MAX_CAMPAIGN_PHOTOS, MAX_POSTS_AT_ONCE, POST_TONES, type CampaignIdea, type CampaignType, type PictureShape, type PostNetwork, type PostTweak, type ProductReport } from '../../shared/utils/campaigns'
 import { AI_JOB_COLUMNS, aiNotReady, aiReady, aiUsed, runAiJob, SayToCustomer, startAiJob, type AiJobRow } from './ai/jobs'
 import { makePicture, picturePrompt } from './ai/picture'
-import { ownerWords, postRules, promotes, writeIdeas, writePosts } from './ai/postWriter'
+import { ownerWords, postRules, promotes, writeHashtags, writeIdeas, writePosts } from './ai/postWriter'
 import { readProduct } from './ai/productReader'
 import { brandInUse, getBrain } from './brandBrain.service'
 import { brandNotFound, workspaceId } from './brands.service'
 import { addPicture, cleanPicture, PICTURE_COLUMNS, pictureOf, readPicture, removeFile, removePicture, requireRoomForPicture, storePicture, withAddresses, type PictureRow } from './brandPictures.service'
 
 /**
- * Campaigns and their posts (supabase/migrations/20270223000100_campaigns.sql, 20270225000100_campaign_product.sql for the photos, 20270226000100_campaign_offer.sql for the offer). The same rules as
- * brandBrain.service.ts: callers check the permission, and every read and write names the workspace of the person who
+ * Campaigns and their posts (supabase/migrations/20270223000100_campaigns.sql, 20270225000100_campaign_product.sql for the photos, 20270226000100_campaign_offer.sql for the offer,
+ * 20270227000100_network_pictures.sql for a picture of one network). The same rules as brandBrain.service.ts: callers check the permission, and every read and write names the workspace of the person who
  * asks, so the campaign of another account is simply "not found". Nothing here sends a post anywhere.
  */
 
-interface CampaignRow { id: string; brand_id: string; title: string; brief: string; confirmed: string; product: ProductReport | null; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null; offer: string; offer_ends: string | null }
+interface CampaignRow { id: string; brand_id: string; title: string; brief: string; confirmed: string; product: ProductReport | null; link: string | null; picture_id: string | null; ideas: CampaignIdea[]; idea: number | null; offer: string; offer_ends: string | null; write_for: Campaign['writeFor'] }
 interface PostRow { id: string; market_id: string | null; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string; approved_at: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null; promotes: boolean }
-const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, confirmed, product, link, picture_id, ideas, idea, offer, offer_ends'
+const CAMPAIGN_COLUMNS = 'id, brand_id, title, brief, confirmed, product, link, picture_id, ideas, idea, offer, offer_ends, write_for'
 const POST_COLUMNS = 'id, market_id, country, language, network, text, doubt, updated_at, approved_at, planned_at, posted_at, posted_link, promotes'
 const PHOTO_COLUMNS = `brand_pictures!campaign_photos_picture_id_brand_id_fkey(${PICTURE_COLUMNS})`
+const NETWORK_COLUMNS = `network, brand_pictures!campaign_network_pictures_picture_id_brand_id_fkey(${PICTURE_COLUMNS})`
+const networkRows = (data: unknown) => (data as { network: PostNetwork; brand_pictures: PictureRow | PictureRow[] }[]).map(r => ({ network: r.network, picture: [r.brand_pictures].flat()[0]! }))
 const photoRows = (data: unknown) => (data as { brand_pictures: PictureRow | PictureRow[] }[]).flatMap(r => r.brand_pictures)
 /** Pictures of the brand shown to choose from. */
 const PICTURES_SHOWN = 24
@@ -84,17 +86,20 @@ export async function getCampaign(event: H3Event, ws: Workspace, id: string): Pr
   if (error) dbError(error, 'load campaign')
   if (!data) throw campaignNotFound()
   const c = data as CampaignRow
-  const [brain, posts, pictures, chosen, photos] = await Promise.all([
+  const [brain, posts, pictures, chosen, photos, network] = await Promise.all([
     getBrain(event, ws, c.brand_id),
     db.from('brand_posts').select(POST_COLUMNS).eq('campaign_id', c.id).eq('workspace_id', workspace).order('created_at').order('id'),
     db.from('brand_pictures').select(PICTURE_COLUMNS).eq('brand_id', c.brand_id).eq('workspace_id', workspace).order('created_at', { ascending: false }).limit(PICTURES_SHOWN),
     c.picture_id ? db.from('brand_pictures').select(PICTURE_COLUMNS).eq('id', c.picture_id).eq('workspace_id', workspace).maybeSingle() : null,
-    db.from('campaign_photos').select(PHOTO_COLUMNS).eq('campaign_id', c.id).eq('workspace_id', workspace).order('position')
+    db.from('campaign_photos').select(PHOTO_COLUMNS).eq('campaign_id', c.id).eq('workspace_id', workspace).order('position'),
+    db.from('campaign_network_pictures').select(NETWORK_COLUMNS).eq('campaign_id', c.id).eq('workspace_id', workspace)
   ])
-  for (const answer of [posts, pictures, chosen, photos, productJob, ideasJob, postsJob, pictureJob]) if (answer?.error) dbError(answer.error, 'load campaign')
+  for (const answer of [posts, pictures, chosen, photos, network, productJob, ideasJob, postsJob, pictureJob]) if (answer?.error) dbError(answer.error, 'load campaign')
   const rows = pictures.data as PictureRow[]
-  const own = chosen?.data as PictureRow | null | undefined
-  const list = own && !rows.some(r => r.id === own.id) ? [own, ...rows] : rows
+  const networks = networkRows(network.data)
+  // A picture that is used may be older than the newest ones.
+  const used = [chosen?.data as PictureRow | null | undefined, ...networks.map(n => n.picture)].flatMap(p => p ?? [])
+  const list = [...used.filter((p, i) => !rows.some(r => r.id === p.id) && used.findIndex(u => u.id === p.id) === i), ...rows]
   const product = photoRows(photos.data)
   // A photo may be older than the newest pictures: then it is asked for as well, but not shown among them.
   const all = await withAddresses([...list, ...product.filter(p => !list.some(r => r.id === p.id))])
@@ -103,8 +108,10 @@ export async function getCampaign(event: H3Event, ws: Workspace, id: string): Pr
   for (const [kind, answer] of [['product', productJob], ['ideas', ideasJob], ['posts', postsJob], ['picture', pictureJob]] as const) if (answer.data) jobs[kind] = toJob(answer.data as AiJobRow)
   return {
     id: c.id, title: c.title, brief: c.brief, link: c.link, brand: { id: brain.brand.id, name: brain.brand.name, archived: !!brain.brand.archivedAt, facts: brain.facts.length },
-    picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown, photos: product.flatMap(p => all.find(a => a.id === p.id) ?? []), product: c.product, confirmed: c.confirmed, ideas: c.ideas, idea: c.idea, offer: c.offer ? { text: c.offer, ends: c.offer_ends } : null,
-    markets: brain.markets.map(m => ({ id: m.id, country: m.country, language: m.language })),
+    picture: shown.find(p => p.id === c.picture_id) ?? null, pictures: shown,
+    networkPictures: Object.fromEntries(networks.flatMap((n) => { const p = shown.find(x => x.id === n.picture.id); return p ? [[n.network, p]] : [] })),
+    photos: product.flatMap(p => all.find(a => a.id === p.id) ?? []), product: c.product, confirmed: c.confirmed, ideas: c.ideas, idea: c.idea, offer: c.offer ? { text: c.offer, ends: c.offer_ends } : null,
+    markets: brain.markets.map(m => ({ id: m.id, country: m.country, language: m.language })), writeFor: c.write_for,
     posts: (posts.data as PostRow[]).map(p => ({ id: p.id, country: p.country, language: p.language, network: p.network, text: p.text, doubt: p.doubt, version: p.updated_at, approvedAt: p.approved_at, plannedAt: p.planned_at, postedAt: p.posted_at, postedLink: p.posted_link, promotes: p.promotes })),
     rules: postRules(brain, ownerWords(c)),
     ai: { ready: aiReady(event), left: { product: Math.max(0, BRAND_AI_LIMITS.product - productsUsed), ideas: Math.max(0, BRAND_AI_LIMITS.ideas - ideasUsed), posts: Math.max(0, BRAND_AI_LIMITS.posts - postsUsed), picture: Math.max(0, BRAND_AI_LIMITS.picture - picturesUsed) }, jobs }
@@ -192,10 +199,32 @@ function requireSubject(c: CampaignRow): void {
 // ---------- The picture ----------
 
 /** An uploaded picture is the campaign's picture at once: that is why it was uploaded. */
-export async function uploadCampaignPicture(event: H3Event, ws: Workspace, id: string, file: Buffer): Promise<void> {
+export async function uploadCampaignPicture(event: H3Event, ws: Workspace, id: string, file: Buffer, network?: PostNetwork): Promise<void> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
   const picture = await addPicture(event, ws.accountId, brand, file)
-  await saveCampaign(event, campaign, brand, { picture_id: picture })
+  if (network) await saveNetworkPicture(event, campaign, brand, network, picture)
+  else await saveCampaign(event, campaign, brand, { picture_id: picture })
+}
+
+async function saveNetworkPicture(event: H3Event, campaign: { id: string }, brand: { id: string; workspace: string }, network: PostNetwork, picture: string): Promise<void> {
+  const { error } = await useAdminSupabase(event).from('campaign_network_pictures').upsert({ campaign_id: campaign.id, network, picture_id: picture, brand_id: brand.id, workspace_id: brand.workspace }, { onConflict: 'campaign_id,network' })
+  if (error) dbError(error, 'save network picture')
+}
+
+/** A picture of its own for one network. Null: it uses the campaign's again. Either way its posts need a new OK (network_picture_changed). */
+export async function chooseNetworkPicture(event: H3Event, ws: Workspace, id: string, network: PostNetwork, pictureId: string | null): Promise<void> {
+  const { campaign, brand } = await campaignInUse(event, ws, id)
+  if (pictureId) return saveNetworkPicture(event, campaign, brand, network, (await pictureOf(event, brand, pictureId)).id)
+  const { error } = await useAdminSupabase(event).from('campaign_network_pictures').delete().eq('campaign_id', campaign.id).eq('network', network).eq('workspace_id', brand.workspace)
+  if (error) dbError(error, 'remove network picture')
+}
+
+/** The id of the picture a network's posts go out with. */
+async function pictureIdFor(event: H3Event, campaign: CampaignRow, brand: { workspace: string }, network?: PostNetwork): Promise<string | null> {
+  if (!network) return campaign.picture_id
+  const { data, error } = await useAdminSupabase(event).from('campaign_network_pictures').select('picture_id').eq('campaign_id', campaign.id).eq('network', network).eq('workspace_id', brand.workspace).maybeSingle()
+  if (error) dbError(error, 'load network picture')
+  return (data?.picture_id as string | undefined) ?? campaign.picture_id
 }
 
 export async function removeCampaignPicture(event: H3Event, ws: Workspace, id: string, pictureId: string): Promise<void> {
@@ -204,12 +233,13 @@ export async function removeCampaignPicture(event: H3Event, ws: Workspace, id: s
 }
 
 /** A picture made by the AI is only put with the others: a person looks at it and chooses it, or not. */
-export async function startPicture(event: H3Event, ws: Workspace, id: string, input: { wish: string; shape: PictureShape; fromPicture: boolean }): Promise<{ title: string }> {
+export async function startPicture(event: H3Event, ws: Workspace, id: string, input: { wish: string; shape: PictureShape; fromPicture: boolean; network?: PostNetwork }): Promise<{ title: string }> {
   const { campaign, brand } = await campaignInUse(event, ws, id)
   if (!aiReady(event)) throw aiNotReady()
-  if (input.fromPicture && !campaign.picture_id) throw createError({ statusCode: 409, message: 'Add a photo of your product first.' })
+  const from = input.fromPicture ? await pictureIdFor(event, campaign, brand, input.network) : null
+  if (input.fromPicture && !from) throw createError({ statusCode: 409, message: 'Add a photo of your product first.' })
   await requireRoomForPicture(event, brand)
-  const photo = input.fromPicture ? await pictureOf(event, brand, campaign.picture_id!) : null
+  const photo = from ? await pictureOf(event, brand, from) : null
   const { brand: about } = await getBrain(event, ws, brand.id)
   const job = await startAiJob(event, brand, 'picture', { campaign: campaign.id })
   runAiJob(event, job, { accountId: ws.accountId, feature: 'post_picture' }, async () => {
@@ -360,17 +390,21 @@ export async function removePost(event: H3Event, ws: Workspace, id: string, post
   return { title: campaign.title }
 }
 
-export async function startRewrite(event: H3Event, ws: Workspace, id: string, postId: string, wish: string): Promise<{ title: string }> {
+/** One post again: as the person asks, in another tone with one press, or only with other hashtags. */
+export async function startRewrite(event: H3Event, ws: Workspace, id: string, postId: string, input: { wish: string; tweak: PostTweak | null }): Promise<{ title: string }> {
   const { campaign, brand, post } = await postInUse(event, ws, id, postId)
   if (post.posted_at) throw postIsOut()
   const brain = await getBrain(event, ws, brand.id)
   const market = brain.markets.find(m => m.country === post.country && m.language === post.language)
   if (!market) throw createError({ statusCode: 409, message: 'Your brand no longer has this market. Add it again in the Brand Brain to have this post written.' })
   const about = briefOf(campaign)
-  if (promotes(about.idea)) requireOffer(campaign)
-  const job = await startAiJob(event, brand, 'posts', { campaign: campaign.id, post: post.id, promotes: promotes(about.idea) })
+  const onlyTags = input.tweak === 'hashtags'
+  if (!onlyTags && promotes(about.idea)) requireOffer(campaign)
+  const wish = [POST_TONES.find(t => t.id === input.tweak)?.ai, input.wish].filter(Boolean).join('\n')
+  // With other hashtags it is still the same text: what it promotes and what has to be checked stay with it.
+  const job = await startAiJob(event, brand, 'posts', { campaign: campaign.id, post: post.id, promotes: onlyTags ? post.promotes : promotes(about.idea) })
   runAiJob(event, job, { accountId: ws.accountId, feature: 'posts' }, async () => {
-    const [made] = await writePosts(brain, market, about, [post.network], { now: post.text, wish })
+    const [made] = onlyTags ? [{ text: await writeHashtags(brain, market, post.network, post.text), doubt: post.doubt }] : await writePosts(brain, market, about, [post.network], { now: post.text, wish })
     if (!made) throw new Error('The AI gave no post we could use.')
     const { error } = await useAdminSupabase().rpc('finish_post_rewrite', { p_job: job.id, p_post: post.id, p_was: post.text, p_text: made.text, p_doubt: made.doubt })
     if (error) throw new Error(error.message)

@@ -234,6 +234,19 @@ export function composeSocialPost(id: SocialNetworkId, parts: { text: string; ha
   return [body, tail].filter(Boolean).join('\n\n')
 }
 
+/**
+ * The same post with other hashtags: those at its end are replaced, and every other word stays. Hashtags that do not
+ * fit any more are left out, the last ones first.
+ */
+export function replaceHashtags(id: SocialNetworkId, text: string, tags: readonly string[]): string {
+  const n = socialNetwork(id)
+  const body = text.replace(/(\s*[#＃][\p{L}\p{N}\p{M}_]+)+\s*$/u, '').trimEnd()
+  const list = cleanHashtags(tags, n.hashtags).map(t => `#${t}`)
+  const post = () => [body, list.join(' ')].filter(Boolean).join('\n\n')
+  while (list.length && socialLength(id, post()) > n.limit) list.pop()
+  return post()
+}
+
 /** Why a post cannot be saved or sent as it is, in words for the person. Empty when it is fine. */
 export function socialPostProblem(id: SocialNetworkId, text: string, say: Say = fillPhrase): string {
   const n = socialNetwork(id)

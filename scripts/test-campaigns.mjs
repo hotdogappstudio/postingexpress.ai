@@ -15,7 +15,7 @@ async function load(contents, name) {
   return import(pathToFileURL(outfile).href)
 }
 Object.assign(globalThis, { phrase: s => s })
-const c = await load("export * from './shared/utils/campaigns.ts'; export { socialLength } from './shared/utils/socialNetworks.ts'; export * from './shared/utils/schemas.ts'", 'rules')
+const c = await load("export * from './shared/utils/campaigns.ts'; export { socialLength, replaceHashtags } from './shared/utils/socialNetworks.ts'; export * from './shared/utils/schemas.ts'", 'rules')
 const w = await load("export * from './server/services/ai/postWriter.ts'; export { picturePrompt, makePicture } from './server/services/ai/picture.ts'; export * from './server/services/ai/productReader.ts'", 'writer')
 
 // ---------- Finding a word ----------
@@ -175,6 +175,31 @@ assert.deepEqual([c.campaignIdeasSchema.parse({}).type, c.campaignIdeasSchema.sa
 assert.equal(c.campaignChangeSchema.parse({ title: 'x', offer: '90% off' }).offer, undefined, 'an offer cannot come in by the side door')
 console.log('✓ a promotion needs a confirmed offer that is still running, and no other kind names it')
 
+// ---------- Another tone, other hashtags, a picture of its own ----------
+assert.equal(c.replaceHashtags('threads', 'Our #cedar set.\n\nhttps://a.example/b\n\n#One #Two', ['#New', 'Second']), 'Our #cedar set.\n\nhttps://a.example/b\n\n#New', 'only the hashtags at the end, and as many as the network takes')
+assert.equal(c.replaceHashtags('x', '新禮盒上市。\n\n#蠟燭 ＃香港', ['禮物', '家居', 'third']), '新禮盒上市。\n\n#禮物 #家居')
+assert.equal(c.replaceHashtags('x', 'a'.repeat(275), ['abc', 'def']), 'a'.repeat(275), 'hashtags that do not fit are left out, the text is never cut')
+assert.equal(c.replaceHashtags('x', 'a'.repeat(272), ['abc', 'def']), `${'a'.repeat(272)}\n\n#abc`)
+answers = [{ hashtags: ['CheapCandles', 'cheap', '#LumiHome', 'Gift set'] }]
+assert.equal(await w.writeHashtags(brain, market, 'instagram', 'So nice.\n\n#Old'), 'So nice.\n\n#LumiHome #Giftset', 'no forbidden word in a hashtag either')
+assert.ok(asked.at(-1).messages.at(-1).content.includes('So nice.\n\n#Old'))
+answers = [{ hashtags: ['cheap'] }]
+await assert.rejects(w.writeHashtags(brain, market, 'x', 'So nice.'), /no hashtag/)
+assert.deepEqual(c.postWishSchema.parse({}), { wish: '', tweak: null })
+assert.equal(c.postWishSchema.safeParse({ tweak: 'louder' }).success, false)
+assert.equal(c.networkPictureSchema.safeParse({ network: 'tiktok', pictureId: null }).success, false)
+assert.equal(c.networkPictureSchema.safeParse({ network: 'x' }).success, false, 'no picture is said, not forgotten')
+const own = { picture: 'campaign', networkPictures: { x: 'wide' } }
+assert.deepEqual([c.pictureFor(own, 'x'), c.pictureFor(own, 'instagram'), c.pictureFor({ picture: null, networkPictures: {} }, 'x')], ['wide', 'campaign', null])
+console.log('✓ other hashtags never touch the text, and a network without its own picture has the campaign\'s')
+
+// ---------- Templates ----------
+assert.equal(c.doubtText(c.COPIED_POST), c.COPIED_POST, 'not as if the AI had asked')
+assert.equal(c.doubtText('Is it open?'), 'The AI asks you to check: Is it open?')
+assert.deepEqual(c.useTemplateSchema.parse({}), { brief: '', link: null, posts: false })
+assert.equal(c.useTemplateSchema.safeParse({ link: 'javascript:alert(1)' }).success, false)
+assert.equal(c.saveTemplateSchema.safeParse({ title: ' ' }).success, false)
+
 // ---------- Pictures ----------
 answers = [{ images: [{ image_url: { url: `data:image/png;base64,${Buffer.from('picture').toString('base64')}` } }] }, { images: [] }]
 assert.equal((await w.makePicture('Prompt', 'portrait', Buffer.from('photo'))).toString(), 'picture')
@@ -187,7 +212,7 @@ console.log('✓ a picture keeps its shape, and its cost is recorded, also when 
 
 // ---------- The routes ----------
 const routes = readdirSync('server/api/campaigns', { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name))
-assert.equal(routes.length, 19)
+assert.equal(routes.length, 24)
 for (const file of routes) {
   const text = readFileSync(file, 'utf8')
   if (/\.get\.ts$/.test(file)) assert.match(text, /await requireMember\(event\)/, file)
@@ -197,8 +222,8 @@ for (const file of routes) {
     assert.match(text, /rateLimit\(event/, file)
   }
 }
-for (const file of ['server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts']) {
-  for (const query of readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split(/(?=\.from\('(?:campaigns|campaign_photos|brand_posts|brand_pictures|brand_markets)'\))/).slice(1)) assert.match(query.split(/\n {2,4}(?:if|return|const) /)[0], /workspace_id/, `${file}: ${query.slice(0, 120)}`)
+for (const file of ['server/services/campaigns.service.ts', 'server/services/brandPictures.service.ts', 'server/services/campaignTemplates.service.ts']) {
+  for (const query of readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split(/(?=\.from\('(?:campaigns|campaign_photos|campaign_network_pictures|campaign_templates|brand_posts|brand_pictures|brand_markets)'\))/).slice(1)) assert.match(query.split(/\n {2,4}(?:if|return|const) /)[0], /workspace_id/, `${file}: ${query.slice(0, 120)}`)
 }
 // A job must be read before what it makes, or it can be "done" in an answer that does not have its result yet.
 for (const [file, name, job, result] of [['campaigns', 'getCampaign', "lastJob('product')", ".from('campaigns')"], ['campaigns', 'getCampaign', "lastJob('posts')", ".from('brand_posts')"], ['brandReading', 'getReading', ".from('brand_ai_jobs')", ".from('brand_suggestions')"]]) {

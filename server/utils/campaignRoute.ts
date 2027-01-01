@@ -1,8 +1,8 @@
 import type { H3Event } from 'h3'
 import { z } from 'zod'
 
-/** The campaign, post or picture named in the address. Anything that is no id is simply "not found". */
-export function campaignParam(event: H3Event, name: 'id' | 'post' | 'picture' = 'id'): string {
+/** The campaign, post, picture or template named in the address. Anything that is no id is simply "not found". */
+export function campaignParam(event: H3Event, name: 'id' | 'post' | 'picture' | 'template' = 'id'): string {
   const id = z.uuid().safeParse(getRouterParam(event, name))
   if (!id.success) throw createError({ statusCode: 404, message: 'Campaign not found.' })
   return id.data

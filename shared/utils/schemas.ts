@@ -5,7 +5,7 @@ import { cleanCafe24Mall, cleanShopifyStore } from './blogPlatforms'
 import { MAX_SUGGESTIONS_AT_ONCE } from './brandAi'
 import { BRAND_EMOJI_IDS, BRAND_FACT_KINDS, BRAND_RULE_KINDS, BRAND_TONE_IDS, MAX_BRAND_SAMPLES, MAX_BRAND_TONES } from './brandBrain'
 import { MARKET_FORMALITY_IDS, MARKET_LANGUAGES, marketFits, type MarketCountry, type MarketLanguage } from './brandMarkets'
-import { CAMPAIGN_TYPE_IDS, MAX_CAMPAIGN_BRIEF, MAX_CONFIRMED, MAX_OFFER, MAX_REPORT_LINES, PICTURE_SHAPE_IDS, POST_NETWORK_IDS } from './campaigns'
+import { CAMPAIGN_TYPE_IDS, MAX_CAMPAIGN_BRIEF, MAX_CONFIRMED, MAX_OFFER, MAX_REPORT_LINES, PICTURE_SHAPE_IDS, POST_NETWORK_IDS, POST_TWEAK_IDS } from './campaigns'
 import { cleanCountry, isCountry } from './countries'
 import { normalizeCode } from './discounts'
 import { cleanDomain } from './domain'
@@ -140,6 +140,9 @@ export const campaignChangeSchema = z.object({
 }).refine(v => Object.values(v).some(x => x !== undefined), { error: 'Nothing to change.' })
 /** Which idea the AI is asked for. Null: one of each kind. */
 export const campaignIdeasSchema = z.object({ type: z.enum(CAMPAIGN_TYPE_IDS).nullable().default(null) })
+export const saveTemplateSchema = z.object({ title: z.string().trim().min(1, { error: 'Please enter a name for the template.' }).max(120, { error: 'Please keep the name under 120 characters.' }) })
+/** `posts`: the posts of the template are copied too. */
+export const useTemplateSchema = z.object({ brief: campaignBrief.default(''), link: sourceUrl, posts: z.boolean().default(false) })
 /** An offer counts only with the tick of the person who confirms it. */
 export const campaignOfferSchema = z.object({
   text: z.string().trim().min(1, { error: 'Please write what the offer is.' }).max(MAX_OFFER, { error: 'Please keep the offer under 300 characters.' }),
@@ -154,7 +157,14 @@ export const writePostsSchema = z.object({
 /** A post written by a person instead of the AI. */
 export const ownPostSchema = z.object({ market: z.uuid({ error: 'Please choose at least one market.' }), network: z.enum(POST_NETWORK_IDS), text: postText })
 export const postTextSchema = z.object({ text: postText })
-export const postWishSchema = z.object({ wish: z.string().trim().max(300, { error: 'Please keep your wish under 300 characters.' }).default('') })
+export const postWishSchema = z.object({
+  wish: z.string().trim().max(300, { error: 'Please keep your wish under 300 characters.' }).default(''),
+  /** One of the quick buttons, or null. */
+  tweak: z.enum(POST_TWEAK_IDS).nullable().default(null)
+})
+/** Null: the network uses the campaign's picture again. */
+export const networkPictureSchema = z.object({ network: z.enum(POST_NETWORK_IDS), pictureId: z.uuid().nullable() })
+export const uploadPictureSchema = z.object({ network: z.enum(POST_NETWORK_IDS).optional() })
 /** An OK is for the version of a post the person has read. */
 export const approvePostsSchema = z.object({ posts: z.array(z.object({ id: z.uuid(), version: z.iso.datetime({ offset: true }) })).min(1).max(MAX_POSTS_PLANNED) })
   .refine(v => new Set(v.posts.map(p => p.id)).size === v.posts.length)
@@ -168,8 +178,9 @@ export const calendarSchema = z.object({ from: z.iso.datetime(), to: z.iso.datet
 export const makePictureSchema = z.object({
   wish: z.string().trim().min(1, { error: 'Please say what the picture should show.' }).max(600, { error: 'Please keep what the picture shows under 600 characters.' }),
   shape: z.enum(PICTURE_SHAPE_IDS).default('square'),
-  /** Keep the product of the campaign's picture and make a new place around it. */
-  fromPicture: z.boolean().default(false)
+  /** Keep the product of the picture and make a new place around it: the campaign's, or the one of `network`. */
+  fromPicture: z.boolean().default(false),
+  network: z.enum(POST_NETWORK_IDS).optional()
 })
 
 /** A country from our list, as its ISO code. */

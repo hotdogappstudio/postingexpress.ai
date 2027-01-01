@@ -3,7 +3,7 @@ definePageMeta({ layout: 'app', middleware: 'auth' })
 
 // One campaign, from what it is about to the finished drafts: the brief, the product and its photos
 // (components/dash/CampaignProduct.vue), the picture (components/dash/CampaignPicture.vue), the idea
-// (components/dash/CampaignIdeas.vue), which markets and networks, and the posts (components/dash/CampaignPost.vue).
+// (components/dash/CampaignIdeas.vue), which markets and networks, and the posts (components/dash/CampaignPosts.vue).
 const route = useRoute()
 const id = String(route.params.id)
 const base = `/api/campaigns/${encodeURIComponent(id)}`
@@ -66,12 +66,23 @@ async function removeCampaign() {
   if (await run('remove', async () => { await $fetch(base, { method: 'DELETE' }); await navigateTo('/app/campaigns') }, '')) return
 }
 
+// ---------- Kept as a template ----------
+const keep = reactive({ open: false, title: '' })
+async function saveTemplate() {
+  const parsed = saveTemplateSchema.safeParse(keep)
+  if (!parsed.success) { fail(tx(parsed.error.issues[0]!.message)); return }
+  if (await run('template', () => $fetch(`${base}/template`, { method: 'POST', body: parsed.data }), tx('Saved as a template. You find it on the Campaigns page.'))) keep.open = false
+}
+
 /** Is there anything to write about: words of the owner, or the report on the photos? */
 const subject = computed(() => !!(data.value?.brief || data.value?.confirmed || data.value?.product))
 
 // ---------- 5. Which posts ----------
 const marketName = (m: { country: string; language: string }) => `${countryLabel(m.country)} · ${marketLanguageName(m.language)}`
-const chosen = reactive({ markets: data.value?.markets.map(m => m.id) ?? [], networks: [...POST_NETWORK_IDS] as PostNetwork[] })
+// A campaign from a template starts with the markets and networks of the template, as far as they are still there.
+const from = data.value?.writeFor
+const fromMarkets = data.value?.markets.filter(m => from?.markets.some(x => x.country === m.country && x.language === m.language)) ?? []
+const chosen = reactive({ markets: (fromMarkets.length ? fromMarkets : data.value?.markets ?? []).map(m => m.id), networks: [...(from?.networks.length ? from.networks : POST_NETWORK_IDS)] as PostNetwork[] })
 const has = (m: { country: string; language: string }, network: PostNetwork) => !!data.value?.posts.some(p => p.country === m.country && p.language === m.language && p.network === network)
 const toWrite = computed(() => data.value?.markets.filter(m => chosen.markets.includes(m.id)).reduce((n, m) => n + chosen.networks.filter(x => !has(m, x)).length, 0) ?? 0)
 const write = () => run('posts', () => $fetch(`${base}/posts`, { method: 'POST', body: chosen }), '')
@@ -87,36 +98,11 @@ async function saveOwn() {
   if (await run('own', () => $fetch(`${base}/posts/own`, { method: 'POST', body: parsed.data }), tx('The post was added.'))) own.open = false
 }
 
-// ---------- 6. The posts, by market ----------
-const groups = computed(() => {
-  const list: { key: string; name: string; posts: CampaignPost[] }[] = []
-  for (const p of data.value?.posts ?? []) {
-    const key = `${p.country}-${p.language}`
-    const group = list.find(g => g.key === key) ?? (list.push({ key, name: marketName(p), posts: [] }), list.at(-1)!)
-    group.posts.push(p)
-  }
-  for (const g of list) g.posts.sort((a, b) => POST_NETWORK_IDS.indexOf(a.network) - POST_NETWORK_IDS.indexOf(b.network))
-  return list
-})
-// ---------- The OK and the day for several posts at once ----------
-const openPosts = computed(() => data.value?.posts.filter(p => !p.postedAt) ?? [])
-const waiting = computed(() => openPosts.value.filter(p => !p.approvedAt))
-const clean = computed(() => waiting.value.filter(p => !typed.has(p.id) && cleanPost(p.network, [...offerChecks(p, data.value!.offer, Date.now()), ...checkPost(p.network, p.text, data.value!.rules)], p.doubt, !!data.value!.picture)))
-const planning = ref(false)
-const planTime = ref('')
-async function planAll() {
-  const at = new Date(planTime.value).getTime()
-  const problem = scheduleProblem(at, Date.now(), tx)
-  if (problem) { notice.value = ''; error.value = problem; return }
-  if (await run('plan-all', () => $fetch('/api/posts/plan', { method: 'PUT', body: { posts: openPosts.value.map(p => p.id), at: new Date(at).toISOString() } }), tx('The day and time are saved.'))) planning.value = false
-}
-
-/** Posts that are being typed in, by their id. */
-const typed = reactive(new Set<string>())
-const onTyped = (post: string, is: boolean) => { if (is) typed.add(post); else typed.delete(post) }
 const productTyped = ref(false)
 const offerTyped = ref(false)
-const unsaved = computed(() => editing.value || productTyped.value || offerTyped.value || typed.size > 0 || (own.open && !!own.text.trim()))
+const postsTyped = ref(false)
+const fail = (text: string) => { notice.value = ''; error.value = text }
+const unsaved = computed(() => editing.value || productTyped.value || offerTyped.value || postsTyped.value || (own.open && !!own.text.trim()))
 onBeforeRouteLeave(() => !unsaved.value || busy.value === 'remove' || confirm(tx('You have changes that are not saved. Leave this page?')))
 
 const field = 'mt-1.5 w-full rounded-xl border border-border bg-cream/50 px-3.5 text-sm outline-none focus:border-primary disabled:opacity-70'
@@ -131,7 +117,11 @@ const spinner = 'h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-prim
 <template>
   <div>
     <NuxtLink to="/app/campaigns" class="mb-3 inline-flex items-center gap-1 text-sm font-bold text-muted-foreground hover:text-primary"><AppIcon name="arrow" class="h-4 w-4 rotate-180" />{{ tx('Campaigns') }}</NuxtLink>
-    <DashPageHeader hub="campaigns" :title="data?.title ?? tx('Campaign')" :description="data ? tx('For {brand}. Nothing is posted from here: you read every post first.', { brand: data.brand.name }) : ''" />
+    <DashPageHeader hub="campaigns" :title="data?.title ?? tx('Campaign')" :description="data ? tx('For {brand}. Nothing is posted from here: you read every post first.', { brand: data.brand.name }) : ''">
+      <template v-if="data && mayPost && !keep.open" #actions>
+        <button type="button" :disabled="!!busy" class="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-white px-4 text-sm font-bold hover:border-primary hover:text-primary disabled:opacity-60" @click="Object.assign(keep, { open: true, title: data.title })"><AppIcon name="copy" class="h-4 w-4" />{{ tx('Save as a template') }}</button>
+      </template>
+    </DashPageHeader>
 
     <DashCard v-if="loadError || !data">
       <p role="alert" class="text-sm font-semibold text-rose-600">{{ missing ? tx('We could not find this campaign.') : tx('We could not load this campaign. Please refresh the page.') }}</p>
@@ -143,6 +133,14 @@ const spinner = 'h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-prim
       <p v-if="notice" role="status" class="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ notice }}</p>
       <p v-if="error" role="alert" class="rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 [overflow-wrap:anywhere]">{{ error }}</p>
       <p v-if="!data.ai.ready && mayPost" class="rounded-xl bg-muted/60 px-4 py-3 text-sm text-muted-foreground">{{ tx('Our AI is not switched on yet. You can already add a picture and write the posts yourself.') }}</p>
+
+      <DashCard v-if="keep.open" :title="tx('Save as a template')" :subtitle="tx('To start new campaigns like this one: its words, pictures, idea, posts, markets and networks. Not the offer and not the days.')">
+        <form class="flex flex-wrap items-end gap-2" novalidate @submit.prevent="saveTemplate">
+          <label class="min-w-0 flex-1 basis-64"><span :class="label">{{ tx('Name of the template') }}</span><input v-model="keep.title" type="text" maxlength="120" :disabled="!!busy" :class="field" class="h-11"></label>
+          <button type="submit" :disabled="!!busy" :class="primary">{{ busy === 'template' ? tx('Saving…') : tx('Save') }}</button>
+          <button type="button" :disabled="!!busy" :class="plain" @click="keep.open = false">{{ tx('Cancel') }}</button>
+        </form>
+      </DashCard>
 
       <!-- 1 -->
       <DashCard :title="tx('1. What it is about')">
@@ -220,27 +218,7 @@ const spinner = 'h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-prim
       </DashCard>
 
       <!-- 6 -->
-      <section v-if="groups.length" class="space-y-6" :aria-label="tx('6. Your posts')">
-        <div>
-          <h2 class="text-lg font-extrabold tracking-tight">{{ tx('6. Your posts') }}</h2>
-          <p class="mt-0.5 text-sm text-muted-foreground">{{ tx('Read every post before you approve it. The AI can be wrong.') }}</p>
-          <div v-if="!data.brand.archived && openPosts.length > 1" class="mt-3 flex flex-wrap items-center gap-2">
-            <button v-if="can('posts.approve') && clean.length > 1" type="button" :disabled="!!busy" :class="primary" @click="approveAll(run, clean, t => { error = t })"><AppIcon name="check" class="h-4 w-4" />{{ tx('Approve all {count}', { count: clean.length }) }}</button>
-            <button v-if="mayPost && !planning" type="button" :disabled="!!busy" :class="second" @click="planning = true"><AppIcon name="calendar" class="h-4 w-4" />{{ tx('One day and time for all') }}</button>
-            <form v-if="planning" class="flex flex-wrap items-center gap-2" novalidate @submit.prevent="planAll">
-              <input v-model="planTime" type="datetime-local" :disabled="!!busy" :aria-label="tx('Day and time')" class="h-11 rounded-xl border border-border bg-white px-3 text-sm outline-none focus:border-primary">
-              <button type="submit" :disabled="!!busy" :class="primary">{{ tx('Save') }}</button>
-              <button type="button" :disabled="!!busy" :class="plain" @click="planning = false">{{ tx('Cancel') }}</button>
-            </form>
-          </div>
-          <p v-if="can('posts.approve') && clean.length > 1 && clean.length < waiting.length" class="mt-2 text-xs text-amber-800">{{ tx('Posts with something to check are left out: approve those one by one.') }}</p>
-        </div>
-        <DashCard v-for="g in groups" :key="g.key" :title="g.name">
-          <div class="grid gap-4 xl:grid-cols-2">
-            <DashCampaignPost v-for="p in g.posts" :key="p.id" :post="p" :campaign="data" :base="base" :may-post="mayPost" :busy="busy" :run="run" @typed="onTyped(p.id, $event)" />
-          </div>
-        </DashCard>
-      </section>
+      <DashCampaignPosts v-if="data.posts.length" :campaign="data" :base="base" :may-post="mayPost" :busy="busy" :run="run" @typed="postsTyped = $event" @fail="fail" />
     </div>
   </div>
 </template>

@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import { BRAND_TONES } from '../../../shared/utils/brandBrain'
 import { MARKET_FORMALITY } from '../../../shared/utils/brandMarkets'
-import { CAMPAIGN_TYPES, checkPost, POST_NETWORK_STYLE, type CampaignType, type CampaignIdea, type PostNetwork, type PostRules, type ProductReport } from '../../../shared/utils/campaigns'
+import { CAMPAIGN_TYPES, checkPost, hasWord, POST_NETWORK_STYLE, type CampaignType, type CampaignIdea, type PostNetwork, type PostRules, type ProductReport } from '../../../shared/utils/campaigns'
 import { countryName } from '../../../shared/utils/countries'
-import { composeSocialPost, socialNetwork } from '../../../shared/utils/socialNetworks'
+import { composeSocialPost, replaceHashtags, socialNetwork } from '../../../shared/utils/socialNetworks'
 import { UI_LANGUAGES } from '../../../shared/utils/uiLanguages'
 import { BRAND_MODELS } from './models'
 import { chat } from './openrouter'
@@ -208,4 +208,34 @@ export async function writePosts(brain: BrandBrain, market: BrandMarket, campaig
   }
   // One that still breaks a rule is not thrown away: the owner sees it with the rule in red, and cannot approve it so.
   return posts
+}
+
+// ---------- Only the hashtags ----------
+
+export function hashtagsPrompt(brain: BrandBrain, market: BrandMarket, network: PostNetwork, text: string) {
+  return `${brandText(brain)}
+<MARKET>
+Country: ${countryName(market.country)}${market.hashtags.trim() ? `\nHashtags the owner likes: ${market.hashtags.trim()}` : ''}${market.avoid.trim() ? `\nNever say or show here: ${market.avoid.trim()}` : ''}
+</MARKET>
+<POST>
+${text}
+</POST>
+
+Suggest ${socialNetwork(network).hashtags} hashtags for this post on ${network}, other ones than it has now, in the language of the post.
+- Words people really look for: the kind of product, the occasion, the place. The hashtags the owner likes come first.
+- Nothing the post and the FACTS do not say, no name of another brand, and no claim that something is popular or the best.
+- Without the # sign, each one word.`
+}
+
+/** The post, word for word, with other hashtags. */
+export async function writeHashtags(brain: BrandBrain, market: BrandMarket, network: PostNetwork, text: string): Promise<string> {
+  const { data } = await chat({
+    model: BRAND_MODELS.writer, system: RULES, prompt: hashtagsPrompt(brain, market, network, text), schema: z.object({ hashtags: z.array(z.string()) }), schemaName: 'hashtags',
+    temperature: 0.8, maxTokens: 800, reasoning: 'low', tries: 2, usage: { section: 'content', step: 'posts' }
+  })
+  const never = brain.rules.filter(r => r.kind === 'never_word').map(r => r.text)
+  // In a hashtag words stand without spaces, so here a forbidden word counts inside another one too.
+  const tags = data.hashtags.filter(t => t.trim() && !never.some(w => hasWord(t, w) || t.toLowerCase().includes(w.toLowerCase().replace(/\s/g, ''))))
+  if (!tags.length) throw new Error('The AI gave no hashtag we could use.')
+  return replaceHashtags(network, text, tags)
 }

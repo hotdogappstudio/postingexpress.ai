@@ -180,6 +180,8 @@ export interface PostSummary {
   next: { id: string; campaign: string; campaignId: string; brand: string; country: MarketCountry; network: PostNetwork; plannedAt: string; approved: boolean }[]
 }
 export interface CampaignSummary { id: string; title: string; brandId: string; brandName: string; pictureUrl: string | null; posts: number; createdAt: string }
+/** A campaign kept to be used again. `promotional`: its idea needs a newly confirmed offer. */
+export interface CampaignTemplate { id: string; title: string; brandId: string; brandName: string; brief: string; link: string | null; pictureUrl: string | null; networks: PostNetwork[]; posts: number; promotional: boolean; createdAt: string }
 /** The last job of the AI for a campaign. `post`: the one post it writes again. `missed`: markets it wrote nothing for. */
 export interface CampaignJob { status: 'running' | 'done' | 'failed'; error: string | null; post: string | null; missed: { country: string; language: string }[] }
 export type CampaignAiKind = 'product' | 'ideas' | 'posts' | 'picture'
@@ -191,6 +193,8 @@ export interface Campaign {
   link: string | null
   brand: { id: string; name: string; archived: boolean; facts: number }
   picture: BrandPicture | null
+  /** The networks with a picture of their own (see pictureFor). */
+  networkPictures: Partial<Record<PostNetwork, BrandPicture>>
   /** The newest pictures of the brand, to choose from. */
   pictures: BrandPicture[]
   /** The photos of the product, at most five. */
@@ -204,6 +208,8 @@ export interface Campaign {
   /** The offer a person has confirmed. `ends`: its last day, or null. */
   offer: { text: string; ends: string | null } | null
   markets: { id: string; country: MarketCountry; language: MarketLanguage }[]
+  /** The markets and networks of the template it was started from. Null: all of them. */
+  writeFor: { markets: { country: string; language: string }[]; networks: PostNetwork[] } | null
   posts: CampaignPost[]
   /** What each post is checked against, also while it is being typed. */
   rules: PostRules

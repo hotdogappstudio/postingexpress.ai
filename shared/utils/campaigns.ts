@@ -30,6 +30,30 @@ export const MAX_BRAND_PICTURES = 200
 /** Posts one press of "Write" makes at most: 10 markets on 4 networks. */
 export const MAX_POSTS_AT_ONCE = 40
 
+/** Templates an account can keep. */
+export const MAX_CAMPAIGN_TEMPLATES = 50
+/** The doubt of a post that was copied from a template: "Approve all" leaves it out until a person has read it. */
+export const COPIED_POST = phrase('This post was copied from a template. Check that everything in it is still right.')
+/** What the reader is told about the doubt of a post. The AI writes its own in English. */
+export const doubtText = (doubt: string, say: Say = fillPhrase): string => (doubt === COPIED_POST ? say(COPIED_POST) : say(phrase('The AI asks you to check: {text}'), { text: doubt }))
+
+/** One press to have a post written another way. `ai`: what the AI is asked. */
+export const POST_TONES = [
+  { id: 'friendlier', label: phrase('Friendlier'), ai: 'Warmer and friendlier, like talking to a regular customer.' },
+  { id: 'professional', label: phrase('More professional'), ai: 'More professional and matter-of-fact, without becoming stiff.' },
+  { id: 'playful', label: phrase('More playful'), ai: 'More playful and light. No joke at anybody\'s expense.' },
+  { id: 'shorter', label: phrase('Shorter'), ai: 'Clearly shorter: about half as long, with the most important thing kept.' },
+  { id: 'longer', label: phrase('More detail'), ai: 'With more detail, taken only from FACTS and BRIEF. When there is no more to say, keep the length.' }
+] as const
+/** `hashtags`: only the hashtags are new, the text stays word for word. */
+export type PostTweak = (typeof POST_TONES)[number]['id'] | 'hashtags'
+export const POST_TWEAK_IDS: [PostTweak, ...PostTweak[]] = ['hashtags', ...POST_TONES.map(t => t.id)]
+
+/** The shape a new picture for a network starts with. The person can choose another. */
+export const NETWORK_SHAPE: Record<PostNetwork, PictureShape> = { instagram: 'portrait', facebook: 'square', threads: 'portrait', x: 'wide' }
+/** The picture the posts of a network go out with: its own, or the campaign's. */
+export const pictureFor = <T>(campaign: { picture: T | null; networkPictures: Partial<Record<PostNetwork, T>> }, network: PostNetwork): T | null => campaign.networkPictures[network] ?? campaign.picture
+
 /** The four kinds of campaign, one idea for each. `ai`: what the AI is told about it. */
 export const CAMPAIGN_TYPES = [
   { id: 'introduction', label: phrase('Product introduction'), about: phrase('What the product is, and why people may like it.'),

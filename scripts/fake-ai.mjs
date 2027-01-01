@@ -44,6 +44,10 @@ const answers = {
       ideas: [['introduction', 'Meet the product'], ['educational', 'How to choose one'], ['lifestyle', 'Show it at home'], ['promotional', prompt.includes('OFFER, confirmed') ? 'Tell them about the offer' : 'INVENTED OFFER']].map(([type, title], i) => ({ type, title: prompt.includes('which the owner has seen') ? `${title}, another way` : title, angle: `Stand-in idea ${i + 1} about: ${brief}`, why: 'It says something true about the shop.', facts: [i + 1, 99] }))
     }
   },
+  hashtags(prompt) {
+    // A forbidden word on purpose: it must be left out.
+    return { hashtags: [`never${prompt.match(/Words that are never used:\n- (.+)/)?.[1] ?? ''}`, 'OtherOne', 'OtherTwo'] }
+  },
   posts(prompt) {
     const networks = [...prompt.matchAll(/^- (instagram|facebook|threads|x): /gm)].map(m => m[1])
     const country = prompt.match(/^Country: (.*)$/m)[1]

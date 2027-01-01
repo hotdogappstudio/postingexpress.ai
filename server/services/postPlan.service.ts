@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { checkPost, offerChecks, offerOver, type PostNetwork } from '../../shared/utils/campaigns'
+import { checkPost, offerChecks, offerOver, pictureFor, type PostNetwork } from '../../shared/utils/campaigns'
 import { approvalStops } from '../../shared/utils/postPlan'
 import { scheduleProblem } from '../../shared/utils/socialNetworks'
 import { ownerWords, postRules } from './ai/postWriter'
@@ -17,15 +17,20 @@ type One<T> = T | T[] | null
 interface Row {
   id: string; brand_id: string; country: MarketCountry; language: MarketLanguage; network: PostNetwork; text: string; doubt: string; updated_at: string
   approved_at: string | null; approved_picture: string | null; planned_at: string | null; posted_at: string | null; posted_link: string | null; promotes: boolean
-  campaigns: One<{ id: string; title: string; brief: string; confirmed: string; offer: string; offer_ends: string | null; brand_pictures: One<PictureRow> }>; brands: One<{ name: string }>
+  campaigns: One<{ id: string; title: string; brief: string; confirmed: string; offer: string; offer_ends: string | null; brand_pictures: One<PictureRow>; campaign_network_pictures: { network: PostNetwork; brand_pictures: One<PictureRow> }[] }>; brands: One<{ name: string }>
 }
 const COLUMNS = 'id, brand_id, country, language, network, text, doubt, updated_at, approved_at, approved_picture, planned_at, posted_at, posted_link, promotes, '
-  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, confirmed, offer, offer_ends, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source)), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
+  + 'campaigns!brand_posts_campaign_id_brand_id_fkey!inner(id, title, brief, confirmed, offer, offer_ends, brand_pictures!campaigns_picture_id_brand_id_fkey(id, path, width, height, source), campaign_network_pictures!campaign_network_pictures_campaign_id_brand_id_fkey(network, brand_pictures!campaign_network_pictures_picture_id_brand_id_fkey(id, path, width, height, source))), brands!brand_posts_brand_id_workspace_id_fkey!inner(name, archived_at)'
 /** Posts one list shows at most. */
 const LIST_LIMIT = 300
 
 // An embedded row comes alone or in a list, depending on the key it hangs on.
 const one = <T>(v: One<T>): T | null => (Array.isArray(v) ? v[0] ?? null : v)
+/** The picture this post goes out with. */
+function pictureRow(r: Row): PictureRow | null {
+  const c = one(r.campaigns)!
+  return pictureFor({ picture: one(c.brand_pictures), networkPictures: Object.fromEntries(c.campaign_network_pictures.flatMap((n) => { const p = one(n.brand_pictures); return p ? [[n.network, p]] : [] })) }, r.network)
+}
 const postGone = () => createError({ statusCode: 404, message: 'This post is no longer there. Please refresh the page.' })
 const alreadyPosted = () => createError({ statusCode: 409, message: 'This post is marked as posted. Take that back first.' })
 
@@ -34,13 +39,13 @@ async function toPosts(event: H3Event, ws: Workspace, rows: readonly Row[]): Pro
   const brains = new Map(await Promise.all([...new Set(rows.map(r => r.brand_id))].map(async id => [id, await getBrain(event, ws, id)] as const)))
   const campaigns = new Map(rows.map(r => [one(r.campaigns)!.id, { brand: r.brand_id, ...one(r.campaigns)! }]))
   const rules = new Map([...campaigns].map(([id, c]) => [id, postRules(brains.get(c.brand)!, ownerWords(c))]))
-  const pictures = new Map([...campaigns.values()].flatMap((c) => { const p = one(c.brand_pictures); return p ? [[p.id, p] as const] : [] }))
+  const pictures = new Map(rows.flatMap((r) => { const p = pictureRow(r); return p ? [[p.id, p] as const] : [] }))
   const shown = new Map((await withAddresses([...pictures.values()])).map(p => [p.id, p]))
   return rows.map((r) => {
     const c = campaigns.get(one(r.campaigns)!.id)!
     return {
       id: r.id, campaignId: c.id, campaign: c.title, brand: one(r.brands)!.name, country: r.country, language: r.language, network: r.network,
-      text: r.text, doubt: r.doubt, picture: shown.get(one(c.brand_pictures)?.id ?? '') ?? null, checks: [...offerChecks({ promotes: r.promotes, country: r.country, plannedAt: r.planned_at }, c.offer ? { ends: c.offer_ends } : null, Date.now(), sayFor(event)), ...checkPost(r.network, r.text, rules.get(c.id)!, sayFor(event))],
+      text: r.text, doubt: r.doubt, picture: shown.get(pictureRow(r)?.id ?? '') ?? null, checks: [...offerChecks({ promotes: r.promotes, country: r.country, plannedAt: r.planned_at }, c.offer ? { ends: c.offer_ends } : null, Date.now(), sayFor(event)), ...checkPost(r.network, r.text, rules.get(c.id)!, sayFor(event))],
       version: r.updated_at, approvedAt: r.approved_at, plannedAt: r.planned_at, postedAt: r.posted_at, postedLink: r.posted_link, promotes: r.promotes
     }
   })
@@ -160,10 +165,10 @@ export async function markPosted(event: H3Event, ws: Workspace, id: string, link
   return { title: one(row!.campaigns)!.title, network: row!.network }
 }
 
-/** It was not posted after all. The OK stays, unless the campaign got another picture since: then it needs a new one. */
+/** It was not posted after all. The OK stays, unless it would go out with another picture now: then it needs a new one. */
 export async function unmarkPosted(event: H3Event, ws: Workspace, id: string): Promise<{ title: string }> {
   const { workspace, rows: [row] } = await openPosts(event, ws, [id])
-  const samePicture = (one(one(row!.campaigns)!.brand_pictures)?.id ?? null) === row!.approved_picture
+  const samePicture = (pictureRow(row!)?.id ?? null) === row!.approved_picture
   const { error } = await useAdminSupabase(event).from('brand_posts').update({ posted_at: null, posted_by: null, posted_link: null, ...(samePicture ? {} : { approved_at: null, approved_by: null }) }).eq('id', id).eq('workspace_id', workspace)
   if (error) dbError(error, 'unmark post')
   return { title: one(row!.campaigns)!.title }
